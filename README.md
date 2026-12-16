@@ -7,7 +7,7 @@
 Open this repo as your project in **Codex, Claude Code or Gemini CLI** with project instructions enabled. To use it in another project, run this command at the project root with Node.js 22 or 24 and Git.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.4.0 --target .
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.4.1 --target .
 ```
 
 Start a new session and give your agent a task. The installer adds three instruction files, leaves existing files alone and stops on conflicts. The rules require no extra model call. [Choose your agent](https://dattadhebe.github.io/agent-prompt-engineer/#setup) or [install the on-demand plugin](#install-the-on-demand-plugin).
@@ -53,13 +53,15 @@ A GitHub connection can give an agent access to files without making this reposi
 The [npx](https://docs.npmjs.com/cli/v11/commands/npx/) command above runs the [installer](install.mjs) from the tagged GitHub project. Append `--dry-run` to preview changes or `--check` to verify files. If you prefer to inspect the source locally, run these commands from the directory containing your project and replace `my-project` with its folder name.
 
 ```sh
-git clone --branch v0.4.0 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
+git clone --branch v0.4.1 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
 node agent-prompt-engineer/install.mjs --target my-project --dry-run
 node agent-prompt-engineer/install.mjs --target my-project
 node agent-prompt-engineer/install.mjs --target my-project --check
 ```
 
-Matching files stay unchanged. Conflicts stop the installation. The read-only `--check` command also works after a manual merge. It detects missing files, differing instructions and a nonempty `AGENTS.override.md` in the target root. It cannot confirm what a running agent loaded.
+Matching files stay unchanged. Conflicts stop the installation. The read-only `--check` command also works after a manual merge. It detects missing files and differing instructions. It cannot confirm what a running agent loaded.
+
+**Codex overrides.** A nonempty `AGENTS.override.md` takes precedence over `AGENTS.md` in the same folder. The installer and preview warn if the override at the project root lacks the shared rule. They never edit the override. If the rules are compatible, merge the [shared line](AGENTS.md) into the override on its own line, run `--check` and start a fresh session.
 
 For a single integration, append one of these options to the command. Use the same option when checking.
 
@@ -96,7 +98,7 @@ Start a fresh session. In Codex, select the installed skill from the skills pick
 With Node.js 22.20 or newer, install the on-demand skill for both clients in the current project. Review the destinations and any conflicts before confirming.
 
 ```sh
-npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.4.0 --skill agent-prompt-engineer -a codex claude-code --copy
+npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.4.1 --skill agent-prompt-engineer -a codex claude-code --copy
 ```
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) can also write `skills-lock.json`. Its [telemetry](https://github.com/vercel-labs/skills#telemetry) can be disabled with `DISABLE_TELEMETRY=1`.
@@ -139,6 +141,8 @@ These are development examples from one model. The optimizer presents a candidat
 **When does it pay off?** Over 200 synthetic CI logs, both prompts scored 200/200. The shorter one used 2,400 fewer tokens. After 1,907 tokens for generation and validation, the projected net saving was 493 tokens. On eight short tasks, adding the agent file instead cost 35 extra input tokens per task. [Inspect the full results and limitations](eval/README.md).
 
 **Check the answer too.** In [four open-ended tasks](eval/open-ended-results.json), the same local model used fewer tokens with the agent file but missed a budget limit and dropped requirements from a prompt. In [five additional tasks](eval/README.md#five-new-tasks), shortening the shared file saved 39 tokens but reduced the number of fully correct answers. [Compare your own tasks](eval/README.md#review-your-own-tasks) before relying on the result.
+
+**Using a small local model in Codex?** In a [Codex CLI test with Ollama](eval/README.md#codex-cli-with-a-local-model), `qwen2.5-coder:7b` often returned tool requests as plain text. It passed 2/8 short checks by itself and 0/8 with the project rules. We recommend testing the full agent and model combination before enabling these rules.
 
 **Bring your own examples.** Copy a fixture to `my-task.local.json`, edit `prompt`, `fixed` and `examples`, then run the optimizer with `--task my-task.local.json`. Include a case where a plausible answer would be wrong.
 

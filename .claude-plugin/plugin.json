@@ -1,7 +1,7 @@
 {
   "name": "agent-prompt-engineer",
   "displayName": "Agent Prompt Engineer",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Write, shorten and test reusable prompts while preserving constraints, exceptions and output formats.",
   "author": {
     "name": "DattaDhebe"

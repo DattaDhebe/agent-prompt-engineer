@@ -14,7 +14,8 @@ files return exit code 1. A file check cannot confirm your agent loaded the rule
   skill    Add .agents/skills/agent-prompt-engineer/ for on-demand use.
   claude   Add .claude/skills/agent-prompt-engineer/ for on-demand use in Claude Code.
 
-Matching files are left alone. Conflicting files and symbolic links stop installation.`;
+Matching files are left alone. Conflicting files and symbolic links stop installation.
+Project and agents modes warn if AGENTS.override.md hides the shared rules in Codex.`;
 
 const inspect = path => lstatSync(path, { throwIfNoEntry: false });
 
@@ -56,20 +57,38 @@ function includesRule(text, rule) {
   return false;
 }
 
-function checkSetup(root, files, mode) {
-  const normalize = data => data.toString('utf8').replace(/^\uFEFF/, '').replaceAll('\r\n', '\n').trimEnd();
+const normalize = data => data.toString('utf8').replace(/^\uFEFF/, '').replaceAll('\r\n', '\n').trimEnd();
+
+// Leave overrides in place. Other agents can still use AGENTS.md through their imports.
+function overrideProblem(root, mode) {
+  if (mode !== 'project' && mode !== 'agents') return;
+  const path = join(root, 'AGENTS.override.md');
+  try {
+    const entry = inspect(path);
+    if (!entry) return;
+    if (!entry.isFile()) return 'Expected a regular file without links. Check which rules Codex loads.';
+    const current = normalize(readFileSync(path));
+    if (!current) return;
+    const rule = normalize(readFileSync(new URL('AGENTS.md', import.meta.url)));
+    if (!includesRule(current, rule)) {
+      return 'Codex gives this file precedence over AGENTS.md. Review it and merge the shared rule there if desired.';
+    }
+  } catch (error) {
+    return 'Cannot verify which rules Codex loads. ' + error.message;
+  }
+}
+
+function checkSetup(root, files, mode, problem) {
   function issue(status, file, advice) {
     console.log(status, file, '-', advice);
     process.exitCode = 1;
   }
-  const checks = [...files];
-  if (mode === 'project' || mode === 'agents') checks.push([null, 'AGENTS.override.md']);
-  for (const [source, file] of checks) {
+  for (const [source, file] of files) {
     try {
       const path = join(root, file);
       const entry = checkParents(root, file, false) && inspect(path);
       if (!entry) {
-        if (source) issue('Missing', file, 'Install this file or merge the instructions manually.');
+        issue('Missing', file, 'Install this file or merge the instructions manually.');
         continue;
       }
       if (!entry.isFile()) {
@@ -78,10 +97,6 @@ function checkSetup(root, files, mode) {
       }
       const data = readFileSync(path);
       const current = normalize(data);
-      if (!source) {
-        if (current) issue('Blocked', file, 'Codex gives this file precedence. Review its rules.');
-        continue;
-      }
       const expected = readFileSync(new URL(source, import.meta.url));
       const rule = normalize(expected);
       if (data.equals(expected)) console.log('Installed', file);
@@ -96,6 +111,7 @@ function checkSetup(root, files, mode) {
       issue('Blocked', file, error.message);
     }
   }
+  if (problem) issue('Blocked', 'AGENTS.override.md', problem);
 }
 
 function main() {
@@ -122,7 +138,9 @@ function main() {
   };
   if (!Object.hasOwn(modes, values.mode)) throw new Error('Choose --mode project, agents, copilot, skill or claude.');
   const files = modes[values.mode];
-  if (values.check) return checkSetup(root, files, values.mode);
+  const problem = overrideProblem(root, values.mode);
+  if (values.check) return checkSetup(root, files, values.mode, problem);
+  if (problem) console.warn('Warning: AGENTS.override.md - ' + problem);
 
   // Check the full bundle for conflicts before creating even the first directory.
   const plan = files.map(([source, file]) => {

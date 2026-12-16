@@ -173,21 +173,43 @@ test('check rejects partial matches, example imports and non-file entries with a
   assert.match(check.stdout, /Blocked AGENTS\.override\.md/);
 });
 
-test('nonempty AGENTS.override.md blocks the Codex modes only', t => {
+test('a conflicting override warns before creating files and fails verification only for Codex modes', t => {
   const { cwd, run } = fixture(t);
-  assert.equal(run('--target', '.').status, 0);
   const override = join(cwd, 'AGENTS.override.md');
-  writeFileSync(override, ' \n');
-  assert.equal(run('--target', '.', '--check').status, 0);
   writeFileSync(override, 'Use these other rules.');
   for (const mode of ['project', 'agents']) {
+    const args = ['--target', '.', '--mode', mode];
+    const preview = run(...args, '--dry-run');
+    assert.equal(preview.status, 0);
+    assert.match(preview.stderr, /Warning: AGENTS\.override\.md .*precedence/);
+    if (mode === 'project') assert.deepEqual(readdirSync(cwd), ['AGENTS.override.md']);
+    const install = run(...args);
+    assert.equal(install.status, 0);
+    assert.equal(install.stderr, preview.stderr);
     const check = run('--target', '.', '--mode', mode, '--check');
     assert.equal(check.status, 1);
     assert.match(check.stdout, /Blocked AGENTS\.override\.md .*precedence/);
   }
-  for (const mode of ['copilot', 'skill']) {
-    assert.equal(run('--target', '.', '--mode', mode).status, 0);
+  for (const mode of ['copilot', 'skill', 'claude']) {
+    const install = run('--target', '.', '--mode', mode);
+    assert.equal(install.status, 0);
+    assert.equal(install.stderr, '');
     assert.equal(run('--target', '.', '--mode', mode, '--check').status, 0);
   }
   assert.equal(readFileSync(override, 'utf8'), 'Use these other rules.');
+});
+
+test('a blank override or merged instruction clears the warning, an example does not', t => {
+  const { cwd, run } = fixture(t);
+  const file = join(cwd, 'AGENTS.override.md');
+  const rule = source('AGENTS.md').toString().trim();
+  for (const value of [' \n', 'Local guidance\r\n' + rule + '\r\n']) {
+    writeFileSync(file, value);
+    assert.equal(run('--target', '.').stderr, '');
+    assert.equal(run('--target', '.', '--check').status, 0);
+    assert.equal(readFileSync(file, 'utf8'), value);
+  }
+  writeFileSync(file, '~~~\n' + rule + '\n~~~');
+  assert.match(run('--target', '.').stderr, /Warning: AGENTS\.override\.md/);
+  assert.equal(run('--target', '.', '--check').status, 1);
 });

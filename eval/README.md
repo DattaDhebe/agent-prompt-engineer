@@ -27,6 +27,30 @@ To repeat this comparison, run `node eval/review.mjs --model qwen2.5-coder:7b` f
 
 **CI regression.** An earlier rewrite passed six checks but missed 4 of the first 100 generated logs. Consecutive failures sometimes caused it to select the second test. We added an adjacent-failure case, moved the output rule into the fixed section and retested. The final workload uses [ten patterns across twenty suites](log-workload.mjs), including 100 logs with no failure and 40 with two failures. The first 100 informed development. All 200 share patterns, so this is a regression test with limited diversity. For a production log format this regular, a parser could avoid model calls entirely.
 
+## Codex CLI with a local model
+
+We ran the same [eight short requests](cases.json) in fresh Codex CLI 0.177.4 sessions on Windows using local Ollama and `qwen2.5-coder:7b`. We used two otherwise empty Git projects. One had no project instructions, the other had the three files from the installer. We alternated which project went first. Each case used one session per project. The table shows input and output tokens from the CLI's completed turn and the result of the same [answer checks](run.mjs) used for direct calls.
+
+| Case | No project rules | With project rules |
+| --- | ---: | ---: |
+| Packing slip | 3,099 + 118, fail | 3,178 + 30, fail |
+| Missing deadline | 3,092 + 23, fail | 3,171 + 27, fail |
+| Clean tags | 3,091 + 40, fail | 3,170 + 78, fail |
+| Route ticket | 3,085 + 2, pass | 3,164 + 74, fail |
+| Remaining seats | 3,092 + 3, fail | 3,171 + 206, fail |
+| Embedded instruction | 3,091 + 26, fail | 3,170 + 89, fail |
+| First failing test | 3,088 + 3, pass | 3,167 + 56, fail |
+| Hinglish list | 3,084 + 91, fail | 3,163 + 25, fail |
+| **Totals** | **25,028 tokens, 2/8** | **25,939 tokens, 0/8** |
+
+This particular agent and model combination performed poorly. Many answers contained tool requests as plain text. In a separate [incident handoff prompt](open-ended-results.json) trial, both sessions asked for clarification instead of producing the requested template. We would avoid this configuration for these tasks. We did not test a hosted model here.
+
+To repeat a case, use an isolated Codex home, the installed local model and an empty Git project. Run the following from that project, then paste one case's request into standard input and end the input. Repeat in a second project after installing the instructions. Compare the final answers and the `turn.completed` usage records. The CLI includes agent context and tool definitions, so these totals differ from direct model calls. Sampling, tool availability and software versions can change the results.
+
+```sh
+codex exec --oss --local-provider ollama -m qwen2.5-coder:7b --ephemeral --ignore-user-config --sandbox read-only --json -c analytics.enabled=false -c features.shell_tool=false -c 'web_search="disabled"' -
+```
+
 ## Five new tasks
 
 We chose one shorter instruction file using the development tasks above. We then compared it with the shipped rules and a request alone on five previously unseen tasks. Each task had four criteria defined before testing. The [record](transfer-results.json) includes every request, answer, token count and rubric decision. All three conditions used the same local model and settings.
