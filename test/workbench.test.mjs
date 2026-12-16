@@ -9,6 +9,21 @@ vm.runInNewContext(read('docs/workbench.js'), context);
 const { buildTemplate, project, presets } = context;
 const defaults = { pi: '1', po: '4', uses: 200 };
 
+test('setup commands use one fixed GitHub release and the chosen project mode', () => {
+  const version = JSON.parse(read('package.json')).version;
+  const base = 'npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v' + version + ' --target .';
+  for (const [mode, file] of Object.entries({
+    project: 'agent-instructions.zip', agents: 'AGENTS.md', copilot: 'AGENTS.md',
+    skill: 'agent-prompt-engineer.zip', claude: 'agent-prompt-engineer.zip',
+  })) {
+    const { command, url } = context.setupFor(mode, version);
+    assert.equal(command, mode === 'project' ? base : base + ' --mode ' + mode);
+    assert.equal(url, 'https://github.com/DattaDhebe/agent-prompt-engineer/releases/download/v' + version + '/' + file);
+  }
+  assert.throws(() => context.setupFor('unknown', version));
+  assert.throws(() => context.setupFor('project', '1.2.3 --other'));
+});
+
 test('calculator presets match local model records including validation and generation', () => {
   for (const preset of presets()) {
     const report = JSON.parse(read('eval/' + preset.run + '-results.json'));

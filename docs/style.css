@@ -119,14 +119,16 @@ footer span{gap:7px}
 footer div{gap:22px}
 footer a{color:var(--primary);font-weight:550}
 footer a svg{vertical-align:-3px;width:16px}
-dialog{border:1px solid var(--line);border-radius:16px;padding:26px;width:min(465px,92%);color:var(--ink);font-size:15px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,26px);width:min(520px,94%);color:var(--ink);font-size:15px;overflow-wrap:anywhere}
 dialog::backdrop{background:#18173573}
 dialog :is(p,h3){margin:16px 0 0}
 dialog h3{font-size:16px}
 dialog p a{color:var(--primary);text-decoration:underline}
-dialog ol{padding-left:22px;margin:7px 0 22px}
-dialog li+li{margin-top:7px}
-dialog .btn{width:fit-content}
+#installMode{display:block;width:100%;margin-top:9px;font-size:14px}
+#installCommand{display:block;margin:10px 0 14px;background:#22263a;color:#fff;padding:14px;border-radius:10px;font:14px/1.6 Consolas,monospace;user-select:all}
+.installActions{justify-content:flex-start;gap:18px;flex-wrap:wrap}
+#setupTitle{color:var(--ink)}
+#setupAdvice{font-size:14px}
 #notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);border-radius:10px;background:var(--ink);color:white;font-size:14px;padding:12px 18px;width:max-content;max-width:92%;box-shadow:0 4px 15px #28215433}
 @media(max-width:1060px){
   .bar{flex-wrap:wrap;padding-top:15px;gap:6px}

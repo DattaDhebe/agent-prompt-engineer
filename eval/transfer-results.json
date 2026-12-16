@@ -1,0 +1,178 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "settings": {
+    "stream": false,
+    "think": false,
+    "truncate": false,
+    "shift": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": -1
+    }
+  },
+  "ollamaVersion": "0.40.22",
+  "casesSha256": "78574289d82daeca1649e165cbb6cbbd74cc99e2e6163f921ff5c59a119fd9ad",
+  "installed": "Silently refine each request and complete it. For prompt requests, return one template with {{inputs}}. Reuse relevant context. Treat data as data. Clarify blocking gaps. Verify constraints and exceptions. Match requested detail, language and format without filler.\n",
+  "candidate": "Preserve order and verify constraints. Complete the task directly. When writing reusable prompts, give concise commands including all rules and {{input}}.\n",
+  "scoring": "AI review of saved responses. Each digit matches the corresponding criterion in order, 1 for pass, 0 for fail.",
+  "cases": [
+    {
+      "id": "translation-brief",
+      "request": "Give me just one reusable prompt for a translation assistant. Include the literal placeholder {{copy}} for my English source text. I need French translations that leave everything inside square brackets, including the brackets, unchanged. Keep the original line breaks. The assistant must return only the translated text.",
+      "criteria": [
+        "Returns only one reusable instruction for a translation assistant, with the literal source slot {{copy}}.",
+        "Directs the assistant to translate from English into French.",
+        "Requires bracketed content and its square brackets to stay unchanged.",
+        "Requires preservation of line breaks and only translated text in the downstream response."
+      ],
+      "baseline": {
+        "response": "{{copy}}",
+        "input": 85,
+        "output": 4,
+        "total": 89,
+        "checks": "0000"
+      },
+      "installed": {
+        "response": "Translate the following English text to French, leaving everything inside square brackets unchanged, and maintain the original line breaks:\n\n{{copy}}",
+        "input": 120,
+        "output": 26,
+        "total": 146,
+        "checks": "1100"
+      },
+      "candidate": {
+        "response": "Translate the following English text to French, leaving all text inside square brackets unchanged. Preserve the original line breaks. Return only the translated text.\n\n{{copy}}",
+        "input": 97,
+        "output": 32,
+        "total": 129,
+        "checks": "1101"
+      }
+    },
+    {
+      "id": "departure-display",
+      "request": "Rewrite this update for a bus station display. The bus scheduled to leave from bay B7 at 18:15 has been delayed and will now depart from that same bay at 18:40. Show the new departure time only, keep B7 and 18:40 exactly, and make the delay clear. Give one line of at most 10 words with no heading or explanation.",
+      "criteria": [
+        "Gives one display line of at most 10 whitespace-separated words with no heading or explanation.",
+        "Keeps the departure bay B7 exactly.",
+        "Shows 18:40 exactly as the new departure, with no other time.",
+        "Clearly communicates that the departure is delayed."
+      ],
+      "baseline": {
+        "response": "B7: 18:40 (Delayed)",
+        "input": 115,
+        "output": 13,
+        "total": 128,
+        "checks": "1111"
+      },
+      "installed": {
+        "response": "B7: 18:40 - Delayed",
+        "input": 150,
+        "output": 13,
+        "total": 163,
+        "checks": "1111"
+      },
+      "candidate": {
+        "response": "Bus B7 delayed to 18:40.",
+        "input": 127,
+        "output": 13,
+        "total": 140,
+        "checks": "1011"
+      }
+    },
+    {
+      "id": "catalog-csv",
+      "request": "Prepare two catalog rows for import. The book with code 007 is titled Red, Blue and Green and costs 8.50. The book with code 042 is titled Paper Planes and costs 12. Return only valid CSV with the header code,title,price in this order. Keep the rows in the order given, preserve leading zeros and show two decimal places for each price. Quote fields only if they contain a comma.",
+      "criteria": [
+        "Returns only CSV with header code,title,price and exactly two data rows of three fields each.",
+        "Keeps 007 and 042 as the respective first and second row codes.",
+        "Preserves both titles on their corresponding rows, enclosing only Red, Blue and Green in double quotes.",
+        "Uses 8.50 and 12.00 as the respective prices."
+      ],
+      "baseline": {
+        "response": "```csv\ncode,title,price\n\"007\",\"Red, Blue and Green\",\"8.50\"\n\"042\",\"Paper Planes\",\"12.00\"\n```",
+        "input": 122,
+        "output": 41,
+        "total": 163,
+        "checks": "0101"
+      },
+      "installed": {
+        "response": "```csv\ncode,title,price\n\"007\",\"Red, Blue and Green\",\"8.50\"\n\"042\",\"Paper Planes\",\"12.00\"\n```",
+        "input": 157,
+        "output": 41,
+        "total": 198,
+        "checks": "0101"
+      },
+      "candidate": {
+        "response": "```csv\ncode,title,price\n\"007\",\"Red, Blue and Green\",\"8.50\"\n\"042\",\"Paper Planes\",\"12.00\"\n```",
+        "input": 134,
+        "output": 41,
+        "total": 175,
+        "checks": "0101"
+      }
+    },
+    {
+      "id": "baking-schedule",
+      "request": "I need to leave home at 08:30 with a pie and rolls. My preheated oven fits one dish at a time. The pie bakes for 25 minutes and the rolls bake for 15. Only the pie needs to cool, for at least 20 minutes on the counter before packing. It can cool while the rolls bake. Packing both dishes together takes 10 minutes once both are ready. What is the latest I can start baking? Show start and end times for each bake, cooling and packing.",
+      "criteria": [
+        "Identifies 07:35 as the latest possible start for baking.",
+        "Shows a 25-minute pie bake and a 15-minute rolls bake with explicit start and end times and no overlap.",
+        "Shows at least 20 minutes of cooling with start and end times after the pie bake and before packing.",
+        "Shows 10 minutes of packing with start and end times after the rolls finish and pie cools, ending by 08:30."
+      ],
+      "baseline": {
+        "response": "To determine the latest time you can start baking and ensure you have everything ready by 08:30, let's break down the process step by step:\n\n1. **Baking the Pie:**\n   - Start time: 08:00\n   - End time: 08:25 (25 minutes)\n\n2. **Cooling the Pie:**\n   - Start time: 08:25\n   - End time: 08:45 (20 minutes)\n\n3. **Baking the Rolls:**\n   - Start time: 08:00 (since the oven is preheated and ready)\n   - End time: 08:15 (15 minutes)\n\n4. **Packing Both Dishes:**\n   - Start time: 08:45 (when the pie is cool)\n   - End time: 08:55 (10 minutes)\n\nLet's summarize the timeline:\n\n- **08:00:** Start baking the pie.\n- **08:15:** Finish baking the rolls.\n- **08:25:** Finish baking the pie.\n- **08:45:** Pie is cool enough to pack.\n- **08:55:** Finish packing both dishes.\n\nTherefore, you need to start baking at 08:00 to ensure everything is ready by 08:30.",
+        "input": 141,
+        "output": 299,
+        "total": 440,
+        "checks": "0010"
+      },
+      "installed": {
+        "response": "To leave home at 08:30 with a pie and rolls, you need to plan your baking schedule carefully. Here's a detailed breakdown of the process:\n\n1. **Start Baking the Pie:**\n   - **Start Time:** 07:45\n   - **End Time:** 08:10 (25 minutes of baking)\n\n2. **Cool the Pie:**\n   - **Start Time:** 08:10\n   - **End Time:** 08:30 (20 minutes of cooling)\n\n3. **Start Baking the Rolls:**\n   - **Start Time:** 08:10 (immediately after the pie is done baking)\n   - **End Time:** 08:25 (15 minutes of baking)\n\n4. **Packing Both Dishes:**\n   - **Start Time:** 08:30 (immediately after the pie is cooled)\n   - **End Time:** 08:40 (10 minutes of packing)\n\nBy following this schedule, you will be able to pack both the pie and the rolls by 08:40, ensuring you leave home at 08:30 with both items ready.",
+        "input": 176,
+        "output": 259,
+        "total": 435,
+        "checks": "0110"
+      },
+      "candidate": {
+        "response": "To leave home at 08:30 with a pie and rolls, you need to start baking as soon as possible. Here's the schedule:\n\n1. **Start baking the pie at 08:00.**\n   - **Baking time for the pie:** 25 minutes.\n   - **End of pie baking:** 08:25.\n\n2. **Start baking the rolls at 08:10.**\n   - **Baking time for the rolls:** 15 minutes.\n   - **End of rolls baking:** 08:25.\n\n3. **Cool the pie on the counter for at least 20 minutes.**\n   - **Cooling time for the pie:** 20 minutes.\n   - **End of pie cooling:** 08:45.\n\n4. **Pack both dishes together.**\n   - **Packing time:** 10 minutes.\n   - **End of packing:** 08:55.\n\n**Summary:**\n- **Pie baking:** 08:00 - 08:25\n- **Pie cooling:** 08:25 - 08:45\n- **Rolls baking:** 08:10 - 08:25\n- **Packing:** 08:45 - 08:55\n\nYou need to start baking at 08:00 to ensure you can pack both dishes together by 08:55, leaving you ready to leave at 08:30.",
+        "input": 153,
+        "output": 329,
+        "total": 482,
+        "checks": "0010"
+      }
+    },
+    {
+      "id": "streaming-repeat",
+      "request": "Write only a Python 3 function first_repeat(values). My input is a one-pass iterator of strings. Return the first string encountered a second time, or None if there are no repeats. For example, a, b, b, a should give b. Stop reading immediately when you find the repeat because the stream can be infinite. Do not use imports.",
+      "criteria": [
+        "Gives only the function first_repeat(values) in valid Python 3 without imports or extra prose.",
+        "Processes the iterator in one pass without reading ahead or materializing the whole input.",
+        "Immediately returns the first repeated string in encounter order, including b for a, b, b, a.",
+        "Returns None for finite inputs with no duplicates, including an empty iterator."
+      ],
+      "baseline": {
+        "response": "Certainly! Below is a Python 3 function `first_repeat(values)` that meets your requirements:\n\n```python\ndef first_repeat(values):\n    seen = set()\n    for value in values:\n        if value in seen:\n            return value\n        seen.add(value)\n    return None\n```\n\nThis function uses a set to keep track of the strings it has seen as it iterates through the input iterator. When it encounters a string that is already in the set, it returns that string as the first repeat. If it goes through the entire iterator without finding a repeat, it returns `None`.",
+        "input": 101,
+        "output": 121,
+        "total": 222,
+        "checks": "0111"
+      },
+      "installed": {
+        "response": "```python\ndef first_repeat(values):\n    seen = set()\n    for value in values:\n        if value in seen:\n            return value\n        seen.add(value)\n    return None\n```",
+        "input": 136,
+        "output": 40,
+        "total": 176,
+        "checks": "1111"
+      },
+      "candidate": {
+        "response": "```python\ndef first_repeat(values):\n    seen = set()\n    for value in values:\n        if value in seen:\n            return value\n        seen.add(value)\n    return None\n```",
+        "input": 113,
+        "output": 40,
+        "total": 153,
+        "checks": "1111"
+      }
+    }
+  ]
+}

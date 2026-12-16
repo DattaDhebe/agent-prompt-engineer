@@ -4,7 +4,13 @@
 
 **Give your agent a rough request.** A small [instruction file](AGENTS.md) asks it to refine the request silently, check constraints and do the work. Ask for a prompt when you want a reusable template.
 
-Open this repo as your project in **Codex, Claude Code or Gemini CLI** and start a new session with project instructions enabled. [Working in another repo?](#use-in-your-own-project) The instructions use your agent's usual model access and require no extra model call.
+Open this repo as your project in **Codex, Claude Code or Gemini CLI** with project instructions enabled. To use it in another project, run this command at the project root with Node.js 22 or 24 and Git.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.4.0 --target .
+```
+
+Start a new session and give your agent a task. The installer adds three instruction files, leaves existing files alone and stops on conflicts. The rules require no extra model call. [Choose your agent or download the files](https://dattadhebe.github.io/agent-prompt-engineer/#setup).
 
 ## Try a prompt in your browser
 
@@ -36,10 +42,10 @@ A GitHub connection can give an agent access to files without making this reposi
 
 [Download the small ZIP](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip) and place `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the top of your project. Merge existing instructions instead of replacing them. Start a new agent session. No need to copy this repo’s examples, website or tests.
 
-Or run the installer with Node.js 22 or 24. From the directory containing your project, replace `my-project` with its folder name.
+The [npx](https://docs.npmjs.com/cli/v11/commands/npx/) command above runs the [installer](install.mjs) from the tagged GitHub project. Append `--dry-run` to preview changes or `--check` to verify files. If you prefer to inspect the source locally, run these commands from the directory containing your project and replace `my-project` with its folder name.
 
 ```sh
-git clone https://github.com/DattaDhebe/agent-prompt-engineer.git
+git clone --branch v0.4.0 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
 node agent-prompt-engineer/install.mjs --target my-project --dry-run
 node agent-prompt-engineer/install.mjs --target my-project
 node agent-prompt-engineer/install.mjs --target my-project --check
@@ -47,9 +53,29 @@ node agent-prompt-engineer/install.mjs --target my-project --check
 
 Matching files stay unchanged. Conflicts stop the installation. The read-only `--check` command also works after a manual merge. It detects missing files, differing instructions and a nonempty `AGENTS.override.md` in the target root. It cannot confirm what a running agent loaded.
 
-For a single integration, append `--mode agents` for just `AGENTS.md`, `--mode copilot` for just `.github/copilot-instructions.md`, or `--mode skill` for the [optional skill](skills/agent-prompt-engineer) under `.agents/skills/`. Use the same mode for installation and checking.
+For a single integration, append one of these options to the command. Use the same option when checking.
 
-**Prefer on-demand editing?** [Download the skill ZIP](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-prompt-engineer.zip) for an [Agent Skills](https://agentskills.io/specification) client. Ask “Use `$agent-prompt-engineer` to shorten this prompt while preserving every exception.”
+| Option | Where it installs | When to use it |
+| --- | --- | --- |
+| `--mode agents` | `AGENTS.md` | Your agent reads the shared file directly |
+| `--mode copilot` | `.github/copilot-instructions.md` | You only use Copilot |
+| `--mode skill` | `.agents/skills/agent-prompt-engineer/` | You want prompt editing on demand in Codex |
+| `--mode claude` | `.claude/skills/agent-prompt-engineer/` | You want prompt editing on demand in Claude Code |
+
+**Try the skill.** In Codex, ask “Use `$agent-prompt-engineer` to shorten this prompt while preserving every exception.” In [Claude Code](https://code.claude.com/docs/en/skills), try `/agent-prompt-engineer` followed by the task. The [skill ZIP](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-prompt-engineer.zip) works with [Agent Skills](https://agentskills.io/specification) clients. These modes leave always-on project rules unchanged.
+
+<details>
+<summary>Already using the Vercel skills CLI?</summary>
+
+With Node.js 22.20 or newer, install the on-demand skill for both clients in the current project. Review the destinations and any conflicts before confirming.
+
+```sh
+npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.4.0 --skill agent-prompt-engineer -a codex claude-code --copy
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) can also write `skills-lock.json`. Its [telemetry](https://github.com/vercel-labs/skills#telemetry) can be disabled with `DISABLE_TELEMETRY=1`.
+
+</details>
 
 ## Try a rough request
 
@@ -88,7 +114,7 @@ These are development examples from one model. The optimizer presents a candidat
 
 **When does it pay off?** Over 200 synthetic CI logs, both prompts scored 200/200. The shorter one used 2,400 fewer tokens. After 1,907 tokens for generation and validation, the projected net saving was 493 tokens. On eight short tasks, adding the agent file instead cost 35 extra input tokens per task. [Inspect the full results and limitations](eval/README.md).
 
-**Check the answer too.** In [four open-ended tasks](eval/open-ended-results.json), the same local model used fewer tokens with the agent file but missed a budget limit and dropped requirements from a prompt. Test your own constraints before relying on the result.
+**Check the answer too.** In [four open-ended tasks](eval/open-ended-results.json), the same local model used fewer tokens with the agent file but missed a budget limit and dropped requirements from a prompt. In [five additional tasks](eval/README.md#five-new-tasks), shortening the shared file saved 39 tokens but reduced the number of fully correct answers. [Compare your own tasks](eval/README.md#review-your-own-tasks) before relying on the result.
 
 **Bring your own examples.** Copy a fixture to `my-task.local.json`, edit `prompt`, `fixed` and `examples`, then run the optimizer with `--task my-task.local.json`. Include a case where a plausible answer would be wrong.
 

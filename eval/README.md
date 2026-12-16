@@ -27,6 +27,36 @@ To repeat this comparison, run `node eval/review.mjs --model qwen2.5-coder:7b` f
 
 **CI regression.** An earlier rewrite passed six checks but missed 4 of the first 100 generated logs. Consecutive failures sometimes caused it to select the second test. We added an adjacent-failure case, moved the output rule into the fixed section and retested. The final workload uses [ten patterns across twenty suites](log-workload.mjs), including 100 logs with no failure and 40 with two failures. The first 100 informed development. All 200 share patterns, so this is a regression test with limited diversity. For a production log format this regular, a parser could avoid model calls entirely.
 
+## Five new tasks
+
+We chose one shorter instruction file using the development tasks above. We then compared it with the shipped rules and a request alone on five previously unseen tasks. Each task had four criteria defined before testing. The [record](transfer-results.json) includes every request, answer, token count and rubric decision. All three conditions used the same local model and settings.
+
+| System instructions | Criteria met | All four met | Total tokens |
+| --- | ---: | ---: | ---: |
+| None added | 10/20 | 1/5 | 1,042 |
+| Shipped AGENTS.md | 14/20 | 2/5 | 1,118 |
+| Shorter candidate | 13/20 | 1/5 | 1,079 |
+
+The shorter version saved 39 tokens compared with the shipped file, but called departure bay B7 a bus and scheduled two dishes in one oven simultaneously. We kept the shipped rules. All versions failed the CSV import requirements and missed the baking deadline. The baseline used the fewest tokens overall.
+
+An AI reviewer assessed the saved responses. We accepted a single fenced Python function without commentary but required raw CSV for direct import. We counted the meaning of B7 as part of the requirement to keep the departure bay. If you accept the number alone, the shorter candidate ties the shipped rules on both scores. These judgments are open to review. Automated tests verify the recorded counts and sums only.
+
+## Review your own tasks
+
+Write a JSON array in `tasks.local.json`. Give each request a unique ID and list the requirements you will check. Include difficult cases and freeze the criteria before comparing answers.
+
+```json
+[
+  {
+    "id": "status",
+    "request": "Write one sentence for the status page. Uploads resumed at 14:30 UTC. The cause is still unknown.",
+    "criteria": ["One sentence", "Mentions 14:30 UTC", "Makes no claim about the cause"]
+  }
+]
+```
+
+Run `node eval/review.mjs --model qwen2.5-coder:7b --cases tasks.local.json` with local Ollama. You can also supply `--cases eval/transfer-results.json` to repeat the five tasks or `--instructions FILE` to compare your own instructions against the baseline. The script sends the request twice, adding the instruction file only on the second call. It strips archived answers and never sends the criteria. The JSON output contains raw text. Review it before sharing.
+
 ## When does a rewrite pay for itself?
 
 For a single optimization run, setup includes generating one candidate and testing **both** prompts on the labeled examples. The net projection compares two alternatives for future work. Only the optimized path pays the setup cost.

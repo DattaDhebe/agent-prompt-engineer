@@ -1,5 +1,31 @@
 'use strict';
 
+function setupFor(mode, version) {
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid release');
+  const descriptions = {
+    project: ['AGENTS.md, CLAUDE.md and GEMINI.md', 'agent-instructions.zip'],
+    agents: ['AGENTS.md', 'AGENTS.md'],
+    copilot: ['.github/copilot-instructions.md', 'AGENTS.md'],
+    skill: ['.agents/skills/agent-prompt-engineer/', 'agent-prompt-engineer.zip'],
+    claude: ['.claude/skills/agent-prompt-engineer/', 'agent-prompt-engineer.zip'],
+  };
+  if (!Object.hasOwn(descriptions, mode)) throw new Error('Unknown mode');
+  const [files, asset] = descriptions[mode];
+  const repo = 'DattaDhebe/agent-prompt-engineer';
+  const command = 'npx --ignore-scripts github:' + repo + '#v' + version + ' --target .' +
+    (mode === 'project' ? '' : ' --mode ' + mode);
+  const onDemand = mode === 'skill' || mode === 'claude';
+  const next = onDemand
+    ? 'Start a new session and ask the agent to use agent-prompt-engineer to improve a prompt.'
+    : 'Start a new session and give your agent a task.';
+  return {
+    command, asset,
+    url: 'https://github.com/' + repo + '/releases/download/v' + version + '/' + asset,
+    advice: 'The command installs ' + files + '. ' +
+      (mode === 'copilot' ? 'For manual setup, save the download at that path. ' : '') + next,
+  };
+}
+
 function demoLink(tool, taskId) {
   const base = 'https://dattadhebe.github.io/agent-prompt-engineer/';
   if (tool === 'prompts' && ['tickets', 'logs', 'reviews'].includes(taskId)) return base + '#prompts/' + taskId;

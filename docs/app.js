@@ -20,11 +20,24 @@ function navigate() {
     else link.removeAttribute('aria-current');
   }
   document.title = el(current + '-title').textContent + ' · Agent Prompt Engineer';
+  if (location.hash === '#setup' && !el('setup').open) el('setup').showModal();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);
 el('openSetup').onclick = () => el('setup').showModal();
 el('closeSetup').onclick = () => el('setup').close();
+el('setup').onclose = () => {
+  if (location.hash === '#setup') location.replace('#editor');
+};
+el('installMode').onchange = () => {
+  const item = setupFor(el('installMode').value, installVersion);
+  text('installCommand', item.command);
+  text('setupAdvice', item.advice);
+  text('manualDownload', item.asset.endsWith('.zip') ? 'Download ZIP' : 'Download AGENTS.md');
+  el('manualDownload').href = item.url;
+};
+el('installMode').onchange();
+el('copyCommand').onclick = () => copyFrom('installCommand');
 text('projectRules', projectRules);
 el('copyRules').onclick = () => copyFrom('projectRules');
 

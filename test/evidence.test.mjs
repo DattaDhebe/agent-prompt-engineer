@@ -3,7 +3,7 @@ import test from 'node:test';
 import { compare, matches, parseCases, readText, sha256, sum } from '../eval/run.mjs';
 import { evaluate, parseTask, skillPath } from '../optimize.mjs';
 import { workload } from '../eval/log-workload.mjs';
-import { review } from '../eval/review.mjs';
+import { parseReview, review } from '../eval/review.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const results = async name => JSON.parse(await read('eval/' + name + '-results.json'));
@@ -32,6 +32,7 @@ test('open-ended comparisons use the request alone or with instructions and coun
   const report = await results('open-ended');
   const { cases, instructions, instructionsSha256, totals, ...metadata } = report;
   assert.equal(instructionsSha256, sha256(instructions));
+  assert.equal(instructions, await read('AGENTS.md'));
   assert.equal(cases.length, 4);
   const messages = [];
   const answers = cases.flatMap(row => [row.baseline, row.guided]);
@@ -46,6 +47,41 @@ test('open-ended comparisons use the request alone or with instructions and coun
     const user = { role: 'user', content: request };
     return [[user], [{ role: 'system', content: instructions }, user]];
   }));
+});
+
+test('open-ended input accepts a new case list and rejects incomplete or duplicate cases', () => {
+  const row = { id: 'ab', request: 'Write a summary', criteria: ['Covers main point'] };
+  assert.deepEqual(parseReview(JSON.stringify([row])), [row]);
+  assert.deepEqual(parseReview(JSON.stringify({ cases: [{ ...row, baseline: 'omit' }] })), [row]);
+  for (const data of [null, [], [null], [row, row], [{ ...row, criteria: [] }],
+    [{ ...row, criteria: [' '] }], [{ ...row, request: ' ' }], [{ ...row, id: 2 }]]) {
+    assert.throws(() => parseReview(JSON.stringify(data)));
+  }
+});
+
+test('held-out requests, instructions, rubric totals and all token counts match the report', async () => {
+  const text = await read('eval/transfer-results.json');
+  const questions = parseReview(text);
+  const report = JSON.parse(text);
+  assert.equal(questions.length, 5);
+  assert.equal(report.casesSha256, sha256(JSON.stringify(questions, null, 2) + '\n'));
+  assert.equal(report.installed, await read('AGENTS.md'));
+  for (const [side, criteria, complete, total] of [
+    ['baseline', 10, 1, 1042], ['installed', 14, 2, 1118], ['candidate', 13, 1, 1079],
+  ]) {
+    let passed = 0, tasks = 0, tokens = 0;
+    for (const item of report.cases) {
+      const r = item[side];
+      assert.equal(item.criteria.length, 4);
+      assert.match(r.checks, /^[01]{4}$/);
+      assert.ok(r.response.trim());
+      assert.equal(r.input + r.output, r.total);
+      passed += r.checks.split('1').length - 1;
+      if (r.checks === '1111') tasks++;
+      tokens += r.total;
+    }
+    assert.deepEqual([passed, tasks, tokens], [criteria, complete, total]);
+  }
 });
 
 for (const name of ['logs', 'reviews', 'triage', 'triage-revised']) {

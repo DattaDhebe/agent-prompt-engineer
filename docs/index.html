@@ -184,20 +184,29 @@
 </main>
 <dialog id="setup" aria-labelledby="setupTitle">
   <div class="row"><h2 id="setupTitle">Use with your AI agent</h2><button id="closeSetup" class="quiet">Close</button></div>
-  <p>Open <a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener">this repository</a> as your project in Codex or Claude Code. Start a fresh session and give it a task.</p>
-  <h3>Working in another project?</h3>
-  <ol>
-    <li>Download and unzip the instructions.</li>
-    <li>Put AGENTS.md, CLAUDE.md and GEMINI.md at the top of your project. Merge existing rules instead of replacing them.</li>
-    <li>Start a new session. Ask for a result, or request a reusable prompt.</li>
-  </ol>
-  <a class="btn primary" href="https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip"><svg><use href="#download"/></svg>Download instructions</a>
+  <p>Already working in <a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener">this repository</a>? Start a fresh Codex, Claude Code or Gemini CLI session with project instructions enabled.</p>
+  <h3><label for="installMode">Set up another project</label></h3>
+  <select id="installMode">
+    <option value="project">Automatic · All three agents</option>
+    <option value="agents">Automatic · AGENTS.md only</option>
+    <option value="copilot">Automatic · GitHub Copilot</option>
+    <option value="skill">On demand · Codex skill</option>
+    <option value="claude">On demand · Claude Code skill</option>
+  </select>
+  <p class="hint">Run from the project root with Node.js 22 or 24 and Git. Existing files are never replaced.</p>
+  <code id="installCommand" tabindex="0"></code>
+  <div class="row installActions">
+    <button class="btn primary" id="copyCommand"><svg><use href="#copy"/></svg>Copy command</button>
+    <a class="quiet" id="manualDownload" href="https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip">Download ZIP</a>
+  </div>
+  <p id="setupAdvice" aria-live="polite"></p>
   <details>
-    <summary>Already have project instructions?</summary>
+    <summary>Existing instructions or chat only?</summary>
+    <p>Merge the rules below with your existing instructions, or paste them before your task in chat.</p>
     <p id="projectRules" tabindex="0"></p>
     <button class="quiet" id="copyRules">Copy shared rules</button>
   </details>
-  <p class="hint">Agents must support project instructions. For a chat that only reads attachments, attach AGENTS.md and ask it to follow the file.</p>
+  <p class="hint"><a href="https://github.com/DattaDhebe/agent-prompt-engineer#use-in-your-own-project" target="_blank" rel="noopener">Setup and verification guide ↗</a></p>
 </dialog>
 <div id="notice" role="status" hidden></div>
 <script src="shorten.js"></script>
