@@ -27,7 +27,7 @@ test('direct report matches instructions, inputs and recorded answers', async ()
   checkRows(report, parseCases(text));
 });
 
-for (const name of ['logs', 'reviews', 'triage']) {
+for (const name of ['logs', 'reviews', 'triage', 'triage-revised']) {
   test('recompute archived checks, setup and eligibility for ' + name, async () => {
     const r = await results(name);
     const text = await read('examples/' + name + '.json');
@@ -42,6 +42,16 @@ for (const name of ['logs', 'reviews', 'triage']) {
     }
   });
 }
+
+test('revised triage retains all six original tickets and their expected queues', async () => {
+  const original = JSON.parse(await read('examples/triage.json'));
+  const revised = JSON.parse(await read('examples/triage-revised.json'));
+  assert.equal(original.examples.length, 6);
+  const byId = new Map(revised.examples.map(item => [item.id, item]));
+  for (const item of original.examples) assert.deepEqual(byId.get(item.id), item, item.id);
+  assert.equal((await results('triage')).eligible, false);
+  assert.equal((await results('triage-revised')).eligible, true);
+});
 
 test('workload report uses the published model, prompts and log generator', async () => {
   const report = await results('replay');

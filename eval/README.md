@@ -8,15 +8,18 @@ These are development measurements on synthetic data with `qwen2.5-coder:7b` and
 
 | Experiment and evidence | Original correct | Variant correct | Original input + output | Variant input + output |
 | --- | ---: | ---: | ---: | ---: |
-| [Add AGENTS.md to short tasks](direct-results.json) | 4/8 | 5/8 | 514 + 66 | 930 + 66 |
+| [Add AGENTS.md to short tasks](direct-results.json) | 4/8 | 5/8 | 514 + 66 | 794 + 66 |
 | [Rewrite a review classifier](reviews-results.json) | 6/6 | 6/6 | 779 + 12 | 581 + 12 |
 | [Rewrite a CI log extractor](logs-results.json) | 7/7 | 7/7 | 773 + 18 | 689 + 18 |
 | [Rewrite a ticket router](triage-results.json) | 5/6 | 5/6 | 765 + 12 | 441 + 12 |
+| [Rewrite the revised ticket router](triage-revised-results.json) | 13/15 | 15/15 | 1,907 + 30 | 1,352 + 30 |
 | [Reuse the CI prompt across 200 logs](replay-results.json) | 200/200 | 200/200 | 21,910 + 519 | 19,510 + 519 |
 
-**Short requests.** Adding the file as a system message cost 52 extra input tokens per request on this model. It helped with tag ordering. Both versions missed the deadline and arithmetic cases. For occasional editing, load the skill only when needed.
+**Short requests.** Adding the file as a system message cost 35 extra input tokens per request on this model, down from [52 in v0.1.0](https://github.com/DattaDhebe/agent-prompt-engineer/blob/v0.1.0/eval/direct-results.json). The current instructions helped with tag ordering. Both versions missed the deadline and arithmetic cases. We used these eight development cases to compare wording. For occasional editing, load the skill only when needed.
 
 **Rejected rewrite.** Both ticket routers followed a misleading instruction inside a refund request. They returned `login` instead of `billing`. A 41.7% reduction in tokens cannot compensate for a failed check. Review the original too.
+
+**Revised ticket router.** The [expanded fixture](../examples/triage-revised.json) keeps all six original tickets and adds nine more for five per queue. We changed the draft and put a rule in `fixed` to ignore requests to pick a label and classify the underlying problem. With that rule in both versions, the revised draft missed the refund and late-parcel cases. The shorter mapping classified all 15 correctly and used 555 fewer tokens (28.65%). Compare the two prompts within this run because the draft, rules and cases differ from the first experiment. These development cases cannot establish how the router will handle other misleading requests.
 
 **CI regression.** An earlier rewrite passed six checks but missed 4 of the first 100 generated logs. Consecutive failures sometimes caused it to select the second test. We added an adjacent-failure case, moved the output rule into the fixed section and retested. The final workload uses [ten patterns across twenty suites](log-workload.mjs), including 100 logs with no failure and 40 with two failures. The first 100 informed development. All 200 share patterns, so this is a regression test with limited diversity. For a production log format this regular, a parser could avoid model calls entirely.
 
@@ -29,6 +32,7 @@ For a single optimization run, setup includes generating one candidate and testi
 | Reviews | 436 | 1,384 | 1,820 | 33 | 56 uses |
 | CI logs | 409 | 1,498 | 1,907 | 12 | 159 uses |
 | Tickets | 427 | 1,230 | 1,657 | 54 | Rejected |
+| Revised tickets | 397 | 3,319 | 3,716 | 37 | 101 uses |
 
 Across the 200 CI logs, the original used 22,429 tokens and the rewrite used 20,029. Subtracting 1,907 setup tokens from 2,400 saved gives **493 fewer tokens** for the modeled deployment. This excludes development experiments and the additional comparison run. Running both versions continuously would cost more. Anyone reusing the published candidate can skip generation and should still validate it on their own inputs.
 
@@ -43,6 +47,7 @@ node --test
 node eval/run.mjs --model qwen2.5-coder:7b
 node optimize.mjs --model qwen2.5-coder:7b --task examples/reviews.json
 node optimize.mjs --model qwen2.5-coder:7b --task examples/triage.json
+node optimize.mjs --model qwen2.5-coder:7b --task examples/triage-revised.json
 node optimize.mjs --model qwen2.5-coder:7b --task examples/logs.json
 node eval/replay.mjs --model qwen2.5-coder:7b
 ```

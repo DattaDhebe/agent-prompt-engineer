@@ -24,6 +24,8 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: node --test
+      - run: node install.mjs --target . --dry-run
+      - run: node scripts/bundle.mjs "${{ runner.temp }}/prompt-workbench.html"
       - run: node optimize.mjs --help
       - run: node eval/run.mjs --help
       - run: node eval/replay.mjs --help
