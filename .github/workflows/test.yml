@@ -39,6 +39,8 @@ jobs:
           done
       - run: node scripts/bundle.mjs "${{ runner.temp }}/prompt-workbench.html"
       - run: node optimize.mjs --help
+      - name: Verify saved answers and projected savings offline
+        run: node eval/verify.mjs --uses 200 --holdout examples/triage-holdout.json --replay eval/triage-holdout-results.json --rates 1,4
       - run: node eval/run.mjs --help
       - run: node eval/review.mjs --help
       - run: node eval/replay.mjs --help

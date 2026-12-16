@@ -6,6 +6,7 @@ const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const characters = s => [...s].length;
 const countLabel = s => number(characters(s)) + (characters(s) === 1 ? ' character' : ' characters');
 const svgNS = 'http://www.w3.org/2000/svg';
+const benchmarks = presets();
 
 function activeTool() {
   const name = location.hash.slice(1).split('/')[0];
@@ -14,6 +15,7 @@ function activeTool() {
 function navigate() {
   const current = activeTool();
   if (current === 'prompts') showPrompt();
+  if (current === 'savings') selectBenchmark(item => '#savings/' + item.run === location.hash);
   for (const section of document.querySelectorAll('main section')) section.hidden = section.id !== current;
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
@@ -76,7 +78,9 @@ el('copyTemplate').onclick = () => copyFrom('template');
 
 // Share only a public example identifier. Never copy user input into a link.
 async function shareDemo() {
-  const url = demoLink(activeTool(), selectedTask.id);
+  const tool = activeTool();
+  const id = tool === 'savings' ? benchmarks[el('benchmark').selectedIndex].run : selectedTask.id;
+  const url = demoLink(tool, id);
   try {
     await navigator.clipboard.writeText(url);
     notify('Demo link copied. Your text stays private.');
@@ -96,11 +100,14 @@ el('copySample').onclick = () => copyFrom('sampleText');
 el('prevCase').onclick = () => showCase(position - 1);
 el('nextCase').onclick = () => showCase(position + 1);
 el('costLink').onclick = () => {
-  const index = presets().findIndex(item => item.run === (selectedTask.run === 'logs' ? 'replay' : selectedTask.run));
+  selectBenchmark(item => item.run === (selectedTask.run === 'logs' ? 'replay' : selectedTask.run));
+};
+function selectBenchmark(matches) {
+  const index = benchmarks.findIndex(matches);
   if (index < 0) return;
   el('benchmark').selectedIndex = index;
   el('benchmark').onchange();
-};
+}
 
 function showCase(index) {
   const rows = selectedTask.cases;
@@ -325,10 +332,10 @@ for (const key of counts) {
     calculate();
   };
 }
-choose('benchmark', presets(), item => {
+choose('benchmark', benchmarks, item => {
   const fields = { ...item, uses: 200, pi: 1, po: 4 };
   for (const key of counts) el(key).value = fields[key];
-  text('evidence', 'From ' + item.batch + ' synthetic examples on qwen2.5-coder:7b. Edit any field to try your numbers.');
+  text('evidence', item.evidence ?? 'From ' + item.batch + ' synthetic examples on qwen2.5-coder:7b. Edit any field to try your numbers.');
   calculate();
 });
 navigate();

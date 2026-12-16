@@ -123,10 +123,18 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 **Without a model** — [Open the browser editor](https://dattadhebe.github.io/agent-prompt-engineer/) or [download the offline HTML](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
 
-**For repeated tasks** — The optional optimizer rewrites the instructions once, keeps fixed rules intact, and tests both versions with your local [Ollama](https://ollama.com/) model. From this repository, use a model already in `ollama list`.
+**Will a rewrite pay off?** [Try the calculator with nine new tickets](https://dattadhebe.github.io/agent-prompt-engineer/#savings/triage-holdout). The original routed 8/9 correctly and the rewrite routed 9/9 on one local model. After the rewrite and two rounds of testing, 100 more tickets would cost **2,083 extra tokens**. At 200 tickets the projected saving is **1,617 tokens**.
+
+Recheck those answers and change `--uses` to your expected volume. Run this offline from a clone of the repository with Node.js 22 or 24.
 
 ```sh
-node optimize.mjs --model qwen2.5-coder:7b --task examples/triage-revised.json
+node eval/verify.mjs --uses 200 --holdout examples/triage-holdout.json --replay eval/triage-holdout-results.json
+```
+
+**For your own prompts** — The optional optimizer rewrites instructions once, keeps fixed rules intact and tests both versions with a local [Ollama](https://ollama.com/) model. Pick an installed model from `ollama list`.
+
+```sh
+node optimize.mjs --model qwen2.5-coder:7b --task examples/triage-revised.json --uses 200
 ```
 
 | Example | Original → rewrite | Checks passed | Decision |
@@ -136,9 +144,9 @@ node optimize.mjs --model qwen2.5-coder:7b --task examples/triage-revised.json
 | [CI logs](examples/logs.json) | 791 → 707 tokens | 7/7 → 7/7 | Pass |
 | [Original ticket routing](examples/triage.json) | 777 → 453 tokens | 5/6 → 5/6 | Reject |
 
-These are development examples from one model. The optimizer presents a candidate for review only when every check passes and total tokens fall. Supply `--rates INPUT,OUTPUT` in currency units per million tokens to require lower estimated cost too. Use the selected system prompt with each new input in a separate user message.
+These are development examples from one model. The optimizer requires every candidate answer to pass and total tokens to fall. With `--uses`, the savings must also cover setup and leave a positive balance. Add `--rates INPUT,OUTPUT` in currency units per million tokens to require lower estimated cost too. [Test a saved rewrite on new inputs](eval/README.md#check-a-saved-prompt) before reuse.
 
-**When does it pay off?** Over 200 synthetic CI logs, both prompts scored 200/200. The shorter one used 2,400 fewer tokens. After 1,907 tokens for generation and validation, the projected net saving was 493 tokens. On eight short tasks, adding the agent file instead cost 35 extra input tokens per task. [Inspect the full results and limitations](eval/README.md).
+**Results vary by task.** On 200 synthetic CI logs, both prompts scored 200/200. The shorter one saved a projected 493 tokens after setup. On eight short tasks, adding the agent file cost 35 extra input tokens per task. [Inspect the full results and limitations](eval/README.md).
 
 **Check the answer too.** In [four open-ended tasks](eval/open-ended-results.json), the same local model used fewer tokens with the agent file but missed a budget limit and dropped requirements from a prompt. In [five additional tasks](eval/README.md#five-new-tasks), shortening the shared file saved 39 tokens but reduced the number of fully correct answers. [Compare your own tasks](eval/README.md#review-your-own-tasks) before relying on the result.
 

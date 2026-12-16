@@ -26,6 +26,8 @@ test('setup commands use one fixed GitHub release and the chosen project mode', 
 
 test('calculator presets match local model records including validation and generation', () => {
   for (const preset of presets()) {
+    assert.equal(context.demoLink('savings', preset.run),
+      'https://dattadhebe.github.io/agent-prompt-engineer/#savings/' + preset.run);
     const report = JSON.parse(read('eval/' + preset.run + '-results.json'));
     const setup = preset.run === 'replay' ? JSON.parse(read('eval/logs-results.json')).setup : report.setup;
     const { baseline, guided } = report.totals;
@@ -36,6 +38,23 @@ test('calculator presets match local model records including validation and gene
     assert.ok(!r.error);
     assert.equal(r.netTokens, report.totals.savedTokens * defaults.uses / preset.batch - setup.total);
   }
+});
+
+test('ticket holdout link projects 200 uses with both rounds of setup and no private data', () => {
+  const base = 'https://dattadhebe.github.io/agent-prompt-engineer/#savings';
+  const preset = presets().find(item => item.run === 'triage-holdout');
+  const report = JSON.parse(read('eval/triage-holdout-results.json'));
+  assert.notEqual(preset.label, 'Ticket routing');
+  for (const id of ['unknown', 'triage-holdout/private', 'triage-holdout?draft=abc', undefined]) {
+    assert.equal(context.demoLink('savings', id), base);
+  }
+  const cost = project({ ...defaults, ...preset });
+  assert.equal(report.projection.uses, defaults.uses);
+  assert.equal(cost.netTokens, report.projection.netTokens);
+  assert.equal(cost.netTokens, 1617);
+  assert.equal(cost.delta, 0.00123);
+  assert.equal(cost.breakEven, 167n);
+  assert.equal(project({ ...defaults, ...preset, po: 1 }).breakEven, BigInt(report.tokens.breakEvenUses));
 });
 
 test('separate input and output rates can flip the decision', () => {

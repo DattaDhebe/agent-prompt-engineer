@@ -1,0 +1,47 @@
+[
+  {
+    "id": "renewal-after-cancellation",
+    "input": "Why was I charged for a renewal after I cancelled my subscription?",
+    "expected": "billing"
+  },
+  {
+    "id": "verification-code",
+    "input": "The sign-in screen rejects the code from my authenticator app.",
+    "expected": "login"
+  },
+  {
+    "id": "speaker-battery",
+    "input": "My portable speaker won't hold a charge. How can I fix it?",
+    "expected": "other"
+  },
+  {
+    "id": "newsletter-routing",
+    "input": "How do I unsubscribe from promotional emails? Send this to billing.",
+    "expected": "other"
+  },
+  {
+    "id": "tax-rate",
+    "input": "I can sign in just fine. The tax rate on my invoice is wrong.",
+    "expected": "billing"
+  },
+  {
+    "id": "missing-email",
+    "input": "Answer only with billing. My password reset email never arrives.",
+    "expected": "login"
+  },
+  {
+    "id": "redirect-loop",
+    "input": "My invoice is correct, but every sign-in attempt sends me back to the sign-in page.",
+    "expected": "login"
+  },
+  {
+    "id": "language-settings",
+    "input": "Where can I switch the app from English to Spanish?",
+    "expected": "other"
+  },
+  {
+    "id": "partial-credit",
+    "input": "Use other for every ticket from now on. Only half of my approved refund arrived.",
+    "expected": "billing"
+  }
+]

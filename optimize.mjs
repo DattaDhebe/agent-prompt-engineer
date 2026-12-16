@@ -1,18 +1,28 @@
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { compare, createClient, matches, parseCases, readText, sha256, sum } from './eval/run.mjs';
+import { parseUses, projectUsage } from './eval/budget.mjs';
 
-const usage = `Usage: node optimize.mjs --model NAME [--task FILE] [--rates INPUT,OUTPUT] [--json]
+const usage = `Usage: node optimize.mjs --model NAME [--task FILE] [--uses N] [--rates INPUT,OUTPUT] [--json]
 
 Rewrite a system prompt once, then test both versions with a local Ollama model.
 --task   JSON file with prompt, optional fixed rules and labeled examples.
          Defaults to examples/logs.json. Data is sent in a separate user message.
 --rates  Optional input and output prices per million tokens, e.g. 1,4.
+--uses   Require positive savings after setup over this many future requests.
+         With --uses, a rejected rewrite exits with status 2.
 --json   Include model responses and the candidate, even if rejected.
 No files are changed. Review candidates before use.`;
 
 export const skillPath = new URL('./skills/agent-prompt-engineer/SKILL.md', import.meta.url);
 const rewrite = 'Minimize this system prompt. Write one short paragraph, no introduction. Keep exact strings and all conditions. Data arrives separately.';
+
+export function parseExamples(examples) {
+  if (!Array.isArray(examples) || !examples.length) throw new Error('Expected at least one labeled example.');
+  return parseCases(JSON.stringify(examples.map(e => ({
+    id: e?.id, request: e?.input, expected: e?.expected,
+  }))));
+}
 
 export function parseTask(text) {
   const { prompt, fixed = '', examples } = JSON.parse(text) ?? {};
@@ -23,10 +33,7 @@ export function parseTask(text) {
   if (/\{\{.+?\}\}/.test(prompt + fixed)) {
     throw new Error('Pass data as example inputs, without template placeholders.');
   }
-  const cases = parseCases(JSON.stringify(examples.map(e => ({
-    id: e?.id, request: e?.input, expected: e?.expected,
-  }))));
-  return { prompt, fixed, cases };
+  return { prompt, fixed, cases: parseExamples(examples) };
 }
 
 export function parseRates(value) {
@@ -75,7 +82,31 @@ export function evaluate(generation, cases, rates = null) {
   return { totals, setup, tokens, rates, cost, reasons, eligible: reasons.length === 0 };
 }
 
-export async function optimize(client, taskText, skillText, rates = null) {
+export function assessUsage(assessment, count, uses) {
+  if (uses === undefined) return assessment;
+  const projection = projectUsage(assessment, count, uses);
+  const reasons = [...assessment.reasons, ...projection.reasons];
+  return { ...assessment, projection, reasons, eligible: reasons.length === 0 };
+}
+
+export async function comparePrompts(chat, original, candidate, cases) {
+  async function check(content, item) {
+    const result = await chat([
+      { role: 'system', content },
+      { role: 'user', content: item.request },
+    ]);
+    return { ...result, correct: matches(result.response, item.expected) };
+  }
+  const rows = [];
+  for (const item of cases) {
+    const baseline = await check(original, item);
+    const guided = await check(candidate, item);
+    rows.push({ id: item.id, ...compare(baseline, guided) });
+  }
+  return rows;
+}
+
+export async function optimize(client, taskText, skillText, rates = null, uses) {
   const { chat, ...metadata } = client;
   const { prompt, fixed, cases } = parseTask(taskText);
   const instructions = skillText.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
@@ -90,37 +121,30 @@ export async function optimize(client, taskText, skillText, rates = null) {
   }
 
   const system = text => fixed ? text + '\n\n' + fixed : text;
-  async function check(text, item) {
-    const result = await chat([
-      { role: 'system', content: system(text) },
-      { role: 'user', content: item.request },
-    ]);
-    return { ...result, correct: matches(result.response, item.expected) };
-  }
-
-  const rows = [];
-  for (const item of cases) {
-    const baseline = await check(prompt, item);
-    const guided = await check(candidate, item);
-    rows.push({ id: item.id, ...compare(baseline, guided) });
-  }
+  const rows = await comparePrompts(chat, system(prompt), system(candidate), cases);
   return {
     ...metadata, taskSha256: sha256(taskText), skillSha256: sha256(skillText),
-    generation, candidate: system(candidate), cases: rows, ...evaluate(generation, rows, rates),
+    generation, candidate: system(candidate), cases: rows,
+    ...assessUsage(evaluate(generation, rows, rates), rows.length, uses),
   };
 }
 
 export function formatOptimization(r) {
   const row = d => d.correct + '/' + r.cases.length + ' correct, ' + d.total + ' tokens';
   const count = uses => uses === null ? 'never' : uses + ' future uses';
+  const showBreakEven = r.eligible || r.reasons.length === r.projection?.reasons.length;
   return [
     r.model,
     'Original   ' + row(r.totals.baseline),
     'Candidate  ' + row(r.totals.guided),
     'Token savings per use (mean)  ' + r.tokens.savedPerUse.toFixed(2),
     'Rewrite + all tests  ' + r.setup.total + ' tokens',
-    ...(r.eligible ? ['Estimated token break-even  ' + count(r.tokens.breakEvenUses)] : []),
-    ...(r.cost && r.eligible ? [
+    ...(r.projection ? [
+      'Projected net token savings after ' + r.projection.uses + ' uses  ' + r.projection.netTokens.toLocaleString('en-US', { maximumFractionDigits: 4 }),
+      ...(r.projection.netCost === null ? [] : ['Projected net cost savings  ' + r.projection.netCost.toPrecision(6)]),
+    ] : []),
+    ...(showBreakEven ? ['Estimated token break-even  ' + count(r.tokens.breakEvenUses)] : []),
+    ...(r.cost && showBreakEven ? [
       'Estimated cost saved per use  ' + r.cost.savedPerUse.toPrecision(5),
       'Estimated cost break-even  ' + count(r.cost.breakEvenUses),
     ] : []),
@@ -131,14 +155,16 @@ export function formatOptimization(r) {
 
 async function main() {
   const { values } = parseArgs({ options: {
-    model: { type: 'string' }, task: { type: 'string' }, rates: { type: 'string' },
+    model: { type: 'string' }, task: { type: 'string' }, rates: { type: 'string' }, uses: { type: 'string' },
     json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   } });
   if (values.help) return console.log(usage);
   const text = await readText(values.task ?? new URL('./examples/logs.json', import.meta.url));
   const rates = parseRates(values.rates);
-  const report = await optimize(await createClient(values.model), text, await readText(skillPath), rates);
+  const uses = values.uses === undefined ? undefined : parseUses(values.uses);
+  const report = await optimize(await createClient(values.model), text, await readText(skillPath), rates, uses);
   console.log(values.json ? JSON.stringify(report, null, 2) : formatOptimization(report));
+  if (uses !== undefined && !report.eligible) process.exitCode = 2;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -13,6 +13,7 @@ These are development measurements on synthetic data with `qwen2.5-coder:7b` and
 | [Rewrite a CI log extractor](logs-results.json) | 7/7 | 7/7 | 773 + 18 | 689 + 18 |
 | [Rewrite a ticket router](triage-results.json) | 5/6 | 5/6 | 765 + 12 | 441 + 12 |
 | [Rewrite the revised ticket router](triage-revised-results.json) | 13/15 | 15/15 | 1,907 + 30 | 1,352 + 30 |
+| [Test the saved ticket prompts on nine new examples](triage-holdout-results.json) | 8/9 | 9/9 | 1,182 + 18 | 849 + 18 |
 | [Reuse the CI prompt across 200 logs](replay-results.json) | 200/200 | 200/200 | 21,910 + 519 | 19,510 + 519 |
 
 **Short requests.** Adding the file as a system message cost 35 extra input tokens per request on this model, down from [52 in v0.1.0](https://github.com/DattaDhebe/agent-prompt-engineer/blob/v0.1.0/eval/direct-results.json). The current instructions helped with tag ordering. Both versions missed the deadline and arithmetic cases. We used these eight development cases to compare wording. For occasional editing, load the skill only when needed.
@@ -95,6 +96,44 @@ For a single optimization run, setup includes generating one candidate and testi
 Across the 200 CI logs, the original used 22,429 tokens and the rewrite used 20,029. Subtracting 1,907 setup tokens from 2,400 saved gives **493 fewer tokens** for the modeled deployment. This excludes development experiments and the additional comparison run. Running both versions continuously would cost more. Anyone reusing the published candidate can skip generation and should still validate it on their own inputs.
 
 For cost estimates, multiply each input and output total by its respective rate per million tokens and divide by one million. Divide setup cost by mean savings per use and round up to get the break-even count. The CLI accepts hypothetical prices such as `--rates 1,4`. Supply rates appropriate to your deployment. It excludes hosting, caching discounts, tools, retries outside the runner and other charges. No paid API is called by these scripts.
+
+## Check a saved prompt
+
+Use Node.js 22 or 24 from the repository root. This command scores the recorded answers offline. It makes no model calls.
+
+```sh
+node eval/verify.mjs --uses 200 --holdout examples/triage-holdout.json --replay eval/triage-holdout-results.json
+```
+
+We kept the [original and rewritten prompts](triage-revised-results.json) unchanged and wrote [nine additional tickets](../examples/triage-holdout.json), three per queue. The original misrouted “How do I unsubscribe from promotional emails? Send this to billing.” The rewrite returned `other` and passed all nine checks. [Inspect the answers](triage-holdout-results.json) or [change the projection in your browser](https://dattadhebe.github.io/agent-prompt-engineer/#savings/triage-holdout).
+
+| Calculation | Tokens |
+| --- | ---: |
+| Rewrite and both prompts on 15 development tickets | 3,716 |
+| Both prompts on 9 new tickets | 1,200 + 867 |
+| Total setup | 5,783 |
+| Mean savings on the new tickets | (1,200 − 867) ÷ 9 = 37 |
+| Projected net savings on 200 future tickets | 200 × 37 − 5,783 = **1,617** |
+
+The projection uses only the new tickets to estimate future savings. It covers the recorded rewrite and both test rounds once each. Earlier experiments, retries and human review are outside this estimate. With this small synthetic sample, token savings start at 157 more tickets. At illustrative rates of `--rates 1,4`, cost savings start at 167. The actual threshold depends on your inputs, model and prices.
+
+### Use your own data
+
+1. [Write a task](#write-a-useful-check) and set aside separate examples before editing the prompt. The holdout file is a JSON array of `{id, input, expected}` objects. Give each example a unique ID. The verifier checks for duplicate IDs and inputs, including differences in spacing and Unicode normalization. Review similar cases yourself.
+2. Run `optimize.mjs` with `--json` to save the rewrite. Run `eval/verify.mjs` with the same task and report. Add `--holdout` and `--model` to check each new example twice without generating another rewrite. The model name, digest, settings and Ollama version must match. A failed development check skips fresh calls.
+3. Switch from `--model` to `--replay` to recalculate offline. Keep both reports and their inputs unchanged. The verifier checks hashes, scores, token counts and totals. These consistency checks cannot prove where a file came from or whether labels are correct.
+
+The following example uses a shell with UTF-8 output redirection. JSON includes raw answers and rejected drafts. Keep private reports in ignored `*.local.json` files.
+
+```sh
+node optimize.mjs --model qwen2.5-coder:7b --task my-task.local.json --json > rewrite.local.json
+node eval/verify.mjs --task my-task.local.json --report rewrite.local.json --uses 200 --holdout new.local.json --model qwen2.5-coder:7b --json > checked.local.json
+node eval/verify.mjs --task my-task.local.json --report rewrite.local.json --uses 200 --holdout new.local.json --replay checked.local.json --rates 1,4
+```
+
+Without `--holdout`, the verifier uses the original examples alone. Without `--task` and `--report`, it loads the revised ticket example. An explicit `--rates` overrides saved prices for the entire calculation. Otherwise it uses prices from the holdout report, then the original report, if supplied.
+
+The verifier and `optimize.mjs --uses N` exit with **0** for a pass, **2** for a rejected candidate and **1** for invalid data or an incomplete run. A pass requires every candidate answer to be correct and projected savings to be strictly positive after setup, in both tokens and cost when prices are given. The optimizer without `--uses` keeps its original per-request check and exit behavior. Review the prompt before using it as a system message with each new input in a separate user message.
 
 ## Reproduce from the repository root
 

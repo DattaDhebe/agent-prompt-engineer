@@ -29,6 +29,7 @@ function setupFor(mode, version) {
 function demoLink(tool, taskId) {
   const base = 'https://dattadhebe.github.io/agent-prompt-engineer/';
   if (tool === 'prompts' && ['tickets', 'logs', 'reviews'].includes(taskId)) return base + '#prompts/' + taskId;
+  if (tool === 'savings' && presets().some(item => item.run === taskId)) return base + '#savings/' + taskId;
   if (tool === 'builder' || tool === 'savings') return base + '#' + tool;
   return base;
 }
@@ -51,6 +52,9 @@ function presets() {
     { label: 'CI logs', run: 'replay', batch: 200, bi: 21910, bo: 519, ci: 19510, co: 519, si: 1819, so: 88 },
     { label: 'Product reviews', run: 'reviews', batch: 6, bi: 779, bo: 12, ci: 581, co: 12, si: 1741, so: 79 },
     { label: 'Ticket routing', run: 'triage-revised', batch: 15, bi: 1907, bo: 30, ci: 1352, co: 30, si: 3623, so: 93 },
+    { label: 'Ticket holdout', run: 'triage-holdout',
+      batch: 9, bi: 1182, bo: 18, ci: 849, co: 18, si: 5654, so: 129,
+      evidence: 'On 9 new synthetic tickets, qwen2.5-coder:7b passed 8/9 checks before the rewrite and 9/9 after. Setup includes the rewrite and both rounds of testing.' },
   ];
 }
 

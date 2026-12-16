@@ -31,6 +31,21 @@ test('does not leak test data into the rewrite, keeps fixed instructions and cou
   assert.equal(report.tokens.savedPerUse, 7);
   assert.equal(report.tokens.breakEvenUses, 8);
   assert.equal(report.cost, null);
+  assert.equal(report.projection, undefined);
+});
+
+test('a requested volume can reject an otherwise valid draft without extra calls', async () => {
+  for (const uses of [7, 8]) {
+    const results = [answer(20, 5, 'One word.'), answer(15, 2), answer(8, 2)];
+    const client = { model: 'test', chat: async () => results.shift() };
+    const report = await optimize(client, JSON.stringify(testTask), 'Rewrite.', null, uses);
+    assert.equal(results.length, 0);
+    assert.equal(report.eligible, uses === 8);
+    assert.equal(report.projection.netTokens, uses * 7 - 52);
+    const display = formatOptimization(report);
+    assert.match(display, /break-even  8 future uses/);
+    assert.equal(display.includes(report.candidate), report.eligible);
+  }
 });
 
 test('rejects failed checks even when overall accuracy ties and tokens fall', () => {
