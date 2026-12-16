@@ -110,7 +110,7 @@ test('refuses directory links both at the target and inside it', t => {
 
 test('check reports every missing file and accepts exact installs in every mode without writing', t => {
   const { cwd, run } = fixture(t);
-  for (const [mode, count] of [['project', 3], ['agents', 1], ['copilot', 1], ['skill', 3]]) {
+  for (const [mode, count] of [['project', 3], ['agents', 1], ['copilot', 1], ['skill', 3], ['claude', 3]]) {
     const root = join(cwd, mode);
     mkdirSync(root);
     const args = ['--target', root, '--mode', mode];
@@ -124,6 +124,24 @@ test('check reports every missing file and accepts exact installs in every mode 
     assert.equal(ready.status, 0);
     assert.equal(ready.stdout.match(/^Installed /gm)?.length, count);
   }
+});
+
+test('Claude skill mode leaves project rules and existing skills intact', t => {
+  const { cwd, run } = fixture(t);
+  const root = join(cwd, '.claude/skills/agent-prompt-engineer');
+  writeFileSync(join(cwd, 'CLAUDE.md'), 'Local instructions');
+  const args = ['--target', '.', '--mode', 'claude'];
+  assert.equal(run(...args).status, 0);
+  assert.deepEqual(readdirSync(cwd).sort(), ['.claude', 'CLAUDE.md']);
+  assert.equal(readFileSync(join(cwd, 'CLAUDE.md'), 'utf8'), 'Local instructions');
+  for (const file of ['SKILL.md', 'agents/openai.yaml', 'LICENSE']) {
+    assert.deepEqual(readFileSync(join(root, file)), source('skills/agent-prompt-engineer/' + file));
+  }
+  assert.deepEqual(readFileSync(join(root, 'LICENSE')), source('LICENSE'));
+  writeFileSync(join(root, 'SKILL.md'), 'Customized skill');
+  assert.equal(run(...args, '--check').status, 1);
+  assert.equal(run(...args).status, 1);
+  assert.equal(readFileSync(join(root, 'SKILL.md'), 'utf8'), 'Customized skill');
 });
 
 test('check accepts standalone merged rules and imports, without relaxing installation safeguards', t => {

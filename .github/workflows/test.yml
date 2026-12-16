@@ -26,6 +26,17 @@ jobs:
       - run: node --test
       - run: node install.mjs --target . --dry-run
       - run: node install.mjs --target . --check
+      - name: Test the packaged installer offline
+        run: |
+          archive=$(npm pack --offline --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          project=$(mktemp -d)
+          cd "$project"
+          npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer --target .
+          node "$GITHUB_WORKSPACE/install.mjs" --target . --check
+          for mode in skill claude copilot; do
+            npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer --target . --mode "$mode"
+            node "$GITHUB_WORKSPACE/install.mjs" --target . --mode "$mode" --check
+          done
       - run: node scripts/bundle.mjs "${{ runner.temp }}/prompt-workbench.html"
       - run: node optimize.mjs --help
       - run: node eval/run.mjs --help

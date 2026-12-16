@@ -1,0 +1,24 @@
+{
+  "name": "agent-prompt-engineer",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Install shared prompt instructions for Codex, Claude Code and Gemini CLI",
+  "license": "MIT",
+  "repository": "github:DattaDhebe/agent-prompt-engineer",
+  "bin": {
+    "agent-prompt-engineer": "install.mjs"
+  },
+  "files": [
+    "install.mjs",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "skills/agent-prompt-engineer"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

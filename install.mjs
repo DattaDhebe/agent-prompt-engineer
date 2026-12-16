@@ -1,8 +1,9 @@
+#!/usr/bin/env node
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const usage = `Usage: node install.mjs --target DIR [--mode project|agents|copilot|skill] [--dry-run | --check]
+const usage = `Usage: node install.mjs --target DIR [--mode project|agents|copilot|skill|claude] [--dry-run | --check]
 
 Choose an existing project directory. Run with --dry-run to preview installation.
 Use --check to inspect the files without writing. Missing, blocked or conflicting
@@ -11,6 +12,7 @@ files return exit code 1. A file check cannot confirm your agent loaded the rule
   agents   Add AGENTS.md only.
   copilot  Add .github/copilot-instructions.md only.
   skill    Add .agents/skills/agent-prompt-engineer/ for on-demand use.
+  claude   Add .claude/skills/agent-prompt-engineer/ for on-demand use in Claude Code.
 
 Matching files are left alone. Conflicting files and symbolic links stop installation.`;
 
@@ -84,7 +86,7 @@ function checkSetup(root, files, mode) {
       const rule = normalize(expected);
       if (data.equals(expected)) console.log('Installed', file);
       else if (current === rule) console.log('Compatible', file, '- Formatting differs.');
-      else if (mode !== 'skill' && includesRule(current, rule)) {
+      else if (mode !== 'skill' && mode !== 'claude' && includesRule(current, rule)) {
         console.log('Compatible', file, '- Found the rule alongside local instructions. Review them for conflicts.');
       } else {
         const advice = rule.startsWith('@') ? 'Add ' + rule + ' on its own line.' : 'Compare with ' + source + ' and merge manually.';
@@ -107,18 +109,18 @@ function main() {
   const root = resolve(values.target);
   if (!inspect(root)?.isDirectory()) throw new Error('Choose an existing directory without links: ' + root);
 
-  const skill = 'skills/agent-prompt-engineer/';
+  const skill = folder => ['SKILL.md', 'agents/openai.yaml', 'LICENSE'].map(file => {
+    const path = 'skills/agent-prompt-engineer/' + file;
+    return [path, folder + '/' + path];
+  });
   const modes = {
     project: ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md'].map(file => [file, file]),
     agents: [['AGENTS.md', 'AGENTS.md']],
     copilot: [['AGENTS.md', '.github/copilot-instructions.md']],
-    skill: [
-      [skill + 'SKILL.md', '.agents/' + skill + 'SKILL.md'],
-      [skill + 'agents/openai.yaml', '.agents/' + skill + 'agents/openai.yaml'],
-      ['LICENSE', '.agents/' + skill + 'LICENSE'],
-    ],
+    skill: skill('.agents'),
+    claude: skill('.claude'),
   };
-  if (!Object.hasOwn(modes, values.mode)) throw new Error('Choose --mode project, agents, copilot or skill.');
+  if (!Object.hasOwn(modes, values.mode)) throw new Error('Choose --mode project, agents, copilot, skill or claude.');
   const files = modes[values.mode];
   if (values.check) return checkSetup(root, files, values.mode);
 
