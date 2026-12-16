@@ -1,0 +1,14 @@
+{
+  "name": "dattadhebe-skills",
+  "description": "Write and evaluate compact, reusable prompts for AI agents.",
+  "owner": {
+    "name": "DattaDhebe"
+  },
+  "plugins": [
+    {
+      "name": "agent-prompt-engineer",
+      "source": "./",
+      "description": "Write, shorten and test reusable prompts while preserving constraints, exceptions and output formats."
+    }
+  ]
+}

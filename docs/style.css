@@ -114,7 +114,10 @@ progress::-webkit-progress-bar{background:#e4e4f3}
 progress::-webkit-progress-value{background:var(--bar)}
 progress::-moz-progress-bar{background:var(--bar)}
 .divider{border-top:1px solid var(--line);padding-top:15px}
-footer{margin:34px 0 30px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;font-size:13px;flex-wrap:wrap}
+.guides{display:flex;gap:8px 19px;flex-wrap:wrap;margin-top:26px;align-items:center;font-size:14px}
+.guides a{color:var(--primary);font-weight:600}
+.guides a:hover{text-decoration:underline}
+footer{margin:19px 0 30px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;font-size:13px;flex-wrap:wrap}
 footer span{gap:7px}
 footer div{gap:22px}
 footer a{color:var(--primary);font-weight:550}
