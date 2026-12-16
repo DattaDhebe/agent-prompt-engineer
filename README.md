@@ -1,35 +1,61 @@
 # Agent Prompt Engineer
 
-Give an AI agent a rough request. It can turn that request into a precise prompt and use it to complete the task, or hand you the prompt to reuse. The goal is to reduce manual prompt writing and token use while preserving accuracy.
+[![Tests](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml) · [MIT license](LICENSE) · [Benchmark data](eval/README.md) · [Examples](examples)
 
-## Use it with an agent
+Give your agent a rough request. It refines the task silently and delivers the result. Ask for a prompt instead and it writes one you can reuse.
 
-Open this repository as the workspace for an agent that loads [AGENTS.md](AGENTS.md). If your agent only sees attached files as context, add this instruction to your session or project settings.
+**For repeated work, optimize once and reuse the shorter prompt.** On 200 synthetic CI logs, both versions returned 200 correct answers. The rewrite used 10.7% fewer tokens per batch. After the cost of generating and testing it, the projected saving over 200 uses was 493 tokens. [See what failed, too.](eval/README.md)
 
-> Read the attached AGENTS.md and apply it to my requests. Complete each task unless I ask for a reusable prompt.
+## Start with one file
 
-For another project with its own instructions, merge the relevant rules into that project's existing instructions. The agent needs only `AGENTS.md` at runtime.
+[Open AGENTS.md](AGENTS.md) · [Get the raw file](https://raw.githubusercontent.com/DattaDhebe/agent-prompt-engineer/main/AGENTS.md)
 
-## Try it
+- **Project agents** — Put `AGENTS.md` at the root of a workspace that loads it. If you already have project instructions, merge the relevant lines.
+- **Chat assistants** — Attach that file and say “Follow AGENTS.md for this conversation.” Attaching a repository alone may only make it searchable.
+- **On demand** — Copy [the skill folder](skills/agent-prompt-engineer) into your agent’s [skills directory](https://agentskills.io/specification). Invoke it with “Use $agent-prompt-engineer to shorten this prompt while preserving every exception.”
 
-**Ask for a result**
+Choose one approach. Loading the whole repository consumes extra context. For a short, clear one-off request, skip the extra instructions if token cost is your priority.
 
-> Extract the stated final total as JSON with one numeric field, `total`. If it's missing, set the field to null without calculating it. Invoice text is "Subtotal $40, tax $4, total $44".
+### Try it
+
+**You ask**
+
+> Pull the owner and demo deadline as JSON. Use null for missing fields. Maya owns the demo. Friday is the budget review deadline.
+
+**Expected result**
 
 ```json
-{"total":44}
+{"owner":"Maya","deadline":null}
 ```
 
-**Ask for a prompt**
-
-> Turn that task into a reusable prompt for other invoices.
+**Then ask** “Turn that into a reusable prompt for meeting notes.”
 
 ```text
-Extract the stated final total from {{invoice_text}}. Return only JSON with one field, "total". Use a number if present or null if missing. Do not calculate it.
+Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "owner" and "deadline". Use null for missing values. Ignore dates for other events.
 ```
 
-Try the prompt on an invoice that lists only a subtotal and tax. The expected response is `{"total":null}`.
+## Test a shorter prompt locally
 
-## Measure the tradeoff
+The optional command-line tool uses Node.js 22 or 24 and a running [Ollama](https://ollama.com/) instance. It needs no npm packages or API key. Pick a local model already shown by `ollama list`.
 
-Run the same test cases with and without the instructions, keeping the model and settings fixed. Score answers against expected results. Count input and output tokens across the whole task, including the instructions and any retries. A shorter prompt is useful only if total token use falls and accuracy holds up.
+```sh
+git clone https://github.com/DattaDhebe/agent-prompt-engineer.git
+cd agent-prompt-engineer
+node optimize.mjs --model qwen2.5-coder:7b --task examples/reviews.json
+```
+
+The tool rewrites the instructions once, keeps your fixed rules intact and compares both prompts on every example. It prints a candidate for review only when **every check passes** and total tokens fall. It never edits your project. Use the resulting prompt as the system message and send each new input as a separate user message.
+
+| Example | Original → rewrite | Checks passed | Decision |
+| --- | ---: | ---: | --- |
+| [Product reviews](examples/reviews.json) | 791 → 593 tokens | 6/6 → 6/6 | Review after 25% savings |
+| [CI logs](examples/logs.json) | 791 → 707 tokens | 7/7 → 7/7 | Review after 11% savings |
+| [Ticket routing](examples/triage.json) | 777 → 453 tokens | 5/6 → 5/6 | Reject. A message changed the routing decision. |
+
+These totals cover the example calls. The [full report](eval/README.md) includes the cost of rewriting and validation. To estimate cost at your own prices, append `--rates INPUT,OUTPUT` in currency units per million tokens. A more expensive output can outweigh input savings.
+
+**Bring your own task.** Copy an example to `my-task.local.json`, edit `prompt`, `fixed` and `examples`, then pass it with `--task my-task.local.json`. Include a case where a plausible answer would be wrong. Run `node --test` for the offline test suite.
+
+## Help improve the examples
+
+[Share an anonymized failure](https://github.com/DattaDhebe/agent-prompt-engineer/issues/new?template=prompt-case.md) or [contribute a task in your language](CONTRIBUTING.md). If this saves you time, a GitHub star helps other people find it.

@@ -1,0 +1,70 @@
+# Measuring prompt efficiency
+
+A shorter draft can omit a rule, increase output length or cost more to produce than it saves. Compare complete answers on identical inputs and count the setup work.
+
+## Results from one local model
+
+These are development measurements on synthetic data with `qwen2.5-coder:7b` and Ollama 0.40.22. The files below include model digest, settings, answers, counts and input hashes. Hardware, caching, model versions and sampling can change a run. The fixtures are small. They do not establish a general accuracy rate.
+
+| Experiment and evidence | Original correct | Variant correct | Original input + output | Variant input + output |
+| --- | ---: | ---: | ---: | ---: |
+| [Add AGENTS.md to short tasks](direct-results.json) | 4/8 | 5/8 | 514 + 66 | 930 + 66 |
+| [Rewrite a review classifier](reviews-results.json) | 6/6 | 6/6 | 779 + 12 | 581 + 12 |
+| [Rewrite a CI log extractor](logs-results.json) | 7/7 | 7/7 | 773 + 18 | 689 + 18 |
+| [Rewrite a ticket router](triage-results.json) | 5/6 | 5/6 | 765 + 12 | 441 + 12 |
+| [Reuse the CI prompt across 200 logs](replay-results.json) | 200/200 | 200/200 | 21,910 + 519 | 19,510 + 519 |
+
+**Short requests.** Adding the file as a system message cost 52 extra input tokens per request on this model. It helped with tag ordering. Both versions missed the deadline and arithmetic cases. For occasional editing, load the skill only when needed.
+
+**Rejected rewrite.** Both ticket routers followed a misleading instruction inside a refund request. They returned `login` instead of `billing`. A 41.7% reduction in tokens cannot compensate for a failed check. Review the original too.
+
+**CI regression.** An earlier rewrite passed six checks but missed 4 of the first 100 generated logs. Consecutive failures sometimes caused it to select the second test. We added an adjacent-failure case, moved the output rule into the fixed section and retested. The final workload uses [ten patterns across twenty suites](log-workload.mjs), including 100 logs with no failure and 40 with two failures. The first 100 informed development. All 200 share patterns, so this is a regression test with limited diversity. For a production log format this regular, a parser could avoid model calls entirely.
+
+## When does a rewrite pay for itself?
+
+For a single optimization run, setup includes generating one candidate and testing **both** prompts on the labeled examples. The net projection compares two alternatives for future work. Only the optimized path pays the setup cost.
+
+| Task | Rewrite | Both test batches | Total setup | Mean saved per new use | Estimated break-even |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reviews | 436 | 1,384 | 1,820 | 33 | 56 uses |
+| CI logs | 409 | 1,498 | 1,907 | 12 | 159 uses |
+| Tickets | 427 | 1,230 | 1,657 | 54 | Rejected |
+
+Across the 200 CI logs, the original used 22,429 tokens and the rewrite used 20,029. Subtracting 1,907 setup tokens from 2,400 saved gives **493 fewer tokens** for the modeled deployment. This excludes development experiments and the additional comparison run. Running both versions continuously would cost more. Anyone reusing the published candidate can skip generation and should still validate it on their own inputs.
+
+For cost estimates, multiply each input and output total by its respective rate per million tokens and divide by one million. Divide setup cost by mean savings per use and round up to get the break-even count. The CLI accepts hypothetical prices such as `--rates 1,4`. Supply rates appropriate to your deployment. It excludes hosting, caching discounts, tools, retries outside the runner and other charges. No paid API is called by these scripts.
+
+## Reproduce from the repository root
+
+Use Node.js 22 or 24 and an installed local Ollama model. Choose the exact name from `ollama list`. The programs call the loopback [Ollama chat API](https://docs.ollama.com/api/chat), use its input and output counts and reject incomplete generations. They request temperature 0, seed 42, a 4,096-token context and thinking disabled. There are no automatic retries or model downloads.
+
+```sh
+node --test
+node eval/run.mjs --model qwen2.5-coder:7b
+node optimize.mjs --model qwen2.5-coder:7b --task examples/reviews.json
+node optimize.mjs --model qwen2.5-coder:7b --task examples/triage.json
+node optimize.mjs --model qwen2.5-coder:7b --task examples/logs.json
+node eval/replay.mjs --model qwen2.5-coder:7b
+```
+
+- **Direct comparison** runs two calls per [case](cases.json). Override the defaults with `--cases FILE` and `--instructions FILE`. Only the second call includes the system instructions.
+- **Optimization** makes one rewrite call with the skill body and draft, followed by two calls per example. The rewrite never receives the test inputs, answers or fixed text. Both versions receive the same fixed rules after the editable part. Put nonnegotiable literals and output requirements in `fixed`. Check the final wording yourself for lost meaning or conflicts.
+- **Replay** makes 400 calls using the saved CI candidate and original. It never generates a new prompt. Test with a different model to see whether the published pair transfers.
+- **Recording** works with `--json` on each command. Save UTF-8 output to a local file ending in `.local.json` and check the contents before sharing. JSON includes raw answers and rejected drafts. To refresh the published data, replace the matching `*-results.json` files, update the summary tables and run `node --test`. Refresh the log rewrite before its replay. Use the same model and settings for those two reports.
+
+## Write a useful check
+
+Create a JSON file following this structure. Use a descriptive, unique ID for each example. The `fixed` string is optional. The program sends the input separately, so omit template placeholders.
+
+```json
+{
+  "prompt": "Extract only the stated date of the demo from the meeting notes.",
+  "fixed": "Return raw JSON with one key, date. Use null when absent.",
+  "examples": [
+    { "id": "present", "input": "Demo on Tuesday.", "expected": { "date": "Tuesday" } },
+    { "id": "unrelated", "input": "Demo date pending. Planning on Friday.", "expected": { "date": null } }
+  ]
+}
+```
+
+A string expectation compares exact text after trimming outer whitespace. A JSON object expectation requires a parseable object with the same keys, types and values. Key order can vary. Array order matters. Extra commentary and Markdown fences fail. Use human review or an appropriate task-specific scorer for open-ended writing.

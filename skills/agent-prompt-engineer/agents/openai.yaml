@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Prompt Engineer"
+  short_description: "Write and test concise prompts for recurring tasks"
+  default_prompt: "Use $agent-prompt-engineer to shorten my prompt while preserving its requirements and output format."
