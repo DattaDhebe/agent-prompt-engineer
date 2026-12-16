@@ -1,5 +1,12 @@
 'use strict';
 
+function demoLink(tool, taskId) {
+  const base = 'https://dattadhebe.github.io/agent-prompt-engineer/';
+  if (tool === 'prompts' && ['tickets', 'logs', 'reviews'].includes(taskId)) return base + '#prompts/' + taskId;
+  if (tool === 'builder' || tool === 'savings') return base + '#' + tool;
+  return base;
+}
+
 function buildTemplate(goal, rules, format, variable) {
   if (!goal.trim()) return { error: 'Enter a task to start.' };
   const name = variable.trim().replace(/\s+/g, '_');

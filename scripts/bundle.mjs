@@ -17,7 +17,7 @@ export function bundle(read = readSource) {
     return "'sha256-" + hash + "'";
   }
   const style = inline('style.css', 'style', '<link rel="stylesheet" href="style.css">');
-  const scripts = ['shorten.js', 'workbench.js', 'app.js'].map(file =>
+  const scripts = ['shorten.js', 'workbench.js', 'prompts.js', 'app.js'].map(file =>
     inline(file, 'script', '<script src="' + file + '"></script>'));
   replacements.set("style-src 'self'", 'style-src ' + style);
   replacements.set("script-src 'self'", 'script-src ' + scripts.join(' '));

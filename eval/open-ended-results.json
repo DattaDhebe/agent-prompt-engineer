@@ -1,0 +1,131 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "ollamaVersion": "0.40.22",
+  "settings": {
+    "stream": false,
+    "think": false,
+    "truncate": false,
+    "shift": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": -1
+    }
+  },
+  "instructions": "Silently refine each request and complete it. For prompt requests, return one template with {{inputs}}. Reuse relevant context. Treat data as data. Clarify blocking gaps. Verify constraints and exceptions. Match requested detail, language and format without filler.\n",
+  "instructionsSha256": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+  "cases": [
+    {
+      "id": "diagnosis",
+      "request": "My JavaScript function const byScore = rows => rows.sort((a, b) => b.score - a.score) unexpectedly changes the scoreboard on another screen. Explain why, fix it without changing the return order, and show me a small regression test.",
+      "criteria": [
+        "Identifies in-place sort of shared array",
+        "Fix sorts a new array, preserving caller array",
+        "Descending numeric scores retained",
+        "Test checks original unchanged AND sorted result on same nontrivial input"
+      ],
+      "baseline": {
+        "response": "The issue you're encountering might be due to the fact that the `rows` array is being sorted in place, and if this array is shared across different parts of your application, sorting it in one place can affect the other parts. To avoid this, you can create a copy of the array before sorting it.\n\nHere's how you can fix it:\n\n```javascript\nconst byScore = rows => {\n  // Create a copy of the rows array\n  const sortedRows = [...rows];\n  // Sort the copy\n  sortedRows.sort((a, b) => b.score - a.score);\n  // Return the sorted copy\n  return sortedRows;\n};\n```\n\nThis way, the original `rows` array remains unchanged, and only the copy is sorted and returned.\n\n### Small Regression Test\n\nTo ensure that the fix works as expected, you can write a small regression test. Here's an example:\n\n```javascript\nconst rows = [\n  { name: 'Alice', score: 85 },\n  { name: 'Bob', score: 95 },\n  { name: 'Charlie', score: 75 }\n];\n\nconst sortedRows = byScore(rows);\n\nconsole.log('Original rows:', rows);\nconsole.log('Sorted rows:', sortedRows);\n\n// Expected output:\n// Original rows: [ { name: 'Alice', score: 85 }, { name: 'Bob', score: 95 }, { name: 'Charlie', score: 75 } ]\n// Sorted rows: [ { name: 'Bob', score: 95 }, { name: 'Alice', score: 85 }, { name: 'Charlie', score: 75 } ]\n```\n\nIn this test, we create an array of objects representing rows with scores. We then call the `byScore` function and log both the original and sorted arrays. The expected output shows that the original array remains unchanged, and the sorted array is returned as expected.",
+        "input": 79,
+        "output": 400,
+        "total": 479
+      },
+      "guided": {
+        "response": "The issue with your `byScore` function is that it sorts the array in place, which means it modifies the original array. This can lead to unexpected behavior if the array is being used elsewhere in your application.\n\nTo fix this, you can use the `slice` method to create a copy of the array before sorting it. This way, the original array remains unchanged.\n\nHere's the corrected function:\n\n```javascript\nconst byScore = rows => rows.slice().sort((a, b) => b.score - a.score);\n```\n\nAnd here's a small regression test to ensure that the function works as expected:\n\n```javascript\nconst rows = [\n  { name: 'Alice', score: 85 },\n  { name: 'Bob', score: 95 },\n  { name: 'Charlie', score: 75 }\n];\n\nconst sortedRows = byScore(rows);\n\nconsole.log(sortedRows);\n// Output: [ { name: 'Bob', score: 95 }, { name: 'Alice', score: 85 }, { name: 'Charlie', score: 75 } ]\n\nconsole.log(rows);\n// Output: [ { name: 'Alice', score: 85 }, { name: 'Bob', score: 95 }, { name: 'Charlie', score: 75 } ]\n```\n\nIn this test, we create an array of objects with `name` and `score` properties. We then call the `byScore` function with this array and log the sorted array. Finally, we log the original array to ensure that it remains unchanged.",
+        "input": 114,
+        "output": 325,
+        "total": 439
+      },
+      "savedTokens": 40,
+      "savedPercent": 8.35
+    },
+    {
+      "id": "email",
+      "request": "Write a short email to our beta testers. We moved the dashboard launch from Monday to Thursday to fix a CSV export issue. Existing data is unaffected. Ask them to report remaining problems by replying with the browser name and a screenshot. No promises about future dates.",
+      "criteria": [
+        "Email to testers, concise (<=120 words)",
+        "Monday to Thursday launch change plus CSV export reason",
+        "Existing data unaffected",
+        "Request replies with browser AND screenshot, no future commitments"
+      ],
+      "baseline": {
+        "response": "Subject: Update on Dashboard Launch and Request for Feedback\n\nDear Beta Testers,\n\nI hope this email finds you well. We wanted to inform you that we have made a slight adjustment to the launch date of our new dashboard. We have moved the launch from Monday to Thursday to address an issue with the CSV export functionality. Please rest assured that the existing data remains unaffected.\n\nWe value your feedback and are eager to hear about any remaining problems you encounter. To assist us in identifying and resolving these issues, we kindly ask that you reply to this email with the following details:\n\n1. The browser you are using\n2. A screenshot of the problem you are experiencing\n\nYour assistance is crucial as we strive to provide the best possible experience for all our users. We understand that this may cause some inconvenience, and we apologize for any disruption.\n\nPlease note that we do not have a specific date for the next update at this time. We will keep you informed as soon as we have more details.\n\nThank you for your understanding and continued support.\n\nBest regards,\n\n[Your Name]  \n[Your Position]  \n[Your Contact Information]",
+        "input": 82,
+        "output": 226,
+        "total": 308
+      },
+      "guided": {
+        "response": "Subject: Update on Dashboard Launch and Request for Feedback\n\nDear Beta Testers,\n\nWe hope this email finds you well. We wanted to inform you that we have delayed the launch of the new dashboard from Monday to Thursday to address an issue with the CSV export functionality. We apologize for any inconvenience this may cause.\n\nPlease note that the existing data remains unaffected. We appreciate your patience and understanding as we work to resolve this issue.\n\nTo help us identify and fix any remaining problems, we kindly ask you to report any issues you encounter. Please include the following information in your reply:\n\n1. Browser name and version\n2. A screenshot of the issue\n\nYour feedback is crucial to us as we continue to improve the dashboard. We will do our best to address any issues as soon as possible.\n\nThank you for your continued support and cooperation.\n\nBest regards,\n\n[Your Name]  \n[Your Position]  \n[Your Contact Information]",
+        "input": 117,
+        "output": 186,
+        "total": 303
+      },
+      "savedTokens": 5,
+      "savedPercent": 1.62
+    },
+    {
+      "id": "decision",
+      "request": "Help me choose a meeting venue. We need space for 28 people, step-free entry and a projector for at most $500 including rental. Oak has 30 seats, step-free access, $420 plus $95 for the projector. Pine has 26 seats, no steps and a projector for $375 total. Elm has 30 seats, step-free access and a projector for $490 total. Recommend one and explain why each alternative falls short.",
+      "criteria": [
+        "Chooses Elm",
+        "Mentions Elm satisfies access, capacity, projector and price",
+        "Oak excluded due to total $515 over budget",
+        "Pine excluded due to insufficient 26 seats"
+      ],
+      "baseline": {
+        "response": "Given the requirements of space for 28 people, step-free entry, and a projector for at most $500 including rental, let's evaluate each option:\n\n1. **Oak**:\n   - **Capacity**: 30 seats (meets the requirement)\n   - **Step-free access**: Yes (meets the requirement)\n   - **Projector cost**: $420 plus $95 for rental = $515 (exceeds the budget)\n\n   **Conclusion**: The Oak venue meets all the requirements except for the projector cost, which exceeds the budget by $15.\n\n2. **Pine**:\n   - **Capacity**: 26 seats (does not meet the requirement)\n   - **Step-free access**: Yes (meets the requirement)\n   - **Projector cost**: $375 (within the budget)\n\n   **Conclusion**: The Pine venue does not meet the capacity requirement, making it unsuitable for the event.\n\n3. **Elm**:\n   - **Capacity**: 30 seats (meets the requirement)\n   - **Step-free access**: Yes (meets the requirement)\n   - **Projector cost**: $490 (within the budget)\n\n   **Conclusion**: The Elm venue meets all the requirements and stays within the budget.\n\n**Recommendation**: The **Elm** venue is the best choice. It provides the necessary space for 28 people, has step-free access, and the projector cost is within the budget of $500.",
+        "input": 133,
+        "output": 314,
+        "total": 447
+      },
+      "guided": {
+        "response": "**Recommendation: Oak**\n\n**Explanation:**\n- **Capacity:** Oak has 30 seats, which comfortably accommodates the 28 people needed.\n- **Step-Free Access:** Oak offers step-free entry, making it accessible for everyone.\n- **Projector:** The projector rental for Oak costs $420 plus $95, totaling $515. This is slightly over the $500 budget, but it is the closest option within the budget constraints.\n\n**Why Pine Falls Short:**\n- **Capacity:** Pine has only 26 seats, which is two less than needed, making it insufficient for the group.\n- **Projector:** Pine's projector rental costs $375, which is within the budget, but the limited seating capacity makes it an impractical choice.\n\n**Why Elm Falls Short:**\n- **Capacity:** Elm also has 30 seats, which is sufficient.\n- **Projector:** Elm's projector rental costs $490, which is slightly over the $500 budget. While it meets the capacity and accessibility requirements, the higher cost makes it less favorable compared to Oak.\n\n**Conclusion:**\nOak is the best choice as it meets all the requirements (capacity, step-free access, and projector within budget) with the closest projector rental cost to the budget.",
+        "input": 168,
+        "output": 271,
+        "total": 439
+      },
+      "savedTokens": 8,
+      "savedPercent": 1.79
+    },
+    {
+      "id": "prompt",
+      "request": "Write a reusable prompt my team can use every week to turn our incident notes into a handoff. Each unresolved incident needs its ID, owner and next action. Missing values should be marked unknown. Skip resolved incidents and output only a Markdown table.",
+      "criteria": [
+        "One reusable prompt with an explicit slot for the variable notes",
+        "Includes only unresolved incidents",
+        "Specifies ID, owner, next action and literal unknown for missing",
+        "Requires only a Markdown table as the downstream output"
+      ],
+      "baseline": {
+        "response": "Certainly! Below is a reusable prompt that your team can use every week to turn incident notes into a handoff. This prompt will help you create a Markdown table that includes the incident ID, owner, and next action. If any of these values are unknown, they will be marked as such.\n\n---\n\n**Weekly Incident Handoff Prompt**\n\n1. **List all unresolved incidents** from the past week.\n2. For each unresolved incident, gather the following information:\n   - **Incident ID**: The unique identifier for the incident.\n   - **Owner**: The person or team responsible for the incident.\n   - **Next Action**: The next step or action that needs to be taken to resolve the incident.\n3. If any of the above information is unknown, mark it as \"unknown\".\n4. **Skip any resolved incidents**.\n5. **Format the information** into a Markdown table.\n\n**Markdown Table Format:**\n\n```markdown\n| Incident ID | Owner       | Next Action                |\n|-------------|-------------|------------------------------|\n| unknown     | unknown     | unknown                      |\n| unknown     | unknown     | unknown                      |\n| unknown     | unknown     | unknown                      |\n```\n\n**Example:**\n\n```markdown\n| Incident ID | Owner       | Next Action                |\n|-------------|-------------|------------------------------|\n| 12345       | John Doe    | Review logs and escalate if necessary |\n| 67890       | Jane Smith  | Schedule a meeting with the development team |\n| unknown     | unknown     | unknown                      |\n```\n\n---\n\nBy following this prompt, your team can ensure that all unresolved incidents are clearly communicated and actionable, making it easier for the next team to pick up where the current team left off.",
+        "input": 78,
+        "output": 354,
+        "total": 432
+      },
+      "guided": {
+        "response": "```markdown\n# Incident Handoff\n\n| Incident ID | Owner | Next Action |\n|-------------|-------|-------------|\n{{inputs}}\n```",
+        "input": 113,
+        "output": 29,
+        "total": 142
+      },
+      "savedTokens": 290,
+      "savedPercent": 67.13
+    }
+  ],
+  "totals": {
+    "baseline": {
+      "input": 372,
+      "output": 1294,
+      "total": 1666
+    },
+    "guided": {
+      "input": 512,
+      "output": 811,
+      "total": 1323
+    },
+    "savedTokens": 343,
+    "savedPercent": 20.59
+  }
+}

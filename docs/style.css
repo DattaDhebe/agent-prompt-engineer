@@ -25,10 +25,39 @@ nav a:hover,nav a[aria-current]{color:var(--primary)}
 nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;left:0;height:3px;background:currentColor}
 .btn,select{background:white;border:1px solid #d7dae6;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:600;gap:8px;box-shadow:0 1px 2px #2323400a}
 .btn:hover:not(:disabled),select:hover{border-color:#aca9ca;background-color:#f9f8ff}
-.github{padding:7px 14px}
+.tools,.pager,#thanks,#thanks a{display:flex;align-items:center;gap:10px}
+.github{padding:7px 13px}
+.star{background:#22263a;color:white;border-color:#22263a}
+.star svg{color:#ffe18e}
+.star:hover:not(:disabled){background:#383653}
+.hint a,.foot a{color:var(--primary);font-weight:600}
+.hint a:hover,.foot a:hover{text-decoration:underline}
+details{border-top:1px solid var(--line);padding-top:13px;margin-top:18px}
+summary{cursor:pointer;font-weight:600}
+#projectRules{padding:12px;background:var(--tint);border-radius:9px;font-size:14px}
+#thanks{margin:16px 0;padding:11px 16px;border-radius:12px;background:#efedff;font-size:14px;gap:18px;flex-wrap:wrap}
+#thanks a{font-weight:650;color:var(--primary);gap:6px}
+#thanks button{margin-left:auto;line-height:1;font-size:22px;padding:4px;color:var(--muted)}
+.pager{color:var(--ink);font-variant-numeric:tabular-nums}
+.pager button{display:grid;place-items:center;border:1px solid #d7d5e7;border-radius:8px;background:white;width:32px;height:32px}
+.pager button:hover{border-color:var(--primary);color:var(--primary)}
+#prevCase svg{transform:rotate(180deg)}
+.samples .row{flex-wrap:wrap}
+#systemPrompt{flex-basis:auto;line-height:1.62;font-size:16px}
+.sampleInput{display:flex;flex-direction:column;gap:8px;justify-content:space-between;margin:14px 0 16px;background:#fff;border:1px solid #dedbf1;border-radius:12px;padding:14px 16px;min-height:113px}
+#sampleText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+#copySample{align-self:flex-start}
+#compareModel{font-size:12px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 22px}
+.compare div{font-size:13px;color:var(--muted)}
+.compare strong{display:block;overflow-wrap:anywhere;font:600 16px/1.55 Consolas,monospace;color:var(--green);margin:4px 0}
+.compare .miss{color:#9e353b;text-decoration:line-through}
+.samples .foot{margin-top:auto}
+#batchInfo{margin:30px 0 4px}
 .primary{background:var(--primary);color:white;border-color:transparent;padding:11px 18px}
 .primary:hover:not(:disabled){background:#452eb4;border-color:transparent}
 .intro{align-items:end;margin:46px 0 24px}
+#prompts .intro{margin-top:30px}
 h1{letter-spacing:-1.7px;font-size:clamp(32px,3.2vw,43px);line-height:1.16;font-weight:680}
 .intro p{margin-top:10px;color:var(--muted);font-size:16px}
 .preset{gap:12px;color:var(--muted);font-size:13px;font-weight:500;flex:none}
@@ -99,7 +128,7 @@ dialog ol{padding-left:22px;margin:7px 0 22px}
 dialog li+li{margin-top:7px}
 dialog .btn{width:fit-content}
 #notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);border-radius:10px;background:var(--ink);color:white;font-size:14px;padding:12px 18px;width:max-content;max-width:92%;box-shadow:0 4px 15px #28215433}
-@media(max-width:890px){
+@media(max-width:1060px){
   .bar{flex-wrap:wrap;padding-top:15px;gap:6px}
   nav{order:3;width:100%;gap:24px}
   nav a{padding:13px 0}
@@ -118,6 +147,15 @@ dialog .btn{width:fit-content}
   .brand{font-size:16px;gap:7px}
   .brand svg{width:27px;height:27px}
   .github{font-size:13px;padding:5px 9px;gap:5px}
+  .tools{gap:6px}
+  .star span{display:none}
+  .star{padding:7px}
+  .samples .foot{flex-wrap:wrap}
+  .samples .btn{font-size:13px}
+  #thanks{position:relative;padding-right:36px;gap:6px}
+  #thanks button{position:absolute;right:10px;top:10px}
+  .compare div{font-size:12px}
+  .compare strong{font-size:14px}
   .intro p{font-size:15px}
   .foot{min-height:auto;padding-top:12px}
   .foot,.badge{font-size:12px}
@@ -131,4 +169,5 @@ dialog .btn{width:fit-content}
   .hint{line-height:1.55}
   footer{gap:15px}
 }
-@media(max-width:360px){nav svg,.github svg{display:none}.pane{padding:14px}.preset{flex-wrap:wrap}.row{flex-wrap:wrap}h2{font-size:16px}}
+@media(max-width:455px){nav svg,#openSetup svg{display:none}.preset{flex-wrap:wrap}.row{flex-wrap:wrap}h2{font-size:16px}}
+@media(max-width:370px){.bar .brand{font-size:14px}.brand svg{width:22px;height:22px}.github{font-size:12px;padding:5px}.pane{padding:14px}.tools{gap:4px}}

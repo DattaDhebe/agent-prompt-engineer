@@ -3,6 +3,7 @@ import test from 'node:test';
 import { compare, matches, parseCases, readText, sha256, sum } from '../eval/run.mjs';
 import { evaluate, parseTask, skillPath } from '../optimize.mjs';
 import { workload } from '../eval/log-workload.mjs';
+import { review } from '../eval/review.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const results = async name => JSON.parse(await read('eval/' + name + '-results.json'));
@@ -25,6 +26,26 @@ test('direct report matches instructions, inputs and recorded answers', async ()
   assert.equal(report.casesSha256, sha256(text));
   assert.equal(report.instructionsSha256, sha256(await read('AGENTS.md')));
   checkRows(report, parseCases(text));
+});
+
+test('open-ended comparisons use the request alone or with instructions and count both sides', async () => {
+  const report = await results('open-ended');
+  const { cases, instructions, instructionsSha256, totals, ...metadata } = report;
+  assert.equal(instructionsSha256, sha256(instructions));
+  assert.equal(cases.length, 4);
+  const messages = [];
+  const answers = cases.flatMap(row => [row.baseline, row.guided]);
+  const chat = async input => {
+    messages.push(input);
+    const result = answers.shift();
+    assert.equal(result.total, result.input + result.output);
+    return result;
+  };
+  assert.deepEqual(await review({ chat, ...metadata }, cases, instructions), report);
+  assert.deepEqual(messages, cases.flatMap(({ request }) => {
+    const user = { role: 'user', content: request };
+    return [[user], [{ role: 'system', content: instructions }, user]];
+  }));
 });
 
 for (const name of ['logs', 'reviews', 'triage', 'triage-revised']) {

@@ -5,7 +5,7 @@ import test from 'node:test';
 import { bundle } from '../scripts/bundle.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const files = ['shorten.js', 'workbench.js', 'app.js'];
+const files = ['shorten.js', 'workbench.js', 'prompts.js', 'app.js'];
 
 test('inline scripts preserve replacement tokens and CSP normalizes Windows newlines', () => {
   const js = "const tokens = \"$$ $& $1 $` $' <script src=\\\"app.js\\\">\";\r\n";

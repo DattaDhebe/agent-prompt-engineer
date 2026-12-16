@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Shorten English prompts, build reusable templates and compare token costs. Free, open source, and entirely in your browser.">
+  <meta name="description" content="Copy tested prompts for support tickets, product reviews and CI logs. Shorten your own prompts, build templates and compare costs. No signup or prompt uploads.">
+  <link rel="canonical" href="https://dattadhebe.github.io/agent-prompt-engineer/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dattadhebe.github.io/agent-prompt-engineer/">
+  <meta property="og:title" content="Agent Prompt Engineer · Tested prompts you can copy">
+  <meta property="og:description" content="Explore 28 examples with recorded answers, compare token costs or shorten a prompt in your browser. Free and open source.">
+  <meta property="og:image" content="https://dattadhebe.github.io/agent-prompt-engineer/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A reusable ticket routing prompt and its recorded results in Agent Prompt Engineer.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
   <title>Prompt editor · Agent Prompt Engineer</title>
@@ -26,10 +36,14 @@
     <a class="brand" href="#editor"><svg viewBox="0 0 36 36" aria-hidden="true"><rect height="36" width="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
     <nav aria-label="Tools">
       <a href="#editor"><svg><use href="#cut"/></svg>Shorten</a>
+      <a href="#prompts"><svg><use href="#copy"/></svg>Prompts</a>
       <a href="#builder"><svg><use href="#grid"/></svg>Build</a>
-      <a href="#savings"><svg><use href="#graph"/></svg>Compare costs</a>
+      <a href="#savings"><svg><use href="#graph"/></svg>Costs</a>
     </nav>
-    <button class="btn github" id="openSetup"><svg><use href="#download"/></svg>Agent setup</button>
+    <div class="tools">
+      <button class="btn github" id="openSetup"><svg><use href="#download"/></svg>Agent setup</button>
+      <a class="btn github star" href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener" aria-label="Open the repository to star it on GitHub"><svg><use href="#star"/></svg><span>Star on GitHub</span></a>
+    </div>
   </div>
 </header>
 
@@ -56,7 +70,46 @@
       <div class="row"><h2>Review edits <span id="editCount"></span></h2><button class="quiet" id="toggle">Deselect all</button></div>
       <div id="edits"></div>
     </div>
-    <p class="hint">This editor checks common phrases. Character counts measure text length. Use your model’s token counts to compare cost.</p>
+    <p class="hint">This editor shortens common phrases and counts characters. <a href="#prompts/tickets">See prompts with measured token savings ↗</a></p>
+  </section>
+
+  <section id="prompts" hidden aria-labelledby="prompts-title">
+    <div class="intro">
+      <div><h1 id="prompts-title">Tested prompts</h1><p>Copy a system prompt and send the example as a separate message.</p></div>
+      <label class="preset">Task <select id="libraryTask" aria-label="Tested task"></select></label>
+    </div>
+    <div class="split samples">
+      <div class="pane">
+        <div class="row"><h2 id="promptTitle">System prompt</h2><span class="badge" id="tokenDelta"></span></div>
+        <div id="systemPrompt" class="output" tabindex="0"></div>
+        <div class="foot">
+          <button class="quiet" id="shareExample">Copy demo link</button>
+          <button class="btn primary" id="copySystem"><svg><use href="#copy"/></svg>Copy system prompt</button>
+        </div>
+      </div>
+      <div class="pane preview">
+        <div class="row"><h2>Example input</h2>
+          <div class="pager">
+            <button id="prevCase" aria-label="Previous example"><svg><use href="#arrow"/></svg></button>
+            <span id="caseNumber"></span>
+            <button id="nextCase" aria-label="Next example"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="sampleInput">
+          <div id="sampleText" tabindex="0"></div>
+          <button class="quiet" id="copySample">Copy input</button>
+        </div>
+        <div class="row"><h2>Recorded answers</h2><span id="compareModel"></span></div>
+        <div class="compare" aria-live="polite">
+          <div>Original prompt<strong id="originalAnswer"></strong></div>
+          <div>Tested prompt<strong id="newAnswer"></strong></div>
+          <div>Expected<strong id="expectedAnswer"></strong></div>
+        </div>
+        <div class="foot"><span id="accuracy"></span><a id="reportLink" target="_blank" rel="noopener">Full results ↗</a></div>
+      </div>
+    </div>
+    <p class="hint" id="batchInfo"></p>
+    <p class="hint">These are saved runs on synthetic data. Test with your inputs before switching. <a id="costLink" href="#savings">Compare costs including setup ↗</a></p>
   </section>
 
   <section id="builder" hidden aria-labelledby="builder-title">
@@ -119,9 +172,14 @@
       </div>
     </div>
   </section>
+  <aside id="thanks" hidden>
+    <span>Did this help? You can support the project with a GitHub star.</span>
+    <a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener"><svg><use href="#star"/></svg>Star on GitHub ↗</a>
+    <button id="dismissThanks" aria-label="Dismiss star suggestion">×</button>
+  </aside>
   <footer>
     <span><svg><use href="#lock"/></svg>Runs in your browser. No prompt uploads.</span>
-    <div><a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener"><svg><use href="#star"/></svg> GitHub</a><a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval" target="_blank" rel="noopener">Benchmarks ↗</a></div>
+    <div><button id="shareDemo" class="quiet">Copy demo link</button><a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval" target="_blank" rel="noopener">Benchmarks ↗</a></div>
   </footer>
 </main>
 <dialog id="setup" aria-labelledby="setupTitle">
@@ -134,11 +192,17 @@
     <li>Start a new session. Ask for a result, or request a reusable prompt.</li>
   </ol>
   <a class="btn primary" href="https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip"><svg><use href="#download"/></svg>Download instructions</a>
+  <details>
+    <summary>Already have project instructions?</summary>
+    <p id="projectRules" tabindex="0"></p>
+    <button class="quiet" id="copyRules">Copy shared rules</button>
+  </details>
   <p class="hint">Agents must support project instructions. For a chat that only reads attachments, attach AGENTS.md and ask it to follow the file.</p>
 </dialog>
 <div id="notice" role="status" hidden></div>
 <script src="shorten.js"></script>
 <script src="workbench.js"></script>
+<script src="prompts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

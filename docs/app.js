@@ -7,8 +7,13 @@ const characters = s => [...s].length;
 const countLabel = s => number(characters(s)) + (characters(s) === 1 ? ' character' : ' characters');
 const svgNS = 'http://www.w3.org/2000/svg';
 
+function activeTool() {
+  const name = location.hash.slice(1).split('/')[0];
+  return ['builder', 'prompts', 'savings'].includes(name) ? name : 'editor';
+}
 function navigate() {
-  const current = ['builder', 'savings'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'editor';
+  const current = activeTool();
+  if (current === 'prompts') showPrompt();
   for (const section of document.querySelectorAll('main section')) section.hidden = section.id !== current;
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
@@ -18,23 +23,35 @@ function navigate() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);
-navigate();
 el('openSetup').onclick = () => el('setup').showModal();
 el('closeSetup').onclick = () => el('setup').close();
+text('projectRules', projectRules);
+el('copyRules').onclick = () => copyFrom('projectRules');
 
 let notice;
 function notify(message) {
   clearTimeout(notice);
+  (el('setup').open ? el('setup') : document.body).append(el('notice'));
   text('notice', message);
   el('notice').hidden = false;
   notice = setTimeout(() => { el('notice').hidden = true; }, 3500);
 }
+let shown = false;
+function offerSupport() {
+  if (shown || el('setup').open) return;
+  shown = true;
+  el(activeTool()).querySelector('.split').after(el('thanks'));
+  el('thanks').hidden = false;
+}
+el('dismissThanks').onclick = () => { el('thanks').hidden = true; };
+
 async function copyFrom(id) {
   const target = el(id);
   if (!target.textContent) return;
   try {
     await navigator.clipboard.writeText(target.textContent);
     notify('Copied to clipboard');
+    if (id !== 'sampleText') offerSupport();
   } catch {
     target.focus();
     window.getSelection().selectAllChildren(target);
@@ -43,6 +60,65 @@ async function copyFrom(id) {
 }
 el('copyResult').onclick = () => copyFrom('result');
 el('copyTemplate').onclick = () => copyFrom('template');
+
+// Share only a public example identifier. Never copy user input into a link.
+async function shareDemo() {
+  const url = demoLink(activeTool(), selectedTask.id);
+  try {
+    await navigator.clipboard.writeText(url);
+    notify('Demo link copied. Your text stays private.');
+  } catch {
+    window.prompt('Copy this public demo link', url);
+  }
+}
+el('shareDemo').onclick = shareDemo;
+el('shareExample').onclick = shareDemo;
+
+let selectedTask = library[0];
+let position = 0;
+for (const item of library) el('libraryTask').add(new Option(item.title, item.id));
+el('libraryTask').onchange = () => { location.hash = 'prompts/' + el('libraryTask').value; };
+el('copySystem').onclick = () => copyFrom('systemPrompt');
+el('copySample').onclick = () => copyFrom('sampleText');
+el('prevCase').onclick = () => showCase(position - 1);
+el('nextCase').onclick = () => showCase(position + 1);
+el('costLink').onclick = () => {
+  const index = presets().findIndex(item => item.run === (selectedTask.run === 'logs' ? 'replay' : selectedTask.run));
+  if (index < 0) return;
+  el('benchmark').selectedIndex = index;
+  el('benchmark').onchange();
+};
+
+function showCase(index) {
+  const rows = selectedTask.cases;
+  position = (index + rows.length) % rows.length;
+  const item = rows[position];
+  text('caseNumber', (position + 1) + ' of ' + rows.length);
+  text('sampleText', item.input);
+  text('originalAnswer', item.before);
+  text('newAnswer', item.after);
+  text('expectedAnswer', item.expected);
+  el('originalAnswer').classList.toggle('miss', item.before !== item.expected);
+}
+
+function showPrompt() {
+  const id = location.hash.split('/')[1];
+  selectedTask = library.find(task => task.id === id) || library[0];
+  const task = selectedTask;
+  el('libraryTask').value = task.id;
+  text('promptTitle', task.title);
+  text('systemPrompt', task.prompt);
+  text('tokenDelta', task.savedPercent + '% fewer tokens');
+  text('compareModel', task.model);
+  const correct = key => task.cases.filter(c => c[key] === c.expected).length;
+  text('accuracy', 'Checks passed  ' + correct('before') + '/' + task.cases.length +
+    ' → ' + correct('after') + '/' + task.cases.length);
+  el('reportLink').href = 'https://github.com/DattaDhebe/agent-prompt-engineer/blob/main/eval/' + task.run + '-results.json';
+  text('batchInfo', 'Across ' + task.cases.length + ' cases the batch used ' + number(task.beforeTokens) +
+    ' → ' + number(task.afterTokens) + ' tokens. Generation and testing cost ' + number(task.setup) +
+    ' tokens, with estimated break-even at ' + task.breakEven + ' future uses.');
+  showCase(task.cases.findIndex(c => c.key === task.featured));
+}
 
 // Keep each draft in page memory so switching examples does not discard edits.
 function choose(id, samples, apply) {
@@ -200,6 +276,7 @@ el('save').onclick = () => {
   download.href = url;
   download.download = 'prompt-template.txt';
   download.click();
+  offerSupport();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 };
 
@@ -241,3 +318,4 @@ choose('benchmark', presets(), item => {
   text('evidence', 'From ' + item.batch + ' synthetic examples on qwen2.5-coder:7b. Edit any field to try your numbers.');
   calculate();
 });
+navigate();

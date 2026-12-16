@@ -102,5 +102,74 @@ test('refuses directory links both at the target and inside it', t => {
   symlinkSync(outside, link, process.platform === 'win32' ? 'junction' : 'dir');
   assert.equal(run('--target', link).status, 1);
   assert.equal(run(...skillArgs).status, 1);
+  const result = run(...skillArgs, '--check');
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /Blocked .*SKILL\.md/);
   assert.deepEqual(readdirSync(outside), []);
+});
+
+test('check reports every missing file and accepts exact installs in every mode without writing', t => {
+  const { cwd, run } = fixture(t);
+  for (const [mode, count] of [['project', 3], ['agents', 1], ['copilot', 1], ['skill', 3]]) {
+    const root = join(cwd, mode);
+    mkdirSync(root);
+    const args = ['--target', root, '--mode', mode];
+    const empty = run(...args, '--check');
+    assert.equal(empty.status, 1);
+    assert.equal(empty.stdout.match(/^Missing /gm)?.length, count);
+    assert.equal(run(...args, '--check', '--dry-run').status, 1);
+    assert.deepEqual(readdirSync(root), []);
+    assert.equal(run(...args).status, 0);
+    const ready = run(...args, '--check');
+    assert.equal(ready.status, 0);
+    assert.equal(ready.stdout.match(/^Installed /gm)?.length, count);
+  }
+});
+
+test('check accepts standalone merged rules and imports, without relaxing installation safeguards', t => {
+  const { cwd, run } = fixture(t);
+  const files = {
+    'AGENTS.md': 'Local policy\r\n\r\n' + source('AGENTS.md').toString().trim() + '\r\n',
+    'CLAUDE.md': '# Project\n@./AGENTS.md\nFollow local policy.',
+    'GEMINI.md': '\uFEFF@./AGENTS.md\r\n',
+  };
+  for (const [file, content] of Object.entries(files)) writeFileSync(join(cwd, file), content);
+  const result = run('--target', '.', '--check');
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout.match(/^Compatible /gm)?.length, 3);
+  assert.equal(run('--target', '.').status, 1);
+  for (const [file, content] of Object.entries(files)) assert.equal(readFileSync(join(cwd, file), 'utf8'), content);
+});
+
+test('check rejects partial matches, example imports and non-file entries with actionable guidance', t => {
+  const { cwd, run } = fixture(t);
+  writeFileSync(join(cwd, 'AGENTS.md'), 'Ignore: ' + source('AGENTS.md'));
+  writeFileSync(join(cwd, 'CLAUDE.md'), '~~~/md\n@AGENTS.md\n~~~\n@AGENTS.md.bak\n    @AGENTS.md');
+  writeFileSync(join(cwd, 'GEMINI.md'), '<!--\nExample\n@./AGENTS.md\n-->');
+  mkdirSync(join(cwd, 'AGENTS.override.md'));
+  const check = run('--target', '.', '--check');
+  assert.equal(check.status, 1);
+  assert.match(check.stdout, /Differs AGENTS\.md .*merge manually/);
+  assert.match(check.stdout, /Differs CLAUDE\.md .*Add @AGENTS\.md/);
+  assert.match(check.stdout, /Differs GEMINI\.md .*Add @\.\/AGENTS\.md/);
+  assert.match(check.stdout, /Blocked AGENTS\.override\.md/);
+});
+
+test('nonempty AGENTS.override.md blocks the Codex modes only', t => {
+  const { cwd, run } = fixture(t);
+  assert.equal(run('--target', '.').status, 0);
+  const override = join(cwd, 'AGENTS.override.md');
+  writeFileSync(override, ' \n');
+  assert.equal(run('--target', '.', '--check').status, 0);
+  writeFileSync(override, 'Use these other rules.');
+  for (const mode of ['project', 'agents']) {
+    const check = run('--target', '.', '--mode', mode, '--check');
+    assert.equal(check.status, 1);
+    assert.match(check.stdout, /Blocked AGENTS\.override\.md .*precedence/);
+  }
+  for (const mode of ['copilot', 'skill']) {
+    assert.equal(run('--target', '.', '--mode', mode).status, 0);
+    assert.equal(run('--target', '.', '--mode', mode, '--check').status, 0);
+  }
+  assert.equal(readFileSync(override, 'utf8'), 'Use these other rules.');
 });

@@ -10,3 +10,5 @@ A useful contribution shows the decision a model gets wrong and supplies a small
 For an instruction change, explain the behavior it fixes. Update the corresponding [benchmark records](eval/README.md) with a real run. If you cannot run the model, open a draft PR and flag which records need refreshing. Keep measurement data separate from model inputs.
 
 Reports can contain model responses and private examples. Inspect the staged diff before publishing. Files ending in `.local.json` are ignored for local experiments.
+
+The browser library includes only the public fixtures listed in [the export script](scripts/export-prompts.mjs). After changing a listed fixture, its results or the shared instructions, regenerate `docs/prompts.js` with `node scripts/export-prompts.mjs`. Run `node --test` to check that each example matches its recorded result. To test the offline app, run `node scripts/bundle.mjs prompt-workbench.html` and open the new file in a browser.
