@@ -8,11 +8,11 @@ Give your agent a rough request. It refines the task silently and delivers the r
 
 ## Start with one file
 
-[Open AGENTS.md](AGENTS.md) · [Get the raw file](https://raw.githubusercontent.com/DattaDhebe/agent-prompt-engineer/main/AGENTS.md)
+[Download AGENTS.md](https://github.com/DattaDhebe/agent-prompt-engineer/releases/download/v0.1.0/AGENTS.md) · [Download the skill ZIP](https://github.com/DattaDhebe/agent-prompt-engineer/releases/download/v0.1.0/agent-prompt-engineer.zip) · [Read the instructions](AGENTS.md)
 
 - **Project agents** — Put `AGENTS.md` at the root of a workspace that loads it. If you already have project instructions, merge the relevant lines.
 - **Chat assistants** — Attach that file and say “Follow AGENTS.md for this conversation.” Attaching a repository alone may only make it searchable.
-- **On demand** — Copy [the skill folder](skills/agent-prompt-engineer) into your agent’s [skills directory](https://agentskills.io/specification). Invoke it with “Use $agent-prompt-engineer to shorten this prompt while preserving every exception.”
+- **On demand** — Unzip the download and copy [the skill folder](skills/agent-prompt-engineer) into the skills directory of a compatible [Agent Skills](https://agentskills.io/specification) client. Try “Use `$agent-prompt-engineer` to shorten this prompt while preserving every exception.”
 
 Choose one approach. Loading the whole repository consumes extra context. For a short, clear one-off request, skip the extra instructions if token cost is your priority.
 
@@ -48,8 +48,8 @@ The tool rewrites the instructions once, keeps your fixed rules intact and compa
 
 | Example | Original → rewrite | Checks passed | Decision |
 | --- | ---: | ---: | --- |
-| [Product reviews](examples/reviews.json) | 791 → 593 tokens | 6/6 → 6/6 | Review after 25% savings |
-| [CI logs](examples/logs.json) | 791 → 707 tokens | 7/7 → 7/7 | Review after 11% savings |
+| [Product reviews](examples/reviews.json) | 791 → 593 tokens | 6/6 → 6/6 | Pass. Estimated break-even at 56 uses. |
+| [CI logs](examples/logs.json) | 791 → 707 tokens | 7/7 → 7/7 | Pass. Estimated break-even at 159 uses. |
 | [Ticket routing](examples/triage.json) | 777 → 453 tokens | 5/6 → 5/6 | Reject. A message changed the routing decision. |
 
 These totals cover the example calls. The [full report](eval/README.md) includes the cost of rewriting and validation. To estimate cost at your own prices, append `--rates INPUT,OUTPUT` in currency units per million tokens. A more expensive output can outweigh input savings.
