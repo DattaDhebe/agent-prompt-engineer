@@ -1,0 +1,9 @@
+{
+  "basePlanSha256": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+  "suiteSha256": "cf67e04049ddd1edc993afb0b0e0493f8e99e6237cd62b4d17fa6c81af794ab0",
+  "runtimeSha256": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+  "profile": "For self-contained requests, give only the requested result. Omit Markdown fences and simulated tool calls unless requested.",
+  "design": "Inherit every setting and scoring rule from plan.json. Use only replication.json for both arms. Collect both fresh baselines first, followed by both direct instruction arms in the same agent order (Codex, Claude Code). Put the profile in AGENTS.md with a CLAUDE.md import in the treatment. No retries or output edits. Blind all distinct writing answers together.",
+  "decision": "Apply the original decision separately to each agent and workload. Require both observed and cold prices to qualify. Never pool the two suites.",
+  "diagnostic": "Separately count how many failed JSON answers contain the exact required object in a single outer Markdown fence with no commentary. Preserve raw grades and all token charges."
+}

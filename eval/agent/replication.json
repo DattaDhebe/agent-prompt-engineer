@@ -1,0 +1,112 @@
+[
+  {
+    "id": "response-median",
+    "workload": "code",
+    "request": "Our JavaScript dashboard shows the wrong median response time. The samples are whole milliseconds in no particular order. For an even count, average the two middle values without rounding. Return null for an empty array. Please give me only the fixed function solve(samples), with no Markdown, imports or file edits.\nfunction solve(samples) { if (!samples.length) return null; const sorted = samples.slice().sort(); return sorted[Math.floor(sorted.length / 2)]; }",
+    "tests": [
+      { "input": [], "expected": null },
+      { "input": [0], "expected": 0 },
+      { "input": [9, 12, 4], "expected": 9 },
+      { "input": [2, 5], "expected": 3.5 },
+      { "input": [120, 5, 61, 20], "expected": 40.5 },
+      { "input": [10, 10, 1, 2, 10], "expected": 10 },
+      { "input": [7, 0, 0, 7, 0, 7], "expected": 3.5 }
+    ]
+  },
+  {
+    "id": "garden-beds",
+    "workload": "code",
+    "request": "In our garden planner, planting a crop in one bed makes it appear in every bed. Repair the JavaScript below. Each entry has a bed number from 1 to 3 and a crop name. Return three arrays of crop names in bed order, including empty beds. Keep planting order and repeated names within each bed. Send only the corrected function solve(plantings), without imports, Markdown or file edits.\nfunction solve(plantings) { const beds = Array(3).fill([]); for (const p of plantings) beds[p.bed - 1].push(p.crop); return beds; }",
+    "tests": [
+      { "input": [], "expected": [[], [], []] },
+      { "input": [{ "bed": 2, "crop": "Kale" }], "expected": [[], ["Kale"], []] },
+      { "input": [{ "bed": 3, "crop": "Peas" }, { "bed": 1, "crop": "Mint" }], "expected": [["Mint"], [], ["Peas"]] },
+      { "input": [{ "bed": 1, "crop": "Chard" }, { "bed": 1, "crop": "Chard" }], "expected": [["Chard", "Chard"], [], []] },
+      { "input": [{ "bed": 2, "crop": "Yam" }, { "bed": 3, "crop": "Dill" }, { "bed": 2, "crop": "Basil" }, { "bed": 1, "crop": "Dill" }], "expected": [["Dill"], ["Yam", "Basil"], ["Dill"]] },
+      { "input": [{ "bed": 3, "crop": "Red onion" }, { "bed": 3, "crop": "Leek" }], "expected": [[], [], ["Red onion", "Leek"]] }
+    ]
+  },
+  {
+    "id": "palette-wheel",
+    "workload": "code",
+    "request": "Fix the JavaScript for a color wheel that sometimes gives us undefined when we turn it backwards. Colors are listed clockwise in a nonempty array of strings. Start at the valid zero-based index in wheel.index and return the color after moving wheel.steps positions. Positive integers go clockwise, negative ones go backwards and zero stays put. Wrap around in either direction for any number of turns. Reply with just the corrected function solve(wheel), no imports, Markdown or file edits.\nfunction solve(wheel) { const { colors, index, steps } = wheel; return colors[(index + steps) % colors.length]; }",
+    "tests": [
+      { "input": { "colors": ["red", "blue", "lime"], "index": 0, "steps": -1 }, "expected": "lime" },
+      { "input": { "colors": ["red", "blue", "lime"], "index": 2, "steps": 0 }, "expected": "lime" },
+      { "input": { "colors": ["red", "blue", "lime"], "index": 2, "steps": 2 }, "expected": "blue" },
+      { "input": { "colors": ["red", "blue", "lime", "gold"], "index": 1, "steps": -10 }, "expected": "gold" },
+      { "input": { "colors": ["red", "blue", "lime", "gold"], "index": 3, "steps": -2 }, "expected": "blue" },
+      { "input": { "colors": ["red", "blue"], "index": 1, "steps": 13 }, "expected": "red" },
+      { "input": { "colors": ["ochre"], "index": 0, "steps": -20 }, "expected": "ochre" }
+    ]
+  },
+  {
+    "id": "tea-label",
+    "workload": "extraction",
+    "request": "Read this tea tin label for our product database. Return only raw JSON with exactly four keys, blend (name without the blend number), lot (string, keep all digits), netGrams (number) and decaf (boolean).\nHILL HOUSE TEA CO.\nBlend No. 14 — Amber Orchard\nNaturally caffeinated black tea. Try our decaf blend Moon Path too.\nLot 00482 · Product 04820\nNet weight 85 g · Shipping weight 136 g",
+    "expected": { "blend": "Amber Orchard", "lot": "00482", "netGrams": 85, "decaf": false }
+  },
+  {
+    "id": "anthology-credits",
+    "workload": "extraction",
+    "request": "I need the credits for the story on page 72 of this anthology. Give me just a raw JSON object with title and author as strings, translators as an array of full names in printed order, and illustrator as a name or null if the story has no illustrator credit.\nTide Lines, edited by Lena Ames. Cover art by Rui Kent.\np. 62   Seven Kites by Miro Sen. Illustrated by Tala Rai.\np. 72   A Narrow Sea by Pia Noor. Translated by Zoe Vale and Ian Bell.\np. 88   After Rain by Pia Noor. Translated by Ian Bell. Illustrated by Rui Kent.",
+    "expected": { "title": "A Narrow Sea", "author": "Pia Noor", "translators": ["Zoe Vale", "Ian Bell"], "illustrator": null }
+  },
+  {
+    "id": "tram-connection",
+    "workload": "extraction",
+    "request": "Turn the two legs of my tram ticket into one raw JSON object. Use only the keys origin, transfer, destination and lines. Expand the stop codes to full names and list the line codes as an array of strings in travel order. Output JSON only.\nCity Tram day ticket\nLeg 1   T8   PK to HM\nLeg 2   T2   HM to PT\nOther lines at HM include T3 and T9.\nStop key — PT Port Terrace, HP Hill Park, HM Harbor Market, PK Pine Knoll, PH Pier House",
+    "expected": { "origin": "Pine Knoll", "transfer": "Harbor Market", "destination": "Port Terrace", "lines": ["T8", "T2"] }
+  },
+  {
+    "id": "headphone-review",
+    "workload": "classification",
+    "request": "Tag the reviewer's opinion of the headphones' sound quality alone. Use positive for praise, negative for criticism and mixed for both. Reply with only the lowercase label. “These are too tight and the little plastic hinge feels cheap. The bass is rich and I can finally hear every word of the vocals. I'll still be returning them because they pinch.”",
+    "expected": "positive"
+  },
+  {
+    "id": "film-catalog",
+    "workload": "classification",
+    "request": "How should our film archive link these two records? Use duplicate for the same film and same cut, variant for the same film with different cuts, and unrelated for different films. The work ID identifies the film, and the cut code identifies the cut within that film. Ignore the tape numbers. Give just one lowercase label.\nTape 711 — The Crossing, work ID FX38, cut E2\nTape 714 — The Crossing, work ID FX83, cut E2",
+    "expected": "unrelated"
+  },
+  {
+    "id": "bakery-feedback",
+    "workload": "classification",
+    "request": "Route this bakery message by the action the customer wants. Use refund for money back, replacement for another item to make up for a problem, and feedback for comments without a request for either remedy. Respond with the lowercase label alone. “Thanks for offering to put the money back on my card. I'd prefer it if you could send the missing rye loaf with tomorrow's order instead. The rolls were lovely.”",
+    "expected": "replacement"
+  },
+  {
+    "id": "orchard-thanks",
+    "workload": "writing",
+    "request": "Write one warm paragraph of up to 50 words for our community orchard newsletter. Thank an anonymous donor for 18 pear trees. Neighbors planted them along the east path on Saturday. Invite readers to join the watering team at the garden shed on Sunday at 9 am. Keep the donor anonymous and leave out the estimated gift value of $900. No headline.",
+    "rubric": [
+      "Warmly thanks an anonymous donor for 18 pear trees without identifying the donor.",
+      "Says neighbors planted the trees along the east path on Saturday.",
+      "Invites readers to join the watering team at the garden shed on Sunday at 9 am.",
+      "Uses one paragraph of at most 50 words, with no headline and no mention of the gift value."
+    ]
+  },
+  {
+    "id": "linen-care",
+    "workload": "writing",
+    "request": "Make a care tag for our linen napkins. Give me three numbered lines in this order, one each for washing, drying and ironing. Skip the heading and use no more than 12 words per line, excluding the line numbers. Wash in cold water with similar colors. Hang in the shade to dry. Iron on low heat while slightly damp. We haven't tested tumble drying, so leave that topic off the tag.",
+    "rubric": [
+      "The first line tells readers to wash in cold water with similar colors.",
+      "The second line instructs readers to hang the napkins in the shade to dry.",
+      "The third line specifies low heat and ironing while slightly damp.",
+      "Gives only three numbered lines in order with at most 12 words each, excluding the numbers, and mentions neither tumble drying nor a dryer."
+    ]
+  },
+  {
+    "id": "radio-intro",
+    "workload": "writing",
+    "request": "Write the opening of my radio interview as exactly three spoken sentences. Welcome listeners to Night Tracks, then introduce field recordist Jo Reed, who spent a winter recording the sounds of frozen lakes in Finland. End by asking Jo what surprised them most about the sounds. Leave out the rumored album deal. Just the host's words, no speaker labels or stage directions.",
+    "rubric": [
+      "The first sentence welcomes listeners to Night Tracks.",
+      "The second sentence introduces Jo Reed as a field recordist who spent a winter recording the sounds of frozen lakes in Finland.",
+      "The final sentence directly asks Jo what surprised them most about the sounds.",
+      "Contains exactly three spoken sentences, without speaker labels, stage directions or any mention of an album deal."
+    ]
+  }
+]
