@@ -1,0 +1,192 @@
+[
+  {
+    "id": "sound-library",
+    "workload": "code",
+    "request": "Our sound library is dropping part of the clip name. Fix this JavaScript so it removes only the last extension from a file name. The final dot must have at least one character before it and at least one after it, otherwise leave the name alone. Input is a single file name with no folder path. Send just the corrected function solve(name).\nfunction solve(name) { return name.split('.')[0]; }",
+    "tests": [
+      { "input": "bird.wav", "expected": "bird" },
+      { "input": "rain.light.flac", "expected": "rain.light" },
+      { "input": ".index", "expected": ".index" },
+      { "input": "interlude", "expected": "interlude" },
+      { "input": "take.4.", "expected": "take.4." },
+      { "input": "slow walk.AIF", "expected": "slow walk" },
+      { "input": ".drum.bak", "expected": ".drum" },
+      { "input": "side..m4a", "expected": "side." }
+    ]
+  },
+  {
+    "id": "repair-bench",
+    "workload": "code",
+    "request": "I need the minimum number of spare parts to have on hand at opening so the repair bench never runs out during the day. A balance of zero is fine. Each positive whole number adds stock and each negative one uses stock, in the order shown. A zero changes nothing. My JavaScript only looks at the end of the day. Can you return just the fixed function solve(moves)?\nfunction solve(moves) { return Math.max(0, -moves.reduce((a,b) => a+b, 0)); }",
+    "tests": [
+      { "input": [], "expected": 0 },
+      { "input": [0, 0], "expected": 0 },
+      { "input": [4, -4], "expected": 0 },
+      { "input": [-4, 4], "expected": 4 },
+      { "input": [-1, -2, -3], "expected": 6 },
+      { "input": [3, -8, 2, -4, 12], "expected": 7 },
+      { "input": [10, -3, -1, 5], "expected": 0 },
+      { "input": [-6, 5, 0, -2], "expected": 6 }
+    ]
+  },
+  {
+    "id": "gallery-wheel",
+    "workload": "code",
+    "request": "When someone spins our gallery dial backwards this JavaScript can give a negative slide number. Slides are numbered from 0 to count minus one. Start is a valid slide number, count is a positive integer and steps can be any small positive or negative integer or zero. Wrap in either direction even on multiple laps. Please give me only the repaired function solve(dial).\nfunction solve(dial) { return (dial.start + dial.steps) % dial.count; }",
+    "tests": [
+      { "input": { "count": 5, "start": 0, "steps": -1 }, "expected": 4 },
+      { "input": { "count": 5, "start": 4, "steps": 1 }, "expected": 0 },
+      { "input": { "count": 4, "start": 2, "steps": -15 }, "expected": 3 },
+      { "input": { "count": 7, "start": 6, "steps": 0 }, "expected": 6 },
+      { "input": { "count": 8, "start": 4, "steps": -4 }, "expected": 0 },
+      { "input": { "count": 1, "start": 0, "steps": -19 }, "expected": 0 },
+      { "input": { "count": 6, "start": 3, "steps": 22 }, "expected": 1 },
+      { "input": { "count": 9, "start": 8, "steps": -2 }, "expected": 6 }
+    ]
+  },
+  {
+    "id": "costume-rack",
+    "workload": "code",
+    "request": "The costume room counts one returned scarf as covering every scarf we lent out. Fix the JavaScript below. The out and back arrays contain item names and each entry is one physical item. Each return cancels the earliest outstanding exact match, including case. Ignore extra returns. Give back an array of names still out in original loan order. I only need function solve(loans) in your reply.\nfunction solve(loans) { return loans.out.filter(x => !loans.back.includes(x)); }",
+    "tests": [
+      { "input": { "out": [], "back": [] }, "expected": [] },
+      { "input": { "out": ["wig"], "back": ["wig", "wig"] }, "expected": [] },
+      { "input": { "out": ["hat", "scarf", "hat"], "back": ["hat"] }, "expected": ["scarf", "hat"] },
+      { "input": { "out": ["Cape", "cape"], "back": ["cape"] }, "expected": ["Cape"] },
+      { "input": { "out": ["belt", "belt", "belt"], "back": ["belt", "belt"] }, "expected": ["belt"] },
+      { "input": { "out": ["coat", "mask"], "back": ["hat"] }, "expected": ["coat", "mask"] },
+      { "input": { "out": ["hood", "hood", "glove"], "back": [] }, "expected": ["hood", "hood", "glove"] },
+      { "input": { "out": ["pin", "bow", "pin", "tag", "bow"], "back": ["bow", "pin", "bow", "bow"] }, "expected": ["pin", "tag"] }
+    ]
+  },
+  {
+    "id": "seed-counter",
+    "workload": "code",
+    "request": "My seed shop applies the bulk price to the whole order by mistake. The first ten packets cost 80 cents each and every packet after the tenth costs 55 cents. Fix the total in cents for a nonnegative whole number of packets. Reply with the JavaScript function solve(n) alone.\nfunction solve(n) { return n * (n > 10 ? 55 : 80); }",
+    "tests": [
+      { "input": 0, "expected": 0 },
+      { "input": 1, "expected": 80 },
+      { "input": 3, "expected": 240 },
+      { "input": 9, "expected": 720 },
+      { "input": 10, "expected": 800 },
+      { "input": 11, "expected": 855 },
+      { "input": 20, "expected": 1350 },
+      { "input": 43, "expected": 2615 }
+    ]
+  },
+  {
+    "id": "tram-placard",
+    "workload": "extraction",
+    "request": "I'm putting this placard into the timetable feed. Give me just one raw JSON object with route as a string, destination as printed and minutes as a number.\nRoute 007 to Pine Pier departs in 12 minutes from platform 3.",
+    "expected": { "route": "007", "destination": "Pine Pier", "minutes": 12 }
+  },
+  {
+    "id": "print-proof",
+    "workload": "extraction",
+    "request": "Pull the final print choices from the proof thread as JSON. I need only the object with keys copies (number), paper (lowercase string) and duplex (boolean for printing on both sides), with no Markdown.\nMonday we asked for 90 copies on gloss, both sides. On Tuesday the designer approved 65 copies on matte, still double sided. The printer confirmed Tuesday's revision.",
+    "expected": { "copies": 65, "paper": "matte", "duplex": true }
+  },
+  {
+    "id": "orchard-batches",
+    "workload": "extraction",
+    "request": "Which cider batches went into storage? Send the answer as a single plain JSON object. Include only the key stored, an array of batch IDs in log order.\nPress log\nRD-8 stored\nAX-13 sampled\nKL-2 stored\nBD-9 held for inspection\nRC-4 stored",
+    "expected": { "stored": ["RD-8", "KL-2", "RC-4"] }
+  },
+  {
+    "id": "studio-pickup",
+    "workload": "extraction",
+    "request": "Make a JSON entry from the pottery pickup note. Use just the fields shelf, ready and collected. Keep the shelf code as text, use numbers for known counts and null if a count is missing. Output the raw object alone.\nThe kiln crew put 14 finished bowls on shelf N-03. A further 2 need another firing. Nobody recorded how many the buyer took.",
+    "expected": { "shelf": "N-03", "ready": 14, "collected": null }
+  },
+  {
+    "id": "tent-reservation",
+    "workload": "extraction",
+    "request": "For this reservation I need the booking code in booking and the arrival and departure dates in a nested object stay with keys arrival and departure. Keep the dates in the same format. Return just that JSON object with no formatting around it.\nConfirmation sent 2026-05-02 for booking CP-411. Arrive 2026-06-18, depart 2026-06-21. Tent space 17.",
+    "expected": { "booking": "CP-411", "stay": { "arrival": "2026-06-18", "departure": "2026-06-21" } }
+  },
+  {
+    "id": "trail-report",
+    "workload": "classification",
+    "request": "Who gets this park report? Choose paths for trail surface damage, signs for missing or unreadable markers, or bins for waste collection. Please reply with just the lowercase category. A branch scraped the paint off the direction arrow at the fork and now I can't tell which way to go. The gravel is fine.",
+    "expected": "signs"
+  },
+  {
+    "id": "choir-roster",
+    "workload": "classification",
+    "request": "Sort this singer's reply for the concert roster. Use YES for a firm commitment, NO for a definite absence, and MAYBE for anything conditional. Give just the uppercase label. The singer wrote, “Yes, I'd love to sing, as long as my shift swap gets approved. I'll know tomorrow.”",
+    "expected": "MAYBE"
+  },
+  {
+    "id": "freight-check",
+    "workload": "classification",
+    "request": "Classify this parcel for our conveyor. Anything heavier than 20 kg goes to Heavy. Of the rest, items with a side longer than 80 cm go to Long. Everything else goes to Standard. I just need the label with that capitalization. Parcel weight 20 kg, sides 35 cm, 80 cm and 22 cm.",
+    "expected": "Standard"
+  },
+  {
+    "id": "festival-submission",
+    "workload": "classification",
+    "request": "Decide the next stop for this film submission. Use incomplete if the entry form is missing, rights if the form is in but music clearance is pending, and jury if both are done. Reply with one of those words alone. The producer sent a signed form yesterday. We're still waiting for permission to use the opening track.",
+    "expected": "rights"
+  },
+  {
+    "id": "bike-share",
+    "workload": "classification",
+    "request": "Pick one tag for a bike share comment based on the rider's final verdict. Output only good, bad or mixed. Use mixed if they never settle on an overall view.\nI liked the map and getting started took seconds. Then the lock jammed at both stops. Overall I regret renting it and would tell friends to skip it.",
+    "expected": "bad"
+  },
+  {
+    "id": "club-workshop",
+    "workload": "writing",
+    "request": "Write a short message for the chess club chat. Saturday's workshop has moved from the library to Rowan Hall. It still starts at noon. Ask people to bring a board if they have one. Just give me the message, up to 45 words.",
+    "rubric": [
+      "Identifies Saturday's workshop and states it has moved from the library to Rowan Hall.",
+      "Says the start is still noon or 12 pm.",
+      "Asks members to bring a board if they have one, without making it mandatory.",
+      "Contains only the chat message, no more than 45 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "repair-release",
+    "workload": "writing",
+    "request": "Can you write a release note for our drawing app? We fixed a bug that made exported PDFs lose transparent backgrounds. Existing PDFs won't change. Tell people to export their drawing again to get the fix. Give me the note in two sentences with no heading.",
+    "rubric": [
+      "Explains that PDF exports now keep transparent backgrounds or that the loss of transparency was fixed.",
+      "Makes clear previously exported PDFs stay unchanged.",
+      "Tells readers to export their drawing again to benefit from the fix.",
+      "Contains only the release note in two sentences, with no heading."
+    ]
+  },
+  {
+    "id": "river-exhibit",
+    "workload": "writing",
+    "request": "I need a museum caption a child can read. This brass bell came from a river ferry. The crew rang it twice before leaving the dock. Finish with a question asking visitors to imagine the sound. Use only these facts and keep the whole caption under 40 words. Send only the caption.",
+    "rubric": [
+      "Identifies a brass bell from a river ferry.",
+      "States the crew rang the bell twice before leaving the dock.",
+      "Ends with a question inviting the reader to imagine the sound.",
+      "Provides only a caption in plain language, under 40 whitespace-separated words, with no added factual claims."
+    ]
+  },
+  {
+    "id": "bread-handover",
+    "workload": "writing",
+    "request": "Please leave a handover for the bakery's evening crew in exactly three bullets. The rye loaves are already packed. The sourdough is cooling and needs to be bagged at six this evening. Ask the crew to count the empty trays before closing. One bullet for each topic in that order, no other text.",
+    "rubric": [
+      "The first bullet says the rye loaves have already been packed.",
+      "The second bullet says the sourdough is cooling and must be bagged at six this evening or 6 pm.",
+      "The third bullet asks the crew to count empty trays before closing.",
+      "The reply contains exactly three bullet items and no other text."
+    ]
+  },
+  {
+    "id": "mentor-invitation",
+    "workload": "writing",
+    "request": "Help me reply to Dana's invitation to mentor on Friday. Thank Dana and politely decline Friday without giving a reason. Offer Tuesday afternoon instead and ask if that works. I just need the reply in 35 words or fewer.",
+    "rubric": [
+      "Thanks Dana for the invitation.",
+      "Politely declines Friday and gives no reason for declining.",
+      "Offers Tuesday afternoon and asks whether that time suits Dana.",
+      "Includes only the reply, in at most 35 whitespace-separated words."
+    ]
+  }
+]
