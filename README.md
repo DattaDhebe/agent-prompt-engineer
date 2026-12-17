@@ -121,7 +121,9 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
-**What happens inside a real agent?** [Compare 624 completed local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). Four instruction experiments missed the 30% cost-per-success target across repeated trials. The default project installer is unchanged. [See the method and failures](eval/agent/README.md).
+**What happens inside a real agent?** [Compare 924 completed local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and the estimated cost of each correct answer, including failures. The general 30% target remains open. [See the method and failures](eval/agent/README.md).
+
+**How much is a cache hit worth?** [Try different cache prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse). Keeping the temporary folder path stable across fresh Codex sessions cut uncached input from 99,499 to 6,153 tokens. Total tokens rose slightly. Code fixes passed 11/15 checks in each setup, but one repeat fell from five passes to four. The [experiment](eval/agent/cache/README.md) stays off by default.
 
 **Does your program expect one JSON object?** In a project with the shared rules installed, an [opt-in local pipeline](eval/agent/delivery/README.md#try-a-project-with-a-fixed-output-contract) removed a single Markdown fence around a valid object. Codex delivered **29/30 correct answers, up from 12/30**. Estimated cost per correct delivery fell **58.6%** at identical total token use and spend. Claude Code improved from 1/30 to 30/30, but two repeats had zero baseline passes, so its cost comparison is inconclusive. Automatic detection missed all ten tasks and stays off. [Try the filter](https://dattadhebe.github.io/agent-prompt-engineer/agents/#try-json).
 

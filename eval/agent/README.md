@@ -1,8 +1,14 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 624 completed single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 924 completed single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
 
 Two narrow comparisons cleared the 30% threshold for raw JSON delivery. Codex qualified with the project rules installed. Claude Code qualified in an earlier study without them, on different tasks. Both comparisons improved delivery at identical total usage. All four prompt experiments fell short of consistent savings. The project installer remains unchanged.
+
+## Mixed requests and cache reuse
+
+Two new comparisons add **300 distinct attempts** on twenty tasks. Each client handled five code repairs, five extraction requests, five classification requests and five writing requests in three rotations. A [format detector](mixed/README.md) tried to identify the required reply format automatically. It recognized only two of the twenty requests. Claude Code passed 2/15 extraction checks originally and 7/15 after automatic formatting. Codex improved from 9/15 to 10/15. No other type of reply changed.
+
+We also [tested cache reuse](cache/README.md) while keeping every client home empty. The original Claude Code calls serve as the baseline for both comparisons. Codex has a separate baseline with background Git transfers disabled. The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse) shows why a smaller fresh-input count can coexist with a higher total token count. Adjust the cache price to see which results depend on a discount.
 
 ## JSON in an installed project
 

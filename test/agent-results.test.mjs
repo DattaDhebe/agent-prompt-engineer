@@ -1,18 +1,49 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readText } from '../eval/run.mjs';
-import { agentScript, verifiedContext, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { agentScript, verifiedCache, verifiedContext, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes all seven comparison views', async () => {
+test('the demo includes all nine comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
+  assert.match(html, /type="range" min="0" max="100"/);
+});
+
+test('the public comparisons count 300 fresh attempts and reuse only the shared Claude control', async () => {
+  const cache = await verifiedCache();
+  const mixed = (await verifiedMixed()).results;
+  let total = 0;
+  for (const agent of ['codex', 'claude']) {
+    for (const [name, report] of Object.entries(cache.observed[agent])) {
+      const delivery = mixed.observed[agent][name];
+      for (const run of [report.baseline, report.optimized, delivery.baseline, delivery.optimized]) {
+        assert.equal(run.attempts, 15);
+        assert.equal(run.first, run.success);
+      }
+      assert.equal(delivery.baseline.projectedCost, delivery.optimized.projectedCost);
+      if (agent === 'claude') assert.deepEqual(report.baseline, delivery.baseline);
+      total += report.optimized.attempts + delivery.baseline.attempts +
+        (agent === 'codex' ? report.baseline.attempts : 0);
+      for (const [expected, rate] of [[report, 0.1], [cache.cold[agent][name], 1]]) {
+        const priced = atReadRate(report, rate);
+        for (const [id, arm] of [['original', 'baseline'], ['stable', 'optimized']]) {
+          const cost = expected[arm].costPerSuccess;
+          if (cost === null) assert.equal(priced[id], null);
+          else assert.ok(Math.abs(priced[id] - cost) < 1e-12);
+        }
+        assert.equal(priced.meets, expected.meetsTarget);
+      }
+    }
+  }
+  assert.equal(total, 300);
 });
 
 test('guide study includes abstentions and distinguishes setup charges from inference', async () => {

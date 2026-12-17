@@ -16,6 +16,68 @@ const reply = document.getElementById('reply');
 const delivered = document.getElementById('delivered');
 const statusText = document.getElementById('filter-status');
 const copy = document.getElementById('copy');
+const cacheInfo = document.getElementById('cache-info');
+const readPrice = document.getElementById('read-price');
+const number = n => n.toLocaleString('en-US');
+
+function simulate() {
+  const agent = controls.querySelector('input:checked').value;
+  const body = document.getElementById('price-rows');
+  body.replaceChildren();
+  document.getElementById('price-value').value = readPrice.value + '%';
+  for (const [id, report] of Object.entries(cacheReport.observed[agent])) {
+    const r = atReadRate(report, readPrice.valueAsNumber / 100);
+    const row = newRow(body, workloads[id]);
+    row.insertCell().textContent = dollars(r.original);
+    row.insertCell().textContent = dollars(r.stable);
+    row.insertCell().textContent = r.meets ? 'Pass' : r.undefinedRun ? 'Inconclusive' :
+      r.lostAccuracy ? 'Accuracy fell' : !r.moreReads ? 'No extra hits' : 'Below target';
+  }
+}
+
+function tokenChart(reports, mode) {
+  simulate();
+  const rows = Object.values(reports);
+  const bars = document.getElementById('token-bars');
+  bars.replaceChildren();
+  const amounts = [];
+  for (const [id, name] of [['baseline', 'Original'], ['optimized', 'Stable path']]) {
+    const sum = key => rows.reduce((total, row) => total + row[id][key], 0);
+    const fresh = sum('input') + sum('cacheWrite');
+    const cached = sum('cacheRead');
+    const output = sum('output');
+    const total = fresh + cached + output;
+    amounts.push(dollars(sum('variableCost')));
+    const group = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = name + ' · ' + number(total) + ' tokens';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 1000 10');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const legend = document.createElement('div');
+    let x = 0;
+    for (const [label, value, category] of [['fresh', fresh, 'fresh'], ['cached', cached, 'cached'], ['output', output, 'generated']]) {
+      const width = value * 1000 / total;
+      const rect = document.createElementNS(svg.namespaceURI, 'rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('width', width);
+      rect.setAttribute('height', 10);
+      rect.setAttribute('class', category);
+      svg.append(rect);
+      x += width;
+      const item = document.createElement('span');
+      item.className = category;
+      item.textContent = number(value) + ' ' + label;
+      legend.append(item);
+    }
+    group.append(title, svg, legend);
+    bars.append(group);
+  }
+  document.getElementById('cache-totals').textContent = 'Estimated total for the 60 attempts in each setup ' +
+    (mode === 'observed' ? 'with cache discounts' : 'at fresh input prices') + ' · ' + amounts.join(' → ') +
+    '. The chart shows each category as a share of its own total.';
+}
 
 function preview() {
   const input = reply.value;
@@ -58,7 +120,9 @@ function card(id, agent, mode, dataset, label) {
   title.textContent = workloads[id];
   panel.setAttribute('aria-labelledby', id);
   const badge = panel.querySelector('.badge');
-  badge.textContent = eligible ? 'Meets target' : 'Keep original';
+  const conditional = variant.value === 'reuse' && !eligible && report.meetsTarget && !report.inconclusive;
+  badge.textContent = eligible ? 'Meets target' : conditional ? 'At this rate only' : 'Keep original';
+  badge.classList.toggle('conditional', conditional);
   badge.classList.toggle('eligible', eligible);
   const body = panel.querySelector('tbody');
   for (const [name, run] of [['Original', report.baseline], [label, report.optimized]]) {
@@ -84,7 +148,20 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (report.unwrapped !== undefined) {
+  if (variant.value === 'reuse') {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    const share = r => (100 * r.cacheRead / (r.input + r.cacheWrite + r.cacheRead)).toFixed(1) + '%';
+    note.textContent = 'Share of input served from cache · ' + share(report.baseline) + ' → ' + share(report.optimized);
+    details.before(note);
+  } else if (report.matched !== undefined) {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    note.textContent = id === 'writing' ? 'Writing was left unchanged and reviewed blind.' :
+      'Recognized ' + report.matched + '/' + report.baseline.attempts +
+      ' requests. Changed ' + report.changed + ' replies. Passes gained ' + report.gained + ', lost ' + report.lost + '.';
+    details.before(note);
+  } else if (report.unwrapped !== undefined) {
     const note = document.createElement('p');
     note.className = 'guide-note';
     note.textContent = 'Checked ' + report.selected + '/' + report.baseline.attempts +
@@ -120,12 +197,15 @@ function render() {
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
     context: [contextReport, 'Scoped'],
+    mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
   }[variant.value];
   const scoped = variant.value === 'context';
   cache.parentElement.hidden = scoped;
   setup.parentElement.hidden = !scoped;
   const mode = scoped ? setup.value : cache.value;
   const reports = dataset[mode][agent];
+  cacheInfo.hidden = variant.value !== 'reuse';
+  if (!cacheInfo.hidden) tokenChart(reports, mode);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
@@ -159,11 +239,19 @@ function render() {
     grid.append(note);
     decision.textContent = name + ' · ' + (count ? 'Raw JSON delivery meets both pricing tests.' :
       'The raw JSON comparison does not establish a consistent 30% saving.');
+  } else if (variant.value === 'reuse') {
+    const passing = Object.values(reports).filter(r => r.meetsTarget && !r.inconclusive).length;
+    decision.textContent = name + ' · ' + passing + ' of 4 workloads meet the target ' +
+      (mode === 'observed' ? 'at the assumed cache discount.' : 'when all input is charged at the fresh rate.') +
+      ' Keep the original setup pending replication.';
   } else {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads meet the target under both pricing options. The goal is 30% lower cost with no loss in accuracy.';
   }
   const notes = {
+    reuse: 'Only the temporary folder path is reused. No files or answers carry over. The two runs have separate cold starts and the same task order. ' +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'This reprices the same calls. It does not simulate an empty cache.'),
+    mixed: 'The agent handled 20 different tasks three times each. We checked whether it could remove formatting without a template or an extra model call. Both deliveries used the same tokens.',
     automatic: 'The detector left every reply unchanged. It is disabled. This view uses the same requests and answers as the project JSON pipeline.',
     contract: 'The receiving program always expects one raw object. Both versions use the same model calls with the project rules installed. ' +
       (agent === 'codex' ? 'More correct deliveries lowered the cost per success. Total cost stayed the same.' :
@@ -181,7 +269,7 @@ function render() {
         'Claude Code ran a local hook automatically on each request.'),
   };
   methodNote.textContent = notes[variant.value] ?? '';
-  if (agent === 'codex' && !automatic && variant.value !== 'contract') {
+  if (agent === 'codex' && ['context', 'json', 'direct', 'selective', 'routine'].includes(variant.value)) {
     methodNote.textContent += (methodNote.textContent ? ' ' : '') +
       'Historical run. The local Qwen template omitted developer instructions. The new project JSON study preserves them.';
   }
@@ -190,7 +278,8 @@ function render() {
 
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
-    typeof projectReport === 'undefined') {
+    typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
+    typeof atReadRate !== 'function') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   function openView() {
@@ -200,6 +289,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     render();
   }
   openView();
+  readPrice.addEventListener('input', simulate);
   window.addEventListener('hashchange', openView);
   variant.addEventListener('change', () => {
     if (location.protocol === 'https:' || location.protocol === 'http:') {

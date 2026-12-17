@@ -6,6 +6,7 @@ import { verify } from '../eval/agent/cache/report.mjs';
 import { language } from '../eval/agent/mixed/language.mjs';
 import { verify as verifyMixed } from '../eval/agent/mixed/report.mjs';
 import { sameSource } from '../eval/agent/versions.mjs';
+import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
 const frozen = await protocol();
 const { original, stable } = frozen;
@@ -66,9 +67,39 @@ test('a first-pass regression or no extra cache reads invalidates the correspond
   data.agents.claude.trials.forEach(r => { r.cacheRead = 0; r.input = 4096; });
   const { observed } = await verify(frozen, baseline, data);
   assert.equal(observed.codex.classification.meetsTarget, false);
+  assert.equal(atReadRate(observed.codex.classification, 0).lostAccuracy, true);
+  assert.equal(atReadRate(observed.codex.classification, 0).meets, false);
   assert.ok(observed.codex.classification.savings > 0.3);
   assert.equal(observed.codex.code.meetsTarget, true);
   assert.ok(observed.claude.code.reasons.includes('No increase in cache reads.'));
+});
+
+test('a price change preserves measured attempts and rejects undefined repeat costs', async () => {
+  const { baseline, data } = samples();
+  const { observed } = await verify(frozen, baseline, data);
+  const report = observed.codex.code;
+  assert.equal(atReadRate(report, 0).meets, true);
+  assert.equal(atReadRate(report, 1).meets, false);
+  assert.ok(Math.abs(atReadRate(report, 1).savings) < 1e-12);
+  for (const rate of [NaN, -1, 1.01, Infinity, '0']) assert.throws(() => atReadRate(report, rate));
+  report.byRepeat[0].baseline.success = 0;
+  assert.equal(atReadRate(report, 0).undefinedRun, true);
+  assert.equal(atReadRate(report, 0).meets, false);
+  assert.equal(report.baseline.success, 15);
+});
+
+test('the additional Codex control is present, validated and used instead of the mixed arm', async () => {
+  const { baseline, data } = samples();
+  const original = data.codexControl.trials[0];
+  original.input += 5;
+  const result = await verify(frozen, baseline, data);
+  const task = original.id;
+  const group = frozen.original.items.find(t => t.id === task).workload;
+  assert.equal(result.observed.codex[group].baseline.input, 5200 * 15 + 5);
+  const invalid = structuredClone(data);
+  invalid.codexControl.trials[0].answer = 'do not publish';
+  await assert.rejects(verify(frozen, baseline, invalid));
+  await assert.rejects(verify(frozen, baseline, { ...data, controlSha256: data.baselineSha256 }));
 });
 
 test('verify original raw grades, repeated order, evidence isolation and cache counters', async () => {
