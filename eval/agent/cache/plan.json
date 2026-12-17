@@ -1,0 +1,14 @@
+{
+  "baseline": "da1d83d9091ddd45be65d9ced8ed97f84165ecd1ca28be867fab3c6288bb8750",
+  "sources": {
+    "../versions.mjs": "73c907bc22f1c18cee9bfb058e085fabada54e8026d4aa487164d48b0d6e1d38",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "run.mjs": "289a28dadcb977243ce321e03657ba9897b636e1db5adb612bdd51702ae1357b",
+    "../cache/run.mjs": "b56e6e1734e50a2bc4efac3f41c127307d90b3d5922b29c2db74a6a27c412f53",
+    "../../../local.mjs": "a2389bd4713560ffacc0a9d826f501f5193dfe06cf1343882a15d91fafc50f38",
+    "../../../profiles/home.mjs": "a3fa2509d14d72b7edc5c08b73fb3c1c269a27fb895de334f31983d66903f7a9"
+  },
+  "design": "Use the original, unfiltered outputs from the frozen mixed workload as the baseline. The shared baseline started first. Before inspecting grades or answers, observations of the input lengths and cache counters led to a second arm. This is a sequential comparison, not randomized. Run both agents again in separate cold-start loopback servers, in the same order as the baseline, with the same single lane, keepalive, 12288 context, model digest, CLI versions, options, tools, project contents, original prompts and rotated schedule. The new arm gives each client a private randomly named parent per block and creates a fresh empty child home at the same path for each request. Remove the child after each turn. Never reuse user files, session history or generated answers.",
+  "scoring": "Score only the raw outputs in both arms. Ignore formatting changes. Inherit the mixed plan pass criteria and usage accounting. Blind all distinct writing answers across the original, stable and formatting comparisons together. Charge one measured warmup per 200 future calls to each side. Include all failures, input, cache reads and writes, output and tool charges. No retries, prompt edits or extra inference. Do not count the shared baseline twice.",
+  "decision": "Evaluate each agent and workload separately. Require 30% lower cost per correct task and no first-pass loss in aggregate and in every repeat. Require strictly greater total cache reads for a cache benefit. Flag zero-success or inconsistent comparisons. Report observed-cache estimates separately from repricing all input at the fresh rate. Never claim a token reduction or generalize a cache-dependent gain to uncached use. Keep the normal launcher unchanged unless every workload passes for the relevant client and pricing condition. A later independent replication is needed before deployment."
+}

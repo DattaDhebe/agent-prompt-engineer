@@ -52,7 +52,7 @@ function client(agent, home, url) {
 
 // Send a single local turn to Ollama. Never relay credentials, arbitrary URLs
 // or client headers. A fresh random path confines the bridge to this invocation.
-export async function answer({ agent, cwd, request, enabled = [], endpoint = loopback, historical = false }) {
+export async function answer({ agent, cwd, request, enabled = [], endpoint = loopback, historical = false, slot }) {
   if (!request.trim()) throw new Error('Expected a nonempty request.');
   if (agent === 'claude') {
     // Print mode reads project settings without a trust dialog. Do not inherit
@@ -119,7 +119,8 @@ export async function answer({ agent, cwd, request, enabled = [], endpoint = loo
       res.end();
     }
   });
-  const home = await mkdtemp(join(tmpdir(), 'ape-local-'));
+  const home = slot === undefined ? await mkdtemp(join(tmpdir(), 'ape-local-')) :
+    await (await import('./profiles/home.mjs')).freshHome(slot);
   try {
     await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
     const url = 'http://127.0.0.1:' + server.address().port + prefix;

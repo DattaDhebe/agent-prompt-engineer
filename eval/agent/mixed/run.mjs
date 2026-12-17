@@ -12,6 +12,7 @@ import { local } from '../collect.mjs';
 import { executable } from '../runtime.mjs';
 import { waitForCold, withLocalServer } from '../context/cold.mjs';
 import { validateUsage } from '../delivery/run.mjs';
+import { sameSource } from '../versions.mjs';
 
 export const source = path => readText(new URL(path, import.meta.url));
 export const file = agent => join(local, 'mixed-' + agent + '.jsonl');
@@ -20,7 +21,7 @@ export async function protocol() {
   const raw = await source('plan.json');
   const spec = JSON.parse(raw);
   for (const [name, hash] of Object.entries(spec.sources)) {
-    if (sha256(await source(name)) !== hash) throw new Error('Changed input ' + name);
+    if (!sameSource(hash, sha256(await source(name)))) throw new Error('Changed input ' + name);
   }
   const base = JSON.parse(await source('../plan.json'));
   const plan = { ...base, tasksPerWorkload: spec.tasksPerWorkload, suiteSha256: spec.sources['tasks.json'] };
@@ -74,12 +75,12 @@ export function check(frozen, agent, index, row, tools) {
   validateUsage(agent, row, !task.repeat);
 }
 
-async function collect(frozen, agent) {
+export async function collect(frozen, agent, { slot, destination = file(agent) } = {}) {
   const version = execFileSync(executable(agent), ['--version'], { encoding: 'utf8', windowsHide: true }).trim();
   if (version !== frozen.plan.agents[agent]) throw new Error('Different client version.');
   const header = { agent, version, planSha256: frozen.planSha256 };
   await mkdir(local, { recursive: true });
-  await writeFile(file(agent), JSON.stringify(header) + '\n', { flag: 'wx', mode: 0o600 });
+  await writeFile(destination, JSON.stringify(header) + '\n', { flag: 'wx', mode: 0o600 });
   const cwd = await mkdtemp(join(tmpdir(), 'ape-mixed-'));
   try {
     const keys = ['SystemRoot', 'WINDIR', 'PATH', 'PATHEXT', 'ComSpec', 'TEMP', 'TMP', 'LANG'];
@@ -93,9 +94,9 @@ async function collect(frozen, agent) {
       await waitForCold(endpoint);
       let tools;
       for (const [index, { id, repeat, request }] of frozen.schedule.entries()) {
-        const result = await answer({ agent, cwd, request, endpoint });
+        const result = await answer({ agent, cwd, request, endpoint, slot });
         const row = { id, repeat, ...result, delivery: deliver(request, result.answer) };
-        await appendFile(file(agent), JSON.stringify(row) + '\n');
+        await appendFile(destination, JSON.stringify(row) + '\n');
         tools ??= row.call.tools;
         check(frozen, agent, index, row, tools);
         const state = await fetch(endpoint + '/api/ps', { redirect: 'error', signal: AbortSignal.timeout(5000) });
@@ -104,7 +105,7 @@ async function collect(frozen, agent) {
             models[0].digest !== frozen.plan.runtime.digest) throw new Error('Unexpected server state.');
         console.log(agent, index + 1, '/', frozen.schedule.length, result.input, result.cacheRead, result.output);
       }
-      await appendFile(file(agent), JSON.stringify({ complete: frozen.planSha256 }) + '\n');
+      await appendFile(destination, JSON.stringify({ complete: frozen.planSha256 }) + '\n');
     }, { context: codexContext, warm: true });
   } finally {
     await rm(cwd, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });

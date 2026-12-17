@@ -13,6 +13,7 @@ import { executable } from '../runtime.mjs';
 import { waitForCold, withLocalServer } from '../context/cold.mjs';
 import { delivery, deliveryPair } from '../json.mjs';
 import { compareWorkloads } from '../report.mjs';
+import { sameSource } from '../versions.mjs';
 
 const source = path => readText(new URL(path, import.meta.url));
 const usage = ['input', 'output', 'cacheRead', 'cacheWrite', 'extraCost'];
@@ -22,7 +23,7 @@ export async function protocol() {
   const raw = await source('plan.json');
   const spec = JSON.parse(raw);
   for (const [path, hash] of Object.entries(spec.sources)) {
-    if (sha256(await source(path)) !== hash) throw new Error('Source changed ' + path);
+    if (!sameSource(hash, sha256(await source(path)))) throw new Error('Source changed ' + path);
   }
   const base = JSON.parse(await source('../plan.json'));
   const plan = { ...base, workloads: ['extraction'], tasksPerWorkload: spec.tasksPerWorkload };

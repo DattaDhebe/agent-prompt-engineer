@@ -12,6 +12,7 @@ import { readText, sha256 } from '../../run.mjs';
 import { local } from '../collect.mjs';
 import { executable } from '../runtime.mjs';
 import { waitForCold, withColdServer } from './cold.mjs';
+import { sameSource } from '../versions.mjs';
 
 const path = name => new URL(name, import.meta.url);
 const source = name => readText(path(name));
@@ -37,7 +38,7 @@ export async function study() {
       sha256(tasks) !== control.suiteSha256) throw new Error('Experiment inputs changed.');
   for (const [name, expected] of Object.entries(control.sources)) {
     const actual = sha256(await source('../../../' + name));
-    if (actual !== expected && actual !== compatible[name] && !(name === 'local.mjs' && actual === interactive)) {
+    if (actual !== expected && !sameSource(compatible[name], actual) && !(name === 'local.mjs' && actual === interactive)) {
       throw new Error('Changed source ' + name);
     }
   }
