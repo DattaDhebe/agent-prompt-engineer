@@ -36,7 +36,12 @@ export async function waitForCold(endpoint) {
   await poll(endpoint + '/api/ps', ({ models }) => Array.isArray(models) && models.length === 0);
 }
 
-export async function withColdServer(work) {
+export function withColdServer(work, context = 4096) {
+  return withLocalServer(work, { context, warm: false });
+}
+
+export async function withLocalServer(work, { context, warm }) {
+  if (!Number.isSafeInteger(context) || context < 4096 || typeof warm !== 'boolean') throw new Error('Invalid server settings.');
   const address = await privateAddress();
   const endpoint = 'http://' + address;
   const child = spawn('ollama', ['serve'], {
@@ -45,11 +50,11 @@ export async function withColdServer(work) {
     env: {
       ...process.env,
       OLLAMA_HOST: address,
-      OLLAMA_KEEP_ALIVE: '0',
+      OLLAMA_KEEP_ALIVE: warm ? '10m' : '0',
       OLLAMA_NUM_PARALLEL: '1',
       OLLAMA_NO_CLOUD: '1',
       OLLAMA_NOPRUNE: '1',
-      OLLAMA_CONTEXT_LENGTH: '4096',
+      OLLAMA_CONTEXT_LENGTH: String(context),
     },
   });
   const closed = new Promise(resolve => child.once('close', () => resolve(true)));

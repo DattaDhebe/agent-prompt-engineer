@@ -6,7 +6,7 @@ import { chooseGuide } from '../../../profiles/context.mjs';
 import { readText } from '../../run.mjs';
 import { local } from '../collect.mjs';
 import { blind, compareWorkloads, measure } from '../report.mjs';
-import { loadTrials, sections, study } from './run.mjs';
+import { contextSize, loadTrials, sections, study } from './run.mjs';
 
 const arms = ['baseline', 'optimized'];
 const keys = ['input', 'output', 'cacheRead', 'cacheWrite', 'extraCost'];
@@ -16,9 +16,9 @@ function fields(obj, names) {
   if (!isDeepStrictEqual(Object.keys(obj).sort(), [...names].sort())) throw new Error('Unexpected fields.');
 }
 
-function usage(row) {
+function usage(row, limit) {
   if (row.cacheRead !== 0 || row.cacheWrite !== 0 || row.extraCost !== 0 || row.input <= 0 || row.output <= 0 ||
-      row.input + row.output >= 4096) throw new Error('Expected a complete cold-cache trial.');
+      row.input + row.output >= limit) throw new Error('Expected a complete cold-cache trial.');
 }
 
 // Rebuild the public chart only from allowlisted numeric results. Recompute
@@ -39,7 +39,7 @@ export function evaluate(frozen, records, { chargeCalibration = false } = {}) {
       const series = record.arms[arm];
       fields(series, ['setup', 'trials']);
       fields(series.setup, keys);
-      usage(series.setup);
+      usage(series.setup, contextSize(plan, agent));
       const expected = schedule.filter(row => row.agent === agent && row.arm === arm && row.repeat);
       if (series.trials.length !== expected.length) throw new Error('Incomplete series.');
       for (const [i, row] of series.trials.entries()) {
@@ -50,7 +50,7 @@ export function evaluate(frozen, records, { chargeCalibration = false } = {}) {
         }
         const writing = items.find(t => t.id === id).workload === 'writing';
         fields(row, ['id', 'repeat', 'route', 'first', 'success', ...keys, ...(writing ? ['checks'] : [])]);
-        usage(row);
+        usage(row, contextSize(plan, agent));
       }
     }
     const groups = compareWorkloads(frozen, record.arms);

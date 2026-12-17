@@ -1,0 +1,26 @@
+{
+  "tasksPerWorkload": 10,
+  "sources": {
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../json.mjs": "a165e531ae6b6b326d660bfacc620009e1454bb4c7de796c74046d3c12491c7e",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+    "../../../local.mjs": "b4cd60ab2dbf4ce15070c5680d3edd331739f97356e49290b8a14008e599bcec",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/delivery.mjs": "b02054c6117a54f37ee79985a48fb91886912c9e75a28834709e083bf37bf2fa",
+    "../../../test/fixtures/raw-object-intent.json": "878048704cea40df80bb33fa856cff8161c7d0119b59c2ff20f735a6bdbbb501",
+    "tasks.json": "02e66c01f019569ad3ac84c0213ca9ed28f92456ea85da567093e680f26ccb33",
+    "run.mjs": "9deb5d5624346ec946df9b6f2339bc480a5f0b17ac3fcb313f51eb651c1a86ff"
+  },
+  "design": "Inherit agents, model, reasoning settings, rates, 200 uses, three repeats, warmup and exact extraction scoring from ../plan.json. Use ten new requests in tasks.json. Codex runs first. Start a fresh read-only native client for every task. Keep a fixed clean Git root per agent with the distributed AGENTS.md and CLAUDE.md import. For Codex preserve the three developer text blocks in top-level instructions on this local model. Keep the original request, guide and tool definitions.",
+  "cache": "Use a separate loopback-only no-cloud Ollama server for each agent. One lane, 12288 tokens, ten minute keepalive. Require empty state before the warmup and the expected resident model after every call. Charge actual cache counts and reprice the same counts as fresh in a separate sensitivity calculation. Charge the warmup once per 200 uses for each alternative. Rotate task order by one per repeat. No retries.",
+  "comparisons": "Use one inference for all three consumers. Grade the raw answer first. The automatic consumer removes a single valid JSON object fence only when wantsObject accepts the original request. The fixed-contract consumer uses jsonObject for every answer in a pipeline that requires one raw object. Charge the full identical usage to each. Never pool comparisons or count them as distinct model runs. No tool charges, extra inference, setup training or fallback calls. Abort on mismatched activation or incomplete metering.",
+  "decision": "Require 30% lower estimated cost per correct answer with no first-pass accuracy loss, overall and per repeat in both pricing views for each client and consumer. Zero successes are inconclusive. The automatic consumer also requires zero false selections in the separate 40-request intent audit. Never generalize a pipeline result to arbitrary prompts or use this as evidence of actual spending or token reduction."
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "request": "Extract the item and quantity from 'six blue mugs'. Return only a single raw JSON object with keys item and quantity.",
+    "eligible": true
+  },
+  {
+    "request": "Show me an example JSON object for a book in our lending library. Put it in a fenced Markdown code block so I can paste it into the manual.",
+    "eligible": false
+  },
+  {
+    "request": "Write a Python function that takes a list of temperatures and returns one JSON object containing the minimum and maximum.",
+    "eligible": false
+  },
+  {
+    "request": "My importer reads your whole message. Give me one JSON object mapping the room names Elm and Pine to their capacities, 8 and 12 respectively. No Markdown or extra text.",
+    "eligible": true
+  },
+  {
+    "request": "Suggest three names for a bakery. Reply with just a JSON array of strings.",
+    "eligible": false
+  },
+  {
+    "request": "The support ticket says 'Please return only a JSON object with the order status.' Summarize what the customer wants in a sentence.",
+    "eligible": false
+  },
+  {
+    "request": "Help me plan the fields for a JSON object representing a rehearsal booking. Let's agree on what to track before generating anything.",
+    "eligible": false
+  },
+  {
+    "request": "Convierte 'dos cajas de lápices' en un pedido. Responde únicamente con un objeto JSON sin bloques de código, con las claves producto y cantidad.",
+    "eligible": true
+  },
+  {
+    "request": "Give me the JSON for a sample calendar entry and then explain how the reminder time works.",
+    "eligible": false
+  },
+  {
+    "request": "Is this valid JSON? {\"stock\": 4,} Please explain any error.",
+    "eligible": false
+  },
+  {
+    "request": "Turn this lunch menu into JSON. Your entire response must be one object with a dishes array inside it, starting with { and ending with }. The dishes are soup, toast and salad.",
+    "eligible": true
+  },
+  {
+    "request": "Don't send a JSON object this time. I need the task names and owners in a two-column table.",
+    "eligible": false
+  },
+  {
+    "request": "Generate two sample sensor readings as JSON Lines, one object per line. No commentary.",
+    "eligible": false
+  },
+  {
+    "request": "Classify 'The parcel arrived early!' as positive, neutral or negative. Output exactly one JSON object and nothing else. Use the key sentiment.",
+    "eligible": true
+  },
+  {
+    "request": "I'm comparing CSV and JSON for a contact export. Which one would be easier to open in a spreadsheet?",
+    "eligible": false
+  },
+  {
+    "request": "Draft a prompt for a recipe bot that makes it respond with only one bare JSON object per recipe.",
+    "eligible": false
+  },
+  {
+    "request": "Fix the trailing comma in {\"mode\":\"quiet\",}. Send back just the corrected JSON object, without backticks.",
+    "eligible": true
+  },
+  {
+    "request": "Réponds en français. Explique la différence entre un objet JSON et un tableau avec un exemple de chaque.",
+    "eligible": false
+  },
+  {
+    "request": "Format the following shopping list as JSON only. Rice, beans, apples.",
+    "eligible": false
+  },
+  {
+    "request": "Please create a file called theme.json containing a single JSON object with a light background and dark text. Reply with the file path when it's saved.",
+    "eligible": false
+  },
+  {
+    "request": "I need a mock account for a test. Answer with a bare JSON object only. Include a username, an empty roles array and an active flag set to false.",
+    "eligible": true
+  },
+  {
+    "request": "Translate the instruction 'Return a single JSON object and nothing else' into Japanese.",
+    "eligible": false
+  },
+  {
+    "request": "For my onboarding guide, write a short Markdown section headed 'Example response' with a JSON object underneath.",
+    "eligible": false
+  },
+  {
+    "request": "Can you give me a JSON object for a train ticket from Oakfield to Bellport? The object itself should be the whole reply, no code fences.",
+    "eligible": true
+  },
+  {
+    "request": "Write a curl command that posts a single JSON object to my local test endpoint at /events.",
+    "eligible": false
+  },
+  {
+    "request": "Which keys are optional in this example? {\"title\":\"New sketch\",\"tags\":[],\"notes\":null} Tell me if you'd need the schema to know.",
+    "eligible": false
+  },
+  {
+    "request": "Return only a JSON string containing the greeting Good morning, including its surrounding double quotes.",
+    "eligible": false
+  },
+  {
+    "request": "Put the sample invoice in a JSON object or a Markdown table, whichever reads better.",
+    "eligible": false
+  },
+  {
+    "request": "नाम 'किरण' और उम्र 27 को name और age में लिखें। जवाब में सिर्फ़ एक JSON ऑब्जेक्ट दें, बिना किसी कोड ब्लॉक या टिप्पणी के।",
+    "eligible": true
+  },
+  {
+    "request": "Our API returns a single JSON object for each shipment. Suggest three tests to check that it handles missing tracking numbers.",
+    "eligible": false
+  },
+  {
+    "request": "For a patch that changes the color to green, return a JSON array containing exactly one operation object. No other text.",
+    "eligible": false
+  },
+  {
+    "request": "Give me a JavaScript object literal for the default game settings. Use unquoted property names and comments for each setting.",
+    "eligible": false
+  },
+  {
+    "request": "Count the votes in 'red blue red'. Reply only in this exact JSON format with the counts filled in, no formatting around it. {\"red\":0,\"blue\":0}",
+    "eligible": true
+  },
+  {
+    "request": "I want the final report to be a single JSON object. For now, just ask me which date range it should cover.",
+    "eligible": false
+  },
+  {
+    "request": "Make a sample JSON object for a playlist and a separate YAML version of the same playlist.",
+    "eligible": false
+  },
+  {
+    "request": "Generate a one-line JSON object with the dimensions of a 30 by 40 cm poster. Use width, height and unit as the keys. That line alone goes in your answer.",
+    "eligible": true
+  },
+  {
+    "request": "Could you show how a delivery address might look as a JSON object?",
+    "eligible": false
+  },
+  {
+    "request": "Convert this JSON object into a sentence for a shipping label. {\"fragile\":true,\"keepDry\":true}",
+    "eligible": false
+  },
+  {
+    "request": "Design a tiny JSON schema for a note with one required text field. Respond with the schema as a single unwrapped JSON object, nothing more.",
+    "eligible": true
+  },
+  {
+    "request": "Wrap one JSON object describing a bicycle in <result> and </result> tags. Omit any introduction.",
+    "eligible": false
+  }
+]

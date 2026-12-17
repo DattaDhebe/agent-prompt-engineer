@@ -41,7 +41,7 @@ export async function projectGuide(agent, root) {
 }
 
 export async function implementation() {
-  const files = ['../local.mjs', 'context.mjs', 'select.mjs', 'verified.mjs',
+  const files = ['../local.mjs', 'context.mjs', 'select.mjs', 'verified.mjs', 'ollama.mjs',
     '../eval/agent/context/report.mjs', '../eval/agent/context/intent.mjs', '../test/fixtures/intent.json',
     '../eval/agent/context/run.mjs', '../eval/agent/context/cold.mjs', '../eval/agent/collect.mjs',
     '../eval/agent/report.mjs', '../eval/agent/runtime.mjs', '../eval/agent/code-grade.mjs',
@@ -85,7 +85,8 @@ export function matchingTurn(policy, { agent, source, request, packet }) {
   return known && matchesRequest(request);
 }
 
-export async function enabledFor(agent, cwd) {
+export async function enabledFor(agent, cwd, endpoint = 'http://127.0.0.1:11434') {
+  if (!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(endpoint)) return [];
   try {
     const { root, id, directory } = await project(agent, cwd);
     const policy = JSON.parse(await readText(join(directory, 'enabled.local.json')));
@@ -96,7 +97,7 @@ export async function enabledFor(agent, cwd) {
       try {
         if (turn.agent !== agent || turn.source !== guide.trimEnd() || !matchingTurn(policy, turn)) return [];
         const current = await identity(id, agent, guide, version, turn.runtime);
-        const state = await fetch('http://127.0.0.1:11434/api/ps', { redirect: 'error', signal: AbortSignal.timeout(3000) });
+        const state = await fetch(endpoint + '/api/ps', { redirect: 'error', signal: AbortSignal.timeout(3000) });
         const cold = state.ok && isDeepStrictEqual((await state.json()).models, []);
         return allowed(policy, current, cold);
       } catch {

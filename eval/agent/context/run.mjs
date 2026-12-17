@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { answer, provider } from '../../../local.mjs';
+import { codexContext } from '../../../profiles/ollama.mjs';
 import { chooseGuide } from '../../../profiles/context.mjs';
 import { matchesRequest, matchingTurn } from '../../../profiles/verified.mjs';
 import { readText, sha256 } from '../../run.mjs';
@@ -19,6 +20,14 @@ const arms = ['baseline', 'optimized'];
 // interactive entry point and a policy callback. This study uses neither and
 // always passes the exact topic arrays from the original experiment.
 const interactive = '9b1b0d3f9843e6762a97a61896e95752a6d46bd288c4a2069a615f1238782fd5';
+// Only the frozen historical study retains the original packet and server
+// settings. Private calibrations always use the current local transport.
+const compatible = {
+  'local.mjs': 'b4cd60ab2dbf4ce15070c5680d3edd331739f97356e49290b8a14008e599bcec',
+  'eval/agent/context/cold.mjs': '78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9',
+};
+
+export const contextSize = (plan, agent) => plan.private && agent === 'codex' ? codexContext : 4096;
 
 export async function study() {
   const [spec, base, guide, tasks] = await Promise.all(
@@ -28,7 +37,7 @@ export async function study() {
       sha256(tasks) !== control.suiteSha256) throw new Error('Experiment inputs changed.');
   for (const [name, expected] of Object.entries(control.sources)) {
     const actual = sha256(await source('../../../' + name));
-    if (actual !== expected && !(name === 'local.mjs' && actual === interactive)) {
+    if (actual !== expected && actual !== compatible[name] && !(name === 'local.mjs' && actual === interactive)) {
       throw new Error('Changed source ' + name);
     }
   }
@@ -82,9 +91,12 @@ export function checkRow(frozen, index, row, tools) {
     throw new Error('Unconfirmed project rules, request, or tools at ' + index);
   }
   tools[agent] = call.tools;
+  if (frozen.plan.private && agent === 'codex' && !(call.developerParts > 0)) {
+    throw new Error('Unconfirmed Codex developer instructions.');
+  }
   if (row.cacheRead !== 0 || row.cacheWrite !== 0 || row.extraCost !== 0 ||
       !Number.isSafeInteger(row.input) || !Number.isSafeInteger(row.output) ||
-      row.input <= 0 || row.output <= 0 || row.input + row.output >= 4096) {
+      row.input <= 0 || row.output <= 0 || row.input + row.output >= contextSize(frozen.plan, agent)) {
     throw new Error('Unexpected usage or context size at ' + index);
   }
 }
@@ -139,7 +151,7 @@ export async function collect(frozen, directory = local) {
             throw new Error('Calibration already running or interrupted before usage was confirmed. Kept full context.');
           }
         }
-        const result = await answer({ agent: trial.agent, cwd, request, enabled, endpoint });
+        const result = await answer({ agent: trial.agent, cwd, request, enabled, endpoint, historical: !plan.private });
         const row = { ...trial, ...result };
         // Save before validation so a failed condition cannot silently trigger a rerun.
         await appendFile(checkpoint(directory), JSON.stringify(row) + '\n');
@@ -153,7 +165,7 @@ export async function collect(frozen, directory = local) {
       }
     }
     await waitForCold(endpoint);
-  });
+  }, contextSize(plan, schedule[0].agent));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

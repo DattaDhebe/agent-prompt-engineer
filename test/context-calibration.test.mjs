@@ -183,7 +183,7 @@ test('refuse altered controls, incomplete trials, retries, cache usage and raw t
   const original = trials[0];
   for (const edit of [
     { request: 'raw request' }, { answer: 'raw answer' }, { route: null }, { first: false },
-    { cacheRead: 1 }, { cacheWrite: 1 }, { extraCost: 1 }, { input: 4090 }, { output: 0 },
+    { cacheRead: 1 }, { cacheWrite: 1 }, { extraCost: 1 }, { input: 12287 }, { output: 0 },
   ]) {
     trials[0] = { ...original, ...edit };
     assert.throws(() => score());

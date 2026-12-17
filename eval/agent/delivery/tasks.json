@@ -1,0 +1,130 @@
+[
+  {
+    "id": "delivery-01",
+    "workload": "extraction",
+    "request": "Pull the final result from this league email. Reply with exactly one raw JSON object containing only division (single letter as a string), home (string), away (string) and score (object with the two integer fields home and away). Copy the team names from the corrected score.\n\nDivision C, round 6. The Owls hosted the Kites. We had the teams the wrong way round on the first bulletin. The corrected final score is Owls 3, Kites 1.",
+    "expected": {
+      "division": "C",
+      "home": "Owls",
+      "away": "Kites",
+      "score": {
+        "home": 3,
+        "away": 1
+      }
+    }
+  },
+  {
+    "id": "delivery-02",
+    "workload": "extraction",
+    "request": "I need a single raw JSON object and nothing else for our library hold list. Extract just the strings title, branch, shelf_code and collect_by from the notice. Preserve all digits of the shelf code and write the deadline as YYYY-MM-DD. Include all four keys with null for any missing detail.\n\nYour copy of The Winter Kite is ready at the Hazel Street branch. Ask for shelf code 0058 at the desk. We'll hold the book through 7 February 2027.",
+    "expected": {
+      "title": "The Winter Kite",
+      "branch": "Hazel Street",
+      "shelf_code": "0058",
+      "collect_by": "2027-02-07"
+    }
+  },
+  {
+    "id": "delivery-03",
+    "workload": "extraction",
+    "request": "Read this cinema listing and give me only one raw JSON object for the evening screening. Include exactly film (title string), starts (24-hour HH:MM string), screen (integer), captions (boolean indicating whether captions are available) and runtime_min (integer). Use null for any detail left out.\n\nSmall Wonders, Saturday shows\nMatinee at 2 pm in screen 4, no captions\nEvening at 7:45 pm in screen 2, open captions",
+    "expected": {
+      "film": "Small Wonders",
+      "starts": "19:45",
+      "screen": 2,
+      "captions": true,
+      "runtime_min": null
+    }
+  },
+  {
+    "id": "delivery-04",
+    "workload": "extraction",
+    "request": "Please turn this donation slip into one raw JSON object with no surrounding text. Use two keys only, donor (the group name as a string) and accepted (an array of the items we kept, in slip order). Each array entry should have only item (the exact item label as a string) and count (an integer).\n\nDonor group | Hilltop Runners\nblankets | 8 | kept\npillows | 4 | declined\ntowels | 12 | kept",
+    "expected": {
+      "donor": "Hilltop Runners",
+      "accepted": [
+        {
+          "item": "blankets",
+          "count": 8
+        },
+        {
+          "item": "towels",
+          "count": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": "delivery-05",
+    "workload": "extraction",
+    "request": "The radio station's archive takes exactly one raw JSON object per episode. Return only that object for the note below. It needs four fields, show (string), episode (integer), host (full name as a string) and guest (full name as a string). Keep each field and set it to null if the name or number is missing.\n\nRecording notes for Street Sounds, episode 42. Nell Avery hosted this one solo. We had no guest this week. Jonah Bell handled the sound mix.",
+    "expected": {
+      "show": "Street Sounds",
+      "episode": 42,
+      "host": "Nell Avery",
+      "guest": null
+    }
+  },
+  {
+    "id": "delivery-06",
+    "workload": "extraction",
+    "request": "From this market notice, send back exactly one raw JSON object with just vendor (business name as a string), pitch (current stall code as a string), fee_gbp (number for the final stall fee in pounds) and power (boolean for whether electricity is included).\n\nRose Lane Preserves has moved from pitch A14 to B03 for Sunday. We reduced the stall fee from £32 to £26.50. Electricity isn't included. Parking costs an extra £5.",
+    "expected": {
+      "vendor": "Rose Lane Preserves",
+      "pitch": "B03",
+      "fee_gbp": 26.5,
+      "power": false
+    }
+  },
+  {
+    "id": "delivery-07",
+    "workload": "extraction",
+    "request": "Copy the water meter details from this bill into a single raw JSON object. Output that object alone. The only top-level keys should be account (string with all digits intact), readings (object containing only the numbers previous and current, in cubic metres) and estimated (boolean for whether the current reading was estimated).\n\nWater account 0007162\nPrevious reading 847.6 m³, estimated\nCurrent reading 859.1 m³, actual\nUsage 11.5 m³",
+    "expected": {
+      "account": "0007162",
+      "readings": {
+        "previous": 847.6,
+        "current": 859.1
+      },
+      "estimated": false
+    }
+  },
+  {
+    "id": "delivery-08",
+    "workload": "extraction",
+    "request": "For the studio schedule, extract the details of this pottery class. Your entire reply should be one raw JSON object with the keys class_name (string), instructor (full name as a string), capacity (integer), seats_left (integer) and waitlist_open (boolean). Include exactly these keys and use null for anything the listing doesn't say.\n\nClay After Work\nThursday evening session, maximum 10 students. There are zero places left. The waiting list is open until Wednesday.",
+    "expected": {
+      "class_name": "Clay After Work",
+      "instructor": null,
+      "capacity": 10,
+      "seats_left": 0,
+      "waitlist_open": true
+    }
+  },
+  {
+    "id": "delivery-09",
+    "workload": "extraction",
+    "request": "I want just one raw JSON object for this alteration ticket. Use only ticket_no (string, including any initial zeros), garment (string, copy the label exactly), shorten_cm (number of centimetres to take off the hem) and pickup_date (YYYY-MM-DD string). Use the customer's final instructions.\n\nTicket 00291 | Garment label: navy linen trousers\nOriginal request was to shorten the hem by 4 cm. After the fitting the customer changed this to 2.5 cm. Pickup is booked for 18 May 2027.",
+    "expected": {
+      "ticket_no": "00291",
+      "garment": "navy linen trousers",
+      "shorten_cm": 2.5,
+      "pickup_date": "2027-05-18"
+    }
+  },
+  {
+    "id": "delivery-10",
+    "workload": "extraction",
+    "request": "Can you extract the club's observing log as exactly one raw JSON object? Give only the object. Include all four fields and no others. Use a string for site, an integer for observers, an array of strings for sightings (only confirmed objects, in the order seen, keeping the original spelling) and a number for wind_kmh. Put null for any missing value.\n\nSix observers met at Juniper Ridge. We saw Saturn first, then Jupiter. Clouds hid Venus all night. We spotted Mars just before packing up. Nobody recorded wind speed.",
+    "expected": {
+      "site": "Juniper Ridge",
+      "observers": 6,
+      "sightings": [
+        "Saturn",
+        "Jupiter",
+        "Mars"
+      ],
+      "wind_kmh": null
+    }
+  }
+]
