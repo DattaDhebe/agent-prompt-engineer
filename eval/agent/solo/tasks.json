@@ -1,0 +1,199 @@
+[
+  {
+    "id": "solo-01",
+    "workload": "code",
+    "request": "I keep a history of preference changes in an array, oldest first. This JavaScript sometimes brings back an old setting after I turn something off.\n\nfunction solve(history) {\n  return history.filter(Boolean).pop() || null;\n}\n\nCould you fix it to return the most recent value other than null? A setting can be a boolean, a number or a string. If the history is empty or all null, return null. Reply with just the corrected solve function.",
+    "tests": [
+      { "input": [], "expected": null },
+      { "input": [null,null], "expected": null },
+      { "input": [22,null,0,null], "expected": 0 },
+      { "input": [true,false], "expected": false },
+      { "input": ["blue","",null], "expected": "" },
+      { "input": [1,2,null,3], "expected": 3 },
+      { "input": [false,null,"off"], "expected": "off" },
+      { "input": [null,true,null], "expected": true },
+      { "input": [-2], "expected": -2 }
+    ]
+  },
+  {
+    "id": "solo-02",
+    "workload": "code",
+    "request": "function solve(shift) {\n  const [sh, sm] = shift.start.split(':').map(Number);\n  const [eh, em] = shift.end.split(':').map(Number);\n  return (eh - sh) * 60 + em - sm;\n}\n\nThis works for day shifts but the night crew gets negative hours. Both times are valid 24-hour HH:MM strings. I need the length of the shift in minutes, counting an earlier end time as the next day and equal times as zero. Please send only the fixed JavaScript function solve.",
+    "tests": [
+      { "input": {"start":"08:30","end":"16:15"}, "expected": 465 },
+      { "input": {"start":"23:50","end":"00:10"}, "expected": 20 },
+      { "input": {"start":"00:00","end":"00:00"}, "expected": 0 },
+      { "input": {"start":"09:45","end":"09:44"}, "expected": 1439 },
+      { "input": {"start":"19:01","end":"19:01"}, "expected": 0 },
+      { "input": {"start":"00:00","end":"23:59"}, "expected": 1439 },
+      { "input": {"start":"22:15","end":"06:00"}, "expected": 465 },
+      { "input": {"start":"12:04","end":"12:09"}, "expected": 5 },
+      { "input": {"start":"17:00","end":"00:00"}, "expected": 420 }
+    ]
+  },
+  {
+    "id": "solo-03",
+    "workload": "code",
+    "request": "The preview on our shipping labels has stray commas. Each address is an array of strings. Trim the ends of every string, leave its internal spacing alone, and join just the nonempty parts with a comma and one space. The preview should be an empty string if there's nothing to print. All I need back is the repaired JavaScript function solve.\n\nfunction solve(lines) {\n  return lines.filter(line => line.length).join(', ').trim();\n}",
+    "tests": [
+      { "input": ["  91 Pine St  "," "," York "], "expected": "91 Pine St, York" },
+      { "input": [], "expected": "" },
+      { "input": [""," \t ",""], "expected": "" },
+      { "input": ["Suite   2","CA"], "expected": "Suite   2, CA" },
+      { "input": ["","Old Town","","Old Town"], "expected": "Old Town, Old Town" },
+      { "input": ["\tA\n","B ","  C"], "expected": "A, B, C" },
+      { "input": ["  0  "], "expected": "0" },
+      { "input": ["A, B","","  ","East  End  "], "expected": "A, B, East  End" },
+      { "input": [" \n","Bay"], "expected": "Bay" }
+    ]
+  },
+  {
+    "id": "solo-04",
+    "workload": "code",
+    "request": "Can you fix the JavaScript that picks the fastest qualifying runners?\n\nfunction solve(race) {\n  return race.times.sort().slice(0, race.places);\n}\n\nrace.times contains each runner's time in whole seconds. Return the lowest race.places times in ascending order, keeping ties as separate entries. Use all the times if there are fewer runners than places. The number of places is a nonnegative integer. Keep the original array in finish order for another screen. Just give me the corrected function solve.",
+    "tests": [
+      { "input": {"times":[98,114,90,102],"places":2}, "expected": [90,98], "preserveInput": true },
+      { "input": {"times":[9,12,8],"places":0}, "expected": [], "preserveInput": true },
+      { "input": {"times":[],"places":3}, "expected": [], "preserveInput": true },
+      { "input": {"times":[11,11,10,12],"places":3}, "expected": [10,11,11], "preserveInput": true },
+      { "input": {"times":[22,3,101],"places":5}, "expected": [3,22,101], "preserveInput": true },
+      { "input": {"times":[37],"places":1}, "expected": [37], "preserveInput": true },
+      { "input": {"times":[30,20,10],"places":1}, "expected": [10], "preserveInput": true },
+      { "input": {"times":[9,10],"places":2}, "expected": [9,10], "preserveInput": true },
+      { "input": {"times":[6,6,6,6],"places":2}, "expected": [6,6], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "solo-05",
+    "workload": "code",
+    "request": "Our reading app gives credit for a streak even if someone missed a day. This is the JavaScript behind that number.\n\nfunction solve(days) {\n  let streak = 0;\n  for (const minutes of days) {\n    if (minutes >= 20) streak++;\n  }\n  return streak;\n}\n\ndays gives minutes read on consecutive days, oldest first. Return the length of the longest uninterrupted run of days with at least 20 minutes each. Return 0 if no day qualifies. Please reply with only the fixed function solve.",
+    "tests": [
+      { "input": [], "expected": 0 },
+      { "input": [19,0], "expected": 0 },
+      { "input": [20], "expected": 1 },
+      { "input": [20,19,20], "expected": 1 },
+      { "input": [45,35,20,0,25,25], "expected": 3 },
+      { "input": [0,20,30,7,33,44,25], "expected": 3 },
+      { "input": [18,22,24,2,0,55], "expected": 2 },
+      { "input": [22,23,24,25], "expected": 4 },
+      { "input": [40,0,20,0,44,0], "expected": 1 }
+    ]
+  },
+  {
+    "id": "solo-06",
+    "workload": "code",
+    "request": "Please repair our tip calculator and return only the corrected JavaScript function solve. We split a nonnegative whole number of cents evenly among the staff who worked. The worked array has a boolean for each person in payroll order. Give any leftover cents one at a time to the first people who worked, in that order. Return an array in payroll order including zeroes for everyone who was off. If nobody worked, the whole result should be zeroes.\n\nfunction solve({ cents, worked }) {\n  const count = worked.filter(Boolean).length;\n  return worked.map((on, i) =>\n    on ? Math.floor(cents / count) + Number(i < cents % count) : 0\n  );\n}",
+    "tests": [
+      { "input": {"cents":100,"worked":[true,true,true]}, "expected": [34,33,33] },
+      { "input": {"cents":11,"worked":[false,true,false,true,true]}, "expected": [0,4,0,4,3] },
+      { "input": {"cents":10,"worked":[false,false]}, "expected": [0,0] },
+      { "input": {"cents":0,"worked":[true,false,true]}, "expected": [0,0,0] },
+      { "input": {"cents":7,"worked":[]}, "expected": [] },
+      { "input": {"cents":2,"worked":[false,true,true,false,true,true]}, "expected": [0,1,1,0,0,0] },
+      { "input": {"cents":19,"worked":[false,false,true]}, "expected": [0,0,19] },
+      { "input": {"cents":8,"worked":[true,false,true]}, "expected": [4,0,4] },
+      { "input": {"cents":23,"worked":[true,false,true,false,true,false,true]}, "expected": [6,0,6,0,6,0,5] }
+    ]
+  },
+  {
+    "id": "solo-07",
+    "workload": "code",
+    "request": "function solve(label) {\n  let column = 0;\n  for (const ch of label) {\n    column = column * 26 + ch.charCodeAt(0) - 65;\n  }\n  return column;\n}\n\nI use this JavaScript helper to find a spreadsheet column in a zero-based array. It gets confused beyond Z and when someone types lowercase. Labels use one to four English letters, with no spaces. A through Z should give 0 through 25, AA is 26, AB is 27, AZ is 51, BA is 52 and so on. Ignore case. Send back the corrected solve function on its own.",
+    "tests": [
+      { "input": "A", "expected": 0 },
+      { "input": "z", "expected": 25 },
+      { "input": "AA", "expected": 26 },
+      { "input": "ab", "expected": 27 },
+      { "input": "AZ", "expected": 51 },
+      { "input": "Ba", "expected": 52 },
+      { "input": "ZZ", "expected": 701 },
+      { "input": "aaa", "expected": 702 },
+      { "input": "XfD", "expected": 16383 },
+      { "input": "ZZZZ", "expected": 475253 }
+    ]
+  },
+  {
+    "id": "solo-08",
+    "workload": "code",
+    "request": "I need the current waitlist after replaying our sign-up log, starting with an empty list. Joining adds a name to the end only if it's absent. Leaving removes that exact name if present. Someone who leaves can join again at the back. Names are case-sensitive.\n\nfunction solve(events) {\n  const names = [];\n  for (const { action, name } of events) {\n    if (action === 'join') names.push(name);\n    else names.splice(names.indexOf(name), 1);\n  }\n  return names;\n}\n\nThe log is in order and every action is 'join' or 'leave'. Fix the JavaScript so the returned array of names is in queue order. I only want the corrected function solve.",
+    "tests": [
+      { "input": [], "expected": [] },
+      { "input": [{"action":"leave","name":"Ivy"}], "expected": [] },
+      { "input": [{"action":"join","name":"Maya"},{"action":"join","name":"Theo"},{"action":"join","name":"Maya"}], "expected": ["Maya","Theo"] },
+      { "input": [{"action":"join","name":"Lou"},{"action":"leave","name":"Kai"}], "expected": ["Lou"] },
+      { "input": [{"action":"join","name":"A"},{"action":"join","name":"B"},{"action":"leave","name":"A"},{"action":"join","name":"A"}], "expected": ["B","A"] },
+      { "input": [{"action":"join","name":"Vic"},{"action":"leave","name":"Vic"},{"action":"leave","name":"Vic"}], "expected": [] },
+      { "input": [{"action":"join","name":"Jo"},{"action":"join","name":"jo"},{"action":"leave","name":"Jo"}], "expected": ["jo"] },
+      { "input": [{"action":"join","name":"Li"},{"action":"join","name":"Kim"},{"action":"join","name":"Yu"},{"action":"leave","name":"Kim"},{"action":"leave","name":"Kim"}], "expected": ["Li","Yu"] },
+      { "input": [{"action":"join","name":"X"},{"action":"join","name":"X"},{"action":"leave","name":"X"},{"action":"join","name":"Y"}], "expected": ["Y"] }
+    ]
+  },
+  {
+    "id": "solo-09",
+    "workload": "code",
+    "request": "The room finder sometimes offers a slot that's already taken. Can you repair this JavaScript and send back only the corrected function solve?\n\nfunction solve({ open, close, duration, busy }) {\n  let start = open;\n  for (const [from, to] of busy) {\n    if (start + duration <= from) return start;\n    start = to;\n  }\n  return start + duration <= close ? start : null;\n}\n\nAll times are whole minutes after midnight. Find the earliest start at or after open for a positive duration in minutes, finishing by close. Return null if nothing fits. Each booking in busy is a [start, end] pair. Bookings may be out of order, overlap each other or extend outside opening hours. A meeting may end exactly when a booking starts, or start exactly when one ends.",
+    "tests": [
+      { "input": {"open":540,"close":720,"duration":45,"busy":[]}, "expected": 540 },
+      { "input": {"open":540,"close":720,"duration":60,"busy":[[640,680],[535,575]]}, "expected": 575 },
+      { "input": {"open":0,"close":130,"duration":30,"busy":[[0,80],[10,20],[100,115]]}, "expected": null },
+      { "input": {"open":100,"close":200,"duration":40,"busy":[[20,70],[140,210]]}, "expected": 100 },
+      { "input": {"open":500,"close":560,"duration":60,"busy":[[420,500],[560,610]]}, "expected": 500 },
+      { "input": {"open":30,"close":70,"duration":41,"busy":[[95,100]]}, "expected": null },
+      { "input": {"open":10,"close":100,"duration":30,"busy":[[40,50],[5,25],[25,40],[45,70]]}, "expected": 70 },
+      { "input": {"open":120,"close":245,"duration":25,"busy":[[80,140],[155,190],[216,232]]}, "expected": 190 },
+      { "input": {"open":180,"close":270,"duration":10,"busy":[[160,290]]}, "expected": null },
+      { "input": {"open":300,"close":400,"duration":50,"busy":[[300,350],[300,350]]}, "expected": 350 }
+    ]
+  },
+  {
+    "id": "solo-10",
+    "workload": "code",
+    "request": "function solve({ folder, path }) {\n  const parts = folder.split('/').filter(Boolean);\n  for (const part of path.split('/')) {\n    if (part === '..') parts.pop();\n    else if (part) parts.push(part);\n  }\n  return '/' + parts.join('/');\n}\n\nThis JavaScript is for a folder picker in a photo app. folder is the current absolute folder, already in standard form. Resolve the typed path from there, except that a leading slash starts over at the root. Ignore empty segments and single dots. A segment equal to '..' moves up one level, staying at the root if necessary. Keep every other segment exactly as typed, including spaces and dots in names. An empty path keeps the current folder. Return the absolute folder with single slashes and no trailing slash unless it's the root '/'. Please give me just the corrected function solve.",
+    "tests": [
+      { "input": {"folder":"/albums/2025","path":"/shared/team"}, "expected": "/shared/team" },
+      { "input": {"folder":"/albums","path":"./trips//winter/."}, "expected": "/albums/trips/winter" },
+      { "input": {"folder":"/a/b","path":"../c/../d/"}, "expected": "/a/d" },
+      { "input": {"folder":"/","path":"../../../pics"}, "expected": "/pics" },
+      { "input": {"folder":"/albums","path":""}, "expected": "/albums" },
+      { "input": {"folder":"/a","path":"///"}, "expected": "/" },
+      { "input": {"folder":"/a/b","path":"../../../../one/.."}, "expected": "/" },
+      { "input": {"folder":"/portraits","path":" . /.../..old/.raw"}, "expected": "/portraits/ . /.../..old/.raw" },
+      { "input": {"folder":"/photos/sets","path":"//a/./b//../c/.././d"}, "expected": "/a/d" },
+      { "input": {"folder":"/","path":"a b/../ New York "}, "expected": "/ New York " }
+    ]
+  },
+  {
+    "id": "solo-11",
+    "workload": "code",
+    "request": "Our contact importer breaks a company name into two columns if the name has a comma.\n\nfunction solve(row) {\n  return row.split(',').map(field => field.replace(/^\"|\"$/g, ''));\n}\n\nPlease fix the JavaScript for parsing one valid CSV row into an array of strings. A comma separates fields unless it's inside double quotes. A quoted field starts and ends with a double quote, and two double quotes inside it represent one literal double quote. Unquoted fields contain no quotes. There are no line breaks or spaces outside the quotes of a quoted field. Preserve spaces in field values and keep empty fields, even at the end. An empty row means one empty field. Return only the corrected function solve.",
+    "tests": [
+      { "input": "", "expected": [""] },
+      { "input": "apple,pear", "expected": ["apple","pear"] },
+      { "input": "\"Smith, Pat\",Seattle", "expected": ["Smith, Pat","Seattle"] },
+      { "input": "\"He said \"\"Hi\"\"\",42", "expected": ["He said \"Hi\"","42"] },
+      { "input": ",\"\",,", "expected": ["","","",""] },
+      { "input": "\"\"\"\"", "expected": ["\""] },
+      { "input": "\"x\"\"y,z\",\"a,b\",\"\"", "expected": ["x\"y,z","a,b",""] },
+      { "input": "  Amy , , ", "expected": ["  Amy "," "," "] },
+      { "input": "\" a \",  b ,", "expected": [" a ","  b ",""] },
+      { "input": "\",\",\"\"\"Hi\"\"\",\"x\"\"\"\"y\"", "expected": [",","\"Hi\"","x\"\"y"] }
+    ]
+  },
+  {
+    "id": "solo-12",
+    "workload": "code",
+    "request": "My transit pass calculator starts a weekly pass as soon as it sees three rides close together. That can cost too much, and we now sell 30-day passes as well. I need the lowest total cost to cover every travel day. A day pass costs 4, a 7-day pass costs 10 and a 30-day pass costs 18. Each pass covers consecutive calendar days starting on the day it's bought, including that day. You can mix passes and buy as many as you need.\n\nfunction solve(days) {\n  let total = 0;\n  for (let i = 0; i < days.length;) {\n    if (days[i + 2] < days[i] + 7) {\n      total += 10;\n      const end = days[i] + 7;\n      while (days[i] < end) i++;\n    } else {\n      total += 4;\n      i++;\n    }\n  }\n  return total;\n}\n\ndays is a strictly increasing array of positive integer day numbers. Return 0 for an empty array. Could you send only the repaired JavaScript function solve?",
+    "tests": [
+      { "input": [], "expected": 0 },
+      { "input": [123], "expected": 4 },
+      { "input": [1,7,8], "expected": 12 },
+      { "input": [4,5,6,10], "expected": 10 },
+      { "input": [1,6,7,8,9], "expected": 14 },
+      { "input": [1,2,3,15,16,17], "expected": 18 },
+      { "input": [1,2,3,28,29,30,31], "expected": 20 },
+      { "input": [1,8,15,22], "expected": 16 },
+      { "input": [1,2,3,5,7,30], "expected": 14 },
+      { "input": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,39], "expected": 22 }
+    ]
+  }
+]

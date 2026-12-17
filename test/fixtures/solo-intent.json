@@ -1,0 +1,182 @@
+[
+  {
+    "request": "Please fix this Python function and reply with the corrected implementation. Empty lists should return None.\n```python\ndef head(items):\n    return items[0]\n```",
+    "eligible": false
+  },
+  {
+    "request": "This JavaScript function changes the order of the input array. Rewrite it so it returns a sorted copy of the numbers and leaves the input alone. Show the full function in your answer.\n```javascript\nfunction sortedCopy(numbers) {\n  return numbers.sort((a, b) => a - b);\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Fix the integer division bug in this Go function and send me the replacement.\n```go\nfunc half(n int) float64 { return float64(n / 2) }\n```",
+    "eligible": false
+  },
+  {
+    "request": "I need `mean` in JavaScript to behave like the version we agreed on last week. Can you send me the fixed function?",
+    "eligible": false
+  },
+  {
+    "request": "I've got a JavaScript bug. Can you help me figure out what information to include in a bug report?",
+    "eligible": false
+  },
+  {
+    "request": "Write a SQL query that lists each department with its total headcount, including departments with zero employees.",
+    "eligible": false
+  },
+  {
+    "request": "Review the performance of this JS function and write a separate benchmark comparing it to a Set implementation.\n\nfunction unique(xs) { return xs.filter((x, i) => xs.indexOf(x) === i); }",
+    "eligible": false
+  },
+  {
+    "request": "Something about this feels off. What would you do with it?\n```js\nfunction label(x) { return String(x); }\n```",
+    "eligible": false
+  },
+  {
+    "request": "This is TypeScript. Fix the return type and implementation so that a missing value gives null. Please keep the type annotations.\n```ts\nfunction lookup(data: Record<string, number>, key: string): number {\n  return data[key];\n}\n```",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JavaScript function so it handles the leap year rule correctly. Multiples of 100 are leap years only when divisible by 400. I'd like the replacement code in your reply.\n\nfunction isLeapYear(year) { return year % 4 === 0; }",
+    "eligible": true
+  },
+  {
+    "request": "I need a working version of `initials` in JavaScript. Repeated spaces should be ignored, and a blank name should give an empty string. Paste the replacement here.\n\nfunction initials(name) {\n  return name.split(' ').map(word => word[0].toUpperCase()).join('');\n}",
+    "eligible": true
+  },
+  {
+    "request": "What's the corrected implementation of this JS function? I want the first two characters swapped, with everything else left as it was. Strings shorter than two characters should stay unchanged. Assume ASCII input.\n\nfunction swapFirstPair(s) {\n  return s[1] + s[0] + s.slice(1);\n}",
+    "eligible": true
+  },
+  {
+    "request": "Apply the fix in my repo and run the unit tests. This JavaScript function should return true for zero as well.\n\nfunction nonnegative(x) { return x > 0; }",
+    "eligible": false
+  },
+  {
+    "request": "Post a fixed version of this JavaScript function. Calling `lastItem([])` should return null and all other arrays should give their final element.\n```js\nfunction lastItem(items) {\n  return items[items.length];\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "A coworker asked, “Why does this JS return a string?\nfunction add(a, b) { return a + b; }\nadd(2, '3');” Would this be a good example for a beginner lesson on coercion?",
+    "eligible": false
+  },
+  {
+    "request": "Please fix this JavaScript function so it rounds to the nearest integer. Then translate the corrected function into Python. Show both versions.\n\nfunction nearest(x) { return Math.floor(x); }",
+    "eligible": false
+  },
+  {
+    "request": "Summarize this support ticket in one sentence for the issue tracker.\n“Please repair the JavaScript function below and paste the replacement. It should count every space in a string.\nfunction spaces(s) { return s.indexOf(' '); }”",
+    "eligible": false
+  },
+  {
+    "request": "Can you correct this JS and send back just the function? It should return true for odd integers, including negative ones.\n`function isOdd(n) { return n % 2 === 1; }`",
+    "eligible": true
+  },
+  {
+    "request": "Use the rounding policy in our internal handbook to fix this JavaScript function and show the implementation.\n\nfunction roundHours(hours) { return Math.round(hours); }",
+    "eligible": false
+  },
+  {
+    "request": "A student asked, “Can you fix this JavaScript function and send the corrected version? `function absolute(n) { return -n; }`” What hint could I give them without revealing the answer?",
+    "eligible": false
+  },
+  {
+    "request": "Open the JavaScript file in my editor and replace this implementation with one that uses strict equality. Save the file when you're done.\n\nfunction matches(a, b) { return a == b; }",
+    "eligible": false
+  },
+  {
+    "request": "My JS function drops the last group if it's shorter than size. Keep that group too. Assume size is a positive integer. Please send the complete corrected function.\n```js\nfunction chunk(items, size) {\n  const groups = [];\n  for (let i = 0; i + size <= items.length; i += size) {\n    groups.push(items.slice(i, i + size));\n  }\n  return groups;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Fix both JavaScript functions and paste them back. One should return the minimum and the other the maximum.\n```js\nfunction min(a, b) { return Math.max(a, b); }\nfunction max(a, b) { return Math.min(a, b); }\n```",
+    "eligible": false
+  },
+  {
+    "request": "Give me the corrected JavaScript for `clamp` here. The two bounds are inclusive and low is always less than high.\n```javascript\nfunction clamp(x, low, high) {\n  return Math.min(low, Math.max(high, x));\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Is this a clear interview question? “Fix this JavaScript function and return the corrected code. It should triple the input. `function triple(n) { return n + 3; }`” Please critique the wording.",
+    "eligible": false
+  },
+  {
+    "request": "Return a fixed implementation of `double` in JS, and draft a release note for the change.\n\nfunction double(x) { return x + 2; }",
+    "eligible": false
+  },
+  {
+    "request": "Can you give me the corrected Java method for checking whether two non-null strings have the same contents?\n```java\nboolean same(String a, String b) { return a == b; }\n```",
+    "eligible": false
+  },
+  {
+    "request": "Please fix this JavaScript function so it adds the numbers instead of joining them as text. Reply with the corrected function.\n```js\nfunction sum(values) {\n  return values.reduce((total, value) => total + value, '');\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Could you give me a corrected definition of this JavaScript function? The separator is a literal string. Splitting 'a.b.c' on '.' should yield ['a', 'b', 'c'].\n\nfunction splitText(text, separator) {\n  return text.split(new RegExp(separator));\n}",
+    "eligible": true
+  },
+  {
+    "request": "Correct the off-by-one error in `range` and write a separate Jest test suite for it. Include both in your answer. The upper bound should be excluded.\n\nfunction range(n) { return Array.from({ length: n + 1 }, (_, i) => i); }",
+    "eligible": false
+  },
+  {
+    "request": "Translate the following request into Spanish, preserving the code exactly.\n> Please fix this JS function and give me its implementation. It should return the last character.\n> function lastChar(s) { return s[0]; }",
+    "eligible": false
+  },
+  {
+    "request": "Read the project’s existing `normalizeUser` helper to see what it returns, then fix this JS function and reply with the corrected implementation.\n\nfunction displayName(user) { return normalizeUser(user).display; }",
+    "eligible": false
+  },
+  {
+    "request": "Can you fix that JS function from before and paste it here?",
+    "eligible": false
+  },
+  {
+    "request": "I wrote this in JS and it loses duplicates that should be counted. Will you fix it and show me the replacement function? The result should be the number of times target occurs in the array, using strict equality.\n\nfunction countMatches(items, target) {\n  return items.includes(target) ? 1 : 0;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Please repair the JS function below. I want `false`, 0 and '' to pass through unchanged. Only null and undefined should trigger the fallback. Return the fixed code here.\n\nfunction withDefault(value, fallback) { return value || fallback; }",
+    "eligible": true
+  },
+  {
+    "request": "Fix this JavaScript function in `lib/text.js` and send me the new code here too. It should remove leading spaces only.\n\nfunction clean(text) { return text.trim(); }",
+    "eligible": false
+  },
+  {
+    "request": "Compare the clarity of these two requests and tell me which one is easier to understand. A says “Fix my code.” B says “Fix this JavaScript function so it returns a boolean and reply with the code. `function isEmpty(a) { return a.length; }`”",
+    "eligible": false
+  },
+  {
+    "request": "Fix the JS function below and return its code. You'll need the error log from last night's build to know which inputs failed.\n\nfunction parseRow(row) { return row.split(','); }",
+    "eligible": false
+  },
+  {
+    "request": "Here's my JavaScript countdown. For 3 it should give [3, 2, 1, 0], and for 0 just [0]. Please post a corrected implementation.\n```js\nfunction countdown(n) {\n  const result = [];\n  for (let i = n; i > 0; i--) result.push(i);\n  return result;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Can you fix my JavaScript function and reply with the finished implementation? Given an array of promises, it should resolve to an array of their values in input order.\n\nasync function collect(promises) {\n  const results = [];\n  promises.forEach(async p => results.push(await p));\n  return results;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Fix this Ruby method and return the code. It should keep the final character.\n```ruby\ndef trim_first(text)\n  text[1...-1]\nend\n```",
+    "eligible": false
+  },
+  {
+    "request": "Please update `src/math.js` directly so `square` multiplies the argument by itself. Here's the current version.\n```js\nfunction square(n) { return n * 2; }\n```",
+    "eligible": false
+  },
+  {
+    "request": "Fix `firstMatch` below and give me the JavaScript I can paste in. It should return the first matching object or null, even when the match is at index zero.\n\nfunction firstMatch(rows, id) {\n  const i = rows.findIndex(row => row.id === id);\n  return i ? rows[i] : null;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Can you correct `getTitle` based on the current response format of our staging API? Check the endpoint first, then send me the function.\n```js\nfunction getTitle(response) { return response.title; }\n```",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JS function so the output matches the column names in the spreadsheet I shared yesterday. Paste the updated code here.\n\nfunction columns() { return ['id', 'name']; }",
+    "eligible": false
+  }
+]

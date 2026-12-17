@@ -1,0 +1,13 @@
+{
+  "question": "Does the one qualifying workload keep its cost and first-pass gains on new cases without the other role changes in the cache?",
+  "design": "Use exactly the frozen Codex coding selector and read-only role from the mixed comparison. Change no prompt or model parameter. Limit evaluation to Codex and one workload. Twelve independent new JS repair cases in three rotations, using every request including abstentions. Both setups start each repeat with an empty local model cache and one measured warmup. Use the same temporary project with standard rules, fresh randomized client homes, model, reasoning defaults, tools, permissions, runtime and observations as before. Reverse setup order in repeat two. There are 72 task attempts and six warmups.",
+  "criteria": "Grade each returned function with every executable check. No retries, extra model calls or paid tools. Report every failure and interruption. Cost per success is undefined if no attempts succeed. Use the original 200-use, mean setup and per-repeat setup rules at both prices. Report each comparison separately. Require at least 30 percent lower estimated cost per success with no first-pass decline overall and in each repeat at both prices in both studies. A missed or inconsistent comparison or unknown usage disqualifies the role. Do not attribute the difference on unchanged requests to the optimization.",
+  "selection": "15 independent eligible requests and 30 ambiguous or unrelated requests. Check before inference. Continue measuring the frozen workload even if the separate language check fails. At least one eligible probe and one main task must activate. Any false selection disqualifies the role. If a different role would activate on any evaluated repair, abort before inference. The normal launcher must remain unchanged on any failed check. No deployment for hosted models, project edits or the other tasks.",
+  "sources": {
+    "run.mjs": "5fbca342aab9590979262f709c71a538e64f62b1306a57e577010a6ad3601f28",
+    "tasks.json": "876bcf4e02dca068e142740a2cb45d85cb9665bc6590c1feb9ee5330099ab635",
+    "../../../test/fixtures/solo-intent.json": "c5a770242bfb2bd44a0f88641dfcb82b0b9ad3fca90aae6d0966d550ee8d3470",
+    "../brief/plan.json": "5f3f7783f2ea74fe12020dd04661b5a3fa4e5d8ddc03c31f8bf73c384ddc09e7",
+    "../brief/results.json": "823caa4c25dd8f62707fb760beda249b930fb1cadb14dbed42329fca929edd59"
+  }
+}
