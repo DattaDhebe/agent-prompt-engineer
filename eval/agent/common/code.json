@@ -1,0 +1,104 @@
+[
+  {
+    "id": "common-code-01",
+    "workload": "code",
+    "request": "Our JavaScript print estimate comes up short for some batches. The input is an array of page counts, one nonnegative integer per document. We print on both sides, one page per side. Each document starts on a fresh sheet and an empty document uses no paper. Fix solve to return the total number of sheets needed. Reply with only the corrected function solve.\n\nfunction solve(input) {\n  const pages = input.reduce((sum, count) => sum + count, 0);\n  return Math.ceil(pages / 2);\n}",
+    "tests": [
+      {"input":[],"expected":0},
+      {"input":[0],"expected":0},
+      {"input":[1],"expected":1},
+      {"input":[2,4,8],"expected":7},
+      {"input":[5],"expected":3},
+      {"input":[1,1],"expected":2},
+      {"input":[3,0,3],"expected":4},
+      {"input":[5,4,1,2,7],"expected":11},
+      {"input":[9,9,9,9],"expected":20},
+      {"input":[0,101,0,100,1,0],"expected":102}
+    ]
+  },
+  {
+    "id": "common-code-02",
+    "workload": "code",
+    "request": "Can you fix my JavaScript helper for inserting a note before the last marker in a draft? The input has three strings, text, marker and note. Find the rightmost occurrence of the nonempty marker, even if it overlaps an earlier one. Match literally and case sensitively. Insert note exactly once just before that occurrence, keeping the marker and all original text. If there's no match, return the original text. Send back just the corrected function solve.\n\nfunction solve(input) {\n  const { text, marker, note } = input;\n  const at = text.indexOf(marker);\n  if (at < 0) return text;\n  return text.slice(0, at) + note + text.slice(at);\n}",
+    "tests": [
+      {"input":{"text":"","marker":"#","note":"end"},"expected":""},
+      {"input":{"text":"none","marker":"END","note":"!"},"expected":"none"},
+      {"input":{"text":"END here","marker":"END","note":"*"},"expected":"*END here"},
+      {"input":{"text":"One. Two.","marker":".","note":"!"},"expected":"One. Two!."},
+      {"input":{"text":"a[b]x[b]c","marker":"[b]","note":"$&"},"expected":"a[b]x$&[b]c"},
+      {"input":{"text":"aaaa","marker":"aa","note":"-"},"expected":"aa-aa"},
+      {"input":{"text":"ababa","marker":"aba","note":"X"},"expected":"abXaba"},
+      {"input":{"text":"end END end END","marker":"end","note":"END "},"expected":"end END END end END"},
+      {"input":{"text":"foo\n--\nbar\n--\n","marker":"\n--","note":"\ncheck"},"expected":"foo\n--\nbar\ncheck\n--\n"},
+      {"input":{"text":"<>x<>","marker":"<>","note":"<>"},"expected":"<>x<><>"}
+    ]
+  },
+  {
+    "id": "common-code-03",
+    "workload": "code",
+    "request": "I'm estimating how far a bike traveled between the first and last speed readings. This JavaScript code gives the wrong distance on unevenly spaced readings. The input is an array of [seconds, metersPerSecond] pairs of nonnegative integers with strictly increasing times. Speed changes linearly between consecutive readings. For each interval multiply its duration by the average of its two endpoint speeds. Return the sum in meters without rounding, or 0 if there are fewer than two readings. Please reply with only the corrected function solve.\n\nfunction solve(input) {\n  let distance = 0;\n  for (let i = 1; i < input.length; i++) {\n    distance += (input[i - 1][1] + input[i][1]) / 2;\n  }\n  return distance;\n}",
+    "tests": [
+      {"input":[],"expected":0},
+      {"input":[[9,8]],"expected":0},
+      {"input":[[0,2],[1,3]],"expected":2.5},
+      {"input":[[5,0],[9,10]],"expected":20},
+      {"input":[[7,5],[10,0]],"expected":7.5},
+      {"input":[[12,4],[14,4],[20,4]],"expected":32},
+      {"input":[[0,0],[3,0],[13,0]],"expected":0},
+      {"input":[[0,0],[2,6],[7,2],[8,3]],"expected":28.5},
+      {"input":[[30,3],[31,1],[34,5],[43,0]],"expected":33.5},
+      {"input":[[50,12],[55,0],[81,0],[84,1]],"expected":31.5}
+    ]
+  },
+  {
+    "id": "common-code-04",
+    "workload": "code",
+    "request": "My JavaScript importer splits a row in the middle of a field. Can you fix it? Read the input string from left to right. A pipe (|) separates fields. A backslash followed by a pipe contributes one literal pipe, and two consecutive backslashes contribute one literal backslash. Consume both characters for either escape. Keep any other backslash, including a trailing one. Return the array of fields, preserving spaces and empty fields. Even an empty row has one field. Reply with only the corrected function solve.\n\nfunction solve(input) {\n  return input.split('|').map(field => field.replaceAll('\\\\\\\\', '\\\\'));\n}",
+    "tests": [
+      {"input":"","expected":[""]},
+      {"input":"||","expected":["","",""]},
+      {"input":"| a |b||","expected":[""," a ","b","",""]},
+      {"input":"left\\|right|z","expected":["left|right","z"]},
+      {"input":"\\|\\|","expected":["||"]},
+      {"input":"a\\\\|b","expected":["a\\","b"]},
+      {"input":"a\\\\\\|b","expected":["a\\|b"]},
+      {"input":"x\\q|\\","expected":["x\\q","\\"]},
+      {"input":"a\\\\\\\\|\\|c|","expected":["a\\\\","|c",""]},
+      {"input":"\\x\\||b\\\\c|d\\","expected":["\\x|","b\\c","d\\"]}
+    ]
+  },
+  {
+    "id": "common-code-05",
+    "workload": "code",
+    "request": "Please fix this JavaScript sprite cropper. The input is an array of equal-length strings. A dot is transparent and every uppercase English letter is a visible pixel. Return the smallest axis-aligned rectangle containing all visible pixels as an array of strings. Crop only the outside margins. Keep all dots inside the rectangle, even whole blank rows and columns. Return [] when there are no visible pixels. Leave the input untouched and reply with only the corrected function solve.\n\nfunction solve(input) {\n  return input.filter(row => /[A-Z]/.test(row))\n              .map(row => row.replace(/^\\.+|\\.+$/g, ''));\n}",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["",""],"expected":[],"preserveInput":true},
+      {"input":["...","..."],"expected":[],"preserveInput":true},
+      {"input":["..Q.."],"expected":["Q"],"preserveInput":true},
+      {"input":[".A..B."],"expected":["A..B"],"preserveInput":true},
+      {"input":[".","A",".","B","."],"expected":["A",".","B"],"preserveInput":true},
+      {"input":[".....",".A...","...Z.","....."],"expected":["A..","..Z"],"preserveInput":true},
+      {"input":["Z..","...","..A"],"expected":["Z..","...","..A"],"preserveInput":true},
+      {"input":[".AB.",".CD."],"expected":["AB","CD"],"preserveInput":true},
+      {"input":["......","..A...",".B..C.","......","...D..","......"],"expected":[".A..","B..C","....","..D."],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "common-code-06",
+    "workload": "code",
+    "request": "I'm fixing undo and redo in a JavaScript title editor. The starting title is the string input.initial and the actions are in the array input.actions. Each action is a one-key object like {\"set\":\"New title\"}, {\"undo\":true} or {\"redo\":true}. Start with empty history. Setting a different title saves the current one for undo and clears redo. Setting the same title does nothing, including leaving redo intact. Undo restores the most recent prior title and saves the title it replaced for redo. Redo works in reverse. Ignore unavailable undo or redo actions. An empty string is a valid title. Return an array of the current title after every action, including ignored ones, without prepending the initial title. Reply with only the corrected function solve.\n\nfunction solve(input) {\n  const undo = [], redo = [];\n  let title = input.initial;\n  return input.actions.map(action => {\n    if (action.set) {\n      undo.push(title);\n      title = action.set;\n    } else if (action.undo && undo.length) {\n      redo.push(title);\n      title = undo.pop();\n    } else if (action.redo && redo.length) {\n      title = redo.pop();\n    }\n    return title;\n  });\n}",
+    "tests": [
+      {"input":{"initial":"A","actions":[]},"expected":[]},
+      {"input":{"initial":"A","actions":[{"undo":true},{"redo":true},{"undo":true}]},"expected":["A","A","A"]},
+      {"input":{"initial":"A","actions":[{"set":"B"},{"undo":true},{"redo":true}]},"expected":["B","A","B"]},
+      {"input":{"initial":"A","actions":[{"set":"B"},{"set":"B"},{"undo":true}]},"expected":["B","B","A"]},
+      {"input":{"initial":"","actions":[{"set":"Y"},{"set":""},{"undo":true},{"undo":true},{"redo":true},{"redo":true}]},"expected":["Y","","Y","","Y",""]},
+      {"input":{"initial":"A","actions":[{"set":"B"},{"undo":true},{"set":"C"},{"redo":true},{"undo":true}]},"expected":["B","A","C","C","A"]},
+      {"input":{"initial":"A","actions":[{"set":"B"},{"undo":true},{"set":"A"},{"redo":true},{"undo":true}]},"expected":["B","A","A","B","A"]},
+      {"input":{"initial":"A","actions":[{"set":"B"},{"set":"C"},{"undo":true},{"undo":true},{"undo":true},{"redo":true},{"redo":true},{"redo":true},{"undo":true}]},"expected":["B","C","B","A","A","B","C","C","B"]},
+      {"input":{"initial":"A","actions":[{"set":"B"},{"set":"C"},{"undo":true},{"set":"D"},{"undo":true},{"undo":true},{"redo":true},{"redo":true},{"redo":true}]},"expected":["B","C","B","D","B","A","B","D","D"]},
+      {"input":{"initial":" ","actions":[{"set":""},{"set":" "},{"set":" "},{"undo":true},{"undo":true},{"redo":true},{"undo":true}]},"expected":[""," "," ",""," ",""," "]}
+    ]
+  }
+]

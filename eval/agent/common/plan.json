@@ -1,0 +1,20 @@
+{
+  "question": "Does one short, fixed role for all independent read-only tasks reduce the cost per correct result while preserving first-pass accuracy across all four workloads in either local client?",
+  "scope": "Isolated experiment only. Apply the common role to every candidate request and warmup, with no workload detector, answer reuse, prompt rewriting, routing, tool changes, or retries. Keep the existing automatic JSON formatter in both setups. Match the exact stock role digest, project guide, user message, client version, local runtime, tool definitions and other fields at the relay. Abort the benchmark on layout drift. Both setups use the same transport with deadlines of 300 seconds for the relay and 330 for the CLI. The previous repair run timed out with shorter deadlines. Count interruptions and unknown usage as disqualifying. No replacement attempts.",
+  "design": "Freeze 24 new tasks by independent authors before collecting answers. Six tasks for each of code repair, extraction, classification and writing. Use three rotated orders and matched baseline and candidate blocks per client and repeat. Alternate client and setup order. Use the same temporary project, fresh isolated client home per call, standard project rules, default reasoning and tools, single-lane local Ollama with 12288 context, ten minute keepalive, fresh server and empty model cache per block. Exactly 288 task attempts and 12 warmups. No paid APIs.",
+  "grading": "Require all executable checks on a single JavaScript function, an exact JSON object or exact case-sensitive label, or all four writing criteria by majority of three independent blinded AI reviewers per distinct response to the same writing request. No task edits, answer edits, tuning or case exclusions. Publish only synthetic tasks, sanitized grades, votes, usage and configuration identifiers. Record both raw and delivered grades.",
+  "decision": "Use two price views, the observed cache pricing and reads at full input price. In each client and workload, include all failed attempts, warmup once per 200 future requests using its measured setup per repeat and mean setup for pooled results, tool charges and cache reads and writes. Require 30 percent lower estimated cost per success, no first-attempt accuracy decline overall and in each repeat at both prices, and no inconclusive comparisons or unmetered calls. Zero successes leave cost per success undefined. Because this change affects all requests, all four workloads must qualify together in a client. Never activate a subset or enable this unreplicated study in the launcher.",
+  "sources": {
+    "code.json": "21ffee986c9f973a91969d610e7153104307ce94a191deb837fa764877b02836",
+    "exact.json": "fc7fc6188b01a75ca4d9ac8ea94f5e031812fba3026a07c954e6cb6c0104e503",
+    "writing.json": "2e6158e3513521fe4a5a476a5d44496d4c4ad5c8144ef2f2e65bd4dba904cfd7",
+    "role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "client.mjs": "fc7aaab1a87cbbdb5b57c865cd0449f9d086ed1ca5c659c74719806d849c68cd",
+    "transport.mjs": "f337d4d7301cfb1603a9cce3c0e61a0def62644e5126d2c20eeefd719b72f6e1",
+    "run.mjs": "540dce623842218c564151923d977450a6596d2acc451909f5eb40bfe66e2623",
+    "report.mjs": "e7cfdff8fa6a5979f5aacc5a35fed2592e8724a89e7cc41adafded31a85e3db2",
+    "../brief/plan.json": "5f3f7783f2ea74fe12020dd04661b5a3fa4e5d8ddc03c31f8bf73c384ddc09e7",
+    "../records/recover.mjs": "479b24d07c39db180afc696af140631a03bb323921da285f4b589a1857521107",
+    "../../../scripts/mock-turn.mjs": "8bb90ab85a127ea7c9bee0e7658ab5c077c9cadddd32c423bc36dc739b83badc"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "common-extraction-01",
+    "workload": "extraction",
+    "request": "I'm adding a paint swatch to my decorating app. The shade is Quiet Fern, code 041, in a matte finish. Give me one raw JSON object with just shade, code and finish, all strings exactly as printed.",
+    "expected": { "shade": "Quiet Fern", "code": "041", "finish": "matte" }
+  },
+  {
+    "id": "common-extraction-02",
+    "workload": "extraction",
+    "request": "Can you put this laundry ticket into our app? Return only one raw JSON object with weight_kg as a number, ironing as a boolean and pickup_time as a string in HH:MM format or null if unconfirmed.\n\nLavado y secado de 3,5 kg de ropa. Sin planchado. Entrada a las 09:20. Hora de recogida por confirmar.",
+    "expected": { "weight_kg": 3.5, "ironing": false, "pickup_time": null }
+  },
+  {
+    "id": "common-extraction-03",
+    "workload": "extraction",
+    "request": "For a mug order I need one raw JSON object and nothing else. Use only copies (integer) and inscription (string). Copy everything inside the square brackets verbatim, including the double quotes. Leave off the brackets.\n\nMake 12 mugs, each printed with [I said \"one more chapter\" at midnight.] on both sides.",
+    "expected": { "copies": 12, "inscription": "I said \"one more chapter\" at midnight." }
+  },
+  {
+    "id": "common-extraction-04",
+    "workload": "extraction",
+    "request": "I'm updating the calendar for the evening pottery class. Send one raw JSON object only. Include exactly room and start as strings, seats as an integer for the class capacity, and waitlist_open as a boolean. Use the approved changes and keep everything else as booked.\n\nOriginal booking: morning class in Studio A at 10:00, evening class in Studio B at 18:30. Each has 14 seats and an open waitlist.\nApproved: move the evening class to Studio A and close its waitlist. Reduce morning capacity to 10.\nStill under discussion: starting the evening class at 19:00.",
+    "expected": { "room": "Studio A", "start": "18:30", "seats": 14, "waitlist_open": false }
+  },
+  {
+    "id": "common-extraction-05",
+    "workload": "extraction",
+    "request": "What do I still need for the picnic? Reply with one raw JSON object containing only buy and borrow. Each should be an array of item names as written, in the order they appear on the original list. Remove anything already packed and apply the changes below.\n\nBuy: peaches, ice, paper cups, rolls\nBorrow: cooler, folding chairs, blanket\nPacked: rolls, blanket\nChanges: I'll buy the cooler instead, so put it at the end of buy. We can skip the cups altogether.",
+    "expected": { "buy": ["peaches", "ice", "cooler"], "borrow": ["folding chairs"] }
+  },
+  {
+    "id": "common-extraction-06",
+    "workload": "extraction",
+    "request": "Please log only the corrected shipment for our shop. Return a single raw JSON object with exactly five fields. Use po as a string including the prefix, ordered and shipped as counts of individual bowls, tracking as a string or null if the carrier hasn't assigned a number, and split as true if any bowls from the order will ship later, false otherwise.\n\nPO-0082 covers 4 cartons of 6 bowls each. The first dispatch email said all four cartons went out. Correction from the warehouse: only 3 cartons went out today. The last carton goes on Friday. Label request LR-71 is pending and the carrier hasn't issued a tracking number yet.",
+    "expected": { "po": "PO-0082", "ordered": 24, "shipped": 18, "tracking": null, "split": true }
+  },
+  {
+    "id": "common-classification-01",
+    "workload": "classification",
+    "request": "Sort this library return by the format in hand. Use Print for a paper copy, Audio for a recording and Digital for an ebook. Reply with the exact label alone.\n\nI returned the paperback of The Narrow Pier and put a hold on the audiobook.",
+    "expected": "Print"
+  },
+  {
+    "id": "common-classification-02",
+    "workload": "classification",
+    "request": "Which queue should get this salon message? Pick book for a new appointment, move to change the time of an existing visit, cancel to drop it entirely or info for a question with no requested change. Give only the lowercase queue name.\n\n¿Podrían pasar mi cita del viernes al lunes? Me gustaría conservar el mismo corte y la misma estilista.",
+    "expected": "move"
+  },
+  {
+    "id": "common-classification-03",
+    "workload": "classification",
+    "request": "Label the deciding game in our table tennis league. A player wins on reaching at least 11 points with a lead of at least 2. Reply with the winning side, RED or BLUE, or PLAY if the game is still going. Give just one of those labels.\n\nAt 10 points each, Blue won the next rally, Red won the one after that, and Blue then won one more.",
+    "expected": "PLAY"
+  },
+  {
+    "id": "common-classification-04",
+    "workload": "classification",
+    "request": "Tag this travel expense with one exact label only. Use Rail for train tickets, Stay for accommodation, Meals for food and Other for anything else. For a receipt covering multiple categories, pick the one with the largest total after discounts. Apply each discount to the item it names.\n\nOne night in a sleeper cabin (accommodation) $75, train ticket $68, breakfast $12, dinner $24, cabin discount $10.",
+    "expected": "Rail"
+  },
+  {
+    "id": "common-classification-05",
+    "workload": "classification",
+    "request": "Our neighborhood exchange has four tags. OFFER means giving something away, WANTED means asking to receive something, SWAP means requiring an item in return and SOLD means the item is gone. A purely optional thank-you gift doesn't count as a trade. Send just the exact tag for this listing.\n\nTwo tomato seedlings free to anyone who can pick them up. I'd love a sprig of mint if you have some, but you're welcome to take both either way.",
+    "expected": "OFFER"
+  },
+  {
+    "id": "common-classification-06",
+    "workload": "classification",
+    "request": "Which status should I put on this newsletter issue? Use Draft while copy is unfinished, Review for finished copy awaiting approval, Approved once both editors sign off, and Scheduled for approved copy with a send time booked. Any edit to the copy resets both approvals and cancels the booking. Give the single status label only.\n\nBoth editors signed off on Tuesday and we booked a Thursday send. On Wednesday the writer replaced a headline and marked the copy finished again. One editor has signed off since then. The other is still reading.",
+    "expected": "Review"
+  }
+]
