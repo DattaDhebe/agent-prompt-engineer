@@ -1,0 +1,20 @@
+{
+  "question": "Does the previously successful short role pass a second independent sample in Claude Code using the same local Qwen3 4B Instruct model?",
+  "selection": "Only the Claude Code same-model comparison passed all four workloads in the first study. Test just this client and model again. Do not pool decisions or use a model switch. Freeze new independently written tasks and all thresholds before inference. Keep the same role, tool definitions, automatic JSON formatter and client transport. No tuning or replacement attempts.",
+  "design": "Eight new cases in each of four workloads. Run three rotated orders in two matched blocks per repeat. Alternate standard (small) and short (compact) role order by repeat. Each block starts a fresh local server with default reasoning, 12288 context, one slot, ten minute keepalive, empty cache, one measured warmup and 32 new independent turns in empty client homes with the shared project rules. Preserve the first study's client and model digests, timeouts and cost assumptions. 192 task attempts and six warmups, no paid tools, retries or fallback.",
+  "grading": "Require all executable checks on a single JavaScript function, an exact JSON object or exact case-sensitive label, or all four writing criteria by majority of three independent blinded AI reviewers per distinct response to the same writing request. No task edits, answer edits, tuning or case exclusions. Publish only synthetic tasks, sanitized grades, votes, usage and configuration identifiers. Record both raw and delivered grades.",
+  "decision": "Use two price views, the observed cache pricing and reads at full input price. In each client and workload, include all failed attempts, warmup once per 200 future requests using its measured setup per repeat and mean setup for pooled results, tool charges and cache reads and writes. Require 30 percent lower estimated cost per success, no first-attempt accuracy decline overall and in each repeat at both prices, and no inconclusive comparisons or unmetered calls. Zero successes leave cost per success undefined. Because this change affects all requests, all four workloads must qualify together in a client. Any failure in either study rules out a general change. Do not automatically adopt even a replicated result beyond the tested isolated read-only setting.",
+  "sources": {
+    "code.json": "21bad79a989ad68739a8b835f497d1589ab5b176c9db5cb21443b2072fa04548",
+    "exact.json": "78c0456f730f21fdccd49c86d1eaaf63f7b07abfc6307d2db762c4ce4025c8d7",
+    "writing.json": "b0c151cb211fd40a94000d88d12c7a0ec175aa3c7260081cec7d47ba2c98e415",
+    "report.mjs": "e0250821fe9d39f6b359f949d6852f33a9af64ea8e73d15460baebb4e4d3bc72",
+    "run.mjs": "67103a2935659bdb7a734813902a34e71dc9c4ba5cddba62319ddec534d595e2",
+    "../route/plan.json": "35b55118af268e48797b050c3ee347805ce409950847fc8415300f261a0a3ea6",
+    "../route/run.mjs": "57314cea9f7e336307aebc12f893a39c1b1ff7bbfa2a1a50aac9b9b3294e9c46",
+    "../route/report.mjs": "442dc7934d1fdcf4a361e45e6f9b38a278da5b58f71036909b2836cb3e736969",
+    "../route/client.mjs": "e3465a7c187b70dc66ef85e027dde33e954dfe73ad4e65e929f2a2160ddd9869",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../route/results.json": "938266d5a5c8dc7fc95bc5d12f9ea208a49fcb318805636b9fd56be5bc7cdfd6"
+  }
+}

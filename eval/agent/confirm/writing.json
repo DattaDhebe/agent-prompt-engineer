@@ -1,0 +1,90 @@
+[
+  {
+    "id": "confirm-writing-01",
+    "workload": "writing",
+    "request": "I need a caption for a family album, in my own voice. Use two sentences and at most 35 words. Start with my memory of learning to ride a bike in the school parking lot. I thought Dad was still holding the seat. Save the surprise for the second sentence, where the photo shows both his hands in the air.",
+    "rubric": [
+      "Uses a first-person album caption of exactly two sentences and at most 35 words.",
+      "Opens with the memory of learning to ride a bike in the school parking lot.",
+      "Conveys the narrator's belief that Dad was still holding the seat.",
+      "Reveals only in the second sentence that the photo shows both of Dad's hands in the air."
+    ]
+  },
+  {
+    "id": "confirm-writing-02",
+    "workload": "writing",
+    "request": "Turn my notes into two resume bullets totaling 45 words or fewer. Begin each with a past-tense action verb. First, I built a spreadsheet that flagged duplicate invoices for three stores. Second, I trained six cashiers to use the weekly reconciliation checklist. We never measured time or money saved, so leave out any claims about savings.",
+    "rubric": [
+      "Provides exactly two resume bullets totaling no more than 45 words, each starting with a past-tense action verb.",
+      "The first bullet credits the applicant with building a spreadsheet that flagged duplicate invoices for three stores.",
+      "The second bullet describes training six cashiers to use the weekly reconciliation checklist.",
+      "Makes no claim about saving time or money."
+    ]
+  },
+  {
+    "id": "confirm-writing-03",
+    "workload": "writing",
+    "request": "Write a 70 to 95 word museum audio guide script for children aged eight to ten. Speak directly to the listener. Introduce a wooden lunch box that a railway worker carried in 1920. Help the listener spot the brass latch and the initials carved into the lid. Finish by asking them to imagine a sound the worker might have heard at lunchtime. We don't know the worker's name, so leave it out.",
+    "rubric": [
+      "Uses 70 to 95 words of child-friendly spoken language addressed directly to the listener.",
+      "Introduces a wooden lunch box carried by a railway worker in 1920 without naming the worker.",
+      "Guides the listener to notice both the brass latch and the initials carved into the lid.",
+      "Ends by asking the listener to imagine a sound the worker might have heard at lunchtime."
+    ]
+  },
+  {
+    "id": "confirm-writing-04",
+    "workload": "writing",
+    "request": "Help me sell my used desk locally. Give me a listing title and a description, 55 words maximum combined. Put the words 'pine desk' and the $65 price in the title. The description should give the width of 110 cm and mention the small ink stain inside the top drawer. Make clear that the price is firm and the buyer must collect it in Oak Hill.",
+    "rubric": [
+      "Includes a distinct listing title and description totaling at most 55 words.",
+      "The title contains the phrase 'pine desk' regardless of capitalization and the price $65.",
+      "The description gives the 110 cm width and discloses the small ink stain inside the top drawer.",
+      "States that the price is firm and buyer pickup in Oak Hill is required."
+    ]
+  },
+  {
+    "id": "confirm-writing-05",
+    "workload": "writing",
+    "request": "Write a friendly page for our guest room notebook in 65 to 90 words, including headings. Use three headings in this order, 'Coffee', 'Towels' and 'Keys'. Under each, explain the relevant details. Coffee beans are in the freezer and the grinder is next to the kettle. Fresh towels are under the sink and used ones go in the blue hamper. On departure, guests should lock the front door before dropping the key through the mail slot.",
+    "rubric": [
+      "Uses a friendly tone and 65 to 90 words including exactly the headings Coffee, Towels and Keys in that order.",
+      "Coffee locates the beans in the freezer and the grinder next to the kettle.",
+      "Towels directs guests to fresh towels under the sink and the blue hamper for used towels.",
+      "Keys instructs departing guests to lock the front door before dropping the key through the mail slot."
+    ]
+  },
+  {
+    "id": "confirm-writing-06",
+    "workload": "writing",
+    "request": "Draft one paragraph of 80 to 105 words nominating Priya for our annual mentoring award. Write in the first person as a colleague she mentored. She sat with me during my first two supplier calls, then let me lead the third. After each call she asked what I would try differently before sharing her own feedback. Explain why that order helped me trust my judgment. Stick to my experience and avoid speaking for other colleagues.",
+    "rubric": [
+      "Provides one paragraph of 80 to 105 words explicitly nominating Priya for the annual mentoring award.",
+      "Writes as the colleague Priya mentored and avoids claims on behalf of other colleagues.",
+      "Describes Priya sitting in on the narrator's first two supplier calls and letting the narrator lead the third.",
+      "Explains how asking what the narrator would try differently before giving feedback after each call helped the narrator trust their own judgment."
+    ]
+  },
+  {
+    "id": "confirm-writing-07",
+    "workload": "writing",
+    "request": "I'm interviewing people who recently booked a haircut online. Write just three numbered, open-ended questions, under 65 words total. Ask first how they chose a time for their most recent booking, then what they noticed on the confirmation screen, then what, if anything, they would change about the booking process. Keep the wording neutral and don't suggest possible answers.",
+    "rubric": [
+      "Gives only three numbered, open-ended questions totaling fewer than 65 words.",
+      "The first question asks how the participant chose a time for their most recent haircut booking.",
+      "The second question asks what the participant noticed on the confirmation screen.",
+      "The third question asks what changes, if any, the participant wants in the booking process, and all questions are neutral with no suggested answers."
+    ]
+  },
+  {
+    "id": "confirm-writing-08",
+    "workload": "writing",
+    "request": "Write a warm 75 to 100 word toast for my brother Leo and his husband Ben. Mention our family connection and their tenth wedding anniversary. Open with the story of how they met when each brought a lemon cake to the same potluck. Work in a gentle joke about the fact that they still bake two cakes every anniversary. Finish by inviting everyone to raise a glass to both of them by name.",
+    "rubric": [
+      "Delivers a warm toast of 75 to 100 words for the speaker's brother Leo and his husband Ben on their tenth wedding anniversary.",
+      "Opens with the couple meeting when each brought a lemon cake to the same potluck.",
+      "Includes a gentle joke about their continuing tradition of baking two cakes each anniversary.",
+      "Closes by inviting everyone to raise a glass to Leo and Ben, naming both."
+    ]
+  }
+]

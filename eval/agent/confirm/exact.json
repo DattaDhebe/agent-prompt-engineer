@@ -1,0 +1,145 @@
+[
+  {
+    "id": "confirm-extraction-01",
+    "workload": "extraction",
+    "request": "I'm tagging a song from the double album Lantern Season by The Field Notes. Disc 2, track 7 is called Under Glass. It's a live recording, unlike the studio version on disc 1. Give me just one raw JSON object for the live cut with exactly these keys, title (song title as a string), artist (string), disc (integer), and track (integer). Keep the spelling and capitalization on the sleeve.",
+    "expected": {
+      "title": "Under Glass",
+      "artist": "The Field Notes",
+      "disc": 2,
+      "track": 7
+    }
+  },
+  {
+    "id": "confirm-extraction-02",
+    "workload": "extraction",
+    "request": "Our weather station at Moss Hill reported 12.6 mm of rain for the day and 38.4 mm for the week. The peak gust reached 41 km/h. The direction sensor was offline, so there's no reading for the gust direction. Send only a single raw JSON object with exactly station (string), daily_rain_mm (number), peak_gust_kmh (integer), and direction (string or null for a missing reading).",
+    "expected": {
+      "station": "Moss Hill",
+      "daily_rain_mm": 12.6,
+      "peak_gust_kmh": 41,
+      "direction": null
+    }
+  },
+  {
+    "id": "confirm-extraction-03",
+    "workload": "extraction",
+    "request": "Convert this seed packet into one raw JSON object and give no other text. Use exactly variety (string), direct_sow (boolean indicating whether outdoor sowing is allowed), and spacing_cm (integer for the final distance between plants). Packet text reads 'Radish / Variety: Ruby Bell. Sow outdoors directly in rows 20 cm apart. Drop a seed every 2 cm, then thin to 5 cm between plants.'",
+    "expected": {
+      "variety": "Ruby Bell",
+      "direct_sow": true,
+      "spacing_cm": 5
+    }
+  },
+  {
+    "id": "confirm-extraction-04",
+    "workload": "extraction",
+    "request": "Help me index the credits for a short film. The credit roll reads 'Director: Wren Cole | Camera: Kit Lane, Sam Dale | Editing: Sam Dale | Sound: Jo Pike | Additional camera: Lee Vale'. Return only one raw JSON object with the exact keys director (string), camera (array of strings), and editor (string). For camera include both camera credits in screen order. Use full names as printed. A person may appear in multiple roles.",
+    "expected": {
+      "director": "Wren Cole",
+      "camera": [
+        "Kit Lane",
+        "Sam Dale",
+        "Lee Vale"
+      ],
+      "editor": "Sam Dale"
+    }
+  },
+  {
+    "id": "confirm-extraction-05",
+    "workload": "extraction",
+    "request": "Please pull the dimensions of the image itself from this gallery listing. 'Blue Windows, linocut. Paper measures 42 cm high by 30 cm wide. Printed image is 24 cm wide and 35 cm high. Sold unframed.' I need just one raw JSON object containing exactly title (string), width_cm (integer), height_cm (integer), and frame_included (boolean).",
+    "expected": {
+      "title": "Blue Windows",
+      "width_cm": 24,
+      "height_cm": 35,
+      "frame_included": false
+    }
+  },
+  {
+    "id": "confirm-extraction-06",
+    "workload": "extraction",
+    "request": "Use the final result from the race bulletin to fill in our team record for Elm Rowing. Their heat took 6:58. In the final they crossed the line second in 6:51. A five-second penalty put them third with an official time of 6:56. Reply with one raw JSON object only. The exact fields are team (string), place (integer after penalties), official_time (string in M:SS), and penalty_seconds (integer).",
+    "expected": {
+      "team": "Elm Rowing",
+      "place": 3,
+      "official_time": "6:56",
+      "penalty_seconds": 5
+    }
+  },
+  {
+    "id": "confirm-extraction-07",
+    "workload": "extraction",
+    "request": "I'm listing the languages available in a drawing app. The menus are in English, French and Polish. The built-in tutorials have narration in English and Polish, with captions in English, French and Spanish. Output only one raw JSON object with exactly menus and narration, both arrays of language names as strings. Keep the order and capitalization from each list. Leave caption information out.",
+    "expected": {
+      "menus": [
+        "English",
+        "French",
+        "Polish"
+      ],
+      "narration": [
+        "English",
+        "Polish"
+      ]
+    }
+  },
+  {
+    "id": "confirm-extraction-08",
+    "workload": "extraction",
+    "request": "Make a record of the route described in this walking guide. 'Quarry Loop begins and ends at Fern Gate. Follow the orange markers for 4.8 km. At the pond, an optional 1.2 km detour goes to a lookout and back. Dogs are welcome on the loop only if leashed. No dogs on the detour.' For the main loop alone, return one raw JSON object and nothing else with exactly name (string), start (string), length_km (number), and leash_required (boolean).",
+    "expected": {
+      "name": "Quarry Loop",
+      "start": "Fern Gate",
+      "length_km": 4.8,
+      "leash_required": true
+    }
+  },
+  {
+    "id": "confirm-classification-01",
+    "workload": "classification",
+    "request": "Tag this podcast episode by how the speakers joined the recording. Use Studio when all were in the studio, Remote when all dialed in, and Hybrid when both methods were used. Only people who speak in the episode count. The host and one guest sat together in the studio. The second guest joined by phone for the last question. Return only the exact case-sensitive tag.",
+    "expected": "Hybrid"
+  },
+  {
+    "id": "confirm-classification-02",
+    "workload": "classification",
+    "request": "How does the reviewer feel about the food? 'The noodle broth was delicious and the dumplings were excellent. I found the music too loud and the chairs uncomfortable.' Rate only the food. Choose positive for praise alone, negative for criticism alone, mixed for both, or neutral for neither. Give just the exact lowercase label.",
+    "expected": "positive"
+  },
+  {
+    "id": "confirm-classification-03",
+    "workload": "classification",
+    "request": "Which bin does this cup go in at our cafe? Clean, uncoated paper goes in Paper. Items with the green compost seal go in Compost even if coated. Everything else goes in Waste. This empty paper cup has a waterproof lining and no compost seal. Treat a lining as a coating. Reply with one case-sensitive bin name only.",
+    "expected": "Waste"
+  },
+  {
+    "id": "confirm-classification-04",
+    "workload": "classification",
+    "request": "Label the outcome of the garden club vote. At least eight members must be present for a valid vote, including anyone who abstains. Below that, record INVALID. For a valid vote use ADOPTED if yes votes outnumber no votes and REJECTED otherwise. Nine members attended. Four voted yes, three voted no and two abstained. Give the uppercase label alone.",
+    "expected": "ADOPTED"
+  },
+  {
+    "id": "confirm-classification-05",
+    "workload": "classification",
+    "request": "For the photo archive, identify the viewpoint. Use Aerial if the camera is airborne, Elevated if it's on a raised structure, and Ground if it's on the ground. Go by camera position even when the subject is somewhere else. A photographer mounted the camera on a bridge railing high above the river to capture a hot air balloon rising over the water. Output only the matching label exactly as capitalized.",
+    "expected": "Elevated"
+  },
+  {
+    "id": "confirm-classification-06",
+    "workload": "classification",
+    "request": "Our puzzle league puts teams in Gold for three or more wins, Silver for one or two wins and Bronze for zero wins. Only league matches count. The Owls won both of their practice matches, then drew twice and lost once in the league. That's their whole record. Send back just one exact case-sensitive division name.",
+    "expected": "Bronze"
+  },
+  {
+    "id": "confirm-classification-07",
+    "workload": "classification",
+    "request": "What type of path should our map show for this stretch? Pick Shared if walking and cycling are both allowed in the same lane, Divided if they have separate lanes, or Walking if cyclists must dismount. A painted line separates the walking and cycling lanes along the entire stretch. Riding is allowed in the cycling lane. Return just the case-sensitive label.",
+    "expected": "Divided"
+  },
+  {
+    "id": "confirm-classification-08",
+    "workload": "classification",
+    "request": "Classify this recording for our local history collection. A firsthand account by someone who experienced the event is OralHistory. A performed script is Drama, even when it quotes an eyewitness. A presenter summarizing research is Commentary. In this recording two actors read a script adapted from a dockworker's diary, using many of his exact words. Respond with the single case-sensitive label only.",
+    "expected": "Drama"
+  }
+]

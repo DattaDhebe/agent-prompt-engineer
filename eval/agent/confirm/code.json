@@ -1,0 +1,141 @@
+[
+  {
+    "id": "confirm-code-01",
+    "workload": "code",
+    "request": "Fix this JavaScript photo carousel. The current index is zero-based and valid for the photo array. Move by the signed integer step, wrapping in either direction as often as needed. Return the photo ID at the new index. If the array is empty, current is 0 and the result should be null. Return only the corrected function.\n\nfunction solve(input) {\n  const next = (input.current + input.step) % input.photos.length;\n  return input.photos[next];\n}",
+    "tests": [
+      {"input":{"photos":["a","b","c"],"current":0,"step":1},"expected":"b"},
+      {"input":{"photos":["a","b","c"],"current":2,"step":1},"expected":"a"},
+      {"input":{"photos":["a","b","c"],"current":0,"step":-1},"expected":"c"},
+      {"input":{"photos":["a","b","c"],"current":2,"step":-2},"expected":"a"},
+      {"input":{"photos":["a","b","c","d"],"current":1,"step":-12},"expected":"b"},
+      {"input":{"photos":["a","b","c","d"],"current":3,"step":14},"expected":"b"},
+      {"input":{"photos":["a","b","c","d"],"current":2,"step":0},"expected":"c"},
+      {"input":{"photos":["x"],"current":0,"step":-7},"expected":"x"},
+      {"input":{"photos":[],"current":0,"step":4},"expected":null},
+      {"input":{"photos":[],"current":0,"step":0},"expected":null}
+    ]
+  },
+  {
+    "id": "confirm-code-02",
+    "workload": "code",
+    "request": "Fix this JavaScript CSV exporter. Given an array of strings, return one row joined by commas without a trailing line break. Wrap a field in double quotes exactly when it contains a comma, double quote, carriage return or newline. Double every double quote inside a quoted field. Preserve spaces and empty fields. For an empty array return an empty string. Return only the corrected function.\n\nfunction solve(input) {\n  return input.map(field => field.includes(',') ? '\"' + field + '\"' : field).join(',');\n}",
+    "tests": [
+      {"input":["Ada","London","25"],"expected":"Ada,London,25"},
+      {"input":["Lake, West","Pier 3"],"expected":"\"Lake, West\",Pier 3"},
+      {"input":["say \"hello\"","yes"],"expected":"\"say \"\"hello\"\"\",yes"},
+      {"input":["\""],"expected":"\"\"\"\""},
+      {"input":["\"a\", \"b\"","c"],"expected":"\"\"\"a\"\", \"\"b\"\"\",c"},
+      {"input":["a\nb","end"],"expected":"\"a\nb\",end"},
+      {"input":["start","x\ry"],"expected":"start,\"x\ry\""},
+      {"input":["one\r\ntwo","","three"],"expected":"\"one\r\ntwo\",,three"},
+      {"input":[""," hi ","",""],"expected":", hi ,,"},
+      {"input":[""],"expected":""},
+      {"input":[],"expected":""}
+    ]
+  },
+  {
+    "id": "confirm-code-03",
+    "workload": "code",
+    "request": "Fix this JavaScript activity log compressor. Given an array of case-sensitive event names, return an array of [name, count] pairs in log order. Each pair covers one maximal run of consecutive equal names. A name that recurs after a different event starts a new pair. An empty log produces an empty array. Return only the corrected function.\n\nfunction solve(input) {\n  const counts = new Map();\n  for (const name of input) {\n    counts.set(name, (counts.get(name) || 0) + 1);\n  }\n  return Array.from(counts);\n}",
+    "tests": [
+      {"input":[],"expected":[]},
+      {"input":["login"],"expected":[["login",1]]},
+      {"input":["move","move","move"],"expected":[["move",3]]},
+      {"input":["open","edit","save"],"expected":[["open",1],["edit",1],["save",1]]},
+      {"input":["on","off","on"],"expected":[["on",1],["off",1],["on",1]]},
+      {"input":["a","a","b","b","a","a","a"],"expected":[["a",2],["b",2],["a",3]]},
+      {"input":["Read","read","read","Read"],"expected":[["Read",1],["read",2],["Read",1]]},
+      {"input":["a","b","a","b","b","c","c"],"expected":[["a",1],["b",1],["a",1],["b",2],["c",2]]},
+      {"input":["1","1","10","1","10"],"expected":[["1",2],["10",1],["1",1],["10",1]]},
+      {"input":["view","add","add","add","view","pay","pay"],"expected":[["view",1],["add",3],["view",1],["pay",2]]}
+    ]
+  },
+  {
+    "id": "confirm-code-04",
+    "workload": "code",
+    "request": "Fix this JavaScript meeting room usage report. Each booking is a pair [start, end] in whole minutes with 0 <= start < end <= 1440. The array can be in any order. Return the total minutes the room is busy, counting overlaps only once. A booking covers start up to but excluding end. An empty array gives 0. Leave the input unchanged. Return only the corrected function.\n\nfunction solve(input) {\n  return input.reduce((total, [start, end]) => total + end - start, 0);\n}",
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[[10,20]],"expected":10,"preserveInput":true},
+      {"input":[[0,1440]],"expected":1440,"preserveInput":true},
+      {"input":[[50,60],[10,20],[30,41]],"expected":31,"preserveInput":true},
+      {"input":[[3,9],[9,14]],"expected":11,"preserveInput":true},
+      {"input":[[10,30],[20,40]],"expected":30,"preserveInput":true},
+      {"input":[[30,45],[20,35],[10,25]],"expected":35,"preserveInput":true},
+      {"input":[[10,100],[30,40],[60,80],[90,105]],"expected":95,"preserveInput":true},
+      {"input":[[5,10],[5,10],[5,10]],"expected":5,"preserveInput":true},
+      {"input":[[10,15],[8,12],[10,30],[45,50],[35,48]],"expected":37,"preserveInput":true},
+      {"input":[[1439,1440],[0,2],[1,3]],"expected":4,"preserveInput":true}
+    ]
+  },
+  {
+    "id": "confirm-code-05",
+    "workload": "code",
+    "request": "Fix this JavaScript thumbnail rotation. The input is a rectangular grid of integer pixel values listed in rows from top to bottom, with each row ordered left to right. Return the grid rotated 90 degrees clockwise. For example, [[1,2],[3,4]] becomes [[3,1],[4,2]]. Nonempty grids have at least one column. Return [] for [] and leave the input unchanged. Return only the corrected function.\n\nfunction solve(input) {\n  return input[0].map((_, x) => input.map(row => row[x]));\n}",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[[4]],"expected":[[4]],"preserveInput":true},
+      {"input":[[1,2],[3,4]],"expected":[[3,1],[4,2]],"preserveInput":true},
+      {"input":[[7,5,0]],"expected":[[7],[5],[0]],"preserveInput":true},
+      {"input":[[2],[4],[6]],"expected":[[6,4,2]],"preserveInput":true},
+      {"input":[[1,2,3],[4,5,6]],"expected":[[4,1],[5,2],[6,3]],"preserveInput":true},
+      {"input":[[9,8],[7,6],[5,4]],"expected":[[5,7,9],[4,6,8]],"preserveInput":true},
+      {"input":[[0,1,2],[3,4,5],[6,7,8]],"expected":[[6,3,0],[7,4,1],[8,5,2]],"preserveInput":true},
+      {"input":[[0,0,5,9],[1,2,1,3]],"expected":[[1,0],[2,0],[1,5],[3,9]],"preserveInput":true},
+      {"input":[[55,120],[7,200],[10,5],[8,9]],"expected":[[8,10,7,55],[9,5,200,120]],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "confirm-code-06",
+    "workload": "code",
+    "request": "Fix this JavaScript preferences updater. Start with the flat settings object and apply each object in patches in array order. A null patch value deletes its key if present. Any other value, including false, 0 and the empty string, adds or replaces that setting. Omitted keys keep their current values. Return the final settings object and leave the input unchanged. Return only the corrected function.\n\nfunction solve(input) {\n  const result = input.settings;\n  for (const patch of input.patches) {\n    for (const [key, value] of Object.entries(patch)) {\n      if (value) result[key] = value;\n    }\n  }\n  return result;\n}",
+    "tests": [
+      {"input":{"settings":{},"patches":[]},"expected":{},"preserveInput":true},
+      {"input":{"settings":{"theme":"light","size":2},"patches":[]},"expected":{"theme":"light","size":2},"preserveInput":true},
+      {"input":{"settings":{"theme":"dark"},"patches":[{"theme":"light","locale":"es"}]},"expected":{"theme":"light","locale":"es"},"preserveInput":true},
+      {"input":{"settings":{"tips":true,"sound":true},"patches":[{"tips":false}]},"expected":{"tips":false,"sound":true},"preserveInput":true},
+      {"input":{"settings":{"volume":10},"patches":[{"volume":0,"caption":""}]},"expected":{"volume":0,"caption":""},"preserveInput":true},
+      {"input":{"settings":{"font":"serif","size":12},"patches":[{"font":null}]},"expected":{"size":12},"preserveInput":true},
+      {"input":{"settings":{},"patches":[{"ghost":null,"enabled":false}]},"expected":{"enabled":false},"preserveInput":true},
+      {"input":{"settings":{"zoom":1},"patches":[{"zoom":2},{"zoom":3},{"zoom":null}]},"expected":{},"preserveInput":true},
+      {"input":{"settings":{"logo":"A","color":"red"},"patches":[{"logo":null},{},{"logo":"B"}]},"expected":{"logo":"B","color":"red"},"preserveInput":true},
+      {"input":{"settings":{"lang":"en","mute":true,"scale":2},"patches":[{"mute":false,"scale":null},{"lang":"hi","scale":0},{"lang":null,"name":""}]},"expected":{"mute":false,"scale":0,"name":""},"preserveInput":true}
+    ]
+  },
+  {
+    "id": "confirm-code-07",
+    "workload": "code",
+    "request": "Fix this JavaScript app update check. Both installed and available are strings with one to three dot-separated decimal components, each between 0 and 999. Compare the components numerically from left to right. The first unequal component decides, and missing trailing components count as zero. Return true only if available is strictly newer than installed. Return only the corrected function.\n\nfunction solve(input) {\n  return input.available >= input.installed;\n}",
+    "tests": [
+      {"input":{"installed":"1","available":"2"},"expected":true},
+      {"input":{"installed":"1.2.3","available":"1.2.3"},"expected":false},
+      {"input":{"installed":"2.9.8","available":"2.10.0"},"expected":true},
+      {"input":{"installed":"10.0","available":"9.99.99"},"expected":false},
+      {"input":{"installed":"1.2.10","available":"1.2.9"},"expected":false},
+      {"input":{"installed":"1.2.99","available":"1.3"},"expected":true},
+      {"input":{"installed":"3","available":"3.0.0"},"expected":false},
+      {"input":{"installed":"4.0.0","available":"4"},"expected":false},
+      {"input":{"installed":"0","available":"0.0.1"},"expected":true},
+      {"input":{"installed":"7.1","available":"7.0.999"},"expected":false},
+      {"input":{"installed":"8.4.2","available":"8.4.10"},"expected":true}
+    ]
+  },
+  {
+    "id": "confirm-code-08",
+    "workload": "code",
+    "request": "Fix this JavaScript warehouse reservation check. Stock maps case-sensitive product codes to nonnegative integer quantities. Each order maps one or more codes to positive integer quantities. Process orders in array order. Accept an order only if all its items are in stock in the requested quantities, then deduct those quantities. Rejected orders consume nothing. Missing codes have zero stock. Return an array of booleans, one per order, and leave the input unchanged. Return only the corrected function.\n\nfunction solve(input) {\n  return input.orders.map(order =>\n    Object.entries(order).every(([code, qty]) => input.stock[code] >= qty)\n  );\n}",
+    "tests": [
+      {"input":{"stock":{"A":2},"orders":[]},"expected":[],"preserveInput":true},
+      {"input":{"stock":{},"orders":[{"A":1},{"B":2}]},"expected":[false,false],"preserveInput":true},
+      {"input":{"stock":{"A":3},"orders":[{"A":3},{"A":1}]},"expected":[true,false],"preserveInput":true},
+      {"input":{"stock":{"A":4},"orders":[{"A":1},{"A":2},{"A":2},{"A":1}]},"expected":[true,true,false,true],"preserveInput":true},
+      {"input":{"stock":{"A":3,"B":2},"orders":[{"A":2,"B":3},{"A":3,"B":2}]},"expected":[false,true],"preserveInput":true},
+      {"input":{"stock":{"A":2,"B":1},"orders":[{"A":1,"B":1},{"A":1,"B":1},{"A":1}]},"expected":[true,false,true],"preserveInput":true},
+      {"input":{"stock":{"A":0,"B":5},"orders":[{"A":1},{"B":2},{"B":3}]},"expected":[false,true,true],"preserveInput":true},
+      {"input":{"stock":{"pen":2},"orders":[{"PEN":1},{"pen":2,"pad":1},{"pen":2}]},"expected":[false,false,true],"preserveInput":true},
+      {"input":{"stock":{"X":5,"Y":4,"Z":1},"orders":[{"X":2,"Y":2},{"Z":1,"Y":3},{"X":3,"Y":2,"Z":1},{"Y":1}]},"expected":[true,false,true,false],"preserveInput":true},
+      {"input":{"stock":{"A":10,"B":3},"orders":[{"B":4,"A":5},{"B":2},{"A":10},{"B":1}]},"expected":[false,true,true,true],"preserveInput":true}
+    ]
+  }
+]
