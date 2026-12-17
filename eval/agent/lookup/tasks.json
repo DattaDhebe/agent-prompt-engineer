@@ -1,0 +1,82 @@
+[
+  {
+    "id": "value-01",
+    "request": "Which shelf is assetTag BK3186 on? Just the shelf code.\n[{\"assetTag\":\"BK3185\",\"shelf\":\"L4A\",\"floor\":2},{\"assetTag\":\"BK3816\",\"shelf\":\"K9C\",\"floor\":2},{\"assetTag\":\"BK3186\",\"shelf\":\"L4B\",\"floor\":2},{\"assetTag\":\"BK3187\",\"shelf\":\"P3A\",\"floor\":3},{\"assetTag\":\"BK3168\",\"shelf\":\"L5B\",\"floor\":2}]",
+    "expected": "L4B"
+  },
+  {
+    "id": "value-02",
+    "request": "Give me weight_g for tracking_id DX049281 as a number with no units.\n[{\"tracking_id\":\"DX049218\",\"weight_g\":134,\"zone\":\"NW\",\"boxes\":1},{\"tracking_id\":\"DX049280\",\"weight_g\":1304,\"zone\":\"S\",\"boxes\":2},{\"tracking_id\":\"DX049289\",\"weight_g\":1290,\"zone\":\"NW\",\"boxes\":1},{\"tracking_id\":\"DX042981\",\"weight_g\":3104,\"zone\":\"W\",\"boxes\":3},{\"tracking_id\":\"DX049821\",\"weight_g\":1410,\"zone\":\"SW\",\"boxes\":2},{\"tracking_id\":\"DX049282\",\"weight_g\":1430,\"zone\":\"S\",\"boxes\":2},{\"tracking_id\":\"DX049281\",\"weight_g\":1340,\"zone\":\"E\",\"boxes\":1}]",
+    "expected": "1340"
+  },
+  {
+    "id": "value-03",
+    "request": "[{\"surname\":\"Muñoz\",\"runnerId\":\"R607\",\"wave\":3,\"club\":\"Pumas\"},{\"runnerId\":\"R670\",\"club\":\"Pumas\",\"surname\":\"Medina\",\"wave\":1},{\"wave\":2,\"runnerId\":\"R603\",\"surname\":\"Montes\",\"club\":\"Altura\"},{\"runnerId\":\"R706\",\"surname\":\"Múgica\",\"wave\":1,\"club\":\"Rayo\"},{\"club\":\"Altura\",\"wave\":2,\"surname\":\"Montero\",\"runnerId\":\"R608\"},{\"runnerId\":\"R067\",\"club\":\"Norte\",\"wave\":3,\"surname\":\"Molina\"}]\nWho has runnerId R607? I only need the surname, spelled as shown.",
+    "expected": "Muñoz"
+  },
+  {
+    "id": "value-04",
+    "request": "For tourId T211B, is soldOut true or false? Reply with that lowercase word only.\n[{\"tourId\":\"T211A\",\"start\":\"08:30\",\"soldOut\":true,\"language\":\"en\"},{\"tourId\":\"T212A\",\"start\":\"08:30\",\"soldOut\":false,\"language\":\"fr\"},{\"tourId\":\"T221B\",\"start\":\"09:00\",\"soldOut\":true,\"language\":\"es\"},{\"tourId\":\"T211C\",\"start\":\"10:30\",\"soldOut\":true,\"language\":\"en\"},{\"tourId\":\"T211B\",\"start\":\"09:30\",\"soldOut\":false,\"language\":\"en\"},{\"tourId\":\"T121B\",\"start\":\"12:30\",\"soldOut\":true,\"language\":\"de\"},{\"tourId\":\"T212B\",\"start\":\"09:30\",\"soldOut\":true,\"language\":\"fr\"},{\"tourId\":\"T221C\",\"start\":\"11:00\",\"soldOut\":false,\"language\":\"es\"}]",
+    "expected": "false"
+  },
+  {
+    "id": "value-05",
+    "request": "Copy just the binCode for sku F72Q9, keeping all four digits.\n[{\"sku\":\"F72Q8\",\"aisle\":\"07\",\"binCode\":\"0072\",\"onHand\":73,\"reserved\":1},{\"sku\":\"F72Q9\",\"aisle\":\"07\",\"binCode\":\"0073\",\"onHand\":37,\"reserved\":4},{\"sku\":\"F27Q9\",\"aisle\":\"03\",\"binCode\":\"0037\",\"onHand\":21,\"reserved\":0},{\"sku\":\"F72P9\",\"aisle\":\"07\",\"binCode\":\"0703\",\"onHand\":53,\"reserved\":3},{\"sku\":\"F72Q0\",\"aisle\":\"07\",\"binCode\":\"0074\",\"onHand\":41,\"reserved\":2},{\"sku\":\"F72R9\",\"aisle\":\"08\",\"binCode\":\"0730\",\"onHand\":20,\"reserved\":5},{\"sku\":\"F92Q7\",\"aisle\":\"09\",\"binCode\":\"0370\",\"onHand\":7,\"reserved\":0},{\"sku\":\"F72Q7\",\"aisle\":\"07\",\"binCode\":\"0071\",\"onHand\":25,\"reserved\":7},{\"sku\":\"F73Q9\",\"aisle\":\"07\",\"binCode\":\"0173\",\"onHand\":12,\"reserved\":0}]",
+    "expected": "0073"
+  },
+  {
+    "id": "value-06",
+    "request": "What did station WX105 record for low_c? Answer with the number alone.\n[{\"station\":\"WX150\",\"low_c\":-7,\"high_c\":2,\"snow_cm\":0},{\"station\":\"WX115\",\"low_c\":-21,\"high_c\":-12,\"snow_cm\":3},{\"station\":\"WX104\",\"low_c\":-11,\"high_c\":-3,\"snow_cm\":2},{\"station\":\"WX015\",\"low_c\":-14,\"high_c\":-5,\"snow_cm\":8},{\"station\":\"WX106\",\"low_c\":-10,\"high_c\":-2,\"snow_cm\":6},{\"station\":\"WX105\",\"low_c\":-12,\"high_c\":-4,\"snow_cm\":1},{\"station\":\"WX051\",\"low_c\":-9,\"high_c\":1,\"snow_cm\":4},{\"station\":\"WX505\",\"low_c\":-17,\"high_c\":-6,\"snow_cm\":12},{\"station\":\"WX101\",\"low_c\":-4,\"high_c\":3,\"snow_cm\":0},{\"station\":\"WX205\",\"low_c\":-5,\"high_c\":4,\"snow_cm\":0}]",
+    "expected": "-12"
+  },
+  {
+    "id": "value-07",
+    "request": "[{\"service\":\"1M25\",\"platform\":\"4A\",\"departs\":\"16:05\"},{\"departs\":\"16:11\",\"platform\":\"6\",\"service\":\"1M51\"},{\"platform\":\"3\",\"service\":\"2M52\",\"departs\":\"16:18\"},{\"departs\":\"16:25\",\"service\":\"1M52\",\"platform\":\"4B\"},{\"service\":\"1N52\",\"departs\":\"16:32\",\"platform\":\"2A\"},{\"service\":\"1M53\",\"platform\":\"1\",\"departs\":\"16:48\"}]\nI’m catching service 1M52. Which platform? Just the code please.",
+    "expected": "4B"
+  },
+  {
+    "id": "value-08",
+    "request": "Look up jobNo P0881 in the print queue and return only its finish.\n[{\"jobNo\":\"P0818\",\"stock\":\"cotton\",\"finish\":\"matte\",\"copies\":100,\"width_mm\":210,\"height_mm\":297},{\"jobNo\":\"P0880\",\"stock\":\"photo\",\"finish\":\"gloss\",\"copies\":50,\"width_mm\":127,\"height_mm\":178},{\"jobNo\":\"P0882\",\"stock\":\"vinyl\",\"finish\":\"matte\",\"copies\":10,\"width_mm\":600,\"height_mm\":900},{\"jobNo\":\"P0801\",\"stock\":\"photo\",\"finish\":\"lustre\",\"copies\":40,\"width_mm\":210,\"height_mm\":297},{\"jobNo\":\"P0881\",\"stock\":\"photo\",\"finish\":\"satin\",\"copies\":25,\"width_mm\":297,\"height_mm\":420}]",
+    "expected": "satin"
+  },
+  {
+    "id": "value-09",
+    "request": "When is rental_id SK84N due? Return only due_back in HH:MM format.\n[{\"rental_id\":\"SK84M\",\"size\":8,\"checked_out\":\"15:45\",\"due_back\":\"16:45\"},{\"rental_id\":\"SK48N\",\"size\":9,\"checked_out\":\"14:45\",\"due_back\":\"15:45\"},{\"rental_id\":\"SK85N\",\"size\":7,\"checked_out\":\"17:45\",\"due_back\":\"18:45\"},{\"rental_id\":\"SK83N\",\"size\":11,\"checked_out\":\"16:15\",\"due_back\":\"17:15\"},{\"rental_id\":\"SK84P\",\"size\":9,\"checked_out\":\"16:30\",\"due_back\":\"17:30\"},{\"rental_id\":\"SK94N\",\"size\":8,\"checked_out\":\"16:50\",\"due_back\":\"17:50\"},{\"rental_id\":\"SK84N\",\"size\":8,\"checked_out\":\"16:45\",\"due_back\":\"17:45\"},{\"rental_id\":\"SK84R\",\"size\":6,\"checked_out\":\"16:55\",\"due_back\":\"17:55\"},{\"rental_id\":\"SK88N\",\"size\":7,\"checked_out\":\"16:05\",\"due_back\":\"17:05\"},{\"rental_id\":\"SK44N\",\"size\":8,\"checked_out\":\"16:10\",\"due_back\":\"17:10\"},{\"rental_id\":\"SK80N\",\"size\":10,\"checked_out\":\"15:30\",\"due_back\":\"16:30\"}]",
+    "expected": "17:45"
+  },
+  {
+    "id": "value-10",
+    "request": "How many trees are listed against plot_id OR09? Just the count.\n[{\"plot_id\":\"OR08\",\"trees\":80,\"hectares\":2},{\"plot_id\":\"OR90\",\"trees\":90,\"hectares\":3},{\"plot_id\":\"OR09\",\"trees\":0,\"hectares\":1},{\"plot_id\":\"OR19\",\"trees\":64,\"hectares\":2},{\"plot_id\":\"OR10\",\"trees\":76,\"hectares\":2},{\"plot_id\":\"OR06\",\"trees\":9,\"hectares\":1},{\"plot_id\":\"OR99\",\"trees\":72,\"hectares\":2}]",
+    "expected": "0"
+  },
+  {
+    "id": "value-11",
+    "request": "[{\"batch\":\"B3300\",\"product\":\"bun\",\"glutenFree\":false,\"vegan\":true},{\"batch\":\"B3310\",\"vegan\":false,\"glutenFree\":false,\"product\":\"waffle\"},{\"product\":\"loaf\",\"glutenFree\":true,\"batch\":\"B3031\",\"vegan\":true},{\"vegan\":true,\"glutenFree\":false,\"product\":\"roll\",\"batch\":\"B3302\"},{\"batch\":\"B3303\",\"product\":\"cake\",\"glutenFree\":false,\"vegan\":false},{\"product\":\"cookie\",\"batch\":\"B3301\",\"vegan\":false,\"glutenFree\":true},{\"glutenFree\":false,\"product\":\"loaf\",\"batch\":\"B3304\",\"vegan\":true},{\"batch\":\"B3013\",\"glutenFree\":true,\"vegan\":false,\"product\":\"cake\"}]\nSend back only the lowercase value of glutenFree on the row where batch is B3301.",
+    "expected": "true"
+  },
+  {
+    "id": "value-12",
+    "request": "What view does roomNo 12C have? One word as written, please.\n[{\"roomNo\":\"12C\",\"beds\":2,\"view\":\"courtyard\",\"rate\":145},{\"roomNo\":\"12B\",\"beds\":1,\"view\":\"garden\",\"rate\":155},{\"roomNo\":\"21C\",\"beds\":2,\"view\":\"harbour\",\"rate\":185},{\"roomNo\":\"12D\",\"beds\":2,\"view\":\"street\",\"rate\":135},{\"roomNo\":\"11C\",\"beds\":1,\"view\":\"pool\",\"rate\":165},{\"roomNo\":\"13C\",\"beds\":2,\"view\":\"river\",\"rate\":175}]",
+    "expected": "courtyard"
+  },
+  {
+    "id": "value-13",
+    "request": "I have ticketCode Q7018. Give me the seat value by itself, without the section or row.\n[{\"ticketCode\":\"Q7010\",\"section\":\"C\",\"row\":\"G\",\"seat\":\"10\"},{\"ticketCode\":\"Q7081\",\"section\":\"A\",\"row\":\"H\",\"seat\":\"01\"},{\"ticketCode\":\"Q7108\",\"section\":\"B\",\"row\":\"Q\",\"seat\":\"18\"},{\"ticketCode\":\"Q7017\",\"section\":\"C\",\"row\":\"J\",\"seat\":\"07\"},{\"ticketCode\":\"Q7019\",\"section\":\"C\",\"row\":\"J\",\"seat\":\"09\"},{\"ticketCode\":\"Q8018\",\"section\":\"C\",\"row\":\"K\",\"seat\":\"16\"},{\"ticketCode\":\"Q7016\",\"section\":\"C\",\"row\":\"J\",\"seat\":\"06\"},{\"ticketCode\":\"Q7118\",\"section\":\"A\",\"row\":\"J\",\"seat\":\"11\"},{\"ticketCode\":\"Q7810\",\"section\":\"C\",\"row\":\"H\",\"seat\":\"12\"},{\"ticketCode\":\"Q7018\",\"section\":\"C\",\"row\":\"J\",\"seat\":\"08\"},{\"ticketCode\":\"Q7008\",\"section\":\"C\",\"row\":\"F\",\"seat\":\"03\"},{\"ticketCode\":\"Q7015\",\"section\":\"C\",\"row\":\"J\",\"seat\":\"05\"}]",
+    "expected": "08"
+  },
+  {
+    "id": "value-14",
+    "request": "[{\"badgeId\":\"C249\",\"company\":\"Luna Textiles\",\"city\":\"León\"},{\"badgeId\":\"C294\",\"company\":\"Café Sol\",\"city\":\"Mérida\"},{\"badgeId\":\"C924\",\"company\":\"Café Sur\",\"city\":\"Madrid\"},{\"badgeId\":\"C293\",\"company\":\"Papel Verde\",\"city\":\"Valencia\"},{\"badgeId\":\"C295\",\"company\":\"Tierra Azul\",\"city\":\"Toledo\"},{\"badgeId\":\"C429\",\"company\":\"Casa Sol\",\"city\":\"Granada\"},{\"badgeId\":\"C942\",\"company\":\"Nube\",\"city\":\"Bilbao\"}]\nCopy the company name exactly as entered for badgeId C294, with nothing else.",
+    "expected": "Café Sol"
+  },
+  {
+    "id": "value-15",
+    "request": "Which pickup_day goes with route N06E? Reply with the weekday alone.\n[{\"route\":\"N60E\",\"pickup_day\":\"Monday\",\"truck\":9,\"start\":\"06:30\"},{\"route\":\"N06W\",\"pickup_day\":\"Tuesday\",\"truck\":6,\"start\":\"08:00\"},{\"route\":\"N06S\",\"pickup_day\":\"Friday\",\"truck\":7,\"start\":\"06:30\"},{\"route\":\"N06E\",\"pickup_day\":\"Thursday\",\"truck\":5,\"start\":\"07:00\"},{\"route\":\"N05E\",\"pickup_day\":\"Wednesday\",\"truck\":3,\"start\":\"07:30\"},{\"route\":\"N07E\",\"pickup_day\":\"Tuesday\",\"truck\":2,\"start\":\"08:00\"},{\"route\":\"S06E\",\"pickup_day\":\"Saturday\",\"truck\":4,\"start\":\"07:00\"},{\"route\":\"N16E\",\"pickup_day\":\"Friday\",\"truck\":1,\"start\":\"07:30\"},{\"route\":\"N66E\",\"pickup_day\":\"Monday\",\"truck\":8,\"start\":\"07:00\"}]",
+    "expected": "Thursday"
+  },
+  {
+    "id": "value-16",
+    "request": "From the Japanese menu, give me only the label for itemId JP042 in the original script.\n[{\"itemId\":\"JP024\",\"label\":\"焼き鳥\",\"yen\":480},{\"label\":\"刺身\",\"yen\":950,\"itemId\":\"JP041\"},{\"itemId\":\"JP043\",\"yen\":750,\"label\":\"煮魚\"},{\"yen\":620,\"itemId\":\"JP402\",\"label\":\"焼き飯\"},{\"label\":\"焼き魚\",\"itemId\":\"JP042\",\"yen\":880},{\"itemId\":\"JP040\",\"label\":\"天ぷら\",\"yen\":980},{\"itemId\":\"JP420\",\"yen\":700,\"label\":\"焼きそば\"},{\"yen\":510,\"label\":\"茶碗蒸し\",\"itemId\":\"JP044\"}]",
+    "expected": "焼き魚"
+  }
+]

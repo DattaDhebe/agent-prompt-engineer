@@ -1,0 +1,31 @@
+{
+  "tasksPerWorkload": 16,
+  "sources": {
+    "tasks.json": "fd8174aff29ceed32ddde938a375ecc3d052e40095cc601a87926908a28a59b0",
+    "run.mjs": "514c6f137ef548f988574a31cf7fc6c1fd4f1ce842620b7be488aad7642ab05f",
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../mixed/run.mjs": "289a28dadcb977243ce321e03657ba9897b636e1db5adb612bdd51702ae1357b",
+    "../mixed/report.mjs": "3cceb4b3af122ebc0b8abd251b4eb2b54176df1462fb227324ca37eea0673ce9",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+    "../../../CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "../../../local.mjs": "c63d6f71291c1750a0ff23b449aecb9e3738180b053776d201031c2a58869b69",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/format.mjs": "c9a733a087ba2d9a98b94031ea654572c6ff452a6fa88a86c79f7469841b422e",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/lookup.mjs": "e1b2655b750d504b5090ea2d9f7aa01b1be4d2524fe9e6441257aff86865c283",
+    "../../../test/fixtures/lookup-intent.json": "a566895cb0d95254028f34be4a3a37a21f69105f4497f53e747054ff66613423"
+  },
+  "design": "Single ordinary request for one plain value from pasted JSON data. Compare the existing individual local agent with a deterministic lookup that sees only that request. The optimized pipeline sends every unrecognized request unchanged to the same agent. Score all 16 new questions, including misses. The previous table suite and language panel are development data, excluded from the study.",
+  "controls": "Inherit model digest, CLI versions, default reasoning, cost rates, 200 projected uses, three repeats and 30% target from ../plan.json. Rotate the start by one per repeat. Use separate cold-start single-lane Ollama servers with 12288-token context and ten minute keepalive for Codex baseline then candidate, Claude Code candidate then baseline. Warm up once per block. For each model call use a fresh read-only CLI home, standard project instructions, unchanged tools and developer adapter. Apply the existing automatic JSON delivery rule equally. Local completions have no model or tool charges. No answer-based retry. Price every call including failures and charge setup once per 200 tasks. Reprice the same results with all input fresh to check sensitivity to the differing cache histories.",
+  "grading": "Compare the returned plain value as an exact string, trimming surrounding whitespace on model answers. Recompute every local answer from frozen data. Record first and eventual passes separately, including changed outcomes on untouched prompts. Any incorrect local completion disqualifies the rule. The separate 80-question language check requires a correct local hit, no incorrect answers and zero selections on the 50 abstention cases.",
+  "decision": "Per client require at least one local completion, all language checks above, at least 30% cheaper estimated cost per success and no loss in first-attempt accuracy in aggregate and in every repeat, at both prices. A zero-success comparison is undefined. Retain the standard pipeline on any failed check, ineligible project or changed runtime. Require a fresh launcher test before enabling. Limit conclusions to the measured type of lookup."
+}
