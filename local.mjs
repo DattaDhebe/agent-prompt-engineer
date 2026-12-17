@@ -34,7 +34,10 @@ function client(agent, home, url) {
   Object.assign(env, { HOME: home, USERPROFILE: home, APPDATA: home, LOCALAPPDATA: home,
     GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(home, '.gitconfig') });
   if (agent === 'codex') {
-    Object.assign(env, { CODEX_HOME: home, CODEX_OSS_BASE_URL: url + '/v1' });
+    // Fresh Codex homes may otherwise trigger background Git catalog fetches.
+    // Restrict only the isolated child, leaving the project's Git config alone.
+    Object.assign(env, { CODEX_HOME: home, CODEX_OSS_BASE_URL: url + '/v1',
+      GIT_ALLOW_PROTOCOL: '', GIT_TERMINAL_PROMPT: '0' });
     return { env, args: ['exec', '--oss', '--local-provider', 'ollama', '--model', model, '--ephemeral',
       '--ignore-user-config', '--sandbox', 'read-only', '--json', '-c', 'analytics.enabled=false',
       '-c', 'features.shell_tool=false', '-c', 'features.multi_agent=false', '-c', 'features.goals=false',
