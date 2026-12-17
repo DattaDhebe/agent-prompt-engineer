@@ -1,8 +1,19 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 4,221 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 4,797 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
+
+## One reminder for function-only repairs
+
+[Compare all three roles](https://dattadhebe.github.io/agent-prompt-engineer/agents/#lean) or [reproduce the 576 attempts](lean/README.md). On 32 new tasks, adding just the repair reminder to a short role produced no extra correct repairs in either client. It changed classification scores in opposite directions.
+
+| Client | Standard → short → revised passes / 96 | What happened compared with standard |
+| --- | --- | --- |
+| Codex | 49 → 49 → 46 | The revised setup lost four classifications and two writing passes. Repair savings were undefined with zero standard passes. |
+| Claude Code | 49 → 43 → 48 | The revised setup held repair, extraction and classification counts and lost one writing pass. Only 3/24 repairs passed. |
+
+Both clients kept 18/24 correct extractions under every setup. Against standard instructions, the revised setup cut estimated cost per correct extraction by 81.6% in Codex and 48.3% in Claude Code with discounted cache reads. Neither client qualified across all tasks. [Measure your own session](../../README.md#measure-your-own-tasks) using the standard roles.
 
 ## Learning from previous attempts
 
@@ -20,6 +31,8 @@ Against standard instructions, both clients cleared the 30% cost and first-pass 
 [Try the offline selector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#dispatch) or [inspect the 346 replies and two interrupted attempts](dispatch/README.md). On Qwen3 4B Instruct, the selector changed four of 32 requests. Claude Code passed 41/96 attempts in both setups. Estimated cost per success fell 4.8% with discounted reads. A single café ticket accounted for the three additional extraction passes, while writing lost one pass and unchanged repairs lost two. Codex completed one paired round. The full comparison is inconclusive.
 
 A [learned selector](general/README.md) recognized 47 of 64 eligible requests on a separate panel, up from 26 with fixed rules. Both selected two unsupported requests. Additional safeguards missed six cases on the next panel, so the runner stopped before making any calls. The launcher keeps its standard role.
+
+[Two further selectors](local/README.md) made nine and five wrong selections on different 128-request panels. Both failed on every task type before any model ran. Missing facts and contradictory requirements still looked like ordinary, answerable requests.
 
 ## Same-model savings and a separate model switch
 

@@ -21,6 +21,17 @@ All four categories failed before inference. **No agent calls ran with this sele
 
 We moved all 1,017 examples to development and added [a separate check for a single output and concrete evidence](../../../profiles/evidence-task.mjs). The [new panel](../../../test/fixtures/evidence-intent.json) has another 128 independently written requests. The same [predeclared rules](design.json) apply, including disabling any task family with a wrong choice. The previous suite had never been sent to a model. Independent review clarified that one code limit applies to inputs and that equivalent divisions count in the map exercise. The tests and expected results stayed the same.
 
+The [second frozen screen](https://github.com/DattaDhebe/agent-prompt-engineer/commit/4b94eed9cc266d22eba05d6f3507d4c248620c97) also failed all four categories. It made no wrong choices on 1,017 development examples, then made five on the independent panel. These two screens used different requests, so their error counts do not establish a head-to-head improvement.
+
+| Task | Recognized / 16 | Wrong | What was missing or contradictory |
+| --- | ---: | ---: | --- |
+| Code | 10 | 1 | The holiday schedule still needed a decision. |
+| Extraction | 11 | 2 | The receipt lacked verified fields. Another request required and prohibited the same key. |
+| Classification | 3 | 1 | There was no way to tell which fitting was copper. |
+| Writing | 2 | 1 | The invitation needed an unconfirmed time and address. |
+
+**Both policies stayed off.** No calls, costs or answer grades are attributed to either selector. The [separate fixed-role experiment](../lean/plan.json) uses the same 32 ungraded tasks with no task selector.
+
 To reproduce both language checks from the repository root without a model, use Node.js 22 or 24.
 
 ```sh

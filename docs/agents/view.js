@@ -37,6 +37,7 @@ const lookupMode = document.getElementById('lookup-mode');
 const readPrice = document.getElementById('read-price');
 const number = n => n.toLocaleString('en-US');
 const freshStudy = () => ['prefix', 'recheck'].includes(variant.value);
+const revisionStudy = () => variant.value === 'lean' ? leanReport : variant.value === 'revision' ? revisionReport : null;
 
 function previewBrief() {
   const id = briefRules.standaloneTopic(briefRequest.value);
@@ -423,6 +424,7 @@ function newRow(body, label) {
 
 function card(id, agent, mode, dataset, label) {
   const switchModel = variant.value === 'route' && routeView.switching();
+  const revision = revisionStudy();
   const recorded = dataset[mode][agent][id];
   const report = switchModel ? routeView.scaled(recorded) : recorded;
   const other = dataset[Object.keys(dataset).find(k => k !== mode)][agent][id];
@@ -435,7 +437,7 @@ function card(id, agent, mode, dataset, label) {
   const badge = panel.querySelector('.badge');
   const conditional = !cacheInfo.hidden && !eligible && report.meetsTarget && !report.inconclusive;
   const diagnostic = switchModel || freshStudy() && prefixMode.value !== 'both' ||
-    variant.value === 'revision' && revisionView.diagnostic();
+    revision && revisionView.diagnostic();
   const missedRepeat = eligible && (
     variant.value === 'prefix' && id === 'extraction' &&
       !Object.values(recheckReport.both).every(view => view[agent].extraction.meetsTarget) ||
@@ -470,7 +472,7 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'revision') {
+  if (revision) {
     revisionView.annotate(panel, report, details);
   } else if (variant.value === 'dispatch') {
     const { attempts, before, after } = report.selected;
@@ -622,7 +624,8 @@ function scenario(report) {
 
 function render() {
   const agent = controls.querySelector('input:checked').value;
-  const [dataset, label] = {
+  const revision = revisionStudy();
+  const [dataset, label] = revision ? revisionView.dataset(revision) : {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
@@ -634,7 +637,6 @@ function render() {
     common: [commonReport.results, 'Shared role'],
     checks: [checksReport.results, 'Task checks'],
     dispatch: [dispatchReport.results, 'By task'],
-    revision: revisionView.dataset(),
     route: routeView.dataset(agent),
     work: [workReport, 'With memory'],
     decision: [decisionReport.results, 'Example'],
@@ -653,7 +655,7 @@ function render() {
   commonInfo.hidden = !['common', 'checks'].includes(variant.value);
   document.getElementById('try-checks').hidden = variant.value !== 'checks';
   document.getElementById('try-dispatch').hidden = variant.value !== 'dispatch';
-  revisionView.show(variant.value === 'revision', agent, reports);
+  revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
   if (!commonInfo.hidden) commonSummary(reports);
@@ -715,7 +717,7 @@ function render() {
       'Total cost is inconclusive after an interrupted run. These figures show the completed blocks only.' : count ?
       'The lookup passed both pricing checks and preserved first-attempt accuracy.' :
       'Keep the original procedure. This comparison did not pass all checks.');
-  } else if (variant.value === 'revision') {
+  } else if (revision) {
     decision.textContent = revisionView.decision(name, count);
   } else if (variant.value === 'dispatch') {
     decision.textContent = reports.code.interruption ?
@@ -766,6 +768,8 @@ function render() {
   const notes = {
     revision: 'Each setup answered 32 new requests three times with local Qwen3 4B Instruct. ' +
       'Both prices include failures and a warmup per 200 requests. The earlier scores below came from different tasks.',
+    lean: 'Each setup ran 32 new tasks in three rounds with local Qwen3 4B Instruct. ' +
+      'All three setups received the same requests and project guide. Both prices include failures and one warmup per 200 requests.',
     dispatch: 'The selector chose 4 out of 32 requests on Qwen3 4B Instruct. ' +
       (reports.code?.interruption ? 'The study includes partial results from rounds 2 and 3 in the public record.' :
         'All three rounds count, including failures and unchanged requests.') +
@@ -847,7 +851,8 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
     typeof checksReport === 'undefined' || typeof checkRules !== 'function' ||
     typeof dispatchReport === 'undefined' || typeof dispatchRule !== 'function' ||
-    typeof revisionReport === 'undefined' || typeof revisionRule !== 'function' || typeof revisionView === 'undefined' ||
+    typeof revisionReport === 'undefined' || typeof leanReport === 'undefined' ||
+    typeof revisionRule !== 'function' || typeof revisionView === 'undefined' ||
     typeof confirmReport === 'undefined' || typeof routeReport === 'undefined' || typeof routeView === 'undefined' || typeof switchPrice !== 'function' ||
     typeof workReport === 'undefined' || typeof workRules === 'undefined' || typeof workScreens === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||

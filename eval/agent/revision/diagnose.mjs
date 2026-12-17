@@ -3,9 +3,9 @@
 import { pathToFileURL } from 'node:url';
 import { gradeCode } from '../code-grade.mjs';
 import { soleBlock } from '../prefix/diagnose.mjs';
-import { protocol, readBlock } from './run.mjs';
+import * as revision from './run.mjs';
 
-export async function diagnose() {
+export async function diagnose({ protocol, readBlock } = revision) {
   const study = await protocol();
   const repairs = new Map(study.items.filter(t => t.workload === 'code').map(t => [t.id, t.tests]));
   const counts = {};
@@ -30,4 +30,8 @@ export async function diagnose() {
   return counts;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.table(await diagnose());
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const lean = process.argv[2] === '--lean';
+  if (process.argv.length !== (lean ? 3 : 2)) throw new Error('Expected no arguments or --lean.');
+  console.table(await diagnose(lean ? await import('../lean/run.mjs') : revision));
+}

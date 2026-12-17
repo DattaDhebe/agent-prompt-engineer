@@ -3,11 +3,23 @@
 const revisionView = (() => {
   const el = name => document.getElementById('revision-' + name);
   const mode = el('mode');
+  const title = el('title').textContent;
+  const link = el('link').href;
   const names = { code: 'Code', writing: 'Writing' };
   const labels = { attempts: 'attempts per setup', original: 'standard passes', short: 'short passes' };
   const inputs = {};
   const drafts = {};
   let agent;
+  let study;
+
+  function dataset(next) {
+    if (study !== next) {
+      study = next;
+      mode.value = 'results';
+      agent = undefined;
+    }
+    return [study[mode.value], mode.value === 'prior' ? 'Short' : 'Revised'];
+  }
 
   function preview() {
     const counts = {};
@@ -57,9 +69,18 @@ const revisionView = (() => {
     preview();
   }
 
-  function description() {
+  function description(reports) {
+    if (study === leanReport && mode.value === 'change') {
+      const passes = ({ baseline, optimized }) => baseline.first + ' → ' + optimized.first;
+      return 'Only the repair reminder changed. First passes on other tasks · Extraction ' +
+        passes(reports.extraction) + ' · Classification ' + passes(reports.classification) +
+        ' · Writing ' + passes(reports.writing) + '.';
+    }
     if (mode.value === 'change') return 'The two short roles differ only by the reminder shown here. This comparison isolates the feedback step.';
     const path = agent === 'codex' ? ' Both shorter setups use a stable path to a fresh, empty Codex home.' : '';
+    if (study === leanReport && mode.value === 'results') {
+      return 'The main comparison tests the shorter role and the repair reminder together.' + path;
+    }
     return (mode.value === 'prior' ? 'This comparison tests the original short role without feedback.' :
       'This is the main comparison. The revised role includes the reminder on every request.') + path;
   }
@@ -85,17 +106,24 @@ const revisionView = (() => {
   function show(active, next, reports) {
     el('info').hidden = !active;
     if (!active) return;
-    const { suffix, counts } = revisionReport.revisions[next];
+    const lean = study === leanReport;
+    el('title').textContent = lean ? 'Did one code repair reminder help?' : title;
+    el('link').href = lean ? link.replace('/agent/revision', '/agent/lean') : link;
+    el('preview').hidden = lean;
+    const { suffix, counts } = study.revisions[next];
     if (agent !== next) {
       agent = next;
-      load(drafts[agent] ?? counts);
+      if (!lean) load(drafts[agent] ?? counts);
     }
-    el('description').textContent = description();
+    el('description').textContent = description(reports);
     totals(reports);
     el('addition').textContent = suffix;
     el('base').textContent = commonReport.role;
     const score = t => t.original + ' → ' + t.short + ' of ' + t.attempts;
-    el('status').textContent = 'Earlier scores with standard → short instructions were ' +
+    el('status').textContent = lean ?
+      'The revised role kept only the conditional code repair reminder from the feedback study. ' +
+      'Both agents saw it on every task. Short → Revised isolates its effect on all four workloads.' :
+      'Earlier scores with standard → short instructions were ' +
       score(counts.code) + ' on code and ' + score(counts.writing) + ' on writing.';
   }
 
@@ -112,17 +140,16 @@ const revisionView = (() => {
 
   function decision(name, count) {
     if (mode.value !== 'results') return name + ' · Diagnostic comparison. Choose Standard → Revised to see the main result.';
-    const counts = revisionReport.metering[agent];
+    const counts = study.metering[agent];
     const exits = counts['metered-exit'] + counts['unknown-exit'];
     return name + ' · ' + count + ' of 4 workloads passed at both prices. ' +
-      (revisionReport.qualifies[agent] ? 'Repeat independently before use.' : 'Keep the standard role.') +
+      (study.qualifies[agent] ? 'Repeat independently before use.' : 'Keep the standard role.') +
       (exits ? ' Client exits across all three setups · ' + exits + ' total, ' + counts['unknown-exit'] + ' with unknown usage.' : '');
   }
 
   el('reset').addEventListener('click', () => load(revisionReport.revisions[agent].counts));
   return {
-    show, annotate, decision, diagnostic: () => mode.value !== 'results',
-    dataset: () => [revisionReport[mode.value], mode.value === 'prior' ? 'Short' : 'Revised'],
+    show, annotate, decision, dataset, diagnostic: () => mode.value !== 'results',
     listen: render => mode.addEventListener('change', render),
   };
 })();

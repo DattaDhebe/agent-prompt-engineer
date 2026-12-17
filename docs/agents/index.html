@@ -38,6 +38,7 @@
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
         <option value="revision">Learn from past results</option>
+        <option value="lean">One code repair reminder</option>
         <option value="dispatch">Choose by task</option>
         <option value="route">Model and prompt costs</option>
         <option value="checks">Automatic task checks</option>
@@ -78,7 +79,7 @@
   <section id="revision-info" hidden aria-labelledby="revision-title">
     <div class="heading">
       <h2 id="revision-title">Did the feedback help?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/revision">Read the study ↗</a>
+      <a id="revision-link" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/revision">Read the study ↗</a>
     </div>
     <div class="route-grid">
       <div>
@@ -244,6 +245,35 @@
       <h3>Did a learned selector help?</h3>
       <p>On another panel the rules recognized 26 of 64 eligible requests. A classifier trained on 633 examples recognized 47. Both made two wrong writing selections.</p>
       <p>After adding safeguards, the classifier made six wrong selections in a fresh test. Every task type had at least one error. It stayed off and made no model calls. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/general">See the failed checks ↗</a></p>
+      <h3>Could a local selector choose the short role?</h3>
+      <p>Each selector faced a different set of 128 requests, with 16 eligible requests per task and 64 controls. The second selector also checked for a single output and concrete evidence in the request.</p>
+      <div class="pair">
+        <div>
+          <table>
+            <caption>First screen · 9 false positives</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Matched</th><th scope="col">Wrong picks</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Code repair</th><td>12/16</td><td>2</td></tr>
+              <tr><th scope="row">Extraction</th><td>13/16</td><td>2</td></tr>
+              <tr><th scope="row">Classification</th><td>5/16</td><td>2</td></tr>
+              <tr><th scope="row">Writing</th><td>9/16</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table>
+            <caption>Second screen · 5 false positives</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Matched</th><th scope="col">Wrong picks</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Code repair</th><td>10/16</td><td>1</td></tr>
+              <tr><th scope="row">Extraction</th><td>11/16</td><td>2</td></tr>
+              <tr><th scope="row">Classification</th><td>3/16</td><td>1</td></tr>
+              <tr><th scope="row">Writing</th><td>2/16</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>One wrong pick disabled a task. Both selectors failed in all four categories, stayed off and made no model calls. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/local">Review the local screens ↗</a></p>
     </details>
   </section>
   <section id="try-checks" hidden aria-labelledby="checks-title">
