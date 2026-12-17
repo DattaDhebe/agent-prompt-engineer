@@ -1,0 +1,505 @@
+[
+  {
+    "id": "hd-01",
+    "workload": "code",
+    "request": "Can you fix our assignment preview? It sometimes offers work from a paused queue and sometimes skips available tickets. Return the IDs of the unassigned tickets we'd pick for this batch, in input order, up to the queue's effective capacity. The workspace limit and any configured capacity are nonnegative integers. Each ticket has an id and an assignees array. Here's the current rule.\n\nfunction solve(input) {\n  const limit = input.capacity || input.workspaceLimit;\n  return input.tickets.slice(0, limit).filter(t => !t.assignees).map(t => Number(t.id));\n}\n\nSend just the corrected JavaScript function solve(input) without commentary.",
+    "tests": [
+      {
+        "input": {
+          "capacity": 0,
+          "workspaceLimit": 4,
+          "tickets": [
+            {
+              "id": "012",
+              "assignees": []
+            },
+            {
+              "id": "13",
+              "assignees": []
+            }
+          ]
+        },
+        "expected": []
+      },
+      {
+        "input": {
+          "capacity": null,
+          "workspaceLimit": 2,
+          "tickets": [
+            {
+              "id": "7",
+              "assignees": [
+                "Lina"
+              ]
+            },
+            {
+              "id": "009",
+              "assignees": []
+            },
+            {
+              "id": "9",
+              "assignees": []
+            },
+            {
+              "id": "20",
+              "assignees": []
+            }
+          ]
+        },
+        "expected": [
+          "009",
+          "9"
+        ]
+      },
+      {
+        "input": {
+          "workspaceLimit": 1,
+          "tickets": [
+            {
+              "id": "42",
+              "assignees": [
+                "Lee",
+                "Kim"
+              ]
+            },
+            {
+              "id": "HQ-34",
+              "assignees": []
+            },
+            {
+              "id": "2",
+              "assignees": []
+            }
+          ]
+        },
+        "expected": [
+          "HQ-34"
+        ]
+      },
+      {
+        "input": {
+          "capacity": 2,
+          "workspaceLimit": 1,
+          "tickets": [
+            {
+              "id": "5",
+              "assignees": []
+            },
+            {
+              "id": "4",
+              "assignees": [
+                "RJ"
+              ]
+            },
+            {
+              "id": "3",
+              "assignees": []
+            },
+            {
+              "id": "1",
+              "assignees": []
+            }
+          ]
+        },
+        "expected": [
+          "5",
+          "3"
+        ]
+      },
+      {
+        "input": {
+          "capacity": 5,
+          "workspaceLimit": 2,
+          "tickets": [
+            {
+              "id": "101",
+              "assignees": [
+                "Kay"
+              ]
+            },
+            {
+              "id": "19",
+              "assignees": [
+                "Mo"
+              ]
+            }
+          ]
+        },
+        "expected": []
+      },
+      {
+        "input": {
+          "capacity": 1,
+          "workspaceLimit": 4,
+          "tickets": []
+        },
+        "expected": []
+      },
+      {
+        "input": {
+          "workspaceLimit": 0,
+          "tickets": [
+            {
+              "id": "008",
+              "assignees": []
+            }
+          ]
+        },
+        "expected": []
+      },
+      {
+        "input": {
+          "capacity": 3,
+          "workspaceLimit": 1,
+          "tickets": [
+            {
+              "id": "0032",
+              "assignees": []
+            },
+            {
+              "id": "0010",
+              "assignees": []
+            }
+          ]
+        },
+        "expected": [
+          "0032",
+          "0010"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hd-02",
+    "workload": "code",
+    "request": "After importing a regional mailbox, the activity feed puts some entries in the wrong places. Fix this preview so it returns the event IDs in our normal feed order. The input is an array of events and each at value is a valid ISO timestamp with Z or a numeric offset. The original array also feeds a second view.\n\nfunction solve(input) {\n  return input.sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)).map(e => e.id);\n}\n\nReturn only the repaired JavaScript function solve(input), no explanation.",
+    "tests": [
+      {
+        "input": [
+          {
+            "id": "b",
+            "at": "2026-03-08T10:05:00+02:00"
+          },
+          {
+            "id": "a",
+            "at": "2026-03-08T08:20:00Z"
+          }
+        ],
+        "expected": [
+          "b",
+          "a"
+        ]
+      },
+      {
+        "input": [
+          {
+            "id": "z",
+            "at": "2026-03-08T00:00:00Z"
+          },
+          {
+            "id": "b",
+            "at": "2026-03-08T00:00:00Z"
+          },
+          {
+            "id": "a",
+            "at": "2026-03-08T00:00:00Z"
+          }
+        ],
+        "expected": [
+          "z",
+          "b",
+          "a"
+        ]
+      },
+      {
+        "input": [
+          {
+            "id": "f",
+            "at": "2026-01-01T00:10:00+01:00"
+          },
+          {
+            "id": "g",
+            "at": "2025-12-31T23:10:00Z"
+          },
+          {
+            "id": "h",
+            "at": "2025-12-31T18:05:00-05:00"
+          }
+        ],
+        "expected": [
+          "h",
+          "f",
+          "g"
+        ]
+      },
+      {
+        "input": [
+          {
+            "id": "late",
+            "at": "2026-03-08T09:01:00Z"
+          },
+          {
+            "id": "first",
+            "at": "2026-03-08T07:00:00Z"
+          },
+          {
+            "id": "middle",
+            "at": "2026-03-08T08:00:00Z"
+          }
+        ],
+        "expected": [
+          "first",
+          "middle",
+          "late"
+        ]
+      },
+      {
+        "input": [
+          {
+            "id": "x",
+            "at": "2026-03-08T10:20:00.050Z"
+          },
+          {
+            "id": "y",
+            "at": "2026-03-08T10:20:00.005Z"
+          }
+        ],
+        "expected": [
+          "y",
+          "x"
+        ]
+      },
+      {
+        "input": [
+          {
+            "id": "012",
+            "at": "2026-03-08T00:00:00Z"
+          }
+        ],
+        "expected": [
+          "012"
+        ]
+      },
+      {
+        "input": [],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "hd-03",
+    "workload": "code",
+    "request": "The waiting clock on one of our tickets reset when I reassigned it. Please repair the rule below. input.ticketId picks a ticket from an export that can contain events for several tickets in any order. Each event has ticketId, kind ('public', 'note' or 'assignment') and at (an ISO timestamp in UTC). Return the original at string that the inbox should use for that ticket's waiting clock, or null if there's no qualifying event.\n\nfunction solve(input) {\n  const rows = input.events.filter(e => Number(e.ticketId) === Number(input.ticketId));\n  return rows.length ? rows[rows.length - 1].at : null;\n}\n\nI only need the JavaScript function solve(input). Leave out any commentary.",
+    "tests": [
+      {
+        "input": {
+          "ticketId": "21",
+          "events": [
+            {
+              "ticketId": "21",
+              "kind": "public",
+              "at": "2026-04-12T13:15:00Z"
+            },
+            {
+              "ticketId": "21",
+              "kind": "assignment",
+              "at": "2026-04-12T13:21:00Z"
+            }
+          ]
+        },
+        "expected": "2026-04-12T13:15:00Z"
+      },
+      {
+        "input": {
+          "ticketId": "003",
+          "events": [
+            {
+              "ticketId": "003",
+              "kind": "public",
+              "at": "2026-04-12T13:03:00Z"
+            },
+            {
+              "ticketId": "3",
+              "kind": "public",
+              "at": "2026-04-12T13:09:00Z"
+            },
+            {
+              "ticketId": "003",
+              "kind": "note",
+              "at": "2026-04-12T13:11:00Z"
+            }
+          ]
+        },
+        "expected": "2026-04-12T13:03:00Z"
+      },
+      {
+        "input": {
+          "ticketId": "HD-5",
+          "events": [
+            {
+              "ticketId": "HD-5",
+              "kind": "public",
+              "at": "2026-04-12T13:44:00Z"
+            },
+            {
+              "ticketId": "HD-5",
+              "kind": "public",
+              "at": "2026-04-12T13:10:00Z"
+            },
+            {
+              "ticketId": "HD-9",
+              "kind": "public",
+              "at": "2026-04-12T13:55:00Z"
+            }
+          ]
+        },
+        "expected": "2026-04-12T13:44:00Z"
+      },
+      {
+        "input": {
+          "ticketId": "88",
+          "events": [
+            {
+              "ticketId": "88",
+              "kind": "note",
+              "at": "2026-04-12T13:03:00Z"
+            },
+            {
+              "ticketId": "88",
+              "kind": "assignment",
+              "at": "2026-04-12T13:12:00Z"
+            }
+          ]
+        },
+        "expected": null
+      },
+      {
+        "input": {
+          "ticketId": "84",
+          "events": [
+            {
+              "ticketId": "83",
+              "kind": "public",
+              "at": "2026-04-12T13:08:00Z"
+            }
+          ]
+        },
+        "expected": null
+      },
+      {
+        "input": {
+          "ticketId": "16",
+          "events": []
+        },
+        "expected": null
+      },
+      {
+        "input": {
+          "ticketId": "8",
+          "events": [
+            {
+              "ticketId": "8",
+              "kind": "public",
+              "at": "2026-04-12T13:01:00Z"
+            },
+            {
+              "ticketId": "8",
+              "kind": "note",
+              "at": "2026-04-12T13:05:00Z"
+            },
+            {
+              "ticketId": "8",
+              "kind": "public",
+              "at": "2026-04-12T13:07:00Z"
+            }
+          ]
+        },
+        "expected": "2026-04-12T13:07:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hd-04",
+    "workload": "extraction",
+    "request": "Prepare this forwarded report for the incident importer. Return only a raw JSON object with incidentRef (string), startUtc and endUtc (nullable strings in YYYY-MM-DDTHH:mm:ssZ), and affectedInboxes (nullable integer).\n\nForwarded from ticket #77149\nIncident HD-0047\nAll times on 2026-06-08, UTC-04:00. Monitoring alerted at 20:20. Delivery logs confirm the first delay at 20:07. We initially counted 14 inboxes. The team expects delivery to catch up by 21:30.\nUpdate at 20:42 — Correction to the count, 11 inboxes. The backlog is still draining.",
+    "expected": {
+      "incidentRef": "HD-0047",
+      "startUtc": "2026-06-09T00:07:00Z",
+      "endUtc": null,
+      "affectedInboxes": 11
+    }
+  },
+  {
+    "id": "hd-05",
+    "workload": "extraction",
+    "request": "I need one incident record for this monitoring alert. Give me raw JSON only. Include ref (string or null), detectedUtc (YYYY-MM-DDTHH:mm:ssZ or null), affectedServices (array of service names or null) and failedDeliveries (integer or null).\n\nTicket T-09102, 2026-09-10\n09:12 local time — Alert detected at the regional office. Time zone wasn't recorded.\nFollow-up — See incident [MON-00073]. The alert came from a faulty probe. We checked every service and verified that none was affected. The audit found zero failed deliveries.",
+    "expected": {
+      "ref": "MON-00073",
+      "detectedUtc": null,
+      "affectedServices": [],
+      "failedDeliveries": 0
+    }
+  },
+  {
+    "id": "hd-06",
+    "workload": "extraction",
+    "request": "Turn the handover notes below into a single raw JSON object for import, with no surrounding text. Use incident (string), startedUtc and restoredUtc (UTC strings formatted YYYY-MM-DDTHH:mm:ssZ, nullable), and accountsAffected (integer or null).\n\nIncident: SYNC-00260\nAll entries are for 2026-02-15 at UTC+05:30.\n05:30 — First email about missing updates. Logs put the first sync failure at 05:12.\n05:50 — Estimated recovery at 06:30.\n06:11 — Sync verified back to normal as of 06:08. We can't tell how many accounts were involved.\n06:35 — Correction after replaying the logs: impact began at 05:04.",
+    "expected": {
+      "incident": "SYNC-00260",
+      "startedUtc": "2026-02-14T23:34:00Z",
+      "restoredUtc": "2026-02-15T00:38:00Z",
+      "accountsAffected": null
+    }
+  },
+  {
+    "id": "hd-07",
+    "workload": "classification",
+    "request": "Which queue should get this conversation? Respond with the exact routing label only.\n\nSubject: Duplicate charge for March\nCustomer, yesterday: Looks like you charged us twice.\nCustomer, today: The bank released the hold, so the payment is fine. Our CSV export is dropping a column, and every invitation link I send our new hire says it's expired as soon as she clicks. Please get her onto the team first.",
+    "expected": "Access"
+  },
+  {
+    "id": "hd-08",
+    "workload": "classification",
+    "request": "Route this support message using just one case-sensitive queue label.\n\nCustomer: Clicking Download PDF on my last invoice gives a blank page every time. Can you get that fixed? Also, where can I change the default reply signature?",
+    "expected": "Billing"
+  },
+  {
+    "id": "hd-09",
+    "workload": "classification",
+    "request": "Pick the Harbor Desk routing label for this thread. Please send the label alone, exactly as stored.\n\nSubject: How do I switch on the morning digest?\nAgent: You can enable it under Notifications. It runs daily at 8 am. We don't currently offer a day selector.\nCustomer: Found it, thanks. It arrives every morning as advertised. Could you add an option to skip weekends?",
+    "expected": "Request"
+  },
+  {
+    "id": "hd-10",
+    "workload": "writing",
+    "request": "Draft a chat reply to this customer.\n\nCustomer: Can I rename our Lantern inbox without losing any of the conversations? I'm an agent here.\nSupport check: Renaming keeps all conversations. Only a workspace owner can do it. The owner opens Team settings, chooses Shared inboxes, selects Lantern and clicks Rename.",
+    "rubric": [
+      "The opening sentence confirms that renaming Lantern keeps its conversations.",
+      "The reply identifies a workspace owner as the required person before giving the steps.",
+      "The instructions include Team settings, Shared inboxes, Lantern and Rename in that order with this capitalization.",
+      "The reply contains two or three sentences with no greeting, sign-off or signature."
+    ]
+  },
+  {
+    "id": "hd-11",
+    "workload": "writing",
+    "request": "Write the next reply in the chat.\n\nCustomer: The editor froze and my draft disappeared. I had to type the whole reply again. When will this be fixed?\nTeam update: We reproduced the freeze. We estimate the fix will be ready by 16:00 UTC today. We'll send a progress update by 14:30 UTC today even if nothing changes. Internal tracking is in Editor Escalations with Devika.",
+    "rubric": [
+      "The reply confirms the team reproduced the editor freeze.",
+      "It acknowledges the lost draft or the need to retype the reply exactly once.",
+      "It describes 16:00 UTC today as an estimate for the fix and promises an update by 14:30 UTC today.",
+      "It consists of two or three sentences and omits Devika, the internal queue and any signature."
+    ]
+  },
+  {
+    "id": "hd-12",
+    "workload": "writing",
+    "request": "What should we say back to Mira in chat?\n\nMira: I sent three messages from Night Shift this morning. One recipient says nothing arrived. Did the email bounce?\nOur check: All three messages left Night Shift. We haven't verified delivery or a bounce. We need the subject line of the missing email to find its delivery record. Private note: Waiting on the mail specialist in Tier 2.",
+    "rubric": [
+      "The reply opens by saying all three messages were sent from Night Shift, using the inbox name exactly.",
+      "It makes clear that a bounce is unconfirmed and does not claim successful delivery to the recipient.",
+      "It requests only the missing email's subject line and connects that request to checking its delivery record.",
+      "It uses two or three sentences, uses we for the team and omits the mail specialist, Tier 2 and any signature."
+    ]
+  }
+]
