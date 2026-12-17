@@ -121,7 +121,9 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
-**What happens inside a real agent?** [Compare 924 completed local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and the estimated cost of each correct answer, including failures. The general 30% target remains open. [See the method and failures](eval/agent/README.md).
+**What happens inside a real agent?** [Compare 1,044 completed local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and the estimated cost of each correct answer, including failures. The general 30% target remains open. [See the method and failures](eval/agent/README.md).
+
+**Can a better prompt save enough?** [Try the accuracy calculator](https://dattadhebe.github.io/agent-prompt-engineer/agents/#decision) or run `node eval/agent/preflight.mjs` offline. In our classification test the new rule added an example only to requests that already passed. It missed all 25 errors across the two baselines. The rule stays disabled. [Check your own baseline before paying for another run](eval/agent/README.md#screen-a-candidate-offline).
 
 **How much is a cache hit worth?** [Try different cache prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse). Keeping the temporary folder path stable across fresh Codex sessions cut uncached input from 99,499 to 6,153 tokens. Total tokens rose slightly. Code fixes passed 11/15 checks in each setup, but one repeat fell from five passes to four. The [experiment](eval/agent/cache/README.md) stays off by default.
 

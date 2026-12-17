@@ -3,8 +3,36 @@ import test from 'node:test';
 import { prepare } from '../profiles/decision.mjs';
 import { protocol } from '../eval/agent/decision/run.mjs';
 import { verify } from '../eval/agent/decision/report.mjs';
+import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 
 const request = 'Classify this delivery as Early or Late. Return only the label.\r\nData: due at ten, arrived at nine.';
+test('the savings calculator handles thresholds, repeat bottlenecks and zero passes', () => {
+  const round = (first, reachedFailures) => ({
+    baseline: { first, attempts: 10, projectedCost: 1, costPerSuccess: first ? 1 / first : null },
+    optimized: { projectedCost: 1 }, reachedFailures,
+  });
+  const report = {
+    baseline: { first: 14, attempts: 20, projectedCost: 1, costPerSuccess: 1 / 14 },
+    optimized: { projectedCost: 1 }, uses: 20, developmentCost: 0.1,
+    byRepeat: [round(7, 3), round(7, 3)],
+  };
+  const result = accuracyBudget(report, 30);
+  assert.equal(result.need, 6);
+  assert.equal(result.possible, true);
+  assert.equal(result.beyondPerfect, false);
+  assert.ok(Math.abs(result.best - 0.3) < 1e-12);
+  assert.equal(accuracyBudget(report, 30, true).need, 8);
+  assert.equal(accuracyBudget(report, 30, true).possible, false);
+  assert.throws(() => accuracyBudget(report, -1));
+  report.byRepeat = [round(8, 2), round(6, 4)];
+  assert.equal(accuracyBudget(report, 30).possible, false);
+  assert.equal(accuracyBudget(report, 30).beyondPerfect, true);
+  report.byRepeat = [round(0, 10), round(6, 4)];
+  assert.equal(accuracyBudget(report, 30).need, null);
+  report.baseline = round(0, 10).baseline;
+  assert.equal(accuracyBudget(report, 30).best, null);
+});
+
 test('the decision example preserves the exact request and never duplicates itself', () => {
   const text = prepare(request);
   assert.ok(text.startsWith(request + '\n\n'));

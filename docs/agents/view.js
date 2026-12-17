@@ -154,6 +154,14 @@ function card(id, agent, mode, dataset, label) {
     const share = r => (100 * r.cacheRead / (r.input + r.cacheWrite + r.cacheRead)).toFixed(1) + '%';
     note.textContent = 'Share of input served from cache · ' + share(report.baseline) + ' → ' + share(report.optimized);
     details.before(note);
+  } else if (variant.value === 'decision') {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    note.textContent = 'The example appeared in ' + report.matched + '/' + report.baseline.attempts +
+      ' attempts. On those attempts, gains were ' + report.selectedGains + ' and losses were ' +
+      report.selectedLosses + '. With unchanged prompts, gains were ' + (report.gained - report.selectedGains) +
+      ' and losses were ' + (report.lost - report.selectedLosses) + '.';
+    details.before(note);
   } else if (report.matched !== undefined) {
     const note = document.createElement('p');
     note.className = 'guide-note';
@@ -190,6 +198,33 @@ function card(id, agent, mode, dataset, label) {
   return panel;
 }
 
+function scenario(report) {
+  const box = document.getElementById('accuracy').content.firstElementChild.cloneNode(true);
+  const slider = box.querySelector('#target');
+  const pilot = box.querySelector('#pilot');
+  slider.value = grid.querySelector('#target')?.value ?? '30';
+  pilot.checked = grid.querySelector('#pilot')?.checked ?? false;
+  box.querySelector('.pilot span').textContent = 'Include 64 development calls (' + dollars(report.developmentCost) + ')';
+  function update() {
+    const { atMost, need, possible, beyondPerfect, best } = accuracyBudget(report, slider.valueAsNumber, pilot.checked);
+    box.querySelector('#target-value').value = slider.value + '%';
+    box.querySelector('#reach').textContent = 'The detector reached ' + atMost + ' of ' +
+      (report.baseline.attempts - report.baseline.first) + ' original errors. ' +
+      (atMost ? 'Correcting them all would make cost per success ' + change(best).toLowerCase() + ' overall.' :
+        'It added the example only to requests that already passed.');
+    box.querySelector('#threshold').textContent = need === null ?
+      'A repeat had no original passes. The required gain is undefined.' :
+      'Required extra passes across three repeats · ' + need + '. ' +
+      (beyondPerfect ? 'Even perfect answers would miss this target in at least one comparison. Total spend would need to fall.' :
+        possible ? 'The selected requests could cover this target.' :
+        'The selected requests cannot cover this target in every repeat.');
+  }
+  slider.addEventListener('input', update);
+  pilot.addEventListener('change', update);
+  update();
+  return box;
+}
+
 function render() {
   const agent = controls.querySelector('input:checked').value;
   const [dataset, label] = {
@@ -198,6 +233,7 @@ function render() {
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
     context: [contextReport, 'Scoped'],
     mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
+    decision: [decisionReport.results, 'Example'],
   }[variant.value];
   const scoped = variant.value === 'context';
   cache.parentElement.hidden = scoped;
@@ -207,13 +243,14 @@ function render() {
   cacheInfo.hidden = variant.value !== 'reuse';
   if (!cacheInfo.hidden) tokenChart(reports, mode);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
+  if (variant.value === 'decision') cards.push(scenario(reports.classification));
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = agent === 'codex' ? 'Codex' : 'Claude Code';
   const pipeline = ['json', 'contract'].includes(variant.value);
   const automatic = variant.value === 'automatic';
   demo.hidden = !pipeline;
-  const { baseline, optimized } = reports.extraction;
+  const { baseline, optimized } = reports.extraction ?? reports.classification;
   if (pipeline || automatic) {
     const note = document.getElementById('delivery').content.firstElementChild.cloneNode(true);
     const gained = optimized.first - baseline.first;
@@ -239,6 +276,9 @@ function render() {
     grid.append(note);
     decision.textContent = name + ' · ' + (count ? 'Raw JSON delivery meets both pricing tests.' :
       'The raw JSON comparison does not establish a consistent 30% saving.');
+  } else if (variant.value === 'decision') {
+    decision.textContent = name + ' · ' + (count ? 'Repeat the study before enabling this example.' :
+      'Keep the original request. The example missed the deployment criteria.');
   } else if (variant.value === 'reuse') {
     const passing = Object.values(reports).filter(r => r.meetsTarget && !r.inconclusive).length;
     decision.textContent = name + ' · ' + passing + ' of 4 workloads meet the target ' +
@@ -248,7 +288,11 @@ function render() {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads meet the target under both pricing options. The goal is 30% lower cost with no loss in accuracy.';
   }
+  const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    decision: 'This test added one example to requests that appeared to ask for a single label. ' +
+      'On a separate language test, the detector recognized ' + selected + '/' + eligible +
+      ' eligible requests and selected ' + falseSelections + '/' + unrelated + ' other requests.',
     reuse: 'Only the temporary folder path is reused. No files or answers carry over. The two runs have separate cold starts and the same task order. ' +
       (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'This reprices the same calls. It does not simulate an empty cache.'),
     mixed: 'The agent handled 20 different tasks three times each. We checked whether it could remove formatting without a template or an extra model call. Both deliveries used the same tokens.',
@@ -279,7 +323,7 @@ function render() {
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
-    typeof atReadRate !== 'function') {
+    typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   function openView() {

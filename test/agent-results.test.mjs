@@ -1,20 +1,48 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readText } from '../eval/run.mjs';
-import { agentScript, verifiedCache, verifiedContext, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { agentScript, verifiedCache, verifiedContext, verifiedDecision, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes all nine comparison views', async () => {
+test('the demo includes all ten comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
+});
+
+test('classification projections charge development once and keep the recorded calls unchanged', async () => {
+  const { intent, results } = await verifiedDecision();
+  assert.deepEqual(intent, { eligible: 24, selected: 6, falseSelections: 0, unrelated: 36 });
+  for (const agent of ['codex', 'claude']) {
+    const original = results.observed[agent].classification;
+    const cold = results.cold[agent].classification;
+    assert.ok(cold.developmentCost > original.developmentCost);
+    for (const r of [original, cold]) {
+      assert.equal(r.matched, 3);
+      assert.equal(r.baseline.attempts + r.optimized.attempts, 60);
+      assert.equal(r.gained - r.lost, r.optimized.success - r.baseline.success);
+      const snapshot = structuredClone(r);
+      const one = accuracyBudget(r, 30);
+      const two = accuracyBudget(r, 30, true);
+      assert.ok(one.atMost <= r.matched);
+      const passes = r.baseline.first + one.atMost;
+      if (passes && r.baseline.first) {
+        const expected = 1 - (r.optimized.projectedCost + r.developmentCost) /
+          (r.uses * passes / r.optimized.attempts) / r.baseline.costPerSuccess;
+        assert.ok(Math.abs(two.best - expected) < 1e-12);
+        assert.ok(two.best < one.best);
+      }
+      assert.deepEqual(r, snapshot);
+    }
+  }
 });
 
 test('the public comparisons count 300 fresh attempts and reuse only the shared Claude control', async () => {

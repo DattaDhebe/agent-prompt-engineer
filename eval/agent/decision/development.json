@@ -1,0 +1,70 @@
+{
+  "codex": {
+    "pilot1": {
+      "calls": 19,
+      "input": 34322,
+      "output": 46,
+      "cacheRead": 65971,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    "pilot2": {
+      "calls": 19,
+      "input": 34738,
+      "output": 47,
+      "cacheRead": 65972,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    "pilot3": {
+      "calls": 13,
+      "input": 24926,
+      "output": 76,
+      "cacheRead": 43980,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    "pilot4": {
+      "calls": 13,
+      "input": 24935,
+      "output": 29,
+      "cacheRead": 43980,
+      "cacheWrite": 0,
+      "extraCost": 0
+    }
+  },
+  "claude": {
+    "pilot1": {
+      "calls": 19,
+      "input": 11456,
+      "output": 44,
+      "cacheRead": 19407,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    "pilot2": {
+      "calls": 19,
+      "input": 11651,
+      "output": 43,
+      "cacheRead": 19458,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    "pilot3": {
+      "calls": 13,
+      "input": 11633,
+      "output": 125,
+      "cacheRead": 9850,
+      "cacheWrite": 0,
+      "extraCost": 0
+    },
+    "pilot4": {
+      "calls": 13,
+      "input": 11597,
+      "output": 30,
+      "cacheRead": 9814,
+      "cacheWrite": 0,
+      "extraCost": 0
+    }
+  }
+}

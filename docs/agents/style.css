@@ -93,9 +93,12 @@ summary:hover span{text-decoration:underline}
 .what-if{padding-top:16px;margin:18px 0;border-top:1px solid var(--line)}
 .what-if h3{font-size:17px;margin:0 0 8px}
 .what-if label{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);font-weight:600}
-#price-value{font-weight:700;color:var(--purple);font-size:17px}
-#read-price{width:100%;height:24px;margin:4px 0;accent-color:var(--purple);cursor:pointer}
-#read-price:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.what-if output{font-weight:700;color:var(--purple);font-size:17px}
+.what-if input[type=range]{width:100%;height:24px;margin:4px 0;accent-color:var(--purple);cursor:pointer}
+.what-if input:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.what-if .pilot{justify-content:flex-start;cursor:pointer;font-weight:400}
+#pilot{width:16px;height:16px;margin:0;flex-shrink:0;accent-color:var(--purple)}
+#threshold{font-weight:600;background:#f0edfe;border-radius:8px;padding:10px 12px;margin:14px 0 10px}
 .what-if table{font-size:14px;margin:12px 0;color:var(--ink)}
 .what-if :is(td,th){white-space:normal;overflow-wrap:anywhere}
 @media(max-width:590px){

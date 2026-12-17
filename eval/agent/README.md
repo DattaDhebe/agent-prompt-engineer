@@ -1,8 +1,38 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 924 completed single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,044 completed single-turn evaluation attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
 
-Two narrow comparisons cleared the 30% threshold for raw JSON delivery. Codex qualified with the project rules installed. Claude Code qualified in an earlier study without them, on different tasks. Both comparisons improved delivery at identical total usage. All four prompt experiments fell short of consistent savings. The project installer remains unchanged.
+Two narrow comparisons cleared the 30% threshold for raw JSON delivery. Codex qualified with the project rules installed. Claude Code qualified in an earlier study without them, on different tasks. Both comparisons improved delivery at identical total usage. The prompt experiments fell short of consistent savings. The project installer remains unchanged.
+
+## Classification with one example
+
+The [120-attempt study](decision/README.md) tested whether an automatic example helps an agent choose one label. The selector reached none of the 14 original Codex mistakes or the 11 Claude Code mistakes. All changes in first-pass accuracy came from requests that were identical across runs. [Explore the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/#decision) and see how much accuracy would need to improve at the measured spending level.
+
+## Screen a candidate offline
+
+Run `node eval/agent/preflight.mjs` to check the classification selector against just the original outcomes. For a new experiment, use a development sample or previously scored baseline. Mark which requests the proposed rule selects before looking at their grades. Keep future evaluation cases separate.
+
+The check assumes every selected failure becomes a first-pass success, all original successes remain correct and total spending stays fixed. If even that falls short of 30%, the result gives the minimum proportional spending cut needed across all repeats. “Worth testing” only means that the arithmetic permits the target. Actual model calls, setup and accuracy still need measurement.
+
+Run `node eval/agent/preflight.mjs --stdin` with a JSON object containing `plan` and `rows`. Use the [scorecard](score.mjs) format for one agent and workload. For example, save this as `sample.local.json` and pipe it in with `Get-Content -Raw sample.local.json | node eval/agent/preflight.mjs --stdin` in PowerShell.
+
+```json
+{
+  "plan": {
+    "ids": ["a", "b"], "repeats": 2, "uses": 200,
+    "rates": {"input": 1, "output": 4, "cacheRead": 0.1, "cacheWrite": 1.25},
+    "setup": {"baseline": 0.001}
+  },
+  "rows": [
+    {"id":"a","repeat":1,"arm":"baseline","selected":false,"first":true,"success":true,"input":90,"output":4,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+    {"id":"b","repeat":1,"arm":"baseline","selected":true,"first":false,"success":false,"input":92,"output":3,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+    {"id":"a","repeat":2,"arm":"baseline","selected":false,"first":true,"success":true,"input":85,"output":4,"cacheRead":5,"cacheWrite":0,"extraCost":0},
+    {"id":"b","repeat":2,"arm":"baseline","selected":true,"first":false,"success":false,"input":87,"output":3,"cacheRead":5,"cacheWrite":0,"extraCost":0}
+  ]
+}
+```
+
+Use anonymous IDs, one row per task per repeat and disjoint token counts. Rates are per million tokens. Setup is a one-time amount and extra cost is per attempt in the same currency. This screen supports a single attempt without retries. With fewer than two repeats, zero baseline successes or zero baseline spend in any comparison, the result is inconclusive. No prompts, replies or API keys are needed.
 
 ## Mixed requests and cache reuse
 
@@ -125,6 +155,7 @@ These results come from different models and workloads. Each answers a different
 
 | Approach | Reported result | What to check locally |
 | --- | --- | --- |
+| [Prompt repetition](https://arxiv.org/abs/2512.14982) | The authors found accuracy gains on several non-reasoning models when the request appeared twice in one call. | Include the second copy in input costs. Our small [development pilot](decision/README.md#development-cost) moved the two clients in opposite directions. |
 | [GEPA's lower-cost prompt search](https://gepa.dev/blog/2026/09/29/optimize-cheap-deploy-strong/) | In one HotpotQA comparison, testing candidate prompts on a cheaper model cut optimization cost from $102 to $7. Accuracy after deployment went from 50.4% to 59.4%. | Count tuning once and retest on the deployment model. The dollar comparison covers prompt search. |
 | [Anthropic's dynamic web filtering](https://claude.com/resources/articles/improved-web-search-with-dynamic-filtering) | Across two search benchmarks and two models, input token use fell 24% on average. Sonnet 4.6 improved from 33.3% to 46.6% on BrowseComp. Price-weighted usage rose for Opus 4.6. | Include output and tool costs. A smaller input can still cost more. |
 | [LLMLingua-2, Table 3](https://aclanthology.org/2024.findings-acl.57.pdf#page=7) | On GSM8K, exact match was 78.85% at 2,366 tokens, 79.08% at 457 and 77.79% at 178. | Check each compression level on unseen examples. The shortest setting lost accuracy. |
