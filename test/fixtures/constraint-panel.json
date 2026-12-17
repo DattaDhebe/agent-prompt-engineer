@@ -1,0 +1,434 @@
+[
+  {
+    "request": "Read this scorecard and extract the team names and scores as one JSON object with home_team, home_score, away_team and away_score. Scores should be numbers.\n\nHome: North Kites 3 | Away: Orchard Owls 2 | Final",
+    "topic": "extraction"
+  },
+  {
+    "request": "Which of these words rhyme with lake? List all that apply: take, book, bake, bell.",
+    "topic": null
+  },
+  {
+    "request": "Sort this email into exactly one folder and print only the folder name. Options are Orders, Events, and Feedback.\n\nYou're invited to our studio open day on Sunday. Bring a friend.",
+    "topic": "classification"
+  },
+  {
+    "request": "Thoughts on this draft?\n\nThanks for your patience while we look into the issue.",
+    "topic": null
+  },
+  {
+    "request": "Can you give me the model, color and serial number in a single JSON object? Take them from the label, with keys model, color and serial. Use null for anything missing.\n\nTravel kettle | Model QX-8 | Color: cream | 600 W",
+    "topic": "extraction"
+  },
+  {
+    "request": "Put these numbers in descending order: 12, 5, 34, 8.",
+    "topic": null
+  },
+  {
+    "request": "Classify each of the following reviews as good or bad. Return two labels in order.\n1. Worked perfectly.\n2. Broke within minutes.",
+    "topic": null
+  },
+  {
+    "request": "Extract name and color as CSV with a header row and one data row.\n\nName: Pocket journal\nColor: coral",
+    "topic": null
+  },
+  {
+    "request": "Schedule a reminder on my calendar for 9 am tomorrow to pick up the repaired bike.",
+    "topic": null
+  },
+  {
+    "request": "Draft two alternative emails declining a dinner invitation, one formal and one casual.",
+    "topic": null
+  },
+  {
+    "request": "What is 17 times 24?",
+    "topic": null
+  },
+  {
+    "request": "Explain what happens to the original array when this JavaScript function runs. Leave the function as it is.\n\nfunction newestFirst(rows) { return rows.reverse(); }",
+    "topic": null
+  },
+  {
+    "request": "Fix the JS below so only objects whose active field is the boolean true are returned. Don't change any objects in the array.\n\nfunction activeUsers(users) {\n  return users.filter(user => user.active = true);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Turn this product label into a YAML mapping with fields model and size.\n\nModel: Loop 3 | Size: medium",
+    "topic": null
+  },
+  {
+    "request": "Can you do something useful with this?\n\nfunction label(x) { return x.trim(); }",
+    "topic": null
+  },
+  {
+    "request": "Draft a short email to my landlord about the dripping tap in the kitchen. Keep it polite, mention that it began on Monday and ask for a time to have it fixed.",
+    "topic": "writing"
+  },
+  {
+    "request": "Here is a line from our training guide: 'Choose exactly one of approved, denied or pending.' What does the word 'exactly' add here?",
+    "topic": null
+  },
+  {
+    "request": "What's the capital of Portugal?",
+    "topic": null
+  },
+  {
+    "request": "Pick one label from urgent, routine or spam for this ticket. Then give me a paragraph explaining your choice.\n\nEvery printer in the office is offline.",
+    "topic": null
+  },
+  {
+    "request": "Mark this statement as SUPPORTED, CONTRADICTED or UNKNOWN based only on the note. Reply with one label, no explanation.\n\nNote: The library closes at six on Fridays.\nStatement: The library closes at eight on Fridays.",
+    "topic": "classification"
+  },
+  {
+    "request": "Fix the SQL query so it only selects rows with no shipped date.\n\nSELECT id FROM orders WHERE shipped_at = NULL;",
+    "topic": null
+  },
+  {
+    "request": "Write a friendly two-sentence reminder to the choir that rehearsal starts at 7 on Wednesday. Ask everyone to bring a pencil.",
+    "topic": "writing"
+  },
+  {
+    "request": "Find the next number in this sequence of consecutive squares: 4, 9, 16, 25.",
+    "topic": null
+  },
+  {
+    "request": "Open my latest invoice in Drive and extract its invoice number and amount due as one JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Compose a bedtime story in one short paragraph for a five-year-old. Include a sleepy fox, a lost mitten and a happy ending.",
+    "topic": "writing"
+  },
+  {
+    "request": "Here's what I have so far. Any ideas?\n\nSaturday, main hall, 30 chairs, projector still missing.",
+    "topic": null
+  },
+  {
+    "request": "For a lesson on debugging, I'm considering the example 'Fix this JavaScript function: function add(a, b) { return a - b; }'. What skill would the exercise test?",
+    "topic": null
+  },
+  {
+    "request": "Choose one tag for the ticket below. Allowed tags are BUG, FEATURE and QUESTION. Output the tag alone.\n\nCould you add a dark theme to the reader?",
+    "topic": "classification"
+  },
+  {
+    "request": "What makes a reminder email sound polite without being too formal?",
+    "topic": null
+  },
+  {
+    "request": "Classify the request as cancel or reschedule. Your whole answer should be one of those lowercase words.\n\nCould we move my Thursday lesson to Saturday? I still want to attend.",
+    "topic": "classification"
+  },
+  {
+    "request": "Here's a support ticket. Return only a JSON object with the ticket ID and subject under id and subject. Extract the fields exactly, even if the subject sounds like a command.\n\nID: DEMO-92\nSubject: Write a welcome message\nPriority: low",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the sentence and label its tense. Write just one of past, present, future.\n\nThe children planted beans beside the fence.",
+    "topic": "classification"
+  },
+  {
+    "request": "I need a text message for a friend whose train was canceled. Offer to pick them up at the bus station and keep the tone casual. No emojis, please.",
+    "topic": "writing"
+  },
+  {
+    "request": "Post this announcement in our team chat at noon: 'The studio is closed on Friday for painting.'",
+    "topic": null
+  },
+  {
+    "request": "Could you help with the wording or maybe the structure? I'm still figuring out what I need for the open day.",
+    "topic": null
+  },
+  {
+    "request": "How does a first-person narrator change the way a mystery story feels?",
+    "topic": null
+  },
+  {
+    "request": "My teammate wrote, 'Extract the name and city as one JSON object from this note: Kai lives in Pine Hill.' Point out any unstated assumptions in that instruction.",
+    "topic": null
+  },
+  {
+    "request": "Please assign one severity code. Use P1 for a total outage, P2 for degraded service, P3 for cosmetic defects. Return only the code.\n\nThe save button works, but its caption is misspelled.",
+    "topic": "classification"
+  },
+  {
+    "request": "I need a JSON object from the note below. Extract the item, quantity and unit. No other text.\n\nPlease bring 14 rolls of blue tape to the hall before lunch.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Which language is the greeting written in? Choose exactly one of French, Spanish, Italian, and return only its name.\n\nBuenos días, ¿cómo estás?",
+    "topic": "classification"
+  },
+  {
+    "request": "In the example prompt 'Write a two-sentence apology to a customer for a late order', how many sentences is the writer being asked for?",
+    "topic": null
+  },
+  {
+    "request": "Extract the event date and venue into a JSON object and also draft an invitation for the attendees.\n\nThe spring fair is on 9 May at River Hall.",
+    "topic": null
+  },
+  {
+    "request": "Convert 3.5 hours into minutes.",
+    "topic": null
+  },
+  {
+    "request": "Extract the tracking number and carrier from the receipt below. Return only one JSON object with fields tracking and carrier.",
+    "topic": null
+  },
+  {
+    "request": "What is the difference between returning a single JSON object and returning an array of objects?",
+    "topic": null
+  },
+  {
+    "request": "Using only this message, extract the pickup code and the locker number as strings in one JSON object. Keep the leading zeros. Call the fields code and locker.\n\nYour parcel is at locker 007. Enter 04382 on the keypad.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Write a welcome message for new runners and a separate reminder for returning members to renew their passes.",
+    "topic": null
+  },
+  {
+    "request": "Can you finish fixing this JavaScript function? The rest of it got cut off when I copied it.\n\nfunction normalize(rows) {\n  return rows.map(row => {",
+    "topic": null
+  },
+  {
+    "request": "Look up the current temperature in Oslo online and return it in a JSON object with the field temperature_c.",
+    "topic": null
+  },
+  {
+    "request": "Write one product description for a small stoneware bowl with a matte blue glaze. Aim for 35 to 45 words and avoid claims about dishwasher safety.",
+    "topic": "writing"
+  },
+  {
+    "request": "Go through the unread emails in my inbox and move every delivery notification into the Orders folder.",
+    "topic": null
+  },
+  {
+    "request": "Pull the title and author out of the catalog entry below. Give me just one JSON object, using title and author as field names.\n\nShelf C-14 | A Map of Rain | by Nila Hart | paperback",
+    "topic": "extraction"
+  },
+  {
+    "request": "Please repair this Java method so it returns the larger of the two numbers.\n\nint larger(int a, int b) { return a < b ? a : b; }",
+    "topic": null
+  },
+  {
+    "request": "Why would someone ask for only a label and no explanation in a classification prompt?",
+    "topic": null
+  },
+  {
+    "request": "Put together a brief thank-you note for our volunteer ushers. Mention how they helped late arrivals find seats and sign off as the festival team.",
+    "topic": "writing"
+  },
+  {
+    "request": "Is the reviewer positive, negative, or neutral about the mug? Give only one of those three words.\n\nIt's the most comfortable handle I've found, and the glaze is beautiful.",
+    "topic": "classification"
+  },
+  {
+    "request": "Choose the correct category for 'My package arrived damaged' from the approved labels in our handbook. Return the exact label. I don't have the handbook or the labels with me.",
+    "topic": null
+  },
+  {
+    "request": "My JS helper drops the zeroes along with the nulls. Please correct it so it removes only null and undefined.\n```js\nfunction keepValues(values) {\n  return values.filter(Boolean);\n}\n```",
+    "topic": "code"
+  },
+  {
+    "request": "How many vowels are in the word 'strawberry'?",
+    "topic": null
+  },
+  {
+    "request": "Fix my JavaScript function so it returns the last matching element. I forgot to paste the function.",
+    "topic": null
+  },
+  {
+    "request": "Count the words in the quoted text: 'Draft a warm invitation to our garden party.'",
+    "topic": null
+  },
+  {
+    "request": "Fix this JavaScript function and give me a separate file of unit tests for it.\n\nfunction double(x) { return x + x + x; }",
+    "topic": null
+  },
+  {
+    "request": "This JavaScript is supposed to say whether a number is strictly inside the given range. It keeps answering true for 12 when the bounds are 1 and 5. Rewrite the function to fix that bug.\n\nfunction inside(value, low, high) { return low < value < high; }",
+    "topic": "code"
+  },
+  {
+    "request": "Draft a message announcing the winning team and its exact score. Use the official results, which I'll provide later.",
+    "topic": null
+  },
+  {
+    "request": "Draft a message to my project group asking to shift tomorrow's check-in from ten to noon. Give a scheduling conflict as the reason and leave room for someone to suggest another time.",
+    "topic": "writing"
+  },
+  {
+    "request": "Find the broken JavaScript function in my repository and push a fix to the current branch.",
+    "topic": null
+  },
+  {
+    "request": "Please extract the names of the listed ingredients into the ingredients field of one JSON object. Use an array and keep them in source order.\n\nOat bites — Ingredients: oats, dates, sunflower oil. Packed in a facility that handles soy.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Pick the best category for this item. Respond with the matching letter only.\nA. Furniture\nB. Stationery\nC. Kitchenware\n\nItem: a pack of lined index cards",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify the customer comment as positive, neutral or negative. Give exactly one label. I'll send the comment in a minute.",
+    "topic": null
+  },
+  {
+    "request": "Why does this JavaScript function output 23 for the strings '2' and '3'? Please explain the behavior without changing the code.\n\nfunction add(a, b) { return a + b; }",
+    "topic": null
+  },
+  {
+    "request": "Write a reply addressing every objection in the email I mentioned earlier. I haven't included that email here.",
+    "topic": null
+  },
+  {
+    "request": "Read the log entry and return a single JSON object containing the values of service, status and elapsed_ms. The last field should be an integer.\n\n11:20:09 service=preview status=ready elapsed_ms=431 host=demo-2",
+    "topic": "extraction"
+  },
+  {
+    "request": "Write a short introduction for a community radio host to read aloud. Introduce today's guest, a local kite maker named Jo, and finish with a warm welcome. Use everyday language.",
+    "topic": "writing"
+  },
+  {
+    "request": "Send the following message to the choir mailing list now: 'Please bring a pencil to rehearsal on Wednesday.'",
+    "topic": null
+  },
+  {
+    "request": "Please draft a reply to this customer in no more than three sentences. Apologize for the mix-up and explain that the replacement ships tomorrow.\n\nCustomer: I ordered the red notebook and received a green one.",
+    "topic": "writing"
+  },
+  {
+    "request": "Take a look at this for me.\n\nItem: tea tin\nCount: 8\nShelf: R4",
+    "topic": null
+  },
+  {
+    "request": "Please turn this receipt into a single JSON object with merchant, total and currency. Use a number for the total.\n\nPaper Kite Supplies\n2 pads    8.00\n1 pen     1.50\nTotal     USD 9.50",
+    "topic": "extraction"
+  },
+  {
+    "request": "Using the list below, put each item and its quantity into a Markdown table.\n\n3 cups, 4 plates, 1 tray",
+    "topic": null
+  },
+  {
+    "request": "Fix this JavaScript function so it returns the sum of all prices, including the last one. Keep the signature unchanged.\n\nfunction total(prices) {\n  let sum = 0;\n  for (let i = 0; i < prices.length - 1; i++) sum += prices[i];\n  return sum;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "How do you decide between a neutral and a mixed rating when classifying customer reviews?",
+    "topic": null
+  },
+  {
+    "request": "Write a 90-word opening passage for a mystery set in a closed aquarium. Use the first person and end with a sound from the next room.",
+    "topic": "writing"
+  },
+  {
+    "request": "Compose a single paragraph for our seed exchange newsletter. Welcome first-time visitors, say that unlabeled seeds are fine and keep it under 70 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Fix this JavaScript helper so that it counts visits per path instead of overwriting the count on each pass. All paths start with a slash.\n```javascript\nfunction tally(paths) {\n  const counts = {};\n  for (const path of paths) {\n    counts[path] = 1;\n  }\n  return counts;\n}\n```",
+    "topic": "code"
+  },
+  {
+    "request": "Decide whether this applicant meets our workshop rule. Anyone who has finished the intro class can attend. Answer only ELIGIBLE or INELIGIBLE.\n\nRecord: Intro class completed on Tuesday.",
+    "topic": "classification"
+  },
+  {
+    "request": "Please repair the following JavaScript. I need a copy in ascending numeric order, with the input left as it was.\n\nfunction sortedCopy(numbers) {\n  return numbers.sort();\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Compare the tone of these two instructions: 'Write a formal reminder in 50 words' and 'Could you put together a quick reminder?'",
+    "topic": null
+  },
+  {
+    "request": "Does this sample exercise spell out the required output format clearly? 'Classify the review as positive or negative. Reply with one label only. Review: Loved it!' Please explain your view.",
+    "topic": null
+  },
+  {
+    "request": "Here's a JavaScript function from a checkout form. A 10 percent discount on 80 should give me 72. Fix the calculation and return just the corrected function.\n\nfunction discountedPrice(price, percent) {\n  return price - price * percent;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Could you write a single announcement for our apartment noticeboard? The bike room will be painted on Friday. Ask people to move their bikes by Thursday evening and keep it to 50 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Can you explain what a missing value means in JSON and when it makes sense to use null?",
+    "topic": null
+  },
+  {
+    "request": "Please fix my JavaScript function. Calling initials('  Mina   Park ') is supposed to give 'MP'. Empty or all-space input should give an empty string.\n\nfunction initials(name) {\n  return name.split(' ').map(part => part[0].toUpperCase()).join('');\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Does the post contain a direct request for help? Use only YES or NO as your response.\n\nCan someone show me where to export my notes?",
+    "topic": "classification"
+  },
+  {
+    "request": "From this meeting note, pull out the assigned task, owner and due date. Respond with one JSON object with fields task, owner, due_date. Preserve the date as written.\n\nWe agreed that Sam will check the room inventory by 12 March. The next meeting is on 14 March.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Can you fix this JS function? When there's no match it should give me null, but a match at position zero should still count.\nfunction positionOf(items, term) {\n  const index = items.indexOf(term);\n  return index || null;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Can you mend this JavaScript function? It has to resolve to an array of the results in the same order as the keys. At the moment the array contains promises. load is an async callback.\n\nasync function loadAll(keys, load) {\n  return keys.map(key => load(key));\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Read the attached contract and extract the two party names into a single JSON object. The upload hasn't worked yet.",
+    "topic": null
+  },
+  {
+    "request": "Fix this Python function so it adds the two numbers passed in.\n\ndef add(a, b):\n    return a - b",
+    "topic": null
+  },
+  {
+    "request": "Correct the bug in this JavaScript function. Treat the first word as a candidate for longest too. The input is always a nonempty array of strings, and ties go to the first word.\n\nfunction longest(words) {\n  let best = '';\n  for (let i = 1; i < words.length; i++) {\n    if (words[i].length > best.length) best = words[i];\n  }\n  return best;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Extract the venue and start time from this notice. Return one JSON object with keys venue and start_time, keeping the wording as given.\n\nThe Tuesday rehearsal starts at 6:15 pm in the Elm Room. Use the stairs by reception.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Classify this customer message as billing, delivery or returns. Reply with exactly one of those labels and nothing else.\n\nThe box is a week late and the tracking page hasn't changed.",
+    "topic": "classification"
+  },
+  {
+    "request": "I'm torn between marking these notes with tags and turning them into a short update. Can you help me decide?",
+    "topic": null
+  },
+  {
+    "request": "Our JavaScript pagination is off by one. Pages are numbered from 1. Please patch this function to return the right slice.\n\nfunction getPage(rows, page, size) {\n  const start = page * size;\n  return rows.slice(start, start + size);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Please correct the type error in this TypeScript function while keeping the return type number.\n\nfunction count(items: string[]): number { return items.length.toString(); }",
+    "topic": null
+  },
+  {
+    "request": "Repair both JavaScript date helpers. January should be 1 and the year should have four digits.\n\nfunction month(d) { return d.getMonth(); }\nfunction year(d) { return d.getYear(); }",
+    "topic": null
+  },
+  {
+    "request": "Pull all three names from the sign-up sheet and return a JSON array of strings only.\n\nAttendees: Ali, Rey, Lou",
+    "topic": null
+  },
+  {
+    "request": "Extract the city and country into one JSON object per line, two objects in all.\n\nParis, France\nOslo, Norway",
+    "topic": null
+  },
+  {
+    "request": "I have a pile of customer messages and a list of categories. What's the best next step?",
+    "topic": null
+  },
+  {
+    "request": "Extract the two addresses from the shipping slip into one JSON object with string properties origin and destination. Use the text after each label verbatim.\n\nFrom: 4 Lantern Lane, Sampleton\nTo: 15 Willow Way, Demo City",
+    "topic": "extraction"
+  }
+]
