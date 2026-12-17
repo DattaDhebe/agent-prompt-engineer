@@ -1,0 +1,192 @@
+[
+  {
+    "id": "queue-median",
+    "workload": "code",
+    "request": "Our JavaScript wait time widget sometimes shows the wrong median. The input lists whole minutes, including zero, for each visitor. Return the middle value after sorting numerically, or the mean of the middle pair for an even count. Leave fractional minutes intact. An empty list should give null. Send only the corrected function solve(minutes) as plain JavaScript code with no imports or Markdown.\nfunction solve(minutes) { minutes.sort(); return minutes[Math.floor(minutes.length / 2)] || null; }",
+    "tests": [
+      { "input": [], "expected": null },
+      { "input": [0], "expected": 0 },
+      { "input": [9], "expected": 9 },
+      { "input": [12, 2, 3], "expected": 3 },
+      { "input": [3, 4], "expected": 3.5 },
+      { "input": [29, 9, 10, 1], "expected": 9.5 },
+      { "input": [14, 0, 0, 0, 1], "expected": 0 },
+      { "input": [3, 11, 7, 7, 3, 6], "expected": 6.5 }
+    ]
+  },
+  {
+    "id": "paint-cartons",
+    "workload": "code",
+    "request": "Can you fix this JavaScript helper for our paint shop? Each carton holds up to six tins, and different colors must ship in separate cartons. Each entry in the array is the nonnegative whole number of tins ordered in one distinct color. Return the fewest cartons needed in total. Zero tins need no cartons. Reply with only the code for function solve(counts), without imports or code fences.\nfunction solve(counts) { return Math.ceil(counts.reduce((a, b) => a + b, 0) / 6); }",
+    "tests": [
+      { "input": [], "expected": 0 },
+      { "input": [0, 0], "expected": 0 },
+      { "input": [2, 2], "expected": 2 },
+      { "input": [6], "expected": 1 },
+      { "input": [7], "expected": 2 },
+      { "input": [6, 12, 0, 18], "expected": 6 },
+      { "input": [1, 5, 7, 13], "expected": 7 },
+      { "input": [0, 23, 0, 25], "expected": 9 }
+    ]
+  },
+  {
+    "id": "practice-streak",
+    "workload": "code",
+    "request": "I track daily piano practice in an array of nonnegative whole minutes, one entry per day in order. Fix my JavaScript function to return the length in days of the longest run with at least 20 minutes every day. Days below 20 break a run. Use 0 when there are no qualifying days. Just give me the corrected function solve(days) in plain code, no Markdown or imports.\nfunction solve(days) { return days.filter(m => m > 20).length; }",
+    "tests": [
+      { "input": [], "expected": 0 },
+      { "input": [20], "expected": 1 },
+      { "input": [0, 19, 10], "expected": 0 },
+      { "input": [25, 30, 5, 22], "expected": 2 },
+      { "input": [20, 21, 20, 22], "expected": 4 },
+      { "input": [35, 0, 20, 25, 30], "expected": 3 },
+      { "input": [20, 19, 21, 19, 22], "expected": 1 },
+      { "input": [15, 40, 25, 19, 22, 20, 10], "expected": 2 }
+    ]
+  },
+  {
+    "id": "shift-duration",
+    "workload": "code",
+    "request": "A volunteer shift can end after midnight. Please repair this JavaScript duration calculation. The input is an object with start and end as valid 24-hour HH:MM strings. Return the number of minutes from start to end. An earlier end time means the next day and equal times mean zero minutes. Ignore clock changes. Return only JavaScript code defining function solve(shift), with no imports or Markdown.\nfunction solve(shift) { return (parseInt(shift.end) - parseInt(shift.start)) * 60; }",
+    "tests": [
+      { "input": { "start": "08:15", "end": "09:00" }, "expected": 45 },
+      { "input": { "start": "23:40", "end": "00:05" }, "expected": 25 },
+      { "input": { "start": "07:00", "end": "07:00" }, "expected": 0 },
+      { "input": { "start": "11:20", "end": "11:55" }, "expected": 35 },
+      { "input": { "start": "21:00", "end": "00:00" }, "expected": 180 },
+      { "input": { "start": "00:00", "end": "23:59" }, "expected": 1439 },
+      { "input": { "start": "16:15", "end": "16:14" }, "expected": 1439 },
+      { "input": { "start": "23:59", "end": "00:00" }, "expected": 1 }
+    ]
+  },
+  {
+    "id": "recipe-tags",
+    "workload": "code",
+    "request": "The tag picker in our recipe app shows blank entries and duplicates. Fix the JavaScript parser below. Its input is a single string of comma-separated tags. Trim each tag, lowercase it and discard empty results. Return an array containing each resulting tag once, in order of first appearance. Keep spaces inside tags unchanged. I only need the corrected function solve(text) as code without imports or Markdown.\nfunction solve(text) { return [...new Set(text.split(','))].map(s => s.toLowerCase()); }",
+    "tests": [
+      { "input": "", "expected": [] },
+      { "input": " , ,\t,", "expected": [] },
+      { "input": "Dinner", "expected": ["dinner"] },
+      { "input": "Tea, TEA,tea ", "expected": ["tea"] },
+      { "input": "one pot, Quick ,one  pot", "expected": ["one pot", "quick", "one  pot"] },
+      { "input": " Veg ,fruit, VEG, ,", "expected": ["veg", "fruit"] },
+      { "input": "Pie,Soup,pie,Cake,soup", "expected": ["pie", "soup", "cake"] },
+      { "input": "\t5-Minute,5-minute, 0", "expected": ["5-minute", "0"] }
+    ]
+  },
+  {
+    "id": "locker-receipt",
+    "workload": "extraction",
+    "request": "Read this luggage storage receipt and capture the assigned locker details. Your entire reply must be exactly one raw JSON object with only these keys. Use strings for zone, locker and collectBy, preserving all leading zeros and using HH:MM for collectBy. Use a boolean for paid.\nReceipt 0817\nBag drop at 07:30. Preferred locker 012 was unavailable.\nAssigned locker 009 in zone C. Collect by 18:05.\nPayment received in full. Counter closes at 19:00.",
+    "expected": { "zone": "C", "locker": "009", "collectBy": "18:05", "paid": true }
+  },
+  {
+    "id": "cafe-pickup",
+    "workload": "extraction",
+    "request": "I'm updating the kitchen screen from the changes on a pickup order. Send exactly one raw JSON object as the whole reply. Include just order (string including the prefix), wraps (integer), soup (integer) and cutlery (boolean). Use the final quantities and whether the customer wants cutlery.\nOrder P-067 originally had three wraps and two cups of soup with cutlery. Customer called to remove one wrap and skip the cutlery. The kitchen then confirmed the soup was sold out and all soup was removed. No other changes.",
+    "expected": { "order": "P-067", "wraps": 2, "soup": 0, "cutlery": false }
+  },
+  {
+    "id": "lost-property",
+    "workload": "extraction",
+    "request": "For the lost property log, pull the details for the blue umbrella that is still unclaimed. Give exactly one raw JSON object as your entire response, with only the keys tag (string), foundAt (location string exactly as logged) and claimedAt (HH:MM string or null if unclaimed).\nTag U-11 | blue umbrella | west gate | claimed 11:15\nTag U-12 | black umbrella | cafe entrance | unclaimed\nTag U-13 | blue umbrella | upper deck | unclaimed\nTag U-14 | blue raincoat | upper deck | claimed 12:30",
+    "expected": { "tag": "U-13", "foundAt": "upper deck", "claimedAt": null }
+  },
+  {
+    "id": "market-stalls",
+    "workload": "extraction",
+    "request": "Turn the outdoor market list into exactly one raw JSON object and return that object alone. Use exactly two keys, power and standard. Both should be arrays of stall codes as strings, in the order listed. Put confirmed outdoor stalls requesting electricity into power and confirmed outdoor stalls without electricity into standard. Leave out indoor stalls and all other booking statuses.\nB07 / outdoor / confirmed / no electricity\nA01 / outdoor / confirmed / electricity\nB03 / indoor / confirmed / electricity\nA09 / outdoor / cancelled / no electricity\nC02 / outdoor / confirmed / electricity\nA05 / outdoor / confirmed / no electricity\nD01 / outdoor / pending / electricity",
+    "expected": { "power": ["A01", "C02"], "standard": ["B07", "A05"] }
+  },
+  {
+    "id": "equipment-invoice",
+    "workload": "extraction",
+    "request": "I need the final invoice details for the speaker rental, excluding the separate lighting rental. Reply with exactly one raw JSON object and nothing else. Include exactly four keys. Use strings for invoice and dueDate (YYYY-MM-DD), a number in dollars for balance and a boolean for depositApplied.\nSpeaker rental estimate E-18 showed $260 due on 2026-05-09.\nFinal speaker invoice S-102. Rental total $245. Deposit of $60 applied. Remaining balance $185 due on 2026-05-12.\nLighting invoice L-103. Balance $90 due on 2026-05-15. No deposit applied.",
+    "expected": { "invoice": "S-102", "dueDate": "2026-05-12", "balance": 185, "depositApplied": true }
+  },
+  {
+    "id": "parcel-routing",
+    "workload": "classification",
+    "request": "Pick the mailroom route for this parcel. A signature requirement always sends it to DESK. Otherwise, use LOCKER if every side measures 40 cm or less, or OVERSIZE if any side exceeds 40 cm. Give only the one uppercase label. The box measures 40 by 35 by 12 cm. The sender waived the signature requirement and the recipient has asked for desk pickup if the box is too large for a locker.",
+    "expected": "LOCKER"
+  },
+  {
+    "id": "ticket-exchange",
+    "workload": "classification",
+    "request": "Which ticket policy applies? A cancelled performance qualifies for a refund regardless of ticket type. For performances going ahead, flexible tickets may be exchanged and all other tickets are final sale. Answer with exactly one of Refund, Exchange or Final, matching the capitalization shown. The buyer has a flexible ticket for the matinee and would prefer a later show. The venue has cancelled the matinee but still plans to stage the evening performance.",
+    "expected": "Refund"
+  },
+  {
+    "id": "bike-dock",
+    "workload": "classification",
+    "request": "Set the public status of this bike station. Use closed if the station is out of service. At a station in service, use empty if there are no rideable bikes, full if there are rideable bikes but no usable return bays, and open otherwise. Reply with the lowercase status alone. The station is in service. Two bikes are ready to ride. The only vacant bay is locked for repairs and cannot accept returns.",
+    "expected": "full"
+  },
+  {
+    "id": "print-job",
+    "workload": "classification",
+    "request": "Choose a queue for this print order. Use Bindery for anything that needs binding, including color jobs. For unbound orders use Color if any page needs color ink, otherwise Mono. Reply with the queue name alone, using the exact case shown. The customer wants 75 loose copies of a guide with a full-color map on the back and black text everywhere else. The customer will bind the copies at home.",
+    "expected": "Color"
+  },
+  {
+    "id": "grocery-substitution",
+    "workload": "classification",
+    "request": "How should the shopper handle this missing item? If replacements are disabled, choose SKIP. If replacements are enabled, choose SWAP only for an exact match in pack size at the same or a lower price. Choose ASK for all other enabled replacements. Respond with just the uppercase label. Replacements are enabled for this order. The requested 500 g bag of oats costs $4. The same brand has a 750 g bag on sale for $4.",
+    "expected": "ASK"
+  },
+  {
+    "id": "rehearsal-text",
+    "workload": "writing",
+    "request": "Write a single text message to the choir, at most 45 words. Friday's rehearsal is moving from the hall to the music room. We're still starting at 6 pm. Ask singers to bring their blue folders and reply only if they can't attend.",
+    "rubric": [
+      "Uses one paragraph of at most 45 words.",
+      "Says Friday's rehearsal is moving from the hall to the music room.",
+      "States that the 6 pm start time is unchanged.",
+      "Asks singers to bring their blue folders and to reply only if they cannot attend."
+    ]
+  },
+  {
+    "id": "damaged-delivery",
+    "workload": "writing",
+    "request": "Draft an email from the reception team to the stationery shop. Include a subject line with order R-481. We ordered 12 picture frames and two arrived cracked. Ask for replacements for those two and for instructions on returning the damaged ones. We want replacements only, so don't request a refund. Sign off as Reception Team.",
+    "rubric": [
+      "Includes a subject line containing R-481.",
+      "Says that two of the 12 picture frames arrived cracked.",
+      "Asks for two replacements and for instructions on returning the damaged frames, without asking for a refund.",
+      "Ends with the sender name Reception Team."
+    ]
+  },
+  {
+    "id": "garden-handover",
+    "workload": "writing",
+    "request": "Leave a handover note for tomorrow's community garden volunteers. Give them three numbered steps in order, with no heading. First, collect the shed key from the office. Next, water only the seedlings in the greenhouse because the outdoor beds were watered today. Finally, lock the shed and put the key in the office drop box.",
+    "rubric": [
+      "Contains exactly three numbered steps in order and no heading or extra text.",
+      "The first step directs volunteers to collect the shed key from the office.",
+      "The second step limits watering to the greenhouse seedlings and explains that the outdoor beds were watered today.",
+      "The third step tells volunteers to lock the shed and put the key in the office drop box."
+    ]
+  },
+  {
+    "id": "pool-hours",
+    "workload": "writing",
+    "request": "Write a short sign for swimmers about this Sunday's schedule. The pool opens at noon instead of 8 am because of a swim meet. The gym opens at its usual time of 7 am. Remind visitors that pool passes are still valid. Use 40 words or fewer including any heading.",
+    "rubric": [
+      "Identifies Sunday and gives noon as the pool opening time in place of 8 am.",
+      "Names the swim meet as the reason for the change.",
+      "States that the gym still opens at 7 am and that pool passes remain valid.",
+      "Uses no more than 40 words in total, including any heading."
+    ]
+  },
+  {
+    "id": "podcast-invitation",
+    "workload": "writing",
+    "request": "Please write the body of a reply to a podcast invitation. Thank the producer for the invitation and decline the proposed recording on 14 October. Ask if 16 October at 10 am UTC would work instead. Mention that I can join by video only. Leave out the reason I'm unavailable and keep the reply to two or three sentences, with no greeting or sign-off.",
+    "rubric": [
+      "Thanks the producer for the invitation and declines the recording on 14 October.",
+      "Asks whether 16 October at 10 am UTC would work, without treating it as confirmed.",
+      "Specifies video as the only way the sender can join and gives no reason for being unavailable.",
+      "Consists of two or three sentences with no heading, greeting or sign-off."
+    ]
+  }
+]

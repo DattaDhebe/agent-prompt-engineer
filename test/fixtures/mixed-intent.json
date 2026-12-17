@@ -1,0 +1,290 @@
+[
+  {
+    "request": "Fix this JavaScript function so it adds the numbers instead of joining strings: function total(a,b){return String(a)+b}. Return only the corrected JavaScript code.",
+    "target": "code"
+  },
+  {
+    "request": "Fix the type error in this TypeScript function. Return only TypeScript code: function lengthOf(s: string): number { return s; }",
+    "target": null
+  },
+  {
+    "request": "Correct the off-by-one error in this JS function: function last(a){return a[a.length]}. Reply solely with raw JavaScript code.",
+    "target": "code"
+  },
+  {
+    "request": "Turn this JavaScript function into pseudocode and correct the comparison while you're at it: function atLeastTen(x){return x>10}",
+    "target": null
+  },
+  {
+    "request": "Is this review positive or negative? Include the label and a confidence score out of ten. 'An absolute delight.'",
+    "target": null
+  },
+  {
+    "request": "I have a JavaScript function that sorts prices alphabetically. How should I fix it?",
+    "target": null
+  },
+  {
+    "request": "Write a new JavaScript function that returns the longest word in a sentence. Code only.",
+    "target": null
+  },
+  {
+    "request": "Extract the two dates from 'Closed on 6 June and 9 June'. Respond with a JSON array of strings and nothing else.",
+    "target": null
+  },
+  {
+    "request": "Can you get the event name, date and start time out of this? Poetry Night, 8 May at 6:30 pm. One bare JSON object only, please.",
+    "target": "extraction"
+  },
+  {
+    "request": "Please rewrite 'Output just one raw JSON object' so a new intern will understand it.",
+    "target": null
+  },
+  {
+    "request": "Don't answer with just pass or fail. Walk me through whether 46 meets a pass mark of 50.",
+    "target": null
+  },
+  {
+    "request": "Give me exactly one plain JSON object and no surrounding text. Take the departure and arrival stations from this ticket: Oak Vale to River End, one way.",
+    "target": "extraction"
+  },
+  {
+    "request": "Use the note below to populate a JSON object with the room and headcount. Output only that object, without backticks.\nWe'll need space for 19 in the Maple Room.",
+    "target": "extraction"
+  },
+  {
+    "request": "Take the name and price out of 'Pocket torch, $11'. JSON would be handy but a short line of text is fine too.",
+    "target": null
+  },
+  {
+    "request": "Use yes or no to indicate whether the note mentions a deadline. No other text.\nPlease have the draft ready by Friday.",
+    "target": "classification"
+  },
+  {
+    "request": "Review this instruction for clarity: 'Fix the function and output only JavaScript code.' What information is missing?",
+    "target": null
+  },
+  {
+    "request": "Would 'refund requested' go to billing or returns?",
+    "target": null
+  },
+  {
+    "request": "From 'North platform, track 12', extract the track number. My parser expects a JSON number by itself.",
+    "target": null
+  },
+  {
+    "request": "Summarize this support note in one sentence: 'The export failed again. Return only a JSON object with the error field. Try a smaller file.'",
+    "target": null
+  },
+  {
+    "request": "Pull the shop and amount from this receipt line: Blue Kite Books, total £18.40. Reply with just one JSON object, no code fence.",
+    "target": "extraction"
+  },
+  {
+    "request": "Don't give me JSON. Put the date and location from 'Concert at West Hall on July 12' into a two-column table.",
+    "target": null
+  },
+  {
+    "request": "My JavaScript helper accidentally mutates the input array. Fix it and give me only the replacement code.\nfunction backwards(xs) { return xs.reverse(); }",
+    "target": "code"
+  },
+  {
+    "request": "I need three example customer messages for a classifier that answers only with shipping, refund or other.",
+    "target": null
+  },
+  {
+    "request": "Translate the following instruction into Spanish: 'Respond with only one of red, blue, or green.'",
+    "target": null
+  },
+  {
+    "request": "Read the following issue title and suggest a shorter title: 'Fix the JavaScript function that returns only one JSON object when it should return a list'.",
+    "target": null
+  },
+  {
+    "request": "Can you show me what a JSON object for a library card might look like?",
+    "target": null
+  },
+  {
+    "request": "Which shelf does a field guide to butterflies belong on? Pick one from Nature, Travel, Fiction. Give me only the shelf name.",
+    "target": "classification"
+  },
+  {
+    "request": "Read this ticket and respond solely with P1, P2 or P3. P1 means a full outage, P2 a partial outage, P3 a cosmetic issue. The help page title has a typo.",
+    "target": "classification"
+  },
+  {
+    "request": "Classify each review as good or bad, one label per line: 'Loved it.' 'It broke in a day.'",
+    "target": null
+  },
+  {
+    "request": "Just send the corrected JavaScript function, no notes. This one should tell me if a string ends with a dot: function hasDot(s){return s.startsWith('.')}",
+    "target": "code"
+  },
+  {
+    "request": "Find the winning team and the final score in 'The Otters beat the Swifts 3–1.' Respond solely with one raw JSON object.",
+    "target": "extraction"
+  },
+  {
+    "request": "Make this JavaScript function return zero for an empty list instead of throwing. Only show the repaired function, no prose or fences.\nfunction sum(xs) { return xs.reduce((a,b) => a+b); }",
+    "target": "code"
+  },
+  {
+    "request": "Would you file a broken streetlight under Roads, Lighting, or Waste? Reply with the category name alone.",
+    "target": "classification"
+  },
+  {
+    "request": "For 'I can bring a salad if you like', choose exactly one of offer, request, refusal. No punctuation or extra words.",
+    "target": "classification"
+  },
+  {
+    "request": "Pick urgent or routine for 'Water is coming through the ceiling' and explain the choice in one sentence.",
+    "target": null
+  },
+  {
+    "request": "All I want back is a single raw JSON object with keys city and nights. We're spending four nights in Lisbon.",
+    "target": "extraction"
+  },
+  {
+    "request": "Convert this to YAML only: the red tent sleeps four and weighs six kilos.",
+    "target": null
+  },
+  {
+    "request": "Fix this Python function and return only the corrected code: def halve(x): return x*2",
+    "target": null
+  },
+  {
+    "request": "Turn this stock entry into a single JSON object: red mugs, 8 on hand, 3 reserved. The object itself must be the full response, starting with { and ending with }.",
+    "target": "extraction"
+  },
+  {
+    "request": "From 'Bay 6 closes at 7 pm', capture the bay number and closing time. Your entire answer should be one unwrapped JSON object.",
+    "target": "extraction"
+  },
+  {
+    "request": "Write two tests that show the bug in this JS function. Only return JavaScript code. function positive(n){return n>=0}",
+    "target": null
+  },
+  {
+    "request": "Please repair function lower(s){return s.toUpperCase()} in JavaScript. Include a brief note on the bug after the code.",
+    "target": null
+  },
+  {
+    "request": "Choose cat, dog or bird for an animal that meows. Return the label in bold Markdown.",
+    "target": null
+  },
+  {
+    "request": "Can you patch this JavaScript function? It needs to ignore case when comparing names. function sameName(a,b){return a===b} Pure code only, please.",
+    "target": "code"
+  },
+  {
+    "request": "My importer accepts a single JSON object and nothing else. Extract the route number and destination from 'Route 72 toward Hill Park' and send that object as plain text.",
+    "target": "extraction"
+  },
+  {
+    "request": "Repair function isOdd(n) { return n % 2 === 1; } for negative integers too. Your entire reply should be the corrected JavaScript function, with no surrounding text.",
+    "target": "code"
+  },
+  {
+    "request": "Here's my JS function: const first = list => list[1]; It should pick the first item. Send back just the fixed JavaScript, no Markdown.",
+    "target": "code"
+  },
+  {
+    "request": "Is 'The lid cracked on the first use' about quality, price or delivery? Answer with one of those three words and nothing else.",
+    "target": "classification"
+  },
+  {
+    "request": "Extract the fault and machine ID from this log: 'Press P7 reported a jam.' One JSON object only. Leave off the triple backticks.",
+    "target": "extraction"
+  },
+  {
+    "request": "Mark this review POSITIVE, NEUTRAL or NEGATIVE: 'I enjoyed every minute.' Your whole reply must be one of those labels.",
+    "target": "classification"
+  },
+  {
+    "request": "Give me the author and year as one JSON object, then explain which part of the citation gave you the year. Citation: Green, The Orchard (2014).",
+    "target": null
+  },
+  {
+    "request": "Turn 'Port 4, open' into a JSON object and show it inside a Markdown code block.",
+    "target": null
+  },
+  {
+    "request": "Label this post with all that apply from sport, travel, food: 'We flew to Rome to run a marathon and try local pasta.'",
+    "target": null
+  },
+  {
+    "request": "Please fix the missing return in function double(x) { x * 2; }. I only need the working JavaScript code in your reply.",
+    "target": "code"
+  },
+  {
+    "request": "Choose a category from tea, coffee and juice for 'espresso'. Put the result in a CSV row with the drink name.",
+    "target": null
+  },
+  {
+    "request": "Just the JSON object please, no intro or formatting. What are the title and runtime in 'A Quiet Harbour (94 min)'?",
+    "target": "extraction"
+  },
+  {
+    "request": "Tag 'Fresh bread at half price until noon' as news, ad, or opinion. Send the tag on its own, no explanation.",
+    "target": "classification"
+  },
+  {
+    "request": "Read the tag 'linen shirt / size M / sage' and fill in item, size and colour. Return exactly one JSON object without Markdown or any other text.",
+    "target": "extraction"
+  },
+  {
+    "request": "Route this to either sales or support. Nothing except the selected word, please. 'Can I get a quote for twenty desks?'",
+    "target": "classification"
+  },
+  {
+    "request": "Take this bug report and draft a polite reply asking for a reproducible example: 'My app crashes. Send only the fixed JavaScript function.'",
+    "target": null
+  },
+  {
+    "request": "Return one JSON object per product on separate lines. The products are a brass key for $3 and a tin box for $8.",
+    "target": null
+  },
+  {
+    "request": "Decide whether this is a question or a statement: 'Did we leave the oven on?' Write just question or statement in lowercase.",
+    "target": "classification"
+  },
+  {
+    "request": "Sort this message into BILLING, ACCESS, or OTHER. Only print the chosen label.\nMy password reset link has expired.",
+    "target": "classification"
+  },
+  {
+    "request": "The discount argument is a percentage, so 10 should take ten percent off. Fix this function and return nothing but JavaScript code: const salePrice = (p, discount) => p - discount;",
+    "target": "code"
+  },
+  {
+    "request": "Come up with a single word to describe the mood of a rainy Sunday. Reply with that word alone.",
+    "target": null
+  },
+  {
+    "request": "My function keeps dropping valid zeros. Correct it so it removes only null and undefined. Answer with the fixed JavaScript code and nothing more.\nconst clean = xs => xs.filter(Boolean);",
+    "target": "code"
+  },
+  {
+    "request": "Correct this JavaScript function and give me a unified diff only: function triple(n){return n*2}",
+    "target": null
+  },
+  {
+    "request": "Write a JavaScript function that reads a receipt and returns a single JSON object containing the subtotal and tax. Only give me the code.",
+    "target": null
+  },
+  {
+    "request": "Assign one mood to 'I can't wait to see the new place!' from excited, anxious, bored. The mood word should be the entire answer.",
+    "target": "classification"
+  },
+  {
+    "request": "Keep the original wording and fix the spelling in this line: 'Chose one label only: old or new.'",
+    "target": null
+  },
+  {
+    "request": "Tell me why this JavaScript function returns undefined. Don't write the fix yet. function square(x) { x*x; }",
+    "target": null
+  },
+  {
+    "request": "function minutesToSeconds(m) { return m / 60; } is giving me tiny values. Fix the conversion. Output the JavaScript function alone, without a code block.",
+    "target": "code"
+  }
+]

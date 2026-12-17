@@ -1,0 +1,28 @@
+{
+  "tasksPerWorkload": 5,
+  "sources": {
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../delivery/run.mjs": "9deb5d5624346ec946df9b6f2339bc480a5f0b17ac3fcb313f51eb651c1a86ff",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+    "../../../CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "../../../local.mjs": "b4cd60ab2dbf4ce15070c5680d3edd331739f97356e49290b8a14008e599bcec",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/format.mjs": "c9a733a087ba2d9a98b94031ea654572c6ff452a6fa88a86c79f7469841b422e",
+    "../../../test/fixtures/mixed-intent.json": "e90ba8f36993ce83f3c8ae795b9832779356440376eb8451af6c6cb657679b0c",
+    "tasks.json": "68dd7ad0c9ceccefda54170ab6f257b7f10554265fc502ee5662c6aa0c50b50d",
+    "run.mjs": "81aaa8aa6bfd169db13f36d246e408dfe23b760f74eb3d2a116f6b6acd96317c"
+  },
+  "design": "Use the four workloads, agents, model, default reasoning, rates, warmup, three repeats, 200 uses and pass criteria from ../plan.json. Use only the twenty independent requests in tasks.json. Each repeat rotates the workload order and starting item by one. Run Codex then Claude Code. A separate clean Git project per agent keeps the distributed AGENTS.md and CLAUDE.md import fixed across turns. Each request starts a fresh read-only CLI home. Confirm full guide, user request, tools and three adapted Codex developer blocks. Do not change the prompt, project, tools or any settings between delivery alternatives.",
+  "cache": "One isolated no-cloud loopback server per agent with 12288-token context, one lane and ten minute keepalive. Verify cold start before the warmup and resident model after every call. Charge all measured usage, failures, tool charges and the warmup once per 200 future uses for each alternative. Reprice all input as fresh for sensitivity. No retries, added model calls or paid tools.",
+  "comparisons": "Score the final raw reply and automatic delivery of that same reply. The latter sees only the original request and model reply. No labels, tests, reference answers or workload-specific hints. Abstain on ambiguity and on all writing. One call per request counts once per alternative even if delivery is unchanged. Use exact answers, the existing executable JavaScript grader which already accepts one matching fence, and all four frozen writing criteria on each distinct blinded answer. Validate one-to-one pairing and publish numeric scores and routes only.",
+  "decision": "Require 30% lower cost per correct task without lower first-attempt accuracy overall and in every repeat in both price views, independently per client and workload. Flag zero successes as inconclusive. Also reject deployment for a topic on any false selection for that topic in the separate 72-request audit or any misroute involving that topic in this study. Require at least one changed answer. Retain original behavior wherever checks fail. These tasks do not prove performance on another model, billed service, guide or unseen format."
+}
