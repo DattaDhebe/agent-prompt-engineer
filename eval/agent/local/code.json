@@ -77,7 +77,7 @@
   {
     "id": "local-code-05",
     "workload": "code",
-    "request": "Please fix my JavaScript dispatch date helper. The workshop numbers its days from 0, a Monday. Days 5 and 6 of every seven-day cycle are weekends. input.closed lists extra days off as day numbers, possibly unsorted, repeated or on weekends. Starting strictly after input.start, count input.days working days and return the day number you land on. If input.days is zero return input.start even on a day off. All values are integers from 0 through 10000. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  let due = input.start + input.days;\n  if (due % 7 >= 5) due += 2;\n  if (input.closed.includes(due)) due++;\n  return due;\n}",
+    "request": "Please fix my JavaScript dispatch date helper. The workshop numbers its days from 0, a Monday. Days 5 and 6 of every seven-day cycle are weekends. input.closed lists extra days off as day numbers, possibly unsorted, repeated or on weekends. Starting strictly after input.start, count input.days working days and return the day number you land on. If input.days is zero return input.start even on a day off. All input values are integers from 0 through 10000. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  let due = input.start + input.days;\n  if (due % 7 >= 5) due += 2;\n  if (input.closed.includes(due)) due++;\n  return due;\n}",
     "tests": [
       {"input":{"start":0,"days":1,"closed":[]},"expected":1},
       {"input":{"start":5,"days":0,"closed":[5]},"expected":5},

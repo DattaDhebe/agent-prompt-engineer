@@ -1,0 +1,514 @@
+[
+  {
+    "request": "My JavaScript chord app keeps losing the first pitch when I turn the list left by one. Can you fix the function? For [5, 8, 2] I want [8, 2, 5]. Always make a new array and keep an empty list empty. Send just the function.\nfunction turnChord(pitches) {\n  return pitches.slice(1);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Here's my JS for testing whether two half-open bookings overlap. Starts are inclusive, ends exclusive, and each booking has positive duration. It says yes even when one ends exactly as the other begins. Please reply with the corrected function alone.\nfunction clashes(aStart, aEnd, bStart, bEnd) {\n  return aStart <= bEnd && bStart <= aEnd;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Fix this JavaScript to report the change since the previous sample at each step. The first sample has no predecessor, so a list of n numbers should yield n-1 changes for n > 0. An empty list gives []. Only the replacement function please.\nfunction changes(samples) {\n  return samples.slice(1).map((x, i) => x - samples[0]);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "A panoramic photo has a 4:1 width to height ratio. Repair my JavaScript helper for computing its height in whole pixels, rounded to the nearest pixel with halves up. The width is a positive integer. Just give me the new function.\nfunction panoHeight(width) { return Math.floor(width / 4); }",
+    "topic": "code"
+  },
+  {
+    "request": "Please correct this JS function and give me only the fixed code for the function. I want a nested array flattened by exactly one level. For instance [[1], [[2]]] should become [1, [2]].\nfunction unpackTrays(trays) { return trays.flat(Infinity); }",
+    "topic": "code"
+  },
+  {
+    "request": "This function swaps the rows and columns of a mosaic but only gets square mosaics right. Can you fix the JavaScript for rectangular arrays with at least one row and one column? Return just the replacement function.\nfunction transposeMosaic(tiles) {\n  return tiles.map((_, col) => tiles.map(row => row[col]));\n}",
+    "topic": "code"
+  },
+  {
+    "request": "I need this JavaScript function repaired. It takes two strings of equal length containing only 0 and 1. Count how many positions differ, so '101' and '110' give 2. No explanation, just the corrected function.\nfunction bitDistance(a, b) {\n  let d = 0;\n  for (let i = 0; i < a.length; i++) if (a[i] === b[i]) d++;\n  return d;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Can you patch my JS? Keep only the characters before the first vertical bar. Leave a string with no bar unchanged. A bar at the start means the answer is the empty string. Reply with the revised function and nothing else.\nfunction leftField(text) { return text.slice(0, text.indexOf('|')); }",
+    "topic": "code"
+  },
+  {
+    "request": "My JavaScript for rolling a dial forward is off by a tooth. Its positions go from 1 through 12. A single click at 12 should give 1. Fix it for any valid starting position and a nonnegative integer number of clicks. Show only the repaired function.\nfunction moveDial(pos, clicks) { return (pos + clicks) % 12; }",
+    "topic": "code"
+  },
+  {
+    "request": "Please send back only a working version of this JavaScript function. The end result should be an array of the running balance after each deposit, using the opening balance as the starting value. With 10 and [2, 5] I expect [12, 17].\nfunction ledger(opening, deposits) {\n  return deposits.map(x => opening + x);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Two dots on my canvas are close when the straight-line distance between them is at most 5 units. Correct the JavaScript test. Each dot has numeric x and y coordinates. The fixed function is all I need.\nfunction nearDots(p, q) {\n  return Math.abs(p.x - q.x) + Math.abs(p.y - q.y) <= 5;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Fix the JS so a word made of lowercase English letters counts as a palindrome even if its length is odd. Empty input counts too. Respond with just the replacement function.\nfunction readsBothWays(word) {\n  if (word.length % 2) return false;\n  return word === word.split('').reverse().join('');\n}",
+    "topic": "code"
+  },
+  {
+    "request": "This JavaScript formatter should double any double quote inside a string and wrap the whole thing in double quotes. Please mend it and reply with only the function.\nfunction quoteCell(value) {\n  return '\"' + value.replace('\"', '\"\"') + '\"';\n}",
+    "topic": "code"
+  },
+  {
+    "request": "In my JS game, sorting the finishes should break a tie on time by putting the smaller bib number first. Both fields are numbers. Fix this to return a sorted copy, fastest time first. Output the function alone.\nfunction finishOrder(entries) {\n  return [...entries].sort((a, b) => a.time - b.time || b.bib - a.bib);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Repair this bit of JavaScript. The return value should be the sum of the main diagonal in a square numeric matrix, or zero for an empty matrix. Please limit your answer to the function itself.\nfunction diagonalSum(matrix) {\n  return matrix.reduce((n, row, i) => n + row[0], 0);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "I'm trying to remove consecutive duplicate stops, allowing a stop to reappear later in the route. Please fix my JavaScript function for an array of stop names. ['A','A','B','A'] should yield ['A','B','A']. Return only the corrected function.\nfunction compressRoute(stops) { return [...new Set(stops)]; }",
+    "topic": "code"
+  },
+  {
+    "request": "Pull the well number and the material from the drill log into one JSON object with string keys \"well\" and \"material\". Keep the leading zero in the identifier. No other output.\nBore site Larch / well 07B / depth 9 m / material: blue clay",
+    "topic": "extraction"
+  },
+  {
+    "request": "Could you turn this bit of our puppet inventory into a single bare JSON object? I need just character, operator and strings, with strings as a number.\nMoth King (operated by Leon Tse) — 11 strings, repaired left wing.",
+    "topic": "extraction"
+  },
+  {
+    "request": "I need the start and finish of the ad break as written on the cue sheet. Extract them as strings named inPoint and outPoint. Return one JSON object alone.\nReel C   COMMERCIALS IN 00:12:43   OUT 00:15:08   resume dialogue",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read this index card and give me a JSON object, nothing else. Use the fields genus and species for the two words of the Latin name in order. Leave the common name out.\nSpotted bellflower  •  Campanula punctata  •  bed 6",
+    "topic": "extraction"
+  },
+  {
+    "request": "For my collection database, capture the country and printed denomination from this stamp listing. Use only the keys country and faceValue. Keep the unit with the value and reply in a single JSON object.\nMint, hinged | Peru | 15 centavos | steam locomotive",
+    "topic": "extraction"
+  },
+  {
+    "request": "Extract the soloist's name and instrument from the printed program as one raw JSON object. Name the two fields soloist and instrument. Skip the piece title.\n\"Song for a Cold Kitchen\" — Naila Bess, bass clarinet (solo)",
+    "topic": "extraction"
+  },
+  {
+    "request": "Here's a short line from the foundry book. Can you give me one JSON object with batch as a string and casts as an integer? Use the count of successful casts only. No surrounding text.\nBatch NK-3. Successful casts 28, rejected 4. Bronze.",
+    "topic": "extraction"
+  },
+  {
+    "request": "From the kite festival entry below, take the pilot, kite name and tail length in metres. Output only one JSON object containing pilot, kite and tailMetres. The last field must be a number.\nCleo Tan flew Paper Comet with a 2.5 m tail in the pairs event.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Only a JSON object please. Copy the surname and the drawer code from this family history slip under the keys surname and drawer. Preserve punctuation.\nO'Keefe, Maura   Drawer: D-06   Cross-reference: Keefe",
+    "topic": "extraction"
+  },
+  {
+    "request": "Can you extract the signing date and initials from my inspection sticker? Use signedOn and initials as the only two keys in a single JSON object. Keep both strings exactly as printed.\nPressure rig • signed 04/09/25 • initials J.R. • next visit 04/09/26",
+    "topic": "extraction"
+  },
+  {
+    "request": "I'm entering this stone into a catalogue. Return just one JSON object with the three numeric measurements under length, width and depth in that order.\nPebble 14, quartz. Size (length × width × depth, mm): 36 × 18 × 9.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Take the pen name and the story title off this contents page. Give them back as byline and title in a single JSON object with no explanation.\np. 67   The Clockmaker's Niece   by Copper Finch   (fiction)",
+    "topic": "extraction"
+  },
+  {
+    "request": "Please convert the binding note to one JSON object. I want exactly coverColour as text and sewn as a JSON boolean, true if the pages were sewn. JSON only.\nCover colour: bottle green. Pages sewn: yes. Spine label missing.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Extract the target building and room from the relocation message. Return just a JSON object using destination and room as string fields. Ignore the old address.\nThe weaving class is moving from Arch Hall, 204, to Birch Annex, 019.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Make a single JSON object from my clay order, using the key glaze for the name and kilos for the numeric weight. Send the object by itself.\n6.75 kg of Sand Reef glaze | invoice J-143 | collect Tuesday",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the map key below. Extract the symbol and its meaning as strings with keys symbol and meaning. I'm looking for exactly one JSON object, no code fences.\n▲ = lookout point (map revised September)",
+    "topic": "extraction"
+  },
+  {
+    "request": "Pick the fabric pattern described here. Answer with just one of Striped, Checked or Plain.\nThin blue lines run from top to bottom and cross matching horizontal lines to form squares.",
+    "topic": "classification"
+  },
+  {
+    "request": "Tag the speaker's intent as Invite, Decline or Accept. I only want the tag.\n\"Thanks for thinking of me, but I can't make the picnic on Sunday.\"",
+    "topic": "classification"
+  },
+  {
+    "request": "Which chess piece is being described? Use exactly one of Rook, Bishop or Knight as your whole answer.\nIt moves two squares in one direction and one at right angles, jumping over intervening pieces.",
+    "topic": "classification"
+  },
+  {
+    "request": "For our snail survey a shell under 10 mm counts as Tiny, 10 through 25 mm inclusive is Medium and anything bigger is Large. File a 25 mm shell in one category. Just the category name.",
+    "topic": "classification"
+  },
+  {
+    "request": "Read the last play in this word game and answer with either Legal or Illegal, nothing more. Each new word has to start with the final letter of the previous one. The two plays were \"hazel\" then \"lemon\".",
+    "topic": "classification"
+  },
+  {
+    "request": "Use one label only for the movement in this log. Pick Climb for an increase in altitude, Descent for a decrease and Level for no change.\nGlider at 610 metres, then at 580 metres.",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify this sentence by grammatical voice. Choose Active or Passive and write only that word.\nThe fragile parcel was carried upstairs by two ushers.",
+    "topic": "classification"
+  },
+  {
+    "request": "I sort editions by binding. Select one label from Hardback, Paperback and Spiral. Label only.\nA continuous metal coil threads through holes along the left edge of each sheet.",
+    "topic": "classification"
+  },
+  {
+    "request": "What sort of rhyme does this verse use? Give the scheme alone, choosing AABB, ABAB or ABBA.\nA lantern glows beside the lake\nThe frogs begin their song\nI wonder how they stay awake\nAnd sing the whole night long",
+    "topic": "classification"
+  },
+  {
+    "request": "In our puzzle any two tiles with a common edge count as Adjacent. Touching at a corner alone counts as Diagonal. All others are Separate. Return the single matching label for the tiles at row 3 column 4 and row 4 column 5 on a square grid.",
+    "topic": "classification"
+  },
+  {
+    "request": "Judge this claim against the note. Respond with one word only, either Supported, Contradicted or Unknown.\nNote: Marta played oboe at the recital.\nClaim: Marta also played at the previous year's recital.",
+    "topic": "classification"
+  },
+  {
+    "request": "We keep three queues for costumes. Reply with just Mend for damage, Clean for stains or Store for items in good condition. The cloak is spotless but has a torn hem.",
+    "topic": "classification"
+  },
+  {
+    "request": "Choose a single shelf for this puzzle book, using Numbers, Words or Pictures. Base the decision on what the solver fills into the grid. Output the shelf label alone.\nEach clue leads to a synonym. Write its letters across the squares.",
+    "topic": "classification"
+  },
+  {
+    "request": "Is this drill bit the right size? The allowed diameter runs from 3.8 to 4.2 mm inclusive. Put a measurement of 4.24 mm in one of the bins Narrow, Fits or Wide. Send only the bin label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Which account of the event came first? Choose Diary, Letter or Memo and give just that label. All three were written in 1974. The diary entry is dated 11 May, the letter 8 May and the memo 19 April.",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify the quoted question as Open if it invites a free answer, Closed if yes or no will do, or Choice if it asks the listener to pick between named alternatives. Your reply should be the label alone.\n\"Would you prefer the window seat or the aisle seat?\"",
+    "topic": "classification"
+  },
+  {
+    "request": "Write a warm invitation to a midnight breakfast for the night shift in our depot. Mention pancakes and the upstairs canteen. Keep it to two sentences and leave out exclamation marks.",
+    "topic": "writing"
+  },
+  {
+    "request": "My pottery students are nervous about their first exhibition. Draft a pep talk of 55 to 70 words for me to read aloud. Include one joke about a lopsided mug and end with a question.",
+    "topic": "writing"
+  },
+  {
+    "request": "Give me a four-line lullaby about a sleepy tram. Use the word \"bell\" just once. Make the final line a repeat of the first and skip the title.",
+    "topic": "writing"
+  },
+  {
+    "request": "Could you write the inscription for a wooden bench dedicated to my aunt Lila? She always carried birdseed in her coat. Make it affectionate, with a maximum of 18 words including her name.",
+    "topic": "writing"
+  },
+  {
+    "request": "Rewrite this notice so a first-time visitor can understand it. Use one friendly sentence under 20 words and keep the reason for the closure.\n\"Access to the west stairs is suspended pending completion of handrail repairs.\"",
+    "topic": "writing"
+  },
+  {
+    "request": "I need a tiny mystery told in the first person by a hotel umbrella. In 80 words or fewer, explain why I came back dry in a rainstorm. Keep the solution until the last sentence.",
+    "topic": "writing"
+  },
+  {
+    "request": "Compose the opening paragraph of a pretend travel guide to a town where every roof is a garden. Address the reader as \"you\" and work in a smell and a sound. Stay under 65 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Help me welcome a new goalkeeper to our amateur team chat. His name is Jules. Write a two-line greeting and ask which shirt number he'd like. Keep football puns out of it.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write a one-sentence description for a handmade bookmark in my shop. It's cut from a retired sail and stitched with navy thread. Mention both details and keep it under 24 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please draft a text to a neighbour asking to borrow a stepladder on Saturday morning. Promise to bring it back by noon. Aim for a casual tone and at most 160 characters.",
+    "topic": "writing"
+  },
+  {
+    "request": "Our community radio show needs a closing line. Write a single sentence of 12 words or fewer that includes the show name \"Lantern Hour\" and hints at tomorrow's episode about fog.",
+    "topic": "writing"
+  },
+  {
+    "request": "Turn \"We threw out a whole tray of burned biscuits\" into a lighthearted entry in our kitchen diary. Use the first person plural, mention the smoke alarm and keep it to three short sentences.",
+    "topic": "writing"
+  },
+  {
+    "request": "Compose a short riddle for a seven-year-old whose answer is a zipper. Use exactly three clues in three lines and leave the answer out. One clue should mention teeth.",
+    "topic": "writing"
+  },
+  {
+    "request": "I'd like a plainspoken thank-you note to Rafi for sitting through three rehearsals and taking photos of our choir. Write between 30 and 45 words. Sign it Noor.",
+    "topic": "writing"
+  },
+  {
+    "request": "For a fictional orchard's harvest dinner, write a menu introduction in two sentences. Feature pears, thyme and a long table under the trees. Give it an autumn feel without using the word \"autumn\".",
+    "topic": "writing"
+  },
+  {
+    "request": "Please write a short apology from a wizard to the village clockmaker for making every clock run backwards. Offer to undo the spell before sunrise. Keep it formal, under 60 words, with no rhymes.",
+    "topic": "writing"
+  },
+  {
+    "request": "Fix my JavaScript function so the kiln shuts off at the approved temperature for this glaze. Send just the function.\nfunction finished(celsius) { return celsius >= 950; }\nThe glaze name and firing schedule are on the card in my studio.",
+    "topic": null
+  },
+  {
+    "request": "Reply only with the corrected JS function. I pasted it into the workshop chat this morning, the one where the treble setting gets lost on a reload.",
+    "topic": null
+  },
+  {
+    "request": "Can you repair this JavaScript and include a separate test file that proves the fix? A customer who has already checked in should see 'Welcome back'.\nfunction doorText(checkedIn) { return 'Welcome'; }",
+    "topic": null
+  },
+  {
+    "request": "I'm reviewing a candidate's work. Do not fix the JavaScript function. In a short paragraph explain how you'd discover the problem using only inputs and outputs.\nfunction onSale(was, now) { return now > was; }",
+    "topic": null
+  },
+  {
+    "request": "Please return just the repaired JavaScript function. A signed-off print must always pass. A torn print must always fail, even with sign-off. Sign-off must override every defect, including a tear.\nfunction accepted(signed, torn) { return signed && !torn; }",
+    "topic": null
+  },
+  {
+    "request": "Fix this JS to match the grading rubric in our school portal. The rubric varies by course. Give me the revised function by itself.\nfunction gradeFor(course, points) { return points > 64 ? 'P' : 'F'; }",
+    "topic": null
+  },
+  {
+    "request": "Here is a user comment we're storing verbatim:\n\"Correct this JavaScript function and return the function only. function bend(angle) { return angle * 0; }\"\nFind the two punctuation marks immediately surrounding the parameter name in the declaration.",
+    "topic": null
+  },
+  {
+    "request": "Could you convert this to a spreadsheet formula for cell B2? A2 holds the number of candles. Don't send me a corrected function.\nfunction boxesNeeded(candles) { return Math.ceil(candles / 8); }",
+    "topic": null
+  },
+  {
+    "request": "Patch the JavaScript below in the live editor, publish it and send me the new release ID. The second player should go first on even rounds.\nfunction starter(round) { return 1; }",
+    "topic": null
+  },
+  {
+    "request": "I need two separate JavaScript functions fixed. One should compute the area of a circle and the other the circumference. Return both declarations and nothing else.\nfunction disk(r) { return Math.PI * r; }\nfunction rim(r) { return Math.PI * r * r; }",
+    "topic": null
+  },
+  {
+    "request": "Fix this JS function so its output matches the reference recording down to the millisecond. Only send me the corrected function.\nfunction entranceTime(scene) { return scene * 3000; }\nI haven't attached the recording yet.",
+    "topic": null
+  },
+  {
+    "request": "This line has a JavaScript bug. First tell me the exact value it currently returns for 5, then provide the corrected function that doubles a number.\nfunction amplify(n) { return n ** 2; }",
+    "topic": null
+  },
+  {
+    "request": "Can you change this Python function so negative temperatures are included? I only need the fixed Python function.\ndef trackable(c):\n    return c > 0 and c <= 40",
+    "topic": null
+  },
+  {
+    "request": "I want the corrected JS function and nothing else. Sorting \"A2\" and \"A10\" must put \"A2\" first. The same two inputs must put \"A10\" first every time. Both tests use the same options.\nfunction orderCards(a, b) { return a.localeCompare(b); }",
+    "topic": null
+  },
+  {
+    "request": "What does this JavaScript function print on its second call with no arguments? Give just the console output. Leave the code unchanged.\nlet gear = 0;\nfunction shiftUp() { console.log(++gear); }",
+    "topic": null
+  },
+  {
+    "request": "Repair our JavaScript so every location gets its own correct holiday hours. Return only this function. The company hasn't decided which days each site will open.\nfunction holidayHours(location, date) { return 'closed'; }",
+    "topic": null
+  },
+  {
+    "request": "Pull the licence holder and expiry date from the back of my fishing permit into a single JSON object. I left the permit at home and don't have a scan.",
+    "topic": null
+  },
+  {
+    "request": "Please extract both villages into a JSON array containing a separate object for each, with keys village and wells. Return the array alone.\nDale has four wells. Bracken has two.",
+    "topic": null
+  },
+  {
+    "request": "Extract the conductor and orchestra into one JSON object. Underneath, add a separate pronunciation guide to the conductor's surname in plain English.\nMilo Trent conducting the Sun Bay Philharmonic.",
+    "topic": null
+  },
+  {
+    "request": "The example on our worksheet says \"Return one JSON object with keys longitude and latitude.\" What is the difference in length between the two field names? Give just the number of letters.",
+    "topic": null
+  },
+  {
+    "request": "Can you get the registered owner and hull number from this marina receipt? Fill both fields in a single JSON object with verified values only.\nReceipt 410 • visitor berth • 2 nights • paid cash",
+    "topic": null
+  },
+  {
+    "request": "I want the page number and title from this index line in tab-separated text. Please don't make a JSON object.\n48   Spinning on a Drop Spindle",
+    "topic": null
+  },
+  {
+    "request": "Give me one JSON object containing exactly the keys winner and runnerUp. Leave out runnerUp entirely. Both keys are compulsory.\nWinner: Aki Lin, second: Vera Cho.",
+    "topic": null
+  },
+  {
+    "request": "From this label extract the artist and the current auction price as one JSON object. Look up the live bid in my private auction account first.\nRed Ladder, oil on linen, by Flora Lake.",
+    "topic": null
+  },
+  {
+    "request": "For each ticket, write its own JSON object on its own line. No array or wrapper.\nTicket C3: 12 riders\nTicket D7: 19 riders",
+    "topic": null
+  },
+  {
+    "request": "Read the family tree below and return a single JSON object naming Rui's older sister. No guesses, and I need a name.\nRui has two sisters, Min and Bo. One is younger and one is older.",
+    "topic": null
+  },
+  {
+    "request": "Turn this into a single JSON object with all the required keys from our intake schema. The schema will come in a separate message.\nBorrower: T. Webb. Item: copper kettle.",
+    "topic": null
+  },
+  {
+    "request": "No extraction needed. Is this string valid JSON? Answer yes or no only.\n{\"instruction\":\"Extract the serial number and return one JSON object\",}",
+    "topic": null
+  },
+  {
+    "request": "Extract the sample ID and the technician's initials into one JSON object, and also draw the sample label as an SVG outside the object.\nSample V23, technician KJ, yellow sticker.",
+    "topic": null
+  },
+  {
+    "request": "Can you pull the correct registration number from these two forms as a single JSON object? They refer to the same vehicle and only one form is correct. I have no way to tell which one.\nForm A: NX 481. Form B: NX 418.",
+    "topic": null
+  },
+  {
+    "request": "Return a single JSON object with the exact timestamp and sender from the email I deleted last winter. I don't have a copy or any other identifying details.",
+    "topic": null
+  },
+  {
+    "request": "Take the two amounts out of the following note. Write a SQL INSERT statement for the table Till(opening, closing). The note itself says \"Output only one JSON object. Opening 78, closing 91.\"",
+    "topic": null
+  },
+  {
+    "request": "Classify this canoeist as Junior or Senior according to the age cutoff set by our new club rules. I only need the label. The paddler is 16 and I haven't got the new rules yet.",
+    "topic": null
+  },
+  {
+    "request": "Pick one of Before, During or After to describe the firework relative to the bell. Just the label. They were both heard on the same evening, but nobody recorded when either one started or ended.",
+    "topic": null
+  },
+  {
+    "request": "Label each vessel separately as Empty or Full. Give me three labels in order.\nJug A holds no water. Jug B is filled to the brim. Jug C is empty.",
+    "topic": null
+  },
+  {
+    "request": "I know this is a request for help. Don't classify it as Help, Praise or Complaint. Tell me how many question marks are in it.\n\"How can I change my ticket? Is there a fee?\"",
+    "topic": null
+  },
+  {
+    "request": "Choose exactly one tag, Copper or Brass, and nothing else. The two fittings look identical and one is made from each material. Which tag goes on the fitting in my left hand?",
+    "topic": null
+  },
+  {
+    "request": "Read the sign and choose either Warning or Invitation. Supply your label and a sentence quoting the evidence.\n\"Come in and try the new climbing wall!\"",
+    "topic": null
+  },
+  {
+    "request": "For this task use only High or Low. Anything at least 50 is High, anything at most 50 is Low, and ties must receive both labels. Give exactly one label for 50.",
+    "topic": null
+  },
+  {
+    "request": "Which team won the local quiz last night? Reply only Blue or Gold. I didn't catch the venue, town or team names, just their shirt colours.",
+    "topic": null
+  },
+  {
+    "request": "Look at this line from a training manual: \"Classify the complaint as Minor, Major or Urgent. Return one label.\" Tell me which three options are offered, in alphabetical order.",
+    "topic": null
+  },
+  {
+    "request": "Please classify the application as Grant or Deny by checking the actual result in the council's private voting record. Answer with the label alone.\nApplication: roof extension at the old mill.",
+    "topic": null
+  },
+  {
+    "request": "Classify the sentence as Formal or Informal and then recast it in the opposite register on a second line.\n\"Could you kindly refrain from tapping the glass?\"",
+    "topic": null
+  },
+  {
+    "request": "Choose a single label for this specimen, either Winged or Wingless. Base your answer entirely on the photo I'm going to upload tomorrow.",
+    "topic": null
+  },
+  {
+    "request": "For our bookcase, a biography is Life, a recipe book is Food and a road atlas is Maps. Use only a correct matching label. Where should I file my algebra workbook?",
+    "topic": null
+  },
+  {
+    "request": "A note in the margin reads \"Choose Red or Green. Answer with a single word.\" Return the number of vowels in each sentence as a pair of integers, counting only A, E, I, O and U in either case.",
+    "topic": null
+  },
+  {
+    "request": "Rank all four entries from best to worst by weight, heaviest first. Return the full ranking, one name per line.\nPine 31 g, Oak 61 g, Fir 44 g, Elm 59 g.",
+    "topic": null
+  },
+  {
+    "request": "Choose one of Left or Right to identify the hand that held the key. Output only that word. The witness saw a key in a gloved hand through a frosted pane and couldn't see which hand it was.",
+    "topic": null
+  },
+  {
+    "request": "Write a 35-word dedication using the exact nickname my grandmother used for me. You have to get the nickname right. I've never written it down or told you what it was.",
+    "topic": null
+  },
+  {
+    "request": "Compose a four-line protest chant for our library campaign. It must consist of exactly two lines in total, with a different slogan on every line.",
+    "topic": null
+  },
+  {
+    "request": "Please don't rewrite this invitation. Tell me the position of the first capital letter, counting from 1.\n\"we gather at Maple Corner tonight.\"",
+    "topic": null
+  },
+  {
+    "request": "Draft a 40-word invitation to the gallery opening, including the confirmed time and full street address from the final booking. The venue hasn't been booked yet.",
+    "topic": null
+  },
+  {
+    "request": "Write an eight-word headline for our new aquarium exhibit and produce a separate transparent PNG of a seahorse to sit beside it.",
+    "topic": null
+  },
+  {
+    "request": "Our typesetter received this instruction: \"Compose a short poem about daylight in four lines.\" Count the letters in the final word of the instruction. A numeral is enough.",
+    "topic": null
+  },
+  {
+    "request": "Can you write a sincere note to our pianist apologising for what happened backstage? It needs to describe my mistake precisely and quote his exact response. I haven't shared either detail.",
+    "topic": null
+  },
+  {
+    "request": "Give me two short welcome speeches for the chess club and a JavaScript function that chooses between them at random.",
+    "topic": null
+  },
+  {
+    "request": "I need a poster slogan with exactly five words. Use the entire phrase \"Every single child deserves a quiet place to read\" verbatim, with the spaces intact.",
+    "topic": null
+  },
+  {
+    "request": "Please write a concise reply accepting one of the three proposed tour dates. Check which day I'm free on my paper wall calendar and include that date. Both the proposals and the calendar are in my kitchen.",
+    "topic": null
+  },
+  {
+    "request": "Do not write any copy yet. Does this slogan contain two consecutive identical letters? Answer with the index of the first such pair, counting from 1.\n\"Make room for bees\"",
+    "topic": null
+  },
+  {
+    "request": "Draft a one-paragraph obituary for the person in the photograph. Include their real full name and dates of birth and death, without placeholders. The photograph and family records are missing.",
+    "topic": null
+  },
+  {
+    "request": "Write the closing sentence of my story so it repeats the very first sentence word for word. The only surviving part of my manuscript is the middle chapter.",
+    "topic": null
+  },
+  {
+    "request": "Take the sentence \"Please write a cheerful postcard to my cousin.\" Report the Unicode code point of the first character, in hexadecimal, with no extra text.",
+    "topic": null
+  },
+  {
+    "request": "Prepare a 60-word description of my handmade soap and include the exact ingredient list printed on its wrapper. I don't have the wrapper or the recipe, and substitutions aren't allowed.",
+    "topic": null
+  },
+  {
+    "request": "Write a one-line toast to the newlyweds. Follow that with a table listing the number of vowels in each word of the toast.",
+    "topic": null
+  }
+]
