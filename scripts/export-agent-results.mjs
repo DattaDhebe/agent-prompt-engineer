@@ -12,6 +12,7 @@ import { compareWorkloads } from '../eval/agent/report.mjs';
 import { study } from '../eval/agent/context/run.mjs';
 import { evaluate } from '../eval/agent/context/report.mjs';
 import { intentAudit } from '../eval/agent/context/intent.mjs';
+import { protocol as deliveryProtocol, verify as verifyDelivery } from '../eval/agent/delivery/run.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
 
 const source = file => new URL('../eval/agent/' + file, import.meta.url);
@@ -111,6 +112,10 @@ export async function verifiedContext() {
   return { trial, calibrated };
 }
 
+export async function verifiedDelivery() {
+  return verifyDelivery(await deliveryProtocol(), JSON.parse(await readText(source('delivery/results.json'))));
+}
+
 export async function agentScript() {
   const records = JSON.parse(await readText(source('results.json')));
   const candidate = JSON.parse(await readText(source('selective-results.json')));
@@ -130,7 +135,8 @@ export async function agentScript() {
     'const selectiveReport = ' + JSON.stringify(await verifiedResults(candidate)) + ';\n' +
     'const directReport = ' + JSON.stringify(await verifiedResults(replication)) + ';\n' +
     'const jsonReport = ' + JSON.stringify(await verifiedResults(delivery)) + ';\n' +
-    'const contextReport = ' + JSON.stringify(await verifiedContext()) + ';\n';
+    'const contextReport = ' + JSON.stringify(await verifiedContext()) + ';\n' +
+    'const projectReport = ' + JSON.stringify(await verifiedDelivery()) + ';\n';
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

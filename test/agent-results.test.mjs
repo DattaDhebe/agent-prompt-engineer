@@ -6,11 +6,11 @@ import { agentScript, verifiedContext, verifiedResults } from '../scripts/export
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes the five verified experiments', async () => {
+test('the demo includes all seven comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
 });

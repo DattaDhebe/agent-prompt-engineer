@@ -1,8 +1,14 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 564 completed single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 624 completed single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
 
-The only result to clear the 30% threshold was **Claude Code delivering raw JSON through a local filter**. All four prompt experiments fell short of consistent savings. The project installer remains unchanged.
+Two narrow comparisons cleared the 30% threshold for raw JSON delivery. Codex qualified with the project rules installed. Claude Code qualified in an earlier study without them, on different tasks. Both comparisons improved delivery at identical total usage. All four prompt experiments fell short of consistent savings. The project installer remains unchanged.
+
+## JSON in an installed project
+
+On [ten fresh extraction requests](delivery/README.md), a fixed JSON pipeline improved first-attempt delivery in Codex from 12/30 to 29/30. Estimated cost per correct delivery fell 58.6% overall and at least 40% in each repeat. Claude Code improved from 1/30 to 30/30, but two baseline repeats had zero successes. Its comparison is inconclusive. The [automatic detector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#automatic) missed every eligible request and stays off. [Try the opt-in pipeline](delivery/README.md#try-a-project-with-a-fixed-output-contract).
+
+**Historical Codex results below have a limitation.** The local Qwen template omitted developer messages even when the CLI sent them. The [role check and adapter](delivery/README.md#how-we-checked-the-instructions) confirm the problem and preserve those instructions in the new project JSON study. The original counts remain available for reproducibility.
 
 ## Project guide
 

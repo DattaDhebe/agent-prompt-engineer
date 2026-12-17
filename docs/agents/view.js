@@ -73,12 +73,24 @@ function card(id, agent, mode, dataset, label) {
     row.insertCell().textContent = dollars(run.costPerSuccess);
   }
   panel.querySelector('.delta').textContent = 'Cost · ' + change(report.savings);
+  const undefinedRepeat = report.byRepeat.some(run => run.savings === null);
+  if (undefinedRepeat && Number.isFinite(report.savings)) {
+    panel.querySelector('.delta').textContent = 'Inconclusive';
+  }
   const details = panel.querySelector('details');
   details.open = grid.querySelector('#' + id)?.closest('article').querySelector('details').open ?? false;
   const message = eligible ? 'Both pricing options meet the target.' :
     report.meetsTarget ? 'The other pricing option misses the target. ' + other.reasons.join(' ') : report.reasons.join(' ');
-  panel.querySelector('.reason').textContent = message;
-  if (report.selected !== undefined) {
+  panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
+    'Overall cost per success was ' + change(report.savings) +
+    '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
+  if (report.unwrapped !== undefined) {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    note.textContent = 'Checked ' + report.selected + '/' + report.baseline.attempts +
+      ' replies for an outer fence. Removed ' + report.unwrapped + '.';
+    details.before(note);
+  } else if (report.selected !== undefined) {
     const note = document.createElement('p');
     note.className = 'guide-note';
     note.textContent = 'Used a shorter guide on ' + report.selected + '/' + report.optimized.attempts +
@@ -106,6 +118,7 @@ function render() {
   const [dataset, label] = {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
+    automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
     context: [contextReport, 'Scoped'],
   }[variant.value];
   const scoped = variant.value === 'context';
@@ -117,12 +130,30 @@ function render() {
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = agent === 'codex' ? 'Codex' : 'Claude Code';
-  demo.hidden = variant.value !== 'json';
+  const pipeline = ['json', 'contract'].includes(variant.value);
+  const automatic = variant.value === 'automatic';
+  demo.hidden = !pipeline;
   const { baseline, optimized } = reports.extraction;
-  if (variant.value === 'json') {
+  if (pipeline || automatic) {
     const note = document.getElementById('delivery').content.firstElementChild.cloneNode(true);
     const gained = optimized.first - baseline.first;
-    note.querySelector('.gain').textContent = gained + ' more replies passed out of ' + baseline.attempts +
+    if (automatic) {
+      const { truePositive, falsePositive, trueNegative, falseNegative } = projectReport.intent;
+      note.querySelector('h2').textContent = 'Did it recognize the request?';
+      note.querySelector('p:not(.gain)').textContent = 'On a separate language test, it recognized ' +
+        truePositive + '/' + (truePositive + falseNegative) + ' explicit requests and selected ' +
+        falsePositive + '/' + (trueNegative + falsePositive) + ' unrelated or unclear requests.';
+      const link = note.querySelector('a');
+      link.textContent = 'Review the language test ↗';
+      link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/blob/main/test/fixtures/raw-object-intent.json';
+    } else if (variant.value === 'contract') {
+      const link = note.querySelector('a');
+      link.textContent = count ? 'Run the local JSON pipeline ↗' : 'Read the project study ↗';
+      link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/delivery' +
+        (count ? '#try-a-project-with-a-fixed-output-contract' : '');
+    }
+    note.querySelector('.gain').textContent = (gained ? gained + ' more replies passed' : 'No additional replies passed') +
+      ' out of ' + baseline.attempts +
       '. Both versions used the same ' + (baseline.input + baseline.output + baseline.cacheRead + baseline.cacheWrite)
         .toLocaleString('en-US') + ' trial tokens. No extra calls were made.';
     grid.append(note);
@@ -133,6 +164,10 @@ function render() {
       ' workloads meet the target under both pricing options. The goal is 30% lower cost with no loss in accuracy.';
   }
   const notes = {
+    automatic: 'The detector left every reply unchanged. It is disabled. This view uses the same requests and answers as the project JSON pipeline.',
+    contract: 'The receiving program always expects one raw object. Both versions use the same model calls with the project rules installed. ' +
+      (agent === 'codex' ? 'More correct deliveries lowered the cost per success. Total cost stayed the same.' :
+        'The original setup had zero passes in two repeats. The cost comparison is inconclusive.'),
     context: 'Cold cache. The project guide was shortened for 7 of 12 requests. Each workload had zero passes in at least one setup, so savings per correct task are undefined. ' +
       (mode === 'trial' ? 'Each setup pays for one warmup.' :
         'Each workload must recover the cost of all 74 calibration calls over 200 future requests.') +
@@ -146,15 +181,31 @@ function render() {
         'Claude Code ran a local hook automatically on each request.'),
   };
   methodNote.textContent = notes[variant.value] ?? '';
+  if (agent === 'codex' && !automatic && variant.value !== 'contract') {
+    methodNote.textContent += (methodNote.textContent ? ' ' : '') +
+      'Historical run. The local Qwen template omitted developer instructions. The new project JSON study preserves them.';
+  }
   methodNote.hidden = !methodNote.textContent;
 }
 
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
-    typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined') {
+    typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
+    typeof projectReport === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
-  if (location.hash === '#context') variant.value = 'context';
-  render();
+  function openView() {
+    const id = location.hash.slice(1);
+    if ([...variant.options].some(option => option.value === id)) variant.value = id;
+    if (id === 'try-json' || !id) variant.value = 'contract';
+    render();
+  }
+  openView();
+  window.addEventListener('hashchange', openView);
+  variant.addEventListener('change', () => {
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      history.replaceState(null, '', '#' + variant.value);
+    }
+  });
   preview();
   reply.addEventListener('input', preview);
   document.getElementById('clear').addEventListener('click', () => {

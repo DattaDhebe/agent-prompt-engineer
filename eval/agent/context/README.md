@@ -6,6 +6,8 @@ The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/
 
 ## Results
 
+**Historical Codex limitation.** The local provider received the project guide and request, but this model template omitted Codex developer messages. The [new local adapter and role check](../delivery/README.md#how-we-checked-the-instructions) address that omission. The original Codex counts below cannot establish a saving with all instructions present.
+
 **Keep the full guide on this setup.** Each client made 36 complete attempts per setup, plus one warmup per setup. All recorded calls had zero cache reads and writes. The observer confirmed the project guide, original request and tool definitions. The selector found the correct section for seven of twelve requests, kept the full guide for five and chose no wrong sections on this small suite. All 36 distinct writing answers were graded without identifying the client or setup. One met all four criteria.
 
 | Client | Workload | Shortened out of 9 | First passes, full → scoped | Input tokens, full → scoped |
@@ -29,7 +31,7 @@ The [independent language probes](../../../test/fixtures/intent.json) uncovered 
 
 ## Try the local client
 
-Use a full checkout of this repository on Node.js 22 or 24. You need Git, a local Ollama service with `qwen2.5-coder:7b` already installed and the native CLI you want to run. If `claude` is outside PATH, set `APE_CLAUDE_BIN` to its executable. Run from the root of a project you trust, replacing `../agent-prompt-engineer` with the path to your checkout.
+Use a full checkout of this repository on Node.js 22 or 24. You need Git, local Ollama with `qwen2.5-coder:7b` installed and the native CLI you want to run. If `claude` is outside PATH, set `APE_CLAUDE_BIN` to its executable. Run from the root of a project you trust, replacing `../agent-prompt-engineer` with the path to your checkout.
 
 ```sh
 node ../agent-prompt-engineer/local.mjs codex
@@ -39,6 +41,10 @@ node ../agent-prompt-engineer/local.mjs claude
 Choose one client. Type a task in ordinary language and press Enter. Each line starts a new independent session. Use `/exit` to finish. Pipe a complete task on standard input for multiline requests. The answer goes to stdout. A status line on stderr tells you whether the guide was shortened. Append `--full` to keep the original context for the entire invocation.
 
 The launcher uses a fresh CLI home, a temporary loopback connection and read-only settings. It keeps shell and network tools disabled, requests one local inference and never grants project or hook trust. Claude Code print mode can read project settings, so this runner refuses projects with `.claude/settings.json`. The launcher does not change your usual Codex or Claude Code command, device login or API provider settings.
+
+Claude Code connects to your running service on `127.0.0.1:11434`. Codex starts a separate `ollama serve` process on loopback for the duration of the command. Make sure `ollama` is on PATH and that the process can read the existing model library. For a custom library, set `OLLAMA_MODELS` to its directory. This process uses a 12,288-token context so the developer instructions fit. It can require more memory if you already have a model loaded elsewhere.
+
+For the [tested model digest and Ollama version](../plan.json), the Codex adapter places the leading developer text in the provider's instructions field. It never promotes project or request text. It rejects unfamiliar layouts on that runtime. Other versions pass through with a warning and have unverified role support. This transport change also applies with `--full`. Old calibration decisions no longer match the updated launcher. Since calibration requires a cold model, later requests during the ten-minute keepalive keep the full guide.
 
 Inspect each answer before using it. During a separate startup check, the local model in Codex printed a tool request as text instead of answering a simple question. The launcher does not execute tool descriptions in replies. A Claude Code check with the three examples below also failed all nine raw JSON deliveries in each setup. Calibration kept the original guide. These functional checks are outside the frozen comparison.
 
