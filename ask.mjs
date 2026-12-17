@@ -7,6 +7,7 @@ import { enabledFor, projectGuide } from './profiles/verified.mjs';
 import { codexContext } from './profiles/ollama.mjs';
 import { automaticJSON, rawJSON } from './profiles/raw-json.mjs';
 import { session } from './profiles/session.mjs';
+import { send } from './eval/agent/route/native.mjs';
 
 const planHash = '44ffcdb78670e001ced6b9e002ce31c0b75b3f66dab738d172c5fe4b92a8c747';
 const measurements = 'd0040d7dd82be34a9864c749fc8da44d39f2b70eed7f306807dd041ab7f5ddce';
@@ -67,18 +68,30 @@ export async function respond(turn, full = false) {
   return { text, status, result };
 }
 
+// The 4B study uses the stock client role as its baseline. No automatic
+// model switching, role replacement or 7B-specific delivery on this path.
+export async function standard4B({ agent, request, cwd, endpoint }) {
+  const result = await send({ agent, request, cwd, endpoint, model: 'qwen3:4b-instruct',
+    inspect: ({ original }) => original });
+  return { text: result.answer, status: 'Qwen3 4B Instruct · kept the standard role and original reply.', result };
+}
+
 export async function runAsk(args, command = 'node ask.mjs') {
-  const [agent, mode, ...rest] = args;
-  const help = 'Usage: ' + command + ' codex|claude [--full]\n' +
+  const [agent, ...flags] = args;
+  const help = 'Usage: ' + command + ' codex|claude [--full] [--4b] [--track]\n' +
     'From a trusted Git project root, enter independent read-only tasks or pipe one multiline request.\n' +
-    'Requires local Ollama with qwen2.5-coder:7b and the chosen native CLI.\n' +
+    'Requires local Ollama and the chosen native CLI. The default model is qwen2.5-coder:7b.\n' +
     'Paste the relevant code or data. This read-only session cannot inspect source files or make edits.\n' +
-    'Verified project rules apply automatically. --full keeps all references and the original reply.';
+    'Verified project rules apply automatically. --full keeps all references and the original reply.\n' +
+    '--4b uses local qwen3:4b-instruct with the standard role and original reply.\n' +
+    '--track estimates token cost. In a terminal, use /pass, /fail or /retry to measure your own results.';
   if (agent === '--help' || agent === '-h') return console.log(help);
-  if (!['codex', 'claude'].includes(agent) || (mode !== undefined && mode !== '--full') || rest.length) {
+  if (!['codex', 'claude'].includes(agent) || new Set(flags).size !== flags.length ||
+      flags.some(flag => !['--full', '--4b', '--track'].includes(flag))) {
     throw new Error(help);
   }
-  await session(agent, 'Independent read-only local requests, one per line.', turn => respond(turn, mode === '--full'));
+  const handle = flags.includes('--4b') ? standard4B : turn => respond(turn, flags.includes('--full'));
+  await session(agent, 'Independent read-only local requests, one per line.', handle, flags.includes('--track'));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

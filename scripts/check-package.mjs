@@ -27,7 +27,7 @@ try {
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });
-  assert.match(run('ask', '--help'), /ask codex\|claude/);
+  assert.match(run('ask', '--help'), /ask codex\|claude \[--full\] \[--4b\] \[--track\]/);
   assert.deepEqual(await readdir(cwd), []);
   const existing = await mkdtemp(join(dir, 'existing project-'));
   const guide = join(existing, 'AGENTS.md');

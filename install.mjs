@@ -29,7 +29,7 @@ Preview with --merge --dry-run. Review existing rules for conflicts first.
 Use the same installer version. Any changes to the three files block automatic undo.
 Use a trusted directory with no concurrent edits and regular UTF-8 files up to 32 KiB.
 
-Run a local read-only task after setup with agent-prompt-engineer ask codex|claude [--full].
+Run a local read-only task after setup with agent-prompt-engineer ask codex|claude [--full] [--4b] [--track].
 Use ask --help for the local model and client requirements.`;
 
 const inspect = path => lstatSync(path, { throwIfNoEntry: false });
