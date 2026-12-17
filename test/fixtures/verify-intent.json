@@ -1,0 +1,290 @@
+[
+  {
+    "request": "Read the packing label and return only a JSON object. Put the part number in sku, the unit count in quantity as an integer, and the finish in finish.\n\nLot 803 | AX-401-B | 24 units | brushed steel | crate 2 of 6",
+    "topic": "extraction"
+  },
+  {
+    "request": "Rewrite my draft in exactly two paragraphs, keeping all names and amounts unchanged. I'll paste the draft in my next message.",
+    "topic": null
+  },
+  {
+    "request": "I need the new delivery details from this thread as one JSON object with fields street, city and postcode. Use the latest correction.\n\nMon 08:45 — Ship to 5 Pool Lane, Eversby, EV2 3JA.\nMon 09:12 — Correction, please deliver to 17 Canal Road, Eversby, EV4 1QL instead.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Label the overall sentiment as positive, neutral, or negative. Give just one label.\n\nThe handle cracked on the first day and the replacement has the same fault. What a waste.",
+    "topic": "classification"
+  },
+  {
+    "request": "I have two jobs for you. Extract the owner and deadline as a JSON object from ‘Nia will finish the mural by 17 April.’ Separately, write a four-line poem about a train at night.",
+    "topic": null
+  },
+  {
+    "request": "This JavaScript function gives me a string when the counts arrive as decimal strings. Repair it so both ('8', '9') and (8, 9) give the number 17.\n\n    function totalGuests(adults, children) {\n      return adults + children;\n    }",
+    "topic": "code"
+  },
+  {
+    "request": "Correct the JavaScript below. Our dashboard should show the alphabetically first name without changing the order of the original array of lowercase names. For an empty array keep returning undefined.\n```javascript\nfunction firstName(names) {\n  return names.sort()[0];\n}\n```",
+    "topic": "code"
+  },
+  {
+    "request": "Turn these facts into a neighbourhood newsletter item with a headline and two short paragraphs. The footbridge reopens on 4 June. Crews have replaced the boards and added lights. Cyclists should walk their bikes across. Keep the language plain.",
+    "topic": "writing"
+  },
+  {
+    "request": "Give the answer as a single JSON object and also as a bare CSV line. Both formats must be the entire response. The source is 'Batch P41, count 90'.",
+    "topic": null
+  },
+  {
+    "request": "Repair the JavaScript function from my last ticket. It skips the final row. Please send the whole corrected function back here.",
+    "topic": null
+  },
+  {
+    "request": "A trainee wrote, “Extract the name and date as a JSON object from 'Pat, 11 June'.” Does the request specify a date format? Please don't perform the example.",
+    "topic": null
+  },
+  {
+    "request": "Generate a SQL query that counts orders for each store in the orders table, including only stores with more than ten orders.",
+    "topic": null
+  },
+  {
+    "request": "Make this sound less formal while keeping the exact promise we made about the delivery date. It's the second paragraph of the letter I showed you yesterday.",
+    "topic": null
+  },
+  {
+    "request": "Open the production repository, patch the JavaScript helper that counts overdue books, run the test suite and push the fix to our release branch.",
+    "topic": null
+  },
+  {
+    "request": "I need a corrected version of this JavaScript helper for a shopping basket. The total for no lines should be 0. The argument is always an array of numbers.\n\nfunction lineTotal(amounts) {\n  return amounts.reduce((sum, amount) => sum + amount);\n}\n\nRight now an empty basket throws an exception.",
+    "topic": "code"
+  },
+  {
+    "request": "Write four lines of rhyming verse for a child's birthday card. Include a red kite and a windy hill, and end the last line with the name Jill.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please draft the opening of a talk for new volunteers at our bicycle workshop. In under 90 words, welcome them, mention that we repaired 80 bikes last month and introduce Priya as today's trainer. Use one paragraph.",
+    "topic": "writing"
+  },
+  {
+    "request": "Log in to the ticketing portal, open case 01643, choose either Billing or Shipping based on the last reply, and save the category there.",
+    "topic": null
+  },
+  {
+    "request": "Route this incident to one team. Choose Network for connection failures, Accounts for sign-in failures, or Hardware for broken equipment. Return the team name only.\n\nThe laptop's screen has a deep crack across the middle after a fall.",
+    "topic": "classification"
+  },
+  {
+    "request": "I copied this from our dashboard: 'Ticket 83 — replacement approved'. Can you sort it out for me?",
+    "topic": null
+  },
+  {
+    "request": "Capture the measurements in this inspection note as a JSON object with numeric values for width_mm, height_mm and depth_mm. Ignore the case weight.\n\nThe empty case weighs 6 kg. The recess is 120 mm deep, 460 mm wide and 315 mm high.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Pull the date and venue from 'String quartet, 5 May, Arc Hall' into one JSON object. Then, as a separate task, choose a sentiment label (positive, negative, neutral) for 'The zipper broke straight away.'",
+    "topic": null
+  },
+  {
+    "request": "Put the following review in either favorable or unfavorable, one label only. In a separate section, give me three names for a pottery shop.\n\nReview: I'd happily buy this chair again.",
+    "topic": null
+  },
+  {
+    "request": "Take the details from the following email and return a JSON object containing only sender_name, project and due_date. Leave the date in the original format.\n\nFrom: Mara Low <mara@example.org>\nSubject: Driftwood\n\nPlease have the illustrations for the Driftwood project ready by 8 March 2027. Our next check-in is on 3 March.",
+    "topic": "extraction"
+  },
+  {
+    "request": "I'm teaching JavaScript. Why would someone ask a student to 'fix this function' when the function already does what it promises? Please explain without changing it.\n\nfunction double(n) { return n * 2; }",
+    "topic": null
+  },
+  {
+    "request": "Decide whether this caller should be routed to Sales, Repairs or Accounts. Use only the transcript below and return one label.\n\n[Transcript pending]",
+    "topic": null
+  },
+  {
+    "request": "Reserve the quiet meeting room for four people next Monday at 11 am and add a short note to the calendar invite asking everyone to bring a notebook.",
+    "topic": null
+  },
+  {
+    "request": "Post a short announcement to our members-only page saying the pool opens at nine tomorrow. Include a headline and turn off replies.",
+    "topic": null
+  },
+  {
+    "request": "Find the latest receipt in my inbox, extract the seller and total into a JSON object, and upload the result to the shared expenses folder.",
+    "topic": null
+  },
+  {
+    "request": "Does “Return a JSON object with the keys name and city” mean the order of those two keys matters? I only want to understand the requirement.",
+    "topic": null
+  },
+  {
+    "request": "Write an invitation to our Sunday potluck at noon in exactly 25 words. The invitation has to be at least 75 words long to fit our template.",
+    "topic": null
+  },
+  {
+    "request": "What is the difference between a shipping address and a billing address when I'm checking out online?",
+    "topic": null
+  },
+  {
+    "request": "Fix this JavaScript function so it accepts a balance of zero. Also draft a 50-word invitation to our Friday board game night at the café.\n\nfunction canClose(balance) { return balance > 0; }",
+    "topic": null
+  },
+  {
+    "request": "Which queue should get this message? Pick exactly one of Billing, Delivery or Returns. Reply with just the queue name.\n\n“My parcel came this morning but you've debited my card twice for it.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Write a two-sentence welcome for new staff at a bakery. I also need the median of these commute times in minutes: 12, 18, 21, 35, 54.",
+    "topic": null
+  },
+  {
+    "request": "Convert 3 hours and 42 minutes to decimal hours, rounded to one decimal place.",
+    "topic": null
+  },
+  {
+    "request": "In chess, can a king move into check to capture a piece if it will move back out of check on the next turn?",
+    "topic": null
+  },
+  {
+    "request": "Patch this JavaScript function. The interval is supposed to include the starting minute and exclude the closing minute. So with 9 and 15 as the bounds, 9 qualifies and 15 doesn't.\n```js\nfunction isDuring(minute, start, end) {\n  return minute > start && minute <= end;\n}\n```",
+    "topic": "code"
+  },
+  {
+    "request": "Trace this JavaScript function by hand for the input 5. What number comes back, and how many times does the loop run? Leave the implementation as it is.\n\nfunction steps(n) { let k = 0; while (n > 0) { n -= 2; k++; } return k; }",
+    "topic": null
+  },
+  {
+    "request": "My editor's note says, “Write a warm 100-word introduction about the new garden.” How many words are in the quoted instruction? Don't draft the introduction.",
+    "topic": null
+  },
+  {
+    "request": "Can you fix `hasSpare` in JS? It's supposed to be true if the array contains an entry equal to 'spare', even when it's the first entry. It's currently true for an empty list too.\n\n```js\nfunction hasSpare(parts) {\n  return Boolean(parts.indexOf('spare'));\n}\n```",
+    "topic": "code"
+  },
+  {
+    "request": "What percentage of the 240 tickets were resolved on time if 18 were late? Show the calculation.",
+    "topic": null
+  },
+  {
+    "request": "Choose the best shelf for the following book description. Your entire response should be one label from biography, cookbook, travel, poetry.\n\nForty short poems on the rhythm of life in a fishing village, illustrated with woodcuts.",
+    "topic": "classification"
+  },
+  {
+    "request": "Mark this request as URGENT if service has stopped for the entire office, otherwise ROUTINE. Respond with a single label.\n\n'I can't print from my desk, but the rest of the office is printing fine.'",
+    "topic": "classification"
+  },
+  {
+    "request": "Use one tag for this recipe from [vegan, vegetarian, contains_meat]. Choose the most specific match and output the tag alone.\n\nIngredients: dried lentils, carrots, onion, olive oil, water, salt.",
+    "topic": "classification"
+  },
+  {
+    "request": "First pick one category from refund, booking or other for “Can I get my money back?” Then fix this unrelated JavaScript rounding bug so 1.9 rounds down to 1.\n\n```js\nfunction whole(n) { return Math.ceil(n); }\n```",
+    "topic": null
+  },
+  {
+    "request": "Classify “The tour was great” as either good or bad. Return exactly one label. You must include both labels in your answer, even if only one applies.",
+    "topic": null
+  },
+  {
+    "request": "Is this customer asking a question, making a complaint or giving praise? Answer with one of QUESTION / COMPLAINT / PRAISE.\n\nThanks for staying late to help me track down the missing page. You made my week!",
+    "topic": "classification"
+  },
+  {
+    "request": "For the pair of statements below, select exactly one relation from supports, contradicts, unknown. Return only that word.\n\nRecord: Every studio on the fourth floor is occupied.\nClaim: An empty studio is available on the fourth floor.",
+    "topic": "classification"
+  },
+  {
+    "request": "Pull the reservation details out of this note and give me just one JSON object. Use keys guest, nights and room. Make nights a number.\n\nHold the Cedar room for Anya Bell for three nights. She'll bring her own travel cot.",
+    "topic": "extraction"
+  },
+  {
+    "request": "We're comparing these examples: “Write a formal apology in two paragraphs” and “Write an apology in two formal paragraphs.” Do they ask for different things?",
+    "topic": null
+  },
+  {
+    "request": "Extract the supplier, invoice number and total as a single JSON object from the attachment. The PDF didn't come through, so I'll upload it after lunch.",
+    "topic": null
+  },
+  {
+    "request": "Here's the note from the shop: “Two blue frames arrived on Tuesday.” I'm torn between a JSON object for our records and a short message to the buyer. What would be the pros and cons of each?",
+    "topic": null
+  },
+  {
+    "request": "Is the instruction “Choose either safe or unsafe and return a single label” too vague without a definition of risk? I'm reviewing the instructions, so leave the example unlabeled.",
+    "topic": null
+  },
+  {
+    "request": "Please fix this JavaScript function so passing 0 returns true. Our tests also require the same call to return false every time. Both rules are mandatory.\n\nfunction allowed(n) { return n > 0; }",
+    "topic": null
+  },
+  {
+    "request": "Can you turn this voicemail into a single JSON object with caller, callback_number and extension? Use null if the caller didn't give an extension.\n\n“Hi, it's Vic Moss from the bindery. The maps are ready. Call me on 202-555-0146 when you're coming over.”",
+    "topic": "extraction"
+  },
+  {
+    "request": "Please fix this JavaScript function so the last stop is included. Keep the same signature and return the corrected function only.\n\n```js\nfunction routeLength(stops) {\n  let total = 0;\n  for (let i = 0; i < stops.length - 1; i++) total += stops[i];\n  return total;\n}\n```\nFor [2, 3, 5] I expect 10.",
+    "topic": "code"
+  },
+  {
+    "request": "Please send the following text to my running group now, exactly as written: “Saturday's loop starts at the clock tower at eight. Bring water.”",
+    "topic": null
+  },
+  {
+    "request": "Don't decide whether this review is positive or negative. What grammatical role does 'hardly' play in 'I can hardly recommend the hotel'?",
+    "topic": null
+  },
+  {
+    "request": "I need a one-paragraph product description for a hand-thrown stoneware mug. Mention the 320 ml capacity, the moss-green glaze and small variations between pieces. Aim for 45–60 words and avoid superlatives.",
+    "topic": "writing"
+  },
+  {
+    "request": "I've got a bug in this JavaScript helper. A seat number of zero is valid. Use the fallback only when the seat is null or undefined. Can you patch it?\n\nfunction showSeat(seat, fallback) { return seat || fallback; }",
+    "topic": "code"
+  },
+  {
+    "request": "Which of these two lines has more syllables? Count them for each line.\n\nThe river curls around the bend\nA sparrow sings",
+    "topic": null
+  },
+  {
+    "request": "Draft a friendly email to the choir explaining that Thursday rehearsal has moved to Room 6 because the hall is being painted. Keep the 7 pm start. Include a subject line and stay under 80 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please extract the title, start_time, and speaker from this programme entry. Output one JSON object using those exact keys. Keep the time as printed.\n\n14:00–14:45    Keeping Seeds Through Winter\nPresented by Sol Francis, Orchard Hall\nDoors open at 13:45.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Fix the JavaScript below so the discount applies to the subtotal, then return only the repaired function. The editor cut off most of it.\n```js\nfunction charge(cart) {\n  const subtotal =\n```",
+    "topic": null
+  },
+  {
+    "request": "The word 'light' appears alone on a torn label. Could it mean the weight, the colour or the lamp itself? Explain what context would settle it.",
+    "topic": null
+  },
+  {
+    "request": "Compose a text message of no more than 150 characters for library patrons. Say the mobile library will be at Elm Park on Saturday from 10 am to noon and remind them to bring their cards.",
+    "topic": "writing"
+  },
+  {
+    "request": "Check whether this string is valid JSON and identify the character that causes the problem. Don't rewrite it.\n\n{\"order\": 15, \"paid\": true,}",
+    "topic": null
+  },
+  {
+    "request": "From the slip below, return a JSON object with ticket_id, gate and departure. Keep the printed values as strings, including leading zeroes.\n\nBOARDING SLIP\nTicket 004021  /  North Quay\nGate 07\nDeparture 16:25   Arrive by 16:10",
+    "topic": "extraction"
+  },
+  {
+    "request": "My JavaScript filter changes every item and includes the closed ones. Please repair it to return only the objects whose state is already 'open', preserving the input.\n\nfunction activeJobs(jobs) {\n  return jobs.filter(job => job.state = 'open');\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Could you write a thank-you note for Jae, who fixed the loose stair rail before our open day? Use first person, three sentences, and an informal tone. Sign it from Lin.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write a sign for the greenhouse entrance in two short sentences. Ask visitors to close the door behind them and explain that the seedlings need steady warmth. Keep the tone welcoming.",
+    "topic": "writing"
+  }
+]

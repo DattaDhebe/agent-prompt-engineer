@@ -1,0 +1,74 @@
+[
+  {
+    "id": "checks-extraction-01",
+    "workload": "extraction",
+    "request": "Please transcribe this bird band for our field log. Return only one raw JSON object with exactly three strings, station, ring and species. Preserve the spelling and punctuation.\n\nStation: Gull's Point\nRing: 007/B\nSpecies: Arctic tern",
+    "expected": { "station": "Gull's Point", "ring": "007/B", "species": "Arctic tern" }
+  },
+  {
+    "id": "checks-extraction-02",
+    "workload": "extraction",
+    "request": "Log this bike rental as one raw JSON object and nothing else. Include only bikes (integer), helmets (integer), electric (boolean, true if the bikes are electric) and return_time (string in HH:MM or null if unspecified).\n\nLocation de trois vélos électriques avec deux casques. Départ à 08h45. Heure de retour à préciser.",
+    "expected": { "bikes": 3, "helmets": 2, "electric": true, "return_time": null }
+  },
+  {
+    "id": "checks-extraction-03",
+    "workload": "extraction",
+    "request": "I'm loading subtitles into an editor. Return only one raw JSON object with just cue (integer) and text (string). Take the two lines after the timing row as one string with a single newline between them. Keep the quotation marks and punctuation exactly as shown.\n\n37\n00:01:21,000 --> 00:01:24,000\nYou said \"wait here.\"\nWhich side of the river?",
+    "expected": { "cue": 37, "text": "You said \"wait here.\"\nWhich side of the river?" }
+  },
+  {
+    "id": "checks-extraction-04",
+    "workload": "extraction",
+    "request": "I need the final stage assignments for the sound crew. Reply with one raw JSON object containing only the keys north and south. Each value should be an array of act names in running order, with the names spelled as on the bill.\n\nOriginal bill, first to last:\nNorth: Drift, June Bell, The Firs\nSouth: Foxglove, Little Axe, Mina Ray\nConfirmed changes in order: June Bell and Mina Ray trade slots. Drift pulls out. Move Little Axe to North immediately before The Firs.\nA later text asks \"Could Foxglove go on last at North?\" That move hasn't been approved. Apply only confirmed changes.",
+    "expected": { "north": ["Mina Ray", "Little Axe", "The Firs"], "south": ["Foxglove", "June Bell"] }
+  },
+  {
+    "id": "checks-extraction-05",
+    "workload": "extraction",
+    "request": "For our lost property register, return only one raw JSON object with exactly item (string), found_at (string), locker (string including any leading zeros), and owner (string or null). Copy the item and location from the corrected record. Enter an owner only after a claim has been verified.\n\nInitial note: blue scarf found at Gate 4, stored in locker 035.\nDesk correction: the blue scarf was found at Gate 7. The item at Gate 4 was a blue hat. The scarf is now in locker 012.\nClaim message: \"It's my scarf. Please put it under Ava Cole.\" Verification pending.\nI only need the scarf record.",
+    "expected": { "item": "blue scarf", "found_at": "Gate 7", "locker": "012", "owner": null }
+  },
+  {
+    "id": "checks-extraction-06",
+    "workload": "extraction",
+    "request": "Please reconcile the last run of our island ferry. Return only a single raw JSON object with four integer fields. Use adults and children for the passenger counts on board at departure, crew for staff on board, and spare for unused passenger places. Crew don't use passenger places.\n\nThe ferry has 40 passenger places. Before the last call we counted 28 adults, 7 children and 3 crew on board. Then a family of two adults and one child got off, and four adults boarded. The purser later clarified that one of those four was a relief crew member. All three original crew stayed aboard.",
+    "expected": { "adults": 29, "children": 6, "crew": 4, "spare": 5 }
+  },
+  {
+    "id": "checks-classification-01",
+    "workload": "classification",
+    "request": "Which department should get this repair request? Use Sound for microphones or speakers, Lighting for lamps or dimmers and Video for cameras or screens. Reply with one exact case-sensitive label only.\n\nThe screens are back on and the lamps work. Could you fix the crackle in the host's microphone?",
+    "expected": "Sound"
+  },
+  {
+    "id": "checks-classification-02",
+    "workload": "classification",
+    "request": "Route this customer note by the remedy requested. Use Refund for money back, Replace for another copy of the same product, Exchange for a different product or size, or Advice for guidance alone. Return just one label with the exact capitalization shown.\n\nLa talla M me queda grande. ¿Pueden cambiarla por una S del mismo color? No quiero que me devuelvan el dinero.",
+    "expected": "Exchange"
+  },
+  {
+    "id": "checks-classification-03",
+    "workload": "classification",
+    "request": "Assign a parcel chute using the longest side of the sealed box. Use S for up to 20 cm, M for over 20 cm through 40 cm, and L for over 40 cm. Fragile parcels always go to HAND, regardless of size. Return only the exact case-sensitive label.\n\nThe book measures 18 by 25 cm. The sealed box measures 12 by 40 by 28 cm. The sender ticked \"Keep dry\" and left \"Fragile\" unchecked.",
+    "expected": "M"
+  },
+  {
+    "id": "checks-classification-04",
+    "workload": "classification",
+    "request": "Tag our choir rehearsal using only one of these case-sensitive labels. Use Full if at least two singers from each section can attend, Sectional if one or more sections fall short but at least six singers in total can attend, and Cancel otherwise. Count each singer in their assigned section only.\n\nConfirmed initially: 3 sopranos, 2 altos, 2 tenors and 2 basses. One alto dropped out. A soprano then switched to alto for this rehearsal. A bass said \"I might have to miss it\" but later confirmed he'll be there.",
+    "expected": "Full"
+  },
+  {
+    "id": "checks-classification-05",
+    "workload": "classification",
+    "request": "Decide how to file this oral history interview. Use Open if both audio and transcript may be shared publicly, TextOnly if only the transcript may be shared publicly, and Closed if neither may be shared publicly. Use Pending if the speaker has yet to give a decision on either format. A later instruction replaces only the permission it mentions. Reply with the single exact case-sensitive label.\n\nOn the signed form the speaker allowed public access to both formats. Later they wrote, \"Please restrict the audio to the archive staff.\" Yesterday they added, \"My sister may also listen to the audio in the reading room.\"",
+    "expected": "TextOnly"
+  },
+  {
+    "id": "checks-classification-06",
+    "workload": "classification",
+    "request": "Which badge did the runner earn this week? Count only the first run of at least 2 km on each day. Use Gold for at least 15 qualifying kilometres across at least four days, Silver for at least 10 across at least three days, Bronze for at least 5 across at least two days, or None if no badge applies. Return the highest badge as a single case-sensitive label and nothing else.\n\nRuns in order, all distances in km:\nMon 1, 4\nTue 3, 6\nWed 1.5\nThu 5\nFri 2\nSat and Sun off",
+    "expected": "Silver"
+  }
+]

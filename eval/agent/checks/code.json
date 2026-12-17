@@ -1,0 +1,104 @@
+[
+  {
+    "id": "checks-code-01",
+    "workload": "code",
+    "request": "The elapsed time on our audiobook player looks wrong once I pass the first hour. Please fix this JavaScript. The input is a nonnegative whole number of seconds. Return a string like 3:05 for a clip under an hour or 1:03:05 for a longer one. The first field has no leading zeros and each later field has exactly two digits. Hours can exceed 24. Reply with only the corrected function solve.\n\nfunction solve(input) {\n  const minutes = Math.floor(input / 60);\n  return minutes + ':' + (input % 60);\n}",
+    "tests": [
+      {"input":0,"expected":"0:00"},
+      {"input":9,"expected":"0:09"},
+      {"input":59,"expected":"0:59"},
+      {"input":60,"expected":"1:00"},
+      {"input":185,"expected":"3:05"},
+      {"input":3599,"expected":"59:59"},
+      {"input":3600,"expected":"1:00:00"},
+      {"input":3785,"expected":"1:03:05"},
+      {"input":86523,"expected":"24:02:03"},
+      {"input":453607,"expected":"126:00:07"}
+    ]
+  },
+  {
+    "id": "checks-code-02",
+    "workload": "code",
+    "request": "My seat finder offers groups seats on opposite sides of the aisle. Can you fix this JavaScript? input.row is a string with O for a free seat, X for a taken one and | for an aisle. input.size is a positive integer. Return the zero-based character index where the first run of at least that many consecutive free seats starts. Aisles count toward the index. Return -1 if the group won't fit together. Send only the corrected function solve.\n\nfunction solve(input) {\n  const seats = input.row.replaceAll('|', '');\n  return seats.indexOf('O'.repeat(input.size));\n}",
+    "tests": [
+      {"input":{"row":"","size":1},"expected":-1},
+      {"input":{"row":"X|X","size":1},"expected":-1},
+      {"input":{"row":"OOOX","size":2},"expected":0},
+      {"input":{"row":"XXOO","size":2},"expected":2},
+      {"input":{"row":"OO|OO","size":3},"expected":-1},
+      {"input":{"row":"|X|O","size":1},"expected":3},
+      {"input":{"row":"O|OO|OOO","size":2},"expected":2},
+      {"input":{"row":"O|OO|OOO","size":3},"expected":5},
+      {"input":{"row":"XOOXOO|O","size":3},"expected":-1},
+      {"input":{"row":"||OO|XOOO","size":4},"expected":-1}
+    ]
+  },
+  {
+    "id": "checks-code-03",
+    "workload": "code",
+    "request": "Could you fix this JavaScript helper for our invite emails? input.text is a string and input.values is an object whose own properties hold strings. A placeholder is a pair of braces around one or more lowercase English letters, like {name}. Replace every matching placeholder using that key's value. Leave unknown names and everything else alone. Use replacement values literally, including empty strings, dollar signs and braces. Never expand a placeholder inside a replacement. Return the finished text and leave the input unchanged. Reply with just the corrected function solve.\n\nfunction solve(input) {\n  let text = input.text;\n  for (const key of Object.keys(input.values)) {\n    text = text.replace('{' + key + '}', input.values[key]);\n  }\n  return text;\n}",
+    "tests": [
+      {"input":{"text":"","values":{}},"expected":"","preserveInput":true},
+      {"input":{"text":"See you at {time}!","values":{"time":"noon"}},"expected":"See you at noon!","preserveInput":true},
+      {"input":{"text":"{day}, {day}!","values":{"day":"Friday"}},"expected":"Friday, Friday!","preserveInput":true},
+      {"input":{"text":"{title}{name}","values":{"title":"","name":"Ada"}},"expected":"Ada","preserveInput":true},
+      {"input":{"text":"{guest} + {host}","values":{"host":"Mo"}},"expected":"{guest} + Mo","preserveInput":true},
+      {"input":{"text":"{cost} per guest","values":{"cost":"$$5 + $&"}},"expected":"$$5 + $& per guest","preserveInput":true},
+      {"input":{"text":"{x} {y}","values":{"x":"{y}","y":"garden"}},"expected":"{y} garden","preserveInput":true},
+      {"input":{"text":"{Name} {a1} {} {a_b} {a}","values":{"Name":"n","a1":"i","":"e","a_b":"d","a":"yes"}},"expected":"{Name} {a1} {} {a_b} yes","preserveInput":true},
+      {"input":{"text":"{constructor} {room}","values":{"room":"B"}},"expected":"{constructor} B","preserveInput":true},
+      {"input":{"text":"{x}{x} - {y} - {x}","values":{"x":"","y":"{x}"}},"expected":" - {x} - ","preserveInput":true}
+    ]
+  },
+  {
+    "id": "checks-code-04",
+    "workload": "code",
+    "request": "The water usage report turns negative when a meter rolls over. Please repair this JavaScript. input.readings lists the counter readings in order, with null for a missed reading. Valid readings are integers from 0 through input.limit - 1. The next tick after that maximum takes the counter to zero. Between successive valid readings the counter advances by fewer than input.limit ticks, even across gaps. Return the total ticks from the first valid reading to the last, or 0 if fewer than two are available. Reply with only the corrected function solve.\n\nfunction solve(input) {\n  const readings = input.readings.filter(Boolean);\n  if (readings.length < 2) return 0;\n  return readings[readings.length - 1] - readings[0];\n}",
+    "tests": [
+      {"input":{"limit":100,"readings":[]},"expected":0},
+      {"input":{"limit":10,"readings":[null,null]},"expected":0},
+      {"input":{"limit":50,"readings":[null,23,null]},"expected":0},
+      {"input":{"limit":100,"readings":[6,6,6]},"expected":0},
+      {"input":{"limit":100,"readings":[0,4,5,16]},"expected":16},
+      {"input":{"limit":10,"readings":[9,0]},"expected":1},
+      {"input":{"limit":100,"readings":[98,null,null,3,6,null]},"expected":8},
+      {"input":{"limit":8,"readings":[7,0,7,0,7,0]},"expected":17},
+      {"input":{"limit":12,"readings":[null,8,null,8,3,11,null,2,2]},"expected":18},
+      {"input":{"limit":1000,"readings":[999,9,999,0,0,1]},"expected":1002}
+    ]
+  },
+  {
+    "id": "checks-code-05",
+    "workload": "code",
+    "request": "Our photo gallery downloads some thumbnails twice and skips others. Please repair this JavaScript simulation. input.views lists image IDs in viewing order as case-sensitive strings. The cache starts empty and has room for input.capacity images, a nonnegative integer. On a miss, download the image, evict the least recently viewed cached image if full, then cache the new one. A hit makes the image the most recently viewed without a download. At capacity zero every view downloads its image and nothing is cached. Return the array of IDs downloaded in order, including repeat downloads. Leave the input unchanged. Send back only the corrected function solve.\n\nfunction solve(input) {\n  const cache = [];\n  const downloads = [];\n  for (const id of input.views) {\n    if (cache.includes(id)) continue;\n    downloads.push(id);\n    if (cache.length === input.capacity) cache.shift();\n    cache.push(id);\n  }\n  return downloads;\n}",
+    "tests": [
+      {"input":{"capacity":2,"views":[]},"expected":[],"preserveInput":true},
+      {"input":{"capacity":0,"views":["a","a","b","a"]},"expected":["a","a","b","a"],"preserveInput":true},
+      {"input":{"capacity":1,"views":["a","a","b","b","a"]},"expected":["a","b","a"],"preserveInput":true},
+      {"input":{"capacity":3,"views":["a","A","a","A"]},"expected":["a","A"],"preserveInput":true},
+      {"input":{"capacity":2,"views":["a","b","a","c","a"]},"expected":["a","b","c"],"preserveInput":true},
+      {"input":{"capacity":2,"views":["a","b","a","c","b"]},"expected":["a","b","c","b"],"preserveInput":true},
+      {"input":{"capacity":2,"views":["a","b","c","a","b","c"]},"expected":["a","b","c","a","b","c"],"preserveInput":true},
+      {"input":{"capacity":3,"views":["a","b","c","a","a","b","d","c","b","a"]},"expected":["a","b","c","d","c","a"],"preserveInput":true},
+      {"input":{"capacity":2,"views":["2","1","2","3","1","2"]},"expected":["2","1","3","1","2"],"preserveInput":true},
+      {"input":{"capacity":2,"views":["a","b","a","c","a","d","a","b","a"]},"expected":["a","b","c","d","b"],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "checks-code-06",
+    "workload": "code",
+    "request": "Can you fix the court assignments in our JavaScript badminton scheduler? input.courts is a positive integer. Courts are numbered from 1 and all start free at minute 0. Each entry in input.groups is [arrivalMinute, durationMinutes], both whole numbers, with nonnegative arrival and positive duration. The list is already in arrival order. Serve groups in that order, even when arrivals tie. Each group takes the lowest numbered court free when it arrives. If all courts are busy, the group waits until the first release and takes the lowest numbered court released then. A court is available at the exact minute a session ends. Return one [courtNumber, startMinute] pair per group in input order. Reply with only the corrected function solve.\n\nfunction solve(input) {\n  const free = Array(input.courts).fill(0);\n  return input.groups.map(([arrival, duration]) => {\n    const court = free.indexOf(Math.min(...free));\n    const start = Math.max(arrival, free[court]);\n    free[court] = arrival + duration;\n    return [court + 1, start];\n  });\n}",
+    "tests": [
+      {"input":{"courts":2,"groups":[]},"expected":[]},
+      {"input":{"courts":3,"groups":[[9,5]]},"expected":[[1,9]]},
+      {"input":{"courts":1,"groups":[[0,5],[1,2],[2,3],[7,2]]},"expected":[[1,0],[1,5],[1,7],[1,10]]},
+      {"input":{"courts":2,"groups":[[0,5],[5,3],[5,4]]},"expected":[[1,0],[1,5],[2,5]]},
+      {"input":{"courts":2,"groups":[[0,8],[0,2],[9,3]]},"expected":[[1,0],[2,0],[1,9]]},
+      {"input":{"courts":2,"groups":[[0,5],[1,4],[2,2],[2,3],[2,1]]},"expected":[[1,0],[2,1],[1,5],[2,5],[1,7]]},
+      {"input":{"courts":3,"groups":[[1,10],[1,2],[1,4],[1,5],[1,1],[1,2],[1,3]]},"expected":[[1,1],[2,1],[3,1],[2,3],[3,5],[3,6],[2,8]]},
+      {"input":{"courts":2,"groups":[[2,5],[2,3],[3,10],[4,4],[11,7],[12,1]]},"expected":[[1,2],[2,2],[2,5],[1,7],[1,11],[2,15]]},
+      {"input":{"courts":3,"groups":[[0,12],[0,8],[1,3],[9,1],[9,1]]},"expected":[[1,0],[2,0],[3,1],[2,9],[3,9]]},
+      {"input":{"courts":2,"groups":[[0,4],[0,3],[0,5],[1,4],[8,3],[8,4],[8,1]]},"expected":[[1,0],[2,0],[2,3],[1,4],[1,8],[2,8],[1,11]]}
+    ]
+  }
+]

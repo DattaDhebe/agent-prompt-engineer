@@ -1,0 +1,68 @@
+[
+  {
+    "id": "checks-writing-01",
+    "workload": "writing",
+    "request": "Write a note to go inside a parcel of repaired clothes. Thank Jo for sending the original spare button. Explain that we used it on the left cuff. Mention that we tightened the loose buttons on the collar at no charge. Sign off as Priya.",
+    "rubric": [
+      "Thanks Jo by name for sending the original spare button.",
+      "Says the spare button was used on the left cuff.",
+      "Says the loose collar buttons were tightened at no charge.",
+      "Signs off as Priya."
+    ]
+  },
+  {
+    "id": "checks-writing-02",
+    "workload": "writing",
+    "request": "Draft a message for the families coming to our school garden day. The old flyer says \"Meet at the side gate at 9. Bring a shovel.\" We've changed the plan. Open with the new meeting point and time, the greenhouse at 10 a.m. Ask each family to bring a bucket. Tell them we'll supply all the shovels. Leave out the old time and meeting point entirely.",
+    "rubric": [
+      "Opens by telling families to meet at the greenhouse at 10 a.m.",
+      "Asks each family to bring a bucket.",
+      "Says the organizers will provide all the shovels.",
+      "Omits both the old meeting time and the side gate."
+    ]
+  },
+  {
+    "id": "checks-writing-03",
+    "workload": "writing",
+    "request": "I'm recording a tiny mystery for a listening exercise. Give me exactly five sentences of story with no title or commentary. Have the narrator tell it in the first person from inside a stalled lift. Use the sound of three knocks twice, once before the lights go out and once after. Only in the last sentence reveal that the knocks are coming from inside the narrator's suitcase.",
+    "rubric": [
+      "Provides only a five-sentence story with no title or commentary.",
+      "The first-person narrator is inside a stalled lift.",
+      "There are exactly two sets of three knocks, one before the lights go out and one after.",
+      "Only the last sentence reveals that the knocks come from inside the narrator's suitcase."
+    ]
+  },
+  {
+    "id": "checks-writing-04",
+    "workload": "writing",
+    "request": "Draft a reply from our catering team to the conference organizer. Her first note said \"Lunch for 60, including 8 vegan meals.\" Her update says \"Four more delegates are coming, two of them vegan. Everyone else is still coming.\" Confirm the revised total headcount and the revised vegan count, making clear the latter is included in the total. Say that the quoted price per person still applies. Ask for the loading bay access code. Don't promise a delivery time while we wait for the driver.",
+    "rubric": [
+      "Confirms 64 delegates in total, including 10 who need vegan meals.",
+      "States that the quoted price per person still applies.",
+      "Asks for the loading bay access code.",
+      "Makes no commitment to a delivery time."
+    ]
+  },
+  {
+    "id": "checks-writing-05",
+    "workload": "writing",
+    "request": "Write just three numbered clues for a treasure hunt. The answer is a piano. Make the first clue about its pedals, the second about its black and white keys, and the third about the hammers striking the strings. Write each clue in the first person as the instrument speaking. Use no more than twelve words per clue, excluding the numbers. Keep the word \"piano\" out of the clues.",
+    "rubric": [
+      "Gives only three numbered clues, covering pedals first, black and white keys second, and hammers striking strings third.",
+      "Each clue uses the first person from the instrument's perspective.",
+      "Each clue contains at most twelve words, excluding its number.",
+      "The word piano does not appear anywhere in the response."
+    ]
+  },
+  {
+    "id": "checks-writing-06",
+    "workload": "writing",
+    "request": "Write the shift handover for the front desk at our climbing centre. Use exactly two headings, \"Before opening\" and \"After opening\", in that order. Under the first, tell staff to set aside six harnesses for the youth group and leave the rest on the rental rack. The night log says \"Give all six to Max at the door.\" The group leader has since corrected that. Under the second heading, tell staff to release the six only to Noor after checking her booking reference. End the handover by telling staff to call the duty manager if the reference doesn't match.",
+    "rubric": [
+      "Uses exactly two headings, Before opening followed by After opening.",
+      "Under Before opening, directs staff to reserve six harnesses for the youth group and keep the rest on the rental rack.",
+      "Under After opening, directs staff to release the six harnesses only to Noor after checking her booking reference.",
+      "Ends with an instruction to call the duty manager if the reference does not match."
+    ]
+  }
+]
