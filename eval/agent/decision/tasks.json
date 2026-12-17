@@ -1,0 +1,62 @@
+[
+  {
+    "id": "decision-01",
+    "workload": "classification",
+    "request": "I sort the neighborhood inbox into \"Lost\" for people looking for items, \"Found\" for people who picked something up, and \"Other\" for everything else. Which folder gets this message? 'I picked up a green scarf by the fountain and have it here for the owner.' Reply with just the folder name exactly as shown.",
+    "expected": "Found"
+  },
+  {
+    "id": "decision-02",
+    "workload": "classification",
+    "request": "Our club puts lunch orders received by 10:30 a.m. in the batch marked \"TODAY\" and later orders in \"TOMORROW\". The kitchen stamped this order as received at exactly 10:30 a.m. Give me only the batch name in capitals.",
+    "expected": "TODAY"
+  },
+  {
+    "id": "decision-03",
+    "workload": "classification",
+    "request": "Read this guest review and answer with one lowercase word, \"positive\", \"negative\", or \"mixed\". Use mixed whenever a review includes both praise and criticism, even if one outweighs the other. 'Our room had a wonderful view, but the shower wouldn't drain and we never got the towels we asked for.'",
+    "expected": "mixed"
+  },
+  {
+    "id": "decision-04",
+    "workload": "classification",
+    "request": "Who gets the last booth at the craft fair? The highest jury score wins, with ties going to the earlier application. All three shops applied on the same morning. \"Maple\" applied at 8:10 and scored 89, \"Finch\" applied at 9:12 and scored 94, and \"Clay\" applied at 9:05 and scored 94. Return only the winning shop name exactly as written.",
+    "expected": "Clay"
+  },
+  {
+    "id": "decision-05",
+    "workload": "classification",
+    "request": "The driver's report says, 'I rang twice at the front door. No one answered. I didn't leave the parcel on the step. It's back in the van.' We log a handoff or a drop-off as \"Delivered\", a visit without either as \"Attempted\", and a parcel awaiting its first visit as \"Pending\". What goes in the log? Use the exact status alone.",
+    "expected": "Attempted"
+  },
+  {
+    "id": "decision-06",
+    "workload": "classification",
+    "request": "Which shipping class applies to this shelf? Give only the class name, preserving capitalization. The carrier accepts a box as \"Standard\" if it weighs at most 15 kg packed and its longest side is at most 100 cm. Exceeding either limit makes it \"Oversize\". The shelf weighs 14.2 kg and the packing adds 0.9 kg. The sealed box measures 95 by 35 by 20 cm.",
+    "expected": "Oversize"
+  },
+  {
+    "id": "decision-07",
+    "workload": "classification",
+    "request": "A member's profile says they get our weekly newsletter. Their latest email reads, 'Please stop sending me the newsletter. I still want my order receipts.' A direct request overrides the saved preference for the mailing it mentions. What should the newsletter setting be? Answer with just \"Off\", \"Daily\", or \"Weekly\", exactly as printed.",
+    "expected": "Off"
+  },
+  {
+    "id": "decision-08",
+    "workload": "classification",
+    "request": "Choose our picnic plan based on the forecast. We use the lawn in dry weather. If rain is forecast, we move into the hall if it's free and cancel if it's booked. The hall is booked all day and the forecast is dry throughout the picnic. Reply with one uppercase label only, \"CANCEL\", \"LAWN\", or \"HALL\".",
+    "expected": "LAWN"
+  },
+  {
+    "id": "decision-09",
+    "workload": "classification",
+    "request": "Both presenters are required for our meeting. One accepted and the other hasn't replied. An optional guest declined. Mark the meeting \"Confirmed\" when everyone required says yes, \"Declined\" if anyone required says no, and \"Waiting\" in all other cases. Send back only the exact meeting status.",
+    "expected": "Waiting"
+  },
+  {
+    "id": "decision-10",
+    "workload": "classification",
+    "request": "I'm sorting nonfiction returns at the library. Which cart should take a biography of a sailor who circled the world three times? We use \"Lives\" for biographies, \"Travel\" for travel guides and \"General\" for everything else. Please write just the cart name with the capitalization shown.",
+    "expected": "Lives"
+  }
+]

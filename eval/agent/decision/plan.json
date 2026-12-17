@@ -1,0 +1,32 @@
+{
+  "tasksPerWorkload": 10,
+  "sources": {
+    "tasks.json": "e37caed30b4c4f16b3501cf3c52682e76dfce4b709c39cf9e8b43ef1c1985b21",
+    "run.mjs": "73b46bc578d60b5ef447a03bbc992c45baa177ce2e9b52e0d9724c0bca405073",
+    "report.mjs": "e69e5ebbe706a40e815be9dd8b8128ac7e8e5fd195ba50cf3b543a678a3dd0d5",
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../versions.mjs": "49cdc6afb19af5c0b02f934a1bc5b13779b24bfd03b12b9a875f6bf82f42b531",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../mixed/run.mjs": "289a28dadcb977243ce321e03657ba9897b636e1db5adb612bdd51702ae1357b",
+    "../mixed/report.mjs": "3cceb4b3af122ebc0b8abd251b4eb2b54176df1462fb227324ca37eea0673ce9",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+    "../../../CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "../../../local.mjs": "c63d6f71291c1750a0ff23b449aecb9e3738180b053776d201031c2a58869b69",
+    "../../../profiles/decision.mjs": "88fafe006d521d65dc4e2112f3b27bee7e1ef4a9d887cb4390399a6e1ca93467",
+    "../../../profiles/format.mjs": "c9a733a087ba2d9a98b94031ea654572c6ff452a6fa88a86c79f7469841b422e",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../test/fixtures/decision-intent.json": "a8622dbcd243de24a8fe2b86528bfdbe5ec4168a0198aa980faae2cf44691301"
+  },
+  "design": "Use only the ten independently authored classification tasks. Rotate the starting task by one in each of three repeats. Use the agent versions, model digest, default reasoning, rates, 200 uses and pass criteria in ../plan.json. Compare the unmodified request with automatic addition of one fixed example to eligible requests, chosen from the request text alone. Score all tasks including abstentions. Use the raw final answer, case-sensitive after trimming outer whitespace. Ignore the shared collector's delivery alternative. No answer repair, second calls or retries.",
+  "controls": "Codex baseline, Codex candidate, Claude Code candidate, Claude Code baseline. Each block uses a fresh temporary Git project with the same installed AGENTS.md and CLAUDE.md import, a new isolated local server with one lane, 12288-token context and ten minute keepalive. Start cold, charge one warmup per 200 future uses, check model residency after every call. Every turn uses a fresh isolated client home. Check the complete request, guide and tools and preserve the three Codex developer blocks. Compare matched cache policies. Actual hits may differ.",
+  "scoring": "Include all failures, added prompt tokens, output, cache reads and writes and tool charges. Price the observed counters and separately reprice all input as fresh. Require at least 30% lower cost per success without a first-pass loss overall and in every repeat, for each client in both views. Zero passes in either arm make that comparison undefined. Flag inconsistent repeats. Require at least one changed prompt, a net increase in correct answers on selected tasks, zero false selections on 36 negative intent probes and no first-pass loss on selected tasks in any repeat. Report coverage on 24 separate eligible probes. No deployment on a failed check. Require independent replication before enabling any candidate by default."
+}
