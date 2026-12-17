@@ -1,6 +1,12 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,968 single-turn attempts including 12 from an interrupted study, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 2,256 single-turn attempts including 12 from an interrupted study, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+
+## One shared role
+
+In [288 new attempts](common/README.md), a short read-only role applied to every request. Codex improved from 20 to 23 first passes out of 72. Claude Code fell from 25 to 23. Estimated trial spending fell 18.7% and 47.8% respectively at the discounted cache rate. Neither client qualified across all four workloads. Claude Code repairs alone cleared the accuracy and cost checks with a 57.2% reduction per correct repair. Both clients lost classifications in round two, and Claude Code writing dropped from 5/18 to 2/18.
+
+[Try your own prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#common) to include all failures and measured warmup costs in each 200-task projection. The same role applies to every workload. It stays disabled.
 
 ## Shorter agent instructions
 

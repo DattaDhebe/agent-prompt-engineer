@@ -22,6 +22,8 @@ const copy = document.getElementById('copy');
 const cacheInfo = document.getElementById('cache-info');
 const prefixMode = document.getElementById('prefix-mode');
 const batchInfo = document.getElementById('batch-info');
+const commonInfo = document.getElementById('common-info');
+const customRates = ['rate-input', 'rate-reads', 'rate-output'].map(id => document.getElementById(id));
 const briefPanel = document.getElementById('try-brief');
 const solo = document.getElementById('solo');
 const briefRequest = document.getElementById('brief-request');
@@ -82,6 +84,63 @@ function showFollowUp(mode) {
     r.falseSelections + ' false selections among ' + r.other + ' other requests. One asked for two functions and the other referred to a missing build log.';
 }
 
+function customPrices() {
+  const agent = controls.querySelector('input:checked').value;
+  const [input, cacheRead, output] = customRates.map(field => field.valueAsNumber);
+  const summary = document.getElementById('price-conclusion');
+  const table = document.getElementById('price-table');
+  const body = table.querySelector('tbody');
+  body.replaceChildren();
+  let count = 0;
+  for (const [id, report] of Object.entries(commonReport.results.observed[agent])) {
+    const prices = reprice(report, commonReport.warmups[agent], { input, cacheRead, output });
+    if (!prices) {
+      summary.textContent = 'Enter prices up to 1,000,000. Fresh input and output must be positive. Cache reads can be zero.';
+      table.hidden = true;
+      return;
+    }
+    const row = newRow(body, workloads[id]);
+    const [pooled] = prices.runs;
+    row.insertCell().textContent = dollars(pooled.baseline);
+    row.insertCell().textContent = dollars(pooled.optimized);
+    row.insertCell().textContent = change(pooled.savings);
+    const round = prices.runs.findIndex(r => prices.undefinedCost ? r.savings === null :
+      prices.lostAccuracy ? r.declined : r.savings < 0.3 - 8 * Number.EPSILON);
+    const scope = round > 0 ? 'Round ' + round : 'Overall';
+    row.insertCell().textContent = prices.meets ? 'Meets both checks' : scope + ' · ' +
+      (prices.undefinedCost ? 'zero passes in a setup' : prices.lostAccuracy ? 'accuracy dropped' : 'under 30% savings');
+    if (prices.meets) count++;
+  }
+  table.hidden = false;
+  summary.textContent = (agent === 'codex' ? 'Codex' : 'Claude Code') + ' · ' + count +
+    ' of 4 workloads met both checks at your prices. Each needs 30% savings and no accuracy loss overall and in every round.';
+}
+
+function commonSummary(reports) {
+  const total = arm => {
+    const sum = key => Object.values(reports).reduce((n, r) => n + r[arm][key], 0);
+    const tokens = sum('input') + sum('cacheRead') + sum('cacheWrite') + sum('output');
+    return { input: sum('input'), reads: sum('cacheRead'), output: sum('output'),
+      tokens, cost: sum('variableCost'), first: sum('first') };
+  };
+  const original = total('baseline');
+  const candidate = total('optimized');
+  const body = document.getElementById('common-usage');
+  body.replaceChildren();
+  for (const [label, key] of [['Fresh input', 'input'], ['Cached input', 'reads'],
+    ['Output', 'output'], ['Total tokens', 'tokens'], ['Trial spend', 'cost']]) {
+    const row = newRow(body, label);
+    for (const setup of [original, candidate]) {
+      row.insertCell().textContent = key === 'cost' ? dollars(setup[key]) : number(setup[key]);
+    }
+  }
+  document.getElementById('common-outcome').textContent = 'First passes went from ' + original.first +
+    ' to ' + candidate.first + '. Token use was ' + change(1 - candidate.tokens / original.tokens) +
+    ' and estimated trial spending was ' + change(1 - candidate.cost / original.cost) + '.';
+  document.getElementById('common-role').textContent = commonReport.role;
+  customPrices();
+}
+
 function briefUsage(panel, id, report, agent) {
   const { baseline, optimized, activated, gained, lost } = report;
   const usage = document.createElement('dl');
@@ -101,6 +160,11 @@ function briefUsage(panel, id, report, agent) {
   entry('Passes gained / lost', gained + ' / ' + lost);
   const note = document.createElement('p');
   note.className = 'guide-note';
+  if (variant.value === 'common') {
+    note.textContent = 'Estimated trial spend · ' + dollars(baseline.variableCost) + ' → ' + dollars(optimized.variableCost);
+    panel.querySelector('details').before(usage, note);
+    return;
+  }
   const audit = briefReport.intent[id];
   note.textContent = 'Language check · ' + audit.recognized + '/' + audit.eligible +
     ' recognized, ' + audit.falseSelections + (audit.falseSelections === 1 ? ' false selection.' : ' false selections.');
@@ -370,7 +434,7 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'brief') {
+  if (variant.value === 'brief' || variant.value === 'common') {
     briefUsage(panel, id, report, agent);
     if (missedRepeat) panel.querySelector('.reason').textContent =
       'Both prices passed in this study. The follow-up stopped during warmup and found two selection errors.';
@@ -507,6 +571,7 @@ function render() {
     prefix: [prefixReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
     recheck: [recheckReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
     brief: [briefReport.results, 'Shorter role'],
+    common: [commonReport.results, 'Shared role'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
@@ -520,6 +585,8 @@ function render() {
   cacheInfo.hidden = variant.value !== 'reuse' && !freshStudy();
   if (!cacheInfo.hidden) tokenChart(reports, mode, label);
   batchInfo.hidden = variant.value !== 'batch';
+  commonInfo.hidden = variant.value !== 'common';
+  if (!commonInfo.hidden) commonSummary(reports);
   briefPanel.hidden = variant.value !== 'brief';
   solo.hidden = briefPanel.hidden || agent !== 'codex';
   if (!solo.hidden) showFollowUp(mode);
@@ -580,6 +647,10 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (variant.value === 'batch') {
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
+  } else if (variant.value === 'common') {
+    decision.textContent = name + ' · ' + count + ' of 4 workloads passed both pricing and accuracy checks. ' +
+      (commonReport.qualifies[agent] ? 'Repeat independently before rollout.' :
+        'The role applies to every request, so all four must pass. Keep the original instructions.');
   } else if (variant.value === 'brief') {
     decision.textContent = name + ' · ' + (agent === 'codex' ?
       'Code fixes passed in the mixed study only. The follow-up found two role selection errors.' :
@@ -602,6 +673,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    common: 'A single short role replaced the standard role in every local read-only session, including warmups. ' +
+      'The relay preserved the full user request, project instructions, system reminders and tools. ' +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
     brief: 'The selector chose a shorter role on ' + Object.values(briefReport.intent).reduce((n, r) => n + r.selected, 0) +
       ' of 32 tasks. Each task ran three times per setup. The request and project rules stayed intact. ' +
       (agent === 'claude' ? 'The custom role also omitted a Git status reminder. ' : '') +
@@ -661,6 +735,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
     typeof prefixReport === 'undefined' || typeof recheckReport === 'undefined' ||
     typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
+    typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
@@ -689,6 +764,11 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     });
   }
   readPrice.addEventListener('input', simulate);
+  for (const field of customRates) field.addEventListener('input', customPrices);
+  document.getElementById('reset-rates').addEventListener('click', () => {
+    for (const field of customRates) field.value = field.defaultValue;
+    customPrices();
+  });
   window.addEventListener('hashchange', openView);
   variant.addEventListener('change', () => {
     if (location.protocol === 'https:' || location.protocol === 'http:') {
