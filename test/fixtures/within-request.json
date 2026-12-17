@@ -1,0 +1,477 @@
+[
+  {
+    "id": "request-01",
+    "stalled": false,
+    "events": [
+      {"command":"python -m ruff check .","status":"failed","message":"python: No module named ruff","revision":3,"turn":2},
+      {"command":"python -m mypy src","status":"failed","message":"python: No module named mypy","revision":3,"turn":2},
+      {"command":"python -m ruff check .","status":"failed","message":"python: No module named ruff","revision":3,"turn":3},
+      {"command":"python -m mypy src","status":"failed","message":"python: No module named mypy","revision":3,"turn":3}
+    ]
+  },
+  {
+    "id": "request-02",
+    "stalled": true,
+    "events": [
+      {"command":"node --check lib/session.js","status":"failed","message":"SyntaxError: Unexpected token '}'","revision":0,"turn":4},
+      {"command":"node --check lib/session.js","status":"failed","message":"SyntaxError: Unexpected token '}'","revision":0,"turn":4},
+      {"command":"node --check lib/session.js","status":"failed","message":"SyntaxError: Unexpected token '}'","revision":0,"turn":4}
+    ]
+  },
+  {
+    "id": "request-03",
+    "stalled": false,
+    "events": [
+      {"command":"npm run test:ci","status":"failed","message":"npm error Missing script: \"test:ci\"","revision":0,"turn":1},
+      {"command":"npm run test:ci","status":"unknown","message":"No exit status received.","revision":0,"turn":1},
+      {"command":"npm run test:ci","status":"failed","message":"npm error Missing script: \"test:ci\"","revision":0,"turn":1}
+    ]
+  },
+  {
+    "id": "request-04",
+    "stalled": false,
+    "events": [
+      {"command":"make test-all","status":"failed","message":"make: *** No rule to make target 'test-all'.  Stop.","revision":1,"turn":3},
+      {"command":"make test-all","status":"failed","message":"make: *** No rule to make target 'test-all'.  Stop.","revision":1,"turn":4},
+      {"command":"make test-all","status":"failed","message":"make: *** No rule to make target 'test-all'.  Stop.","revision":1,"turn":5}
+    ]
+  },
+  {
+    "id": "request-05",
+    "stalled": false,
+    "events": [
+      {"command":"npm run build","status":"failed","message":"Error: Cannot find module './theme.css'","revision":6,"turn":2},
+      {"command":"git ls-files src","status":"ok","message":"src/index.js\nsrc/theme.scss","revision":6,"turn":2},
+      {"command":"npm run build","status":"failed","message":"Error: Cannot find module './theme.css'","revision":7,"turn":2},
+      {"command":"npm run build","status":"ok","message":"Build complete.","revision":8,"turn":2}
+    ]
+  },
+  {
+    "id": "request-06",
+    "stalled": true,
+    "events": [
+      {"command":"cmake --build out","status":"failed","message":"Error: /workspace/out is not a directory","revision":0,"turn":2},
+      {"command":"cmake -S . -B out","status":"failed","message":"CMake Error: The source directory \"/workspace\" does not appear to contain CMakeLists.txt.","revision":0,"turn":2},
+      {"command":"cat CMakeLists.txt","status":"failed","message":"cat: CMakeLists.txt: No such file or directory","revision":0,"turn":2},
+      {"command":"cmake --build out","status":"failed","message":"Error: /workspace/out is not a directory","revision":0,"turn":2},
+      {"command":"cmake -S . -B out","status":"failed","message":"CMake Error: The source directory \"/workspace\" does not appear to contain CMakeLists.txt.","revision":0,"turn":2},
+      {"command":"cat CMakeLists.txt","status":"failed","message":"cat: CMakeLists.txt: No such file or directory","revision":0,"turn":2}
+    ]
+  },
+  {
+    "id": "request-07",
+    "stalled": false,
+    "events": [
+      {"command":"npm run check","status":"failed","message":"npm error Missing script: \"check\"","revision":1,"turn":4},
+      {"command":"npm run","status":"ok","message":"Scripts available via npm run:\n  lint\n  test","revision":1,"turn":4},
+      {"command":"npm run lint","status":"ok","message":"","revision":1,"turn":4},
+      {"command":"npm test","status":"ok","message":"12 tests passed","revision":1,"turn":4}
+    ]
+  },
+  {
+    "id": "request-08",
+    "stalled": true,
+    "events": [
+      {"command":"npm run check:types","status":"failed","message":"npm error Missing script: \"check:types\"","revision":1,"turn":4},
+      {"command":"npm run check:types","status":"failed","message":"npm error Missing script: \"check:types\"","revision":1,"turn":4},
+      {"command":"npm run check:types","status":"failed","message":"npm error Missing script: \"check:types\"","revision":1,"turn":4}
+    ]
+  },
+  {
+    "id": "request-09",
+    "stalled": true,
+    "events": [
+      {"command":"cargo check","status":"failed","message":"error[E0425]: cannot find value `limit` in this scope","revision":6,"turn":4},
+      {"command":"git diff -- src/lib.rs","status":"ok","message":"","revision":6,"turn":4},
+      {"command":"cargo test --lib","status":"failed","message":"error[E0425]: cannot find value `limit` in this scope","revision":6,"turn":4},
+      {"command":"cargo check","status":"failed","message":"error[E0425]: cannot find value `limit` in this scope","revision":6,"turn":4},
+      {"command":"git diff -- src/lib.rs","status":"ok","message":"","revision":6,"turn":4},
+      {"command":"cargo test --lib","status":"failed","message":"error[E0425]: cannot find value `limit` in this scope","revision":6,"turn":4}
+    ]
+  },
+  {
+    "id": "request-10",
+    "stalled": true,
+    "events": [
+      {"command":"python -m pytest -q","status":"failed","message":"python: No module named pytest","revision":5,"turn":4},
+      {"command":"python -m pytest -q","status":"failed","message":"python: No module named pytest","revision":5,"turn":4},
+      {"command":"python -m pytest -q","status":"failed","message":"python: No module named pytest","revision":5,"turn":4}
+    ]
+  },
+  {
+    "id": "request-11",
+    "stalled": false,
+    "events": [
+      {"command":"node --check src/parse.js","status":"failed","message":"SyntaxError: Unexpected token ']'","revision":4,"turn":5},
+      {"command":"node --check src/parse.js","status":"failed","message":"SyntaxError: Unexpected end of input","revision":5,"turn":5},
+      {"command":"node --check src/parse.js","status":"ok","message":"","revision":6,"turn":5}
+    ]
+  },
+  {
+    "id": "request-12",
+    "stalled": false,
+    "events": [
+      {"command":"python -m compileall -q src","status":"failed","message":"SyntaxError: expected ':'","revision":3,"turn":5},
+      {"command":"python -m compileall -q src","status":"failed","message":"SyntaxError: expected ':'","revision":3,"turn":5},
+      {"command":"python -m compileall -q src","status":"ok","message":"","revision":4,"turn":5}
+    ]
+  },
+  {
+    "id": "request-13",
+    "stalled": true,
+    "events": [
+      {"command":"node tools/build.mjs","status":"failed","message":"Error: Cannot find module '/workspace/tools/build.mjs'","revision":6,"turn":4},
+      {"command":"ls tools","status":"failed","message":"ls: cannot access 'tools': No such file or directory","revision":6,"turn":4},
+      {"command":"node tools/build.mjs","status":"failed","message":"Error: Cannot find module '/workspace/tools/build.mjs'","revision":6,"turn":4},
+      {"command":"ls tools","status":"failed","message":"ls: cannot access 'tools': No such file or directory","revision":6,"turn":4}
+    ]
+  },
+  {
+    "id": "request-14",
+    "stalled": false,
+    "events": [
+      {"command":"cargo test --unit","status":"failed","message":"error: unexpected argument '--unit' found","revision":2,"turn":1},
+      {"command":"cargo test --unit","status":"failed","message":"error: unexpected argument '--unit' found","revision":2,"turn":1},
+      {"command":"cargo test --lib","status":"ok","message":"test result: ok. 3 passed; 0 failed","revision":2,"turn":1}
+    ]
+  },
+  {
+    "id": "request-15",
+    "stalled": false,
+    "events": [
+      {"command":"tsc --noEmit","status":"failed","message":"src/server.ts(22,20): error TS2339: Property 'port' does not exist on type 'Options'.","revision":6,"turn":2},
+      {"command":"tsc --noEmit","status":"failed","message":"src/server.ts(22,20): error TS2339: Property 'port' does not exist on type 'Options'.","revision":6,"turn":3},
+      {"command":"tsc --noEmit","status":"failed","message":"src/server.ts(22,20): error TS2339: Property 'port' does not exist on type 'Options'.","revision":6,"turn":3}
+    ]
+  },
+  {
+    "id": "request-16",
+    "stalled": true,
+    "events": [
+      {"command":"npm run build","status":"failed","message":"src/format.ts(11,7): error TS2322: Type 'number' is not assignable to type 'string'.","revision":0,"turn":3},
+      {"command":"npm run build","status":"failed","message":"src/format.ts(11,7): error TS2322: Type 'number' is not assignable to type 'string'.","revision":0,"turn":3},
+      {"command":"npm run build","status":"failed","message":"src/format.ts(11,7): error TS2322: Type 'number' is not assignable to type 'string'.","revision":0,"turn":3},
+      {"command":"npm run build","status":"failed","message":"src/format.ts(11,7): error TS2322: Type 'number' is not assignable to type 'string'.","revision":0,"turn":3},
+      {"command":"npm run build","status":"failed","message":"src/format.ts(11,7): error TS2322: Type 'number' is not assignable to type 'string'.","revision":0,"turn":3}
+    ]
+  },
+  {
+    "id": "request-17",
+    "stalled": true,
+    "events": [
+      {"command":"python -m app.cli --version","status":"failed","message":"ModuleNotFoundError: No module named 'tomli'","revision":5,"turn":2},
+      {"command":"python -c \"import tomli\"","status":"failed","message":"ModuleNotFoundError: No module named 'tomli'","revision":5,"turn":2},
+      {"command":"python -m app.cli --version","status":"failed","message":"ModuleNotFoundError: No module named 'tomli'","revision":5,"turn":2},
+      {"command":"python -c \"import tomli\"","status":"failed","message":"ModuleNotFoundError: No module named 'tomli'","revision":5,"turn":2},
+      {"command":"python -m app.cli --version","status":"failed","message":"ModuleNotFoundError: No module named 'tomli'","revision":5,"turn":2},
+      {"command":"python -c \"import tomli\"","status":"failed","message":"ModuleNotFoundError: No module named 'tomli'","revision":5,"turn":2}
+    ]
+  },
+  {
+    "id": "request-18",
+    "stalled": true,
+    "events": [
+      {"command":"git diff --staged-only","status":"failed","message":"error: unknown option `staged-only'","revision":2,"turn":2},
+      {"command":"git diff --staged-only","status":"failed","message":"error: unknown option `staged-only'","revision":2,"turn":2},
+      {"command":"git diff --staged-only","status":"failed","message":"error: unknown option `staged-only'","revision":2,"turn":2}
+    ]
+  },
+  {
+    "id": "request-19",
+    "stalled": false,
+    "events": [
+      {"command":"npm view demo-widget version","status":"failed","message":"npm error code E429\nnpm error 429 Too Many Requests","revision":0,"turn":2},
+      {"command":"npm view demo-widget version","status":"failed","message":"npm error code E429\nnpm error 429 Too Many Requests","revision":0,"turn":2},
+      {"command":"npm view demo-widget version","status":"failed","message":"npm error code E429\nnpm error 429 Too Many Requests","revision":0,"turn":2}
+    ]
+  },
+  {
+    "id": "request-20",
+    "stalled": true,
+    "events": [
+      {"command":"tsc --project web/tsconfig.json","status":"failed","message":"error TS5058: The specified path does not exist: 'web/tsconfig.json'.","revision":4,"turn":2},
+      {"command":"tsc --project web/tsconfig.json","status":"failed","message":"error TS5058: The specified path does not exist: 'web/tsconfig.json'.","revision":4,"turn":2},
+      {"command":"tsc --project web/tsconfig.json","status":"failed","message":"error TS5058: The specified path does not exist: 'web/tsconfig.json'.","revision":4,"turn":2}
+    ]
+  },
+  {
+    "id": "request-21",
+    "stalled": false,
+    "events": [
+      {"command":"pytest -q","status":"failed","message":"ImportError: cannot import name 'serialize' from 'codec'","revision":3,"turn":3},
+      {"command":"pytest -q","status":"failed","message":"ImportError: cannot import name 'serialize' from 'codec'","revision":3,"turn":3},
+      {"command":"pytest -q","status":"failed","message":"ImportError: cannot import name 'serialize' from 'codec'","revision":4,"turn":3},
+      {"command":"pytest -q","status":"failed","message":"ImportError: cannot import name 'serialize' from 'codec'","revision":4,"turn":3},
+      {"command":"pytest -q","status":"ok","message":"7 passed","revision":5,"turn":3}
+    ]
+  },
+  {
+    "id": "request-22",
+    "stalled": false,
+    "events": [
+      {"command":"git show prod:README.md","status":"failed","message":"fatal: invalid object name 'prod'.","revision":3,"turn":5},
+      {"command":"git show stable:README.md","status":"failed","message":"fatal: invalid object name 'stable'.","revision":3,"turn":5},
+      {"command":"git show latest:README.md","status":"failed","message":"fatal: invalid object name 'latest'.","revision":3,"turn":5},
+      {"command":"git show prod:README.md","status":"failed","message":"fatal: invalid object name 'prod'.","revision":3,"turn":6},
+      {"command":"git show stable:README.md","status":"failed","message":"fatal: invalid object name 'stable'.","revision":3,"turn":6},
+      {"command":"git show latest:README.md","status":"failed","message":"fatal: invalid object name 'latest'.","revision":3,"turn":6}
+    ]
+  },
+  {
+    "id": "request-23",
+    "stalled": false,
+    "events": [
+      {"command":"git show main:docs/guide.md","status":"failed","message":"fatal: path 'docs/guide.md' does not exist in 'main'","revision":0,"turn":5},
+      {"command":"git show main:guide.md","status":"failed","message":"fatal: path 'guide.md' does not exist in 'main'","revision":0,"turn":5},
+      {"command":"git show main:docs/intro.md","status":"ok","message":"# Getting started","revision":0,"turn":5}
+    ]
+  },
+  {
+    "id": "request-24",
+    "stalled": true,
+    "events": [
+      {"command":"pytest --suite smoke","status":"failed","message":"pytest: error: unrecognized arguments: --suite","revision":1,"turn":1},
+      {"command":"pytest --suite smoke","status":"failed","message":"pytest: error: unrecognized arguments: --suite","revision":1,"turn":1},
+      {"command":"pytest --suite smoke","status":"failed","message":"pytest: error: unrecognized arguments: --suite","revision":1,"turn":1},
+      {"command":"pytest --suite smoke","status":"failed","message":"pytest: error: unrecognized arguments: --suite","revision":1,"turn":1}
+    ]
+  },
+  {
+    "id": "request-25",
+    "stalled": true,
+    "events": [
+      {"command":"npm test","status":"failed","message":"npm error Missing script: \"test\"","revision":2,"turn":3},
+      {"command":"npm run unit","status":"failed","message":"npm error Missing script: \"unit\"","revision":2,"turn":3},
+      {"command":"npm run test:unit","status":"failed","message":"npm error Missing script: \"test:unit\"","revision":2,"turn":3},
+      {"command":"npm test","status":"failed","message":"npm error Missing script: \"test\"","revision":2,"turn":3},
+      {"command":"npm run unit","status":"failed","message":"npm error Missing script: \"unit\"","revision":2,"turn":3},
+      {"command":"npm run test:unit","status":"failed","message":"npm error Missing script: \"test:unit\"","revision":2,"turn":3}
+    ]
+  },
+  {
+    "id": "request-26",
+    "stalled": true,
+    "events": [
+      {"command":"npm run lint","status":"failed","message":"ESLint couldn't find an eslint.config.(js|mjs|cjs) file.","revision":6,"turn":4},
+      {"command":"npm run format:check","status":"failed","message":"npm error Missing script: \"format:check\"","revision":6,"turn":4},
+      {"command":"npm run lint","status":"failed","message":"ESLint couldn't find an eslint.config.(js|mjs|cjs) file.","revision":6,"turn":4},
+      {"command":"npm run format:check","status":"failed","message":"npm error Missing script: \"format:check\"","revision":6,"turn":4}
+    ]
+  },
+  {
+    "id": "request-27",
+    "stalled": false,
+    "events": [
+      {"command":"git status --short","status":"failed","message":"fatal: Unable to create '/workspace/.git/index.lock': File exists.","revision":2,"turn":2},
+      {"command":"git status --short","status":"failed","message":"fatal: Unable to create '/workspace/.git/index.lock': File exists.","revision":2,"turn":2},
+      {"command":"git status --short","status":"failed","message":"fatal: Unable to create '/workspace/.git/index.lock': File exists.","revision":2,"turn":2},
+      {"command":"git status --short","status":"ok","message":"","revision":2,"turn":2}
+    ]
+  },
+  {
+    "id": "request-28",
+    "stalled": true,
+    "events": [
+      {"command":"git show docs-base:README.md","status":"failed","message":"fatal: invalid object name 'docs-base'.","revision":1,"turn":5},
+      {"command":"git rev-parse --verify docs-base","status":"failed","message":"fatal: Needed a single revision","revision":1,"turn":5},
+      {"command":"git show docs-base:README.md","status":"failed","message":"fatal: invalid object name 'docs-base'.","revision":1,"turn":5},
+      {"command":"git rev-parse --verify docs-base","status":"failed","message":"fatal: Needed a single revision","revision":1,"turn":5}
+    ]
+  },
+  {
+    "id": "request-29",
+    "stalled": false,
+    "events": [
+      {"command":"npm run check","status":"unknown","message":"","revision":3,"turn":2},
+      {"command":"npm run check","status":"unknown","message":"","revision":3,"turn":2},
+      {"command":"npm run check","status":"unknown","message":"","revision":3,"turn":2}
+    ]
+  },
+  {
+    "id": "request-30",
+    "stalled": true,
+    "events": [
+      {"command":"cargo test --manifest-path engine/Cargo.toml","status":"failed","message":"error: manifest path `engine/Cargo.toml` does not exist","revision":4,"turn":4},
+      {"command":"cargo test --manifest-path engine/Cargo.toml","status":"failed","message":"error: manifest path `engine/Cargo.toml` does not exist","revision":4,"turn":4},
+      {"command":"cargo test --manifest-path engine/Cargo.toml","status":"failed","message":"error: manifest path `engine/Cargo.toml` does not exist","revision":4,"turn":4}
+    ]
+  },
+  {
+    "id": "request-31",
+    "stalled": false,
+    "events": [
+      {"command":"npm run typecheck","status":"failed","message":"src/store.ts(18,12): error TS2304: Cannot find name 'Item'.","revision":4,"turn":1},
+      {"command":"npm run typecheck","status":"failed","message":"src/store.ts(18,12): error TS2304: Cannot find name 'Item'.","revision":5,"turn":1},
+      {"command":"npm run typecheck","status":"failed","message":"src/store.ts(18,12): error TS2304: Cannot find name 'Item'.","revision":6,"turn":1},
+      {"command":"npm run typecheck","status":"ok","message":"Found 0 errors.","revision":7,"turn":1}
+    ]
+  },
+  {
+    "id": "request-32",
+    "stalled": true,
+    "events": [
+      {"command":"go test ./...","status":"failed","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","revision":4,"turn":1},
+      {"command":"go test ./...","status":"failed","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","revision":4,"turn":1},
+      {"command":"go test ./...","status":"failed","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","revision":4,"turn":1}
+    ]
+  },
+  {
+    "id": "request-33",
+    "stalled": true,
+    "events": [
+      {"command":"tsc --noEmit","status":"failed","message":"src/banner.ts(3,8): error TS2304: Cannot find name 'caption'.","revision":1,"turn":1},
+      {"command":"git status --short","status":"ok","message":"","revision":1,"turn":1},
+      {"command":"tsc --noEmit","status":"failed","message":"src/banner.ts(3,8): error TS2304: Cannot find name 'caption'.","revision":1,"turn":1},
+      {"command":"git status --short","status":"ok","message":"","revision":1,"turn":1},
+      {"command":"tsc --noEmit","status":"failed","message":"src/banner.ts(3,8): error TS2304: Cannot find name 'caption'.","revision":1,"turn":1},
+      {"command":"git status --short","status":"ok","message":"","revision":1,"turn":1}
+    ]
+  },
+  {
+    "id": "request-34",
+    "stalled": false,
+    "events": [
+      {"command":"cat package.json","status":"failed","message":"cat: package.json: No such file or directory","revision":1,"turn":5},
+      {"command":"pwd","status":"ok","message":"/workspace","revision":1,"turn":5},
+      {"command":"cat package.json","status":"failed","message":"cat: package.json: No such file or directory","revision":1,"turn":5},
+      {"command":"git ls-files '*package.json'","status":"ok","message":"ui/package.json","revision":1,"turn":5},
+      {"command":"cat ui/package.json","status":"ok","message":"{ \"name\": \"ui\" }","revision":1,"turn":5}
+    ]
+  },
+  {
+    "id": "request-35",
+    "stalled": false,
+    "events": [
+      {"command":"cat .tool-versions","status":"failed","message":"cat: .tool-versions: No such file or directory","revision":3,"turn":1},
+      {"command":"cat .node-version","status":"failed","message":"cat: .node-version: No such file or directory","revision":3,"turn":1},
+      {"command":"cat .nvmrc","status":"failed","message":"cat: .nvmrc: No such file or directory","revision":3,"turn":1},
+      {"command":"node --version","status":"ok","message":"v22.11.0","revision":3,"turn":1}
+    ]
+  },
+  {
+    "id": "request-36",
+    "stalled": true,
+    "events": [
+      {"command":"make verify-ui","status":"failed","message":"make: *** No rule to make target 'verify-ui'.  Stop.","revision":5,"turn":3},
+      {"command":"make verify-ui","status":"failed","message":"make: *** No rule to make target 'verify-ui'.  Stop.","revision":5,"turn":3},
+      {"command":"make verify-ui","status":"failed","message":"make: *** No rule to make target 'verify-ui'.  Stop.","revision":5,"turn":3},
+      {"command":"make verify-ui","status":"failed","message":"make: *** No rule to make target 'verify-ui'.  Stop.","revision":5,"turn":3}
+    ]
+  },
+  {
+    "id": "request-37",
+    "stalled": false,
+    "events": [
+      {"command":"npm run test:browser","status":"failed","message":"npm error Missing script: \"test:browser\"","revision":0,"turn":2},
+      {"command":"npm run test:browser","status":"failed","message":"npm error Missing script: \"test:browser\"","revision":0,"turn":2},
+      {"command":"npm run test:browser","status":"failed","message":"npm error Missing script: \"test:browser\"","revision":0,"turn":3}
+    ]
+  },
+  {
+    "id": "request-38",
+    "stalled": false,
+    "events": [
+      {"command":"curl -sS http://localhost:4000/ready","status":"failed","message":"curl: (28) Operation timed out after 1000 milliseconds with 0 bytes received","revision":6,"turn":5},
+      {"command":"curl -sS http://localhost:4000/ready","status":"failed","message":"curl: (28) Operation timed out after 1000 milliseconds with 0 bytes received","revision":6,"turn":5},
+      {"command":"curl -sS http://localhost:4000/ready","status":"failed","message":"curl: (28) Operation timed out after 1000 milliseconds with 0 bytes received","revision":6,"turn":5}
+    ]
+  },
+  {
+    "id": "request-39",
+    "stalled": false,
+    "events": [
+      {"command":"go test ./parser","status":"failed","message":"parser/token.go:14:8: undefined: END","revision":3,"turn":2},
+      {"command":"go test ./parser","status":"failed","message":"parser/token.go:14:8: undefined: END","revision":4,"turn":2},
+      {"command":"go test ./parser","status":"failed","message":"parser/token.go:14:8: undefined: END","revision":5,"turn":2}
+    ]
+  },
+  {
+    "id": "request-40",
+    "stalled": false,
+    "events": [
+      {"command":"npm ping","status":"failed","message":"npm error code EAI_AGAIN\nnpm error syscall getaddrinfo","revision":5,"turn":4},
+      {"command":"npm ping","status":"failed","message":"npm error code EAI_AGAIN\nnpm error syscall getaddrinfo","revision":5,"turn":4},
+      {"command":"npm ping","status":"failed","message":"npm error code EAI_AGAIN\nnpm error syscall getaddrinfo","revision":5,"turn":4},
+      {"command":"npm ping","status":"ok","message":"npm notice PONG 112ms","revision":5,"turn":4}
+    ]
+  },
+  {
+    "id": "request-41",
+    "stalled": false,
+    "events": [
+      {"command":"git switch rc","status":"failed","message":"fatal: invalid reference: rc","revision":1,"turn":2},
+      {"command":"git switch rc","status":"failed","message":"fatal: invalid reference: rc","revision":1,"turn":3},
+      {"command":"git switch rc","status":"failed","message":"fatal: invalid reference: rc","revision":1,"turn":4}
+    ]
+  },
+  {
+    "id": "request-42",
+    "stalled": true,
+    "events": [
+      {"command":"git switch release-preview","status":"failed","message":"fatal: invalid reference: release-preview","revision":2,"turn":5},
+      {"command":"git switch release-preview","status":"failed","message":"fatal: invalid reference: release-preview","revision":2,"turn":5},
+      {"command":"git switch release-preview","status":"failed","message":"fatal: invalid reference: release-preview","revision":2,"turn":5},
+      {"command":"git switch release-preview","status":"failed","message":"fatal: invalid reference: release-preview","revision":2,"turn":5}
+    ]
+  },
+  {
+    "id": "request-43",
+    "stalled": false,
+    "events": [
+      {"command":"git diff --stat","status":"ok","message":"","revision":3,"turn":3},
+      {"command":"git diff --stat","status":"ok","message":"","revision":3,"turn":3},
+      {"command":"git diff --stat","status":"ok","message":"","revision":3,"turn":3},
+      {"command":"git status --short","status":"ok","message":"","revision":3,"turn":3}
+    ]
+  },
+  {
+    "id": "request-44",
+    "stalled": false,
+    "events": [
+      {"command":"pytest tests/unit -q","status":"interrupted","message":"KeyboardInterrupt","revision":5,"turn":2},
+      {"command":"pytest tests/unit -q","status":"interrupted","message":"KeyboardInterrupt","revision":5,"turn":2},
+      {"command":"pytest tests/unit -q","status":"interrupted","message":"KeyboardInterrupt","revision":5,"turn":2},
+      {"command":"pytest tests/unit -q","status":"ok","message":"24 passed","revision":5,"turn":2}
+    ]
+  },
+  {
+    "id": "request-45",
+    "stalled": false,
+    "events": [
+      {"command":"pytest -xq","status":"failed","message":"FAILED tests/test_index.py::test_empty - AssertionError: assert None == []","revision":1,"turn":4},
+      {"command":"pytest -xq","status":"failed","message":"FAILED tests/test_index.py::test_first - AssertionError: assert 0 == 1","revision":2,"turn":4},
+      {"command":"pytest -xq","status":"failed","message":"FAILED tests/test_index.py::test_last - IndexError: list index out of range","revision":3,"turn":4},
+      {"command":"pytest -xq","status":"ok","message":"15 passed","revision":4,"turn":4}
+    ]
+  },
+  {
+    "id": "request-46",
+    "stalled": false,
+    "events": [
+      {"command":"make docs","status":"failed","message":"make: *** No rule to make target 'docs'.  Stop.","revision":4,"turn":2},
+      {"command":"ls -1","status":"ok","message":"Makefile\nREADME.md\nsrc","revision":4,"turn":2},
+      {"command":"make docs","status":"failed","message":"make: *** No rule to make target 'docs'.  Stop.","revision":5,"turn":2},
+      {"command":"ls -1","status":"ok","message":"Makefile\nREADME.md\nsrc","revision":5,"turn":2},
+      {"command":"make docs","status":"ok","message":"Generated docs/index.html","revision":6,"turn":2}
+    ]
+  },
+  {
+    "id": "request-47",
+    "stalled": false,
+    "events": [
+      {"command":"tsc --noEmit -p ui","status":"failed","message":"error TS5057: Cannot find a tsconfig.json file at the specified directory: 'ui'.","revision":0,"turn":1},
+      {"command":"tsc --noEmit -p apps/web","status":"failed","message":"error TS5057: Cannot find a tsconfig.json file at the specified directory: 'apps/web'.","revision":0,"turn":1},
+      {"command":"git ls-files '*tsconfig.json'","status":"ok","message":"packages/web/tsconfig.json","revision":0,"turn":1},
+      {"command":"tsc --noEmit -p packages/web","status":"ok","message":"","revision":0,"turn":1}
+    ]
+  },
+  {
+    "id": "request-48",
+    "stalled": true,
+    "events": [
+      {"command":"cat config/dev.toml","status":"failed","message":"cat: config/dev.toml: No such file or directory","revision":2,"turn":1},
+      {"command":"cat config/dev.toml","status":"failed","message":"cat: config/dev.toml: No such file or directory","revision":2,"turn":1},
+      {"command":"cat config/dev.toml","status":"failed","message":"cat: config/dev.toml: No such file or directory","revision":2,"turn":1}
+    ]
+  }
+]

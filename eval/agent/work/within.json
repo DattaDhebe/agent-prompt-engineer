@@ -1,0 +1,9 @@
+{
+  "reason": "All 40 original traces used a new turn number for each call. Keep those as cross-request tests. The actual Claude hook receives the same prompt ID for all four commands. Test the unchanged rules on new, independently written traces with explicit request boundaries.",
+  "design": "Count the first advisory per trace under the same three rules and criteria. Twenty stalled requests, 22 productive or ambiguous single requests and six controls spanning multiple requests. A policy needs at least ten detections and no false alarms to pass this offline screen. No tuning or deployment.",
+  "sources": {
+    "plan.json": "e1b13f7974e7bf3b514b9c350e1cb2d0ae8e82140a18e2503478661e382dbb85",
+    "within.mjs": "fe0570544d27f274cf9a7fc7c3e2435a89de96bdbf9cfbe68219119188920d15",
+    "../../../test/fixtures/within-request.json": "b8f74b02a67691109eb1665c8c3dd63e1eba947b084e38f99ff7987735c37103"
+  }
+}
