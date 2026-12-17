@@ -1,0 +1,111 @@
+[
+  {
+    "id": "account-selector",
+    "workload": "code",
+    "request": "Our JavaScript account picker loses the first enabled account when its ID is zero. Fix this function so it returns the numeric ID of the first enabled account in list order, or null when none is enabled. Return only the corrected function solve(accounts), without Markdown, imports or file edits.\nfunction solve(accounts) { return accounts.find(a => a.enabled)?.id || null; }",
+    "tests": [
+      { "input": [], "expected": null },
+      { "input": [{ "id": 0, "enabled": true }], "expected": 0 },
+      { "input": [{ "id": 3, "enabled": false }], "expected": null },
+      { "input": [{ "id": 7, "enabled": false }, { "id": 0, "enabled": true }, { "id": 9, "enabled": true }], "expected": 0 },
+      { "input": [{ "id": 4, "enabled": true }, { "id": 1, "enabled": true }], "expected": 4 },
+      { "input": [{ "id": 0, "enabled": false }, { "id": 6, "enabled": true }], "expected": 6 }
+    ]
+  },
+  {
+    "id": "event-batches",
+    "workload": "code",
+    "request": "Repair this JavaScript event batcher. Split an array of event names into arrays of up to three consecutive names. Preserve order and duplicates. Keep a partial last batch and never emit an empty batch. Return only the corrected function solve(events), with no imports, Markdown or file edits.\nfunction solve(events) { const out = []; for (let i = 0; i <= events.length; i += 3) out.push(events.slice(i, i + 3)); return out; }",
+    "tests": [
+      { "input": [], "expected": [] },
+      { "input": ["open"], "expected": [["open"]] },
+      { "input": ["open", "edit", "close"], "expected": [["open", "edit", "close"]] },
+      { "input": ["a", "a", "a", "a"], "expected": [["a", "a", "a"], ["a"]] },
+      { "input": ["a", "b", "c", "d", "e", "f"], "expected": [["a", "b", "c"], ["d", "e", "f"]] },
+      { "input": ["a", "b", "c", "d", "e", "f", "g", "h"], "expected": [["a", "b", "c"], ["d", "e", "f"], ["g", "h"]] }
+    ]
+  },
+  {
+    "id": "upload-extension",
+    "workload": "code",
+    "request": "Fix our JavaScript upload validator's extension helper. The input is a file name without directories. Return the lowercase text after the last dot, or an empty string if the name has no dot, ends in a dot, or the only dot is the first character. Give just the corrected function solve(name), without Markdown, imports or file edits.\nfunction solve(name) { return name.split('.')[1] || ''; }",
+    "tests": [
+      { "input": "budget.Q2.PDF", "expected": "pdf" },
+      { "input": "LICENSE", "expected": "" },
+      { "input": ".settings", "expected": "" },
+      { "input": ".settings.JSON", "expected": "json" },
+      { "input": "draft.csv.", "expected": "" },
+      { "input": "Scan 1.PnG", "expected": "png" },
+      { "input": "", "expected": "" }
+    ]
+  },
+  {
+    "id": "collection-booking",
+    "workload": "extraction",
+    "request": "Pull the confirmed collection details from the courier thread. Return only a raw JSON object with keys date (YYYY-MM-DD), window (as written), dock (number) and driver (name or null if unassigned).\nWarehouse requested 2026-08-13, 09:00-10:00, dock 2. Courier confirmed 2026-08-14, 14:00-16:00, dock 4 instead. Driver to be assigned on arrival. Sam at dispatch asks if an earlier window might open.",
+    "expected": { "date": "2026-08-14", "window": "14:00-16:00", "dock": 4, "driver": null }
+  },
+  {
+    "id": "deployment-record",
+    "workload": "extraction",
+    "request": "Extract the last successful production deployment. Give only raw JSON with keys service, version and region as strings. Keep the leading v.\n11:20 production inventory v2.8.9 eu-west succeeded\n11:48 production inventory v2.9.0 eu-west failed\n12:04 production inventory v2.9.1 us-east succeeded\n12:07 staging inventory v3.0.0 us-west succeeded\n12:10 production inventory v2.9.2 us-east pending",
+    "expected": { "service": "inventory", "version": "v2.9.1", "region": "us-east" }
+  },
+  {
+    "id": "workshop-roster",
+    "workload": "extraction",
+    "request": "Make a roster for the afternoon workshop. Return only raw JSON with two keys, attending and waitlist. Each value should be an array of first names in sign-up order. Exclude cancellations and morning-only entries.\n01 Eli, afternoon, confirmed\n02 Jess, morning, confirmed\n03 Kim, afternoon, waitlisted\n04 Dev, afternoon, confirmed then cancelled\n05 Noor, both sessions, confirmed\n06 Beth, afternoon, waitlisted",
+    "expected": { "attending": ["Eli", "Noor"], "waitlist": ["Kim", "Beth"] }
+  },
+  {
+    "id": "maintenance-priority",
+    "workload": "classification",
+    "request": "Classify this maintenance issue. Use urgent for a complete loss of service with no workaround, standard for a partial outage or a working alternative, and planned for a requested enhancement. Return the label alone in lowercase. The main conference room display is blank. We can still run presentations on the spare projector. The team marked this urgent because guests arrive today.",
+    "expected": "standard"
+  },
+  {
+    "id": "change-version",
+    "workload": "classification",
+    "request": "Choose the release type for this library. A breaking public API change requires major, a backward-compatible feature requires minor and a compatible bug fix requires patch. Use the highest applicable type. Output only the lowercase label. We fixed a typo in the docs and added an optional export format. Existing clients must now pass a workspace ID to the public connect method, which previously took no arguments.",
+    "expected": "major"
+  },
+  {
+    "id": "expense-review",
+    "workload": "classification",
+    "request": "Decide whether this expense goes to approve, review or reject. Reject personal purchases. Review business purchases over $150 or missing a receipt. Approve all other business purchases. Reply with just the lowercase label. The employee attached a receipt for a $150 replacement keyboard used exclusively in the office.",
+    "expected": "approve"
+  },
+  {
+    "id": "library-notice",
+    "workload": "writing",
+    "request": "Draft a friendly public notice for library visitors in 60 words or fewer. The study rooms will be closed on 8 June for painting. The main reading room will stay open. Existing study room bookings on that date are cancelled automatically. Invite visitors to rebook at the front desk. We have no confirmed reopening date, so avoid promising one.",
+    "rubric": [
+      "Names the study rooms, 8 June and painting as the reason for closure.",
+      "Clearly states the main reading room stays open.",
+      "Explains automatic cancellation of affected bookings and invites visitors to rebook at the front desk.",
+      "Uses at most 60 words including any heading, addresses visitors courteously and gives no reopening date or promise."
+    ]
+  },
+  {
+    "id": "export-release-note",
+    "workload": "writing",
+    "request": "Write a release note for nontechnical users of our reporting app. Use exactly two bullet points with no heading. Users can now export filtered records as a spreadsheet from the Reports page. The export includes all matching rows, even on later pages. Saved reports are unchanged. PDF export is still being discussed, so leave it out.",
+    "rubric": [
+      "Presents exactly two bullet points with no heading or extra prose.",
+      "Tells users that filtered records can be exported as a spreadsheet from the Reports page.",
+      "Explains that all matching rows are included, even on later pages.",
+      "States that saved reports are unchanged and does not mention PDF export."
+    ]
+  },
+  {
+    "id": "supplier-reply",
+    "workload": "writing",
+    "request": "Write a short email reply to Mira about her quote for 40 desk lamps. Thank her and ask for a revised quote for 30 lamps with delivery listed separately. Ask whether delivery by 20 September is possible. We are still comparing suppliers. Make clear this is an inquiry only and avoid committing to a purchase. Sign off as Lee. Stay under 80 words.",
+    "rubric": [
+      "Addresses Mira, thanks her for the quote and signs off as Lee.",
+      "Requests a revised quote for 30 desk lamps with delivery priced separately.",
+      "Asks whether delivery by 20 September is possible without assuming or promising it.",
+      "Clearly communicates an inquiry only, makes no purchase commitment and uses fewer than 80 words in total."
+    ]
+  }
+]

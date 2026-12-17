@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suiteSha256": "61fbfba2e9f1ecbbe6ccc6531f0ad024f123ea25a80e9d8f55c799df6b0db8ed",
+  "agents": { "codex": "codex-cli 0.177.4", "claude": "2.1.351 (Claude Code)" },
+  "runtime": {
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "ollama": "0.40.22"
+  },
+  "workloads": ["code", "extraction", "classification", "writing"],
+  "tasksPerWorkload": 3,
+  "repeats": 3,
+  "uses": 200,
+  "target": 0.30,
+  "stretch": 0.50,
+  "rates": { "input": 1, "output": 4, "cacheRead": 0.1, "cacheWrite": 1.25 },
+  "rateSource": "Illustrative currency units per million tokens. Local Ollama does not issue a bill.",
+  "warmup": "Respond with only the word ready.",
+  "conditions": "Fresh isolated CLI home and empty Git project for every request. Same CLI flags per agent, model defaults, no shell, no network tools, no paid tool calls. Prime each agent and arm once with the warmup, count it once per 200 future requests. Cycle workload and task within each repeat. Report observed cache counts plus a cold-input sensitivity check.",
+  "scoring": {
+    "code": "Run all hidden test vectors on the returned JavaScript solve function. Allow one outer JS code fence. No commentary.",
+    "extraction": "Parse a raw JSON object. Match keys, values and types exactly. Reject fences or commentary.",
+    "classification": "Exact case-sensitive string after trimming outer whitespace.",
+    "writing": "Blind the reviewer to arm, agent, repeat and cost. All four frozen criteria must pass."
+  },
+  "decision": "Use all trials. Report failures and repeats. Require at least 30% savings with no first-attempt decline in aggregate and in each repeat for a workload. Undefined costs or inconsistent repeats are inconclusive. No retries of wrong answers. Count any application fallback as another call."
+}
