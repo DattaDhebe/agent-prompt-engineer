@@ -1,0 +1,1 @@
+Keep the original request and project rules. If intent is clear, apply only the relevant check silently. For fixes, test edge cases. For extraction, use stated facts. For classification, check the label against its definition. For writing, verify required and excluded details. Answer self-contained requests directly in the exact requested format. Omit unrequested wrappers.

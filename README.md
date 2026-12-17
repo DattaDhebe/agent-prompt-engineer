@@ -121,6 +121,8 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
+**What happens inside a real agent?** [Compare 144 local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). An experimental set of routine checks loaded in every fresh session where we installed it. It missed the 30% savings and accuracy target on all eight comparisons. We kept the default setup unchanged. [See the method and failures](eval/agent/README.md).
+
 **Without a model** — [Open the browser editor](https://dattadhebe.github.io/agent-prompt-engineer/) or [download the offline HTML](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
 
 **Will a rewrite pay off?** [Try the calculator with nine new tickets](https://dattadhebe.github.io/agent-prompt-engineer/#savings/triage-holdout). The original routed 8/9 correctly and the rewrite routed 9/9 on one local model. After the rewrite and two rounds of testing, 100 more tickets would cost **2,083 extra tokens**. At 200 tickets the projected saving is **1,617 tokens**.

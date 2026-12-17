@@ -1,0 +1,62 @@
+# Cost per successful task
+
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) or inspect the [per-attempt counts and grades](results.json). These figures describe two local command-line clients running the same Ollama model. They cannot predict the bill or accuracy of a hosted Codex or Claude model.
+
+## Results
+
+The profile loaded in all 72 experimental trials. **Keep the original behavior on this configuration.** None of the eight comparisons met the target. Codex passed 10/36 without the profile and 8/36 with it. Claude Code passed 11/36 without it and 10/36 with it.
+
+| Agent | Workload | Original → routine passes | Estimated cost per success, original → routine |
+| --- | --- | ---: | ---: |
+| Codex | Code fixes | 3 → 3 | $0.001304 → $0.001530 |
+| Codex | Extraction | 3 → 1 | $0.001311 → $0.004920 |
+| Codex | Classification | 4 → 1 | $0.000795 → $0.004720 |
+| Codex | Writing | 0 → 3 | undefined → $0.002084 |
+| Claude Code | Code fixes | 0 → 3 | undefined → $0.002769 |
+| Claude Code | Extraction | 1 → 0 | $0.009266 → undefined |
+| Claude Code | Classification | 5 → 4 | $0.001505 → $0.001630 |
+| Claude Code | Writing | 5 → 3 | $0.001843 → $0.002708 |
+
+Every row represents nine attempts in each setup. Prices use observed cache counts. Improvements from zero passes are worth investigating, but there is no baseline cost per success in those rows. The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/) shows the three repeats separately.
+
+## Experiment
+
+The [protocol](plan.json) and [12 synthetic tasks](heldout.json) were [committed before collection](https://github.com/DattaDhebe/agent-prompt-engineer/commit/ac2fe4fead7c76d614c3cd153feae8fad766c680). The prompts, acceptance criteria, trial count and volume were fixed before seeing answers. The profile was written without access to the held-out questions or answers. Use separate development examples for future revisions.
+
+Each arm ran 12 tasks three times in a rotating order. Every attempt used a new Git directory, agent home and CLI process. The baseline directory contained no project rules. The experimental arm used the actual installer to add a [short instruction file](../../profiles/routine.md) and its Claude Code import. The user request was unchanged. The agent selected the relevant check during generation. There was no separate model call to rewrite the request.
+
+- Codex CLI 0.177.4 and Claude Code 2.1.351 ran on Windows with local Ollama 0.40.22 and `qwen2.5-coder:7b`. Both arms used the same model digest and default sampling. Codex warned that it used fallback model metadata. Claude Code reported an unrecognized model. Both sent requests to the local model.
+- The tasks were self-contained. Codex used read-only mode with shell, web search, goals and multiple agents disabled. Claude Code ran without built-in tools or MCP servers. The two clients have different built-in context. Compare each client against its own baseline. This test covers single-turn answers, including returning repaired code, without editing files.
+- A [local observer](runtime.mjs) checked the submitted request, model and hash of the tool definitions. For the experimental arm it also checked that the complete installed profile reached the model. One local inference per trial was required. A textual tool request counted as an answer and was graded like any other. No wrong answer was retried.
+- [Code repairs](code-grade.mjs) had to pass all hidden test inputs. A separate Node process received the proposed function and inputs without expected answers. The grader is for this synthetic suite only. Use an external sandbox for untrusted code. Extraction required exact JSON objects. Classification required a case-sensitive label. Writing needed all four criteria to pass. An AI reviewer judged distinct answers without seeing the agent, treatment, cost or repeat. Those judgments involve interpretation.
+
+## Reading the cost estimate
+
+First-attempt accuracy is the number of passing first attempts divided by all attempts. Each workload has three distinct tasks and three repeats, so a single changed answer moves its reported accuracy by 11.1 percentage points. In this experiment eventual and first-attempt accuracy are identical.
+
+We priced one million input, output, cached read and cache write tokens at $1, $4, $0.10 and $1.25 respectively. These are illustrative rates. Ollama issued no invoice. Each 200-request workload projection includes one warmup at its observed cost, plus the average cost of every attempted task multiplied by 200. Divide by the projected number of successes. Failed trials still cost tokens. Zero successes leave the cost per success undefined. The installer makes no model calls. Local hardware, evaluation, software development and human review costs are excluded.
+
+The same warmup policy did not produce equal cache hits. The first baseline Claude Code block reused much less context than later blocks. The all-uncached estimate prices all input at the same rate to show how sensitive the result is to that difference. It is a recalculation of the same trials. The demo requires both price scenarios to pass before recommending a change. Sampling is variable and a few repeated tasks cannot establish statistical significance.
+
+## Reproduce
+
+Run `node --test` from the repository root with Node.js 22 or 24 to check the frozen inputs, cost calculations and generated demo offline. The public records omit raw answers and transcripts. The offline tests can verify arithmetic and consistency but cannot independently regrade the original private working files.
+
+For fresh results, use a clean checkout, Git, both native CLIs and the exact installed model and versions in the protocol. Set `APE_CLAUDE_BIN` to a native executable if Claude Code is outside PATH. Only the live runs contact local Ollama on port 11434. Each client uses its own isolated temporary directories. The following commands create local checkpoints under `.agent-local/trials/`. Resume interrupted collection with the same command. Keep that folder private.
+
+```sh
+node eval/agent/collect.mjs codex
+node eval/agent/collect.mjs claude
+node eval/agent/report.mjs blind baseline
+```
+
+In `baseline-review.local.json`, fill each `checks` field with four binary digits in rubric order. Use 1 for pass and 0 for fail. Leave other fields unchanged. Keep the reviewer blind to the underlying runs. Then start the comparison.
+
+```sh
+node eval/agent/report.mjs score baseline
+node eval/agent/routine.mjs codex
+node eval/agent/routine.mjs claude
+node eval/agent/report.mjs blind paired
+```
+
+Review `paired-review.local.json` in the same way, keeping earlier grades for identical answers. Run `node eval/agent/report.mjs score paired` for the local comparison. Publish only the reviewed structured measurements. Run `node scripts/export-agent-results.mjs` after updating the public record to refresh the demo.

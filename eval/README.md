@@ -2,6 +2,8 @@
 
 A shorter draft can omit a rule, increase output length or cost more to produce than it saves. Compare complete answers on identical inputs and count the setup work.
 
+For full CLI sessions, see the [Codex and Claude Code comparison](agent/README.md). It measures first-attempt accuracy and estimates cost per successful task with and without cache discounts.
+
 ## Results from one local model
 
 These are development measurements on synthetic data with `qwen2.5-coder:7b` and Ollama 0.40.22. The files below include model digest, settings, answers, counts and input hashes. Hardware, caching, model versions and sampling can change a run. The fixtures are small. They do not establish a general accuracy rate.

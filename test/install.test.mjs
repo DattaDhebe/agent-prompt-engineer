@@ -62,6 +62,70 @@ test('existing Claude instructions block the whole bundle, with a single-file op
   assert.equal(readFileSync(join(cwd, 'CLAUDE.md'), 'utf8'), 'Local rules');
 });
 
+const routineArgs = ['--target', '.', '--mode', 'routine'];
+test('routine mode previews and installs only its profile and the shared Claude import', t => {
+  const { cwd, run } = fixture(t);
+  const files = ['AGENTS.md', 'CLAUDE.md'];
+  const preview = run(...routineArgs, '--dry-run');
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.deepEqual(preview.stdout.trim().split(/\r?\n/).sort(),
+    files.map(file => 'Would create ' + join(cwd, file)));
+  assert.deepEqual(readdirSync(cwd), []);
+
+  assert.equal(run(...routineArgs).status, 0);
+  const again = run(...routineArgs);
+  assert.equal(again.status, 0);
+  assert.equal(again.stdout.match(/^Unchanged /gm)?.length, 2);
+  assert.deepEqual(readdirSync(cwd).sort(), files);
+  assert.deepEqual(readFileSync(join(cwd, 'AGENTS.md')), source('profiles/routine.md'));
+  assert.deepEqual(readFileSync(join(cwd, 'CLAUDE.md')), source('CLAUDE.md'));
+  assert.equal(run('--target', '.', '--mode', 'agents', '--check').status, 1);
+});
+
+test('a routine conflict preserves either existing file and creates no partial install', t => {
+  const { cwd, run } = fixture(t);
+  for (const [file, content] of [['AGENTS.md', source('AGENTS.md')], ['CLAUDE.md', Buffer.from('Local rules')]]) {
+    const root = join(cwd, file + '-project');
+    mkdirSync(root);
+    writeFileSync(join(root, file), content);
+    const args = ['--target', root, '--mode', 'routine'];
+    const check = run(...args, '--check');
+    assert.equal(check.status, 1);
+    assert.ok(check.stdout.includes('Differs ' + file));
+    assert.equal(run(...args, '--dry-run').status, 1);
+    assert.equal(run(...args).status, 1);
+    assert.deepEqual(readdirSync(root), [file]);
+    assert.deepEqual(readFileSync(join(root, file)), content);
+  }
+});
+
+test('routine verification requires the selected profile in a nonempty Codex override', t => {
+  const { cwd, run } = fixture(t);
+  const override = join(cwd, 'AGENTS.override.md');
+  writeFileSync(override, source('AGENTS.md'));
+  const preview = run(...routineArgs, '--dry-run');
+  assert.equal(preview.status, 0);
+  assert.match(preview.stderr, /Warning: AGENTS\.override\.md .*precedence/);
+  assert.deepEqual(readdirSync(cwd), ['AGENTS.override.md']);
+  const install = run(...routineArgs);
+  assert.equal(install.status, 0);
+  assert.equal(install.stderr, preview.stderr);
+  const blocked = run(...routineArgs, '--check');
+  assert.equal(blocked.status, 1);
+  assert.match(blocked.stdout, /Blocked AGENTS\.override\.md .*precedence/);
+  assert.deepEqual(readFileSync(override), source('AGENTS.md'));
+
+  const rule = source('profiles/routine.md').toString().trim();
+  for (const text of [' \n', 'Local policy\r\n' + rule + '\r\n']) {
+    writeFileSync(override, text);
+    assert.equal(run(...routineArgs, '--check').status, 0);
+    assert.equal(run(...routineArgs, '--dry-run').stderr, '');
+    assert.equal(readFileSync(override, 'utf8'), text);
+  }
+  writeFileSync(override, '~~~\n' + rule + '\n~~~');
+  assert.equal(run(...routineArgs, '--check').status, 1);
+});
+
 test('Copilot-only mode copies the rules to the native path without installing duplicates', t => {
   const { cwd, run } = fixture(t);
   assert.equal(run('--target', '.', '--mode', 'copilot').status, 0);
@@ -110,7 +174,7 @@ test('refuses directory links both at the target and inside it', t => {
 
 test('check reports every missing file and accepts exact installs in every mode without writing', t => {
   const { cwd, run } = fixture(t);
-  for (const [mode, count] of [['project', 3], ['agents', 1], ['copilot', 1], ['skill', 3], ['claude', 3]]) {
+  for (const [mode, count] of [['project', 3], ['routine', 2], ['agents', 1], ['copilot', 1], ['skill', 3], ['claude', 3]]) {
     const root = join(cwd, mode);
     mkdirSync(root);
     const args = ['--target', root, '--mode', mode];

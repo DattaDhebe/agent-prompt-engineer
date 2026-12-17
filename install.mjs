@@ -3,12 +3,13 @@ import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const usage = `Usage: node install.mjs --target DIR [--mode project|agents|copilot|skill|claude] [--dry-run | --check]
+const usage = `Usage: node install.mjs --target DIR [--mode project|routine|agents|copilot|skill|claude] [--dry-run | --check]
 
 Choose an existing project directory. Run with --dry-run to preview installation.
 Use --check to inspect the files without writing. Missing, blocked or conflicting
 files return exit code 1. A file check cannot confirm your agent loaded the rules.
   project  Add AGENTS.md plus Claude Code and Gemini CLI imports (default).
+  routine  Reproduce a failed experiment in a test directory. See eval/agent.
   agents   Add AGENTS.md only.
   copilot  Add .github/copilot-instructions.md only.
   skill    Add .agents/skills/agent-prompt-engineer/ for on-demand use.
@@ -60,8 +61,8 @@ function includesRule(text, rule) {
 const normalize = data => data.toString('utf8').replace(/^\uFEFF/, '').replaceAll('\r\n', '\n').trimEnd();
 
 // Leave overrides in place. Other agents can still use AGENTS.md through their imports.
-function overrideProblem(root, mode) {
-  if (mode !== 'project' && mode !== 'agents') return;
+function overrideProblem(root, mode, source) {
+  if (!['project', 'agents', 'routine'].includes(mode)) return;
   const path = join(root, 'AGENTS.override.md');
   try {
     const entry = inspect(path);
@@ -69,7 +70,7 @@ function overrideProblem(root, mode) {
     if (!entry.isFile()) return 'Expected a regular file without links. Check which rules Codex loads.';
     const current = normalize(readFileSync(path));
     if (!current) return;
-    const rule = normalize(readFileSync(new URL('AGENTS.md', import.meta.url)));
+    const rule = normalize(readFileSync(new URL(source, import.meta.url)));
     if (!includesRule(current, rule)) {
       return 'Codex gives this file precedence over AGENTS.md. Review it and merge the shared rule there if desired.';
     }
@@ -131,14 +132,15 @@ function main() {
   });
   const modes = {
     project: ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md'].map(file => [file, file]),
+    routine: [['profiles/routine.md', 'AGENTS.md'], ['CLAUDE.md', 'CLAUDE.md']],
     agents: [['AGENTS.md', 'AGENTS.md']],
     copilot: [['AGENTS.md', '.github/copilot-instructions.md']],
     skill: skill('.agents'),
     claude: skill('.claude'),
   };
-  if (!Object.hasOwn(modes, values.mode)) throw new Error('Choose --mode project, agents, copilot, skill or claude.');
+  if (!Object.hasOwn(modes, values.mode)) throw new Error('Choose --mode project, routine, agents, copilot, skill or claude.');
   const files = modes[values.mode];
-  const problem = overrideProblem(root, values.mode);
+  const problem = overrideProblem(root, values.mode, files[0][0]);
   if (values.check) return checkSetup(root, files, values.mode, problem);
   if (problem) console.warn('Warning: AGENTS.override.md - ' + problem);
 

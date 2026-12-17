@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Agent benchmarks · Agent Prompt Engineer</title>
+  <meta name="description" content="Compare first-attempt accuracy and estimated cost per successful task for Codex and Claude Code with and without routine instructions.">
+  <link rel="canonical" href="https://dattadhebe.github.io/agent-prompt-engineer/agents/">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+    <nav><a href="../#savings">Cost calculator</a><a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent">View evidence ↗</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Cost per successful task</h1>
+  <p class="lead">Compare the original agent setup with experimental instructions for routine tasks.</p>
+  <div id="controls" hidden>
+    <fieldset>
+      <legend class="sr-only">Agent</legend>
+      <label><input type="radio" name="agent" value="codex" checked><span>Codex</span></label>
+      <label><input type="radio" name="agent" value="claude"><span>Claude Code</span></label>
+    </fieldset>
+    <label class="cache">Cache pricing
+      <select id="cache">
+        <option value="observed">Observed cache usage</option>
+        <option value="cold">All input uncached</option>
+      </select>
+    </label>
+  </div>
+  <p id="decision" role="status">Loading the recorded comparisons…</p>
+  <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <div id="workloads"></div>
+  <section class="notes" aria-labelledby="method">
+    <h2 id="method">How to read the results</h2>
+    <p>Each agent ran the same 12 synthetic requests three times per setup on local <code>qwen2.5-coder:7b</code>. Each workload has three requests, giving nine first attempts. The repeats show how results vary on this small sample.</p>
+    <p>Routine qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both cache pricing options. Otherwise, keep the original setup.</p>
+    <p>These are estimates in US dollars. We count failed requests and include one warmup per 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
+    <p>Illustrative rates per million tokens are $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes. Uncached pricing treats all input as fresh.</p>
+  </section>
+</main>
+<template id="workload">
+  <article>
+    <div class="heading"><h2></h2><strong class="badge"></strong></div>
+    <table>
+      <thead><tr><th scope="col">Setup</th><th scope="col">First passes</th><th scope="col">Cost per success</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <details>
+      <summary><strong class="delta"></strong><span>By repeat</span></summary>
+      <p class="reason"></p>
+      <table class="repeats">
+        <caption>First passes and estimated cost per success</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Original</th><th scope="col">Routine</th><th scope="col">Cost change</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </article>
+</template>
+</body>
+</html>

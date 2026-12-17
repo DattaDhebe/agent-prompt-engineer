@@ -33,6 +33,9 @@ jobs:
           cd "$project"
           npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer --target .
           node "$GITHUB_WORKSPACE/install.mjs" --target . --check
+          empty=$(mktemp -d)
+          npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer --target "$empty" --mode routine
+          node "$GITHUB_WORKSPACE/install.mjs" --target "$empty" --mode routine --check
           for mode in skill claude copilot; do
             npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer --target . --mode "$mode"
             node "$GITHUB_WORKSPACE/install.mjs" --target . --mode "$mode" --check
