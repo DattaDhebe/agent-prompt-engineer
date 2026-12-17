@@ -108,6 +108,27 @@
     </div>
   </section>
   <div id="workloads"></div>
+  <section id="solo" hidden aria-labelledby="solo-title">
+    <div class="heading">
+      <h2 id="solo-title">Did the Codex repair result hold up?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/solo">Read the follow-up ↗</a>
+    </div>
+    <div class="repair-study">
+      <div>
+        <p><strong>Inconclusive.</strong> We planned three rounds of 12 new JavaScript fixes per setup. Only the first round with the original instructions finished.</p>
+        <p id="solo-result"></p>
+        <p id="solo-decision"></p>
+      </div>
+      <div>
+        <table>
+          <caption>First passes and estimated cost per correct repair</caption>
+          <thead><tr><th scope="col">Study</th><th scope="col">Original</th><th scope="col">Shorter role</th></tr></thead>
+          <tbody id="solo-rows"></tbody>
+        </table>
+        <p>Each row uses different tasks. Compare setups within a row only.</p>
+      </div>
+    </div>
+  </section>
   <section id="try-brief" hidden aria-labelledby="brief-title">
     <div class="heading">
       <h2 id="brief-title">Which instructions would the agent load?</h2>
@@ -119,6 +140,8 @@
       <button type="button" id="brief-label">Choose a label</button>
       <button type="button" id="brief-previous">Needs earlier context</button>
       <button type="button" id="brief-missing">Missing receipt</button>
+      <button type="button" id="brief-log">Missing build log</button>
+      <button type="button" id="brief-two">Two functions</button>
     </div>
     <div class="pair">
       <label>Request
@@ -128,6 +151,7 @@ function add(a,b) { return a-b; }</textarea>
       <div>
         <p id="brief-match" role="status"></p>
         <p id="brief-detail"></p>
+        <p id="repair-preview" hidden></p>
         <details id="brief-instructions">
           <summary><span>Read the proposed role</span></summary>
           <p id="brief-role"></p>

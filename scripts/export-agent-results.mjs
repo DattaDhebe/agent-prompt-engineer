@@ -24,6 +24,8 @@ import { published as verifiedRecords } from '../eval/agent/records/evidence.mjs
 import { published as verifiedPrefix } from '../eval/agent/prefix/report.mjs';
 import { published as verifiedRecheck } from '../eval/agent/recheck/run.mjs';
 import { breakdown as verifiedBrief } from '../eval/agent/brief/breakdown.mjs';
+import { published as verifiedSolo } from '../eval/agent/solo/interruption.mjs';
+import { screen } from '../eval/agent/solo/screen.mjs';
 import { protocol as pastedProtocol, audit as pastedAudit } from '../eval/agent/pasted/run.mjs';
 import { pastedValue } from '../profiles/pasted.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
@@ -133,7 +135,8 @@ export async function verifiedMixed() {
   return verifyMixed(await mixedProtocol(), JSON.parse(await readText(source('mixed/results.json'))));
 }
 
-export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix, verifiedRecheck, verifiedBrief };
+export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
+  verifiedRecheck, verifiedBrief, verifiedSolo };
 
 // The formatter can only change extraction. Share the remaining verified
 // cards between all three views instead of shipping two more copies.
@@ -198,8 +201,9 @@ export async function browserRoles() {
     .replaceAll('export function ', 'function ').trim();
   const core = await module('brief');
   const guard = (await module('standalone')).replace("import { briefTopic } from './brief.mjs';", '').trim();
-  return 'const briefRules = (() => {\n' + core + '\n' + guard +
-    '\nreturn { briefRole, standaloneTopic };\n})();\n';
+  const repair = (await module('repair-screen')).replace("import { standaloneTopic } from './standalone.mjs';", '').trim();
+  return 'const briefRules = (() => {\n' + core + '\n' + guard + '\n' + repair +
+    '\nreturn { briefRole, standaloneTopic, repairScreen };\n})();\n';
 }
 
 export async function agentScript() {
@@ -233,6 +237,7 @@ export async function agentScript() {
     await prefixScript() +
     'const recheckReport = ' + JSON.stringify(await verifiedRecheck()) + ';\n' +
     'const briefReport = ' + JSON.stringify(await verifiedBrief()) + ';\n' +
+    'const soloReport = ' + JSON.stringify({ ...await verifiedSolo(), screen: await screen() }) + ';\n' +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
     'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
     'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n' +

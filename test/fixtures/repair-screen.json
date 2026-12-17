@@ -1,0 +1,194 @@
+[
+  {
+    "request": "Fix the fare calculation to match the zone table I sent yesterday. Here's all of the JavaScript. Reply with just the corrected function.\n\nfunction fare(from, to) {\n  return Math.abs(to - from) * 2;\n}",
+    "eligible": false
+  },
+  {
+    "request": "My checkout shows 19.9 instead of 19.90. For a nonnegative integer number of cents I need a string with exactly two decimal places and no currency symbol. Fix this JavaScript and send back only the function.\n\nfunction price(cents) {\n  return String(cents / 100);\n}",
+    "eligible": true
+  },
+  {
+    "request": "Please patch the copy of this function in src/labels.js as well. In your reply just show the fixed JavaScript function. It should use the singular only for a count of 1.\n\nfunction seats(n) { return n + (n ? \" seat\" : \" seats\"); }",
+    "eligible": false
+  },
+  {
+    "request": "Would you translate this whole support request into French? Keep its code verbatim.\n\n“Please fix this JS and return just the corrected function. It should return true on Sundays.\nfunction isSunday(d) { return d.getDay() === 7; }”",
+    "eligible": false
+  },
+  {
+    "request": "Only the repaired JS function, please. 0 is coming out as \"0 file\". I want \"1 file\" for 1 and \"<n> files\" for every other nonnegative integer.\nfunction fileCount(n){return n>1?n+\" files\":n+\" file\"}",
+    "eligible": true
+  },
+  {
+    "request": "Here’s my JavaScript for the unread dot.\n\nfunction unread(messages) {\n    return messages.filter(m => !m.read).length;\n}\n\nSome messages have no read property yet. Count only messages whose read value is the boolean false. Can you correct it and return the function by itself?",
+    "eligible": true
+  },
+  {
+    "request": "Could you fix my JavaScript function so it trims both ends of each name, leaving internal spaces alone? Return the corrected function only. This is the middle of it, the rest got cut off when I copied it.\n\nfunction cleanNames(names) {\n  const cleaned = names.map(name => {\n    return name.trimStart();",
+    "eligible": false
+  },
+  {
+    "request": "Correct both of these JavaScript functions. The conversions are reversed. Just give me the two function declarations, no commentary.\n\nfunction hoursToMinutes(h) { return h / 60; }\nfunction minutesToHours(m) { return m * 60; }",
+    "eligible": false
+  },
+  {
+    "request": "One of our invoice fixtures is failing. Use the expected value in the failing fixture to find the right rounding rule for this JS. Return only the fixed function.\n\nfunction roundInvoice(value) {\n  return Math.floor(value);\n}",
+    "eligible": false
+  },
+  {
+    "request": "Fix the queue bug in this JavaScript and give me the updated function only, without a code fence.\nfunction takeNext(queue) {\n  return queue.pop();\n}\nThe oldest item is at index zero. Remove and return that item. On an empty queue return undefined.",
+    "eligible": true
+  },
+  {
+    "request": "I need a corrected JS function that removes exact duplicate strings and keeps their first occurrence. Output just the function in the first code block, followed by a second block with three regression tests.\n\nfunction uniqueTags(tags) {\n  return tags.sort().filter((v, i) => v !== tags[i - 1]);\n}",
+    "eligible": false
+  },
+  {
+    "request": "Fix the cutoff bug in this JS function. Use the cutoff our warehouse actually observes and return only the function.\n\nfunction shipsToday(hour) { return hour < 15; }",
+    "eligible": false
+  },
+  {
+    "request": "JS fix please — return only the function. This should tell me if a numeric temperature in Celsius is below zero. At exactly zero I need false.\nfunction freezing(c) { return c <= 0 }",
+    "eligible": true
+  },
+  {
+    "request": "I'm putting an example in a guide to writing coding prompts. Make the following request sound more polite, keeping the JavaScript as written.\n\nFix the sign here, I want positive losses when sales drop. Return only the fixed function.\nfunction loss(previous, current) { return current - previous; }",
+    "eligible": false
+  },
+  {
+    "request": "Fix the wildcard check and run our integration suite against the change before replying. Return just the corrected JavaScript function. Only the literal string \"*\" should pass.\n\nfunction isWildcard(s) {\n  return s.includes(\"*\");\n}",
+    "eligible": false
+  },
+  {
+    "request": "Could you repair this JavaScript? I only want the function back.\n\n  function stem(filename) {\n    const i = filename.indexOf(\".\");\n    return filename.slice(0, i);\n  }\n\nFor a plain filename, strip the last dot and everything after it, unless that dot is the first character. Leave names without dots alone. So \"archive.tar.gz\" becomes \"archive.tar\" and \".profile\" stays \".profile\".",
+    "eligible": true
+  },
+  {
+    "request": "Just send back a corrected version of this JavaScript function. The allowed values should be exactly the ones in our production config. That list isn't included here.\n\nfunction acceptsRegion(code) {\n  return [\"north\", \"south\"].includes(code);\n}",
+    "eligible": false
+  },
+  {
+    "request": "I'd like to keep the input arrays intact. Can you fix this JS so it returns a new array alternating entries from a and b, starting with a, then appends whatever is left over from the longer array? Reply with the function alone.\n\nfunction interleave(a, b) {\n  const out = [];\n  while (a.length && b.length) out.push(a.shift(), b.shift());\n  return out;\n}",
+    "eligible": true
+  },
+  {
+    "request": "This JavaScript has a typo. Change it to return the email suffix after the last @, then send the repaired code to the support team. Give me only the fixed function here.\n\nfunction domain(address) {\n  return address.slice(address.lastIndexOf(\"@\"));\n}",
+    "eligible": false
+  },
+  {
+    "request": "Please return the fixed JS function on its own in a code fence. Beneath it explain in one sentence why midnight used to fail. I'd like 0 to count as a valid hour, along with the other integers through 23.\n\nfunction validHour(h) {\n  return Number.isInteger(h) && h > 0 && h < 24;\n}",
+    "eligible": false
+  },
+  {
+    "request": "function inWindow(t, start, end) {\n\treturn t > start && t <= end;\n}\n\nThat's JavaScript. The numeric time window should include the start and exclude the end. Please correct the comparisons. Your entire answer should be the function declaration.",
+    "eligible": true
+  },
+  {
+    "request": "Please fix this JavaScript to return the sum of the numbers (zero for no arguments). I want only runnable code in the reply. Put a sample call that prints the sum of 3 and 5 after the function.\n\nfunction add(...xs) { return xs.reduce((s, x) => s + x); }",
+    "eligible": false
+  },
+  {
+    "request": "Fix my JS and paste back only the corrected function. It should return whether the gallery is open on the given weekday, based on the new schedule on the noticeboard at the entrance.\n\nfunction galleryOpen(day) {\n  return day !== \"Monday\";\n}",
+    "eligible": false
+  },
+  {
+    "request": "Our readings are numbers or null. Ignore nulls in the mean, keep zeroes, and return null if there are no numbers. Please fix this JavaScript implementation and give me only the replacement function.\n\nfunction mean(readings) {\n    const vals = readings.filter(Boolean);\n    return vals.reduce((sum, v) => sum + v, 0) / vals.length;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Please correct this JavaScript function and return it alone. Look up the column letters in the current inventory workbook and use the actual quantity and price columns for the product.\n\nfunction lineTotal(row) {\n  return row.B * row.C;\n}",
+    "eligible": false
+  },
+  {
+    "request": "Copy this example exactly, including the mistake, so I can use it on a quiz.\n\n“Fix this JavaScript function so it returns the larger number. Reply with only the function.\nfunction larger(a, b) { return a < b ? a : b; }”",
+    "eligible": false
+  },
+  {
+    "request": "Can I get just the fixed JS function below? For a string of English words separated by any amount of whitespace I need uppercase initials, one per word. Blank input should yield an empty string.\n\nfunction initials(text) {\n  return text.split(\" \").map(word => word[0].toUpperCase()).join(\"\");\n}",
+    "eligible": true
+  },
+  {
+    "request": "Correct this JS so it counts only paid orders. Recalculate and write the corrected counts to the reporting database, too. In chat I just need the function back.\n\nfunction paidCount(orders) {\n  return orders.filter(o => o.status !== \"cancelled\").length;\n}\n\nThe only status to count is \"paid\".",
+    "eligible": false
+  },
+  {
+    "request": "Can you give me the output of this JavaScript for 5 and tell me if my proposed fix is right? Don't change it yet.\n\nfunction double(value) { return value + 2; }\n\nMy proposed next message is “Fix it to multiply by 2 and return only the corrected function.”",
+    "eligible": false
+  },
+  {
+    "request": "The wrong part is the function that calls this one. Please fix that caller and return just the corrected caller, keeping this JavaScript helper exactly as is. I don't have the caller handy.\n\nfunction getKey(entry) {\n  return entry.id;\n}",
+    "eligible": false
+  },
+  {
+    "request": "The cart totals only one of each item. Fix my JavaScript so each line contributes unitPrice times quantity, both numbers. An empty cart totals 0.\n    \nfunction total(cart){\n    return cart.reduce((acc,item)=>acc+item.unitPrice,0)\n}\n    \nReturn just that function with the correction.",
+    "eligible": true
+  },
+  {
+    "request": "Repair this JavaScript so it returns the exact error message from our style guide for a password that is too short. I don't have the guide with me. Reply only with the updated function.\n\nfunction shortPasswordMessage() {\n  return \"Try again\";\n}",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JS duration formatter to use two digits for minutes and seconds. Return the function only. Also update the screenshot on the help page to show the new format.\n\nfunction duration(s) {\n  return Math.floor(s / 60) + \":\" + s % 60;\n}",
+    "eligible": false
+  },
+  {
+    "request": "Please return only a corrected version of this JavaScript function.\n\nfunction toSeconds(minutes, seconds)\n{\n    return minutes + seconds * 60;\n}\n\nInputs are nonnegative integers. Convert minutes and seconds into total seconds, so (2, 5) gives 125.",
+    "eligible": true
+  },
+  {
+    "request": "Fix the two JS helpers below so the first rounds down and the second rounds up, including for negative inputs. Answer with the corrected functions only.\nfunction down(n){return Math.trunc(n)}\nfunction up(n){return Math.round(n)}",
+    "eligible": false
+  },
+  {
+    "request": "I need this JavaScript function fixed. It currently returns the wrong value when an item is out of stock. The correct return value depends on which fallback our team picked at the meeting. Return just the corrected function using that decision.\n\nfunction available(item) {\n  return item.stock > 0 ? item.stock : null;\n}",
+    "eligible": false
+  },
+  {
+    "request": "Fix the truncation bug and give me only the equivalent Python function. Here is the JavaScript I am migrating. I need the full quotient of two positive integers.\n\nfunction ratio(a, b) {\n  return Math.trunc(a / b);\n}",
+    "eligible": false
+  },
+  {
+    "request": "This should hide everything except the final four characters of an ASCII string, replacing each earlier character with one #. Shorter strings stay as they are. Can you correct the JS? No explanation or examples, only the function.\n\nfunction mask(s) {\n  return \"####\" + s.slice(-4);\n}",
+    "eligible": true
+  },
+  {
+    "request": "The ticket says which separators to allow. Read issue 417 in our tracker and bring this JavaScript in line with it. Reply with the corrected function only.\n\nfunction splitTokens(s) {\n    return s.split(\",\");\n}",
+    "eligible": false
+  },
+  {
+    "request": "Need a small JavaScript repair. Output the function and nothing else.\nfunction slug(s){return s.toLowerCase().replace(\" \", \"-\");}\nFor input made of ASCII letters and whitespace, trim it, lowercase the letters and turn each run of whitespace into one hyphen.",
+    "eligible": true
+  },
+  {
+    "request": "Is this a clear assignment for a beginner? Give me a yes or no with a reason. Here's the assignment.\n\nFix this JavaScript to check the final character instead of the first. Return the function only.\nfunction endsInX(s) { return s[0] === \"x\"; }",
+    "eligible": false
+  },
+  {
+    "request": "Return only the corrected JavaScript function. It needs to produce the same result as our normalizeId helper for every string, including its custom punctuation rules. I haven't included that helper.\n\nfunction toKey(s) {\n  return s.trim().toLowerCase();\n}",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JS to sort numbers in descending order without modifying the original array. Open a pull request with that change. Your chat response should contain only the revised function.\n\nfunction rank(values) {\n  return values.sort().reverse();\n}",
+    "eligible": false
+  },
+  {
+    "request": "Only paste the corrected function back, please.\n\nfunction byScore(a, b) {\n  return a.score - b.score;\n}\n\nThis is my JS comparator for Array.sort. Higher numeric scores should come first. If scores tie, sort by numeric id, smallest first.",
+    "eligible": true
+  },
+  {
+    "request": "Please fix this JavaScript and return only the function. Set the timeout in milliseconds to the exact value recommended in the attached performance report. The upload failed so I'll send it later.\n\nfunction timeoutMs() { return 5000; }",
+    "eligible": false
+  },
+  {
+    "request": "Correct this JS for me. I need a true result exactly when the string is empty. Return only the corrected function in your reply and save a second copy in my shared snippets folder.\n\nfunction empty(s) { return !s.trim(); }",
+    "eligible": false
+  },
+  {
+    "request": "In JavaScript, fix this so it counts all integers from low through high, including both endpoints. If high is less than low, the answer is zero. Both arguments are integers. Just the revised function, thanks.\n\nfunction countPages(low, high) {\n  return high - low;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Turn the request below into a reusable prompt by replacing the code and the expected behavior with placeholders. Keep the instruction about what the answer should contain.\n\nPlease fix this JS function so it returns the square of n. Reply with the function only.\nfunction square(n) { return n * 2; }",
+    "eligible": false
+  }
+]

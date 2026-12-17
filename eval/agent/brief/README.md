@@ -21,7 +21,7 @@ Each pair shows original → experiment. There were eight tasks per workload, re
 
 **How much of the code improvement came from selected requests?** The selector activated on five of eight code fixes, 15 attempts per client. Codex gained six passes on selected requests and one on an unchanged request. It lost none. Its discounted cost per correct answer fell 82.6%, 38.3% and 54.6% across repeats. In Claude Code, selected requests gained four and lost one. Unchanged requests lost another. A gain on unchanged requests cannot be credited to the new role.
 
-An isolated code-only rollout would have a different sequence of cache hits. The mixed experiment does not establish the same result for that rollout, for edits in a working repository or for hosted models. Test the actual configuration independently before enabling it.
+The [independent repair follow-up](../solo/README.md) tested a different sequence of cache hits on new cases. The candidate warmup timed out before any paired results were available. A separate language check caught two selection mistakes. Keep the original role. The mixed study also cannot predict performance in a working project or on hosted models.
 
 The automatic formatter removed 30 JSON fences across both clients and setups. One of those replies still contained a wrong answer. Three independent blinded AI reviewers agreed unanimously on 367 of 376 individual criteria and on all four criteria for 86 of the 94 distinct writing answers.
 

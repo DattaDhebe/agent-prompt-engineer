@@ -23,6 +23,7 @@ const cacheInfo = document.getElementById('cache-info');
 const prefixMode = document.getElementById('prefix-mode');
 const batchInfo = document.getElementById('batch-info');
 const briefPanel = document.getElementById('try-brief');
+const solo = document.getElementById('solo');
 const briefRequest = document.getElementById('brief-request');
 const lookupPanel = document.getElementById('try-lookup');
 const lookupRequest = document.getElementById('lookup-request');
@@ -42,9 +43,43 @@ function previewBrief() {
   document.getElementById('brief-instructions').hidden = !id;
   document.getElementById('brief-detail').textContent = !id ?
     'The experiment keeps the standard client when it cannot identify a single independent task.' :
+    id === 'code' ? 'The original selector can choose this role by mistake for multiple functions or a missing log.' :
     audit.falseSelections ? 'This role failed a language check. It selected a request before the receipt was supplied. Keep the original instructions.' :
     'The selector recognized ' + audit.recognized + ' of ' + audit.eligible + ' clear requests in a separate test. ' +
       'The cards above show how often the agent completed the task correctly.';
+  const preview = document.getElementById('repair-preview');
+  preview.hidden = id !== 'code';
+  if (!preview.hidden) {
+    const { eligible, other, candidate } = soloReport.screen;
+    preview.textContent = (briefRules.repairScreen(briefRequest.value) ?
+      'The stricter rule also selects this role.' : 'The stricter rule keeps the original instructions.') +
+      ' It recognized ' + candidate.hits + ' of ' + eligible + ' eligible fixes and selected ' +
+      candidate.falseSelections + ' of ' + other + ' other requests by mistake. Both rules are experimental.';
+  }
+}
+
+function showFollowUp(mode) {
+  const original = briefReport.results[mode].codex.code;
+  const followUp = soloReport.results[mode].codex.code;
+  const body = document.getElementById('solo-rows');
+  body.replaceChildren();
+  for (const [i, run] of [original, followUp].entries()) {
+    const row = newRow(body, i === 0 ? 'Mixed tasks' : 'Repairs only');
+    for (const arm of [run.baseline, run.optimized]) {
+      if (arm === null) {
+        row.insertCell().textContent = 'No data';
+        continue;
+      }
+      const price = document.createElement('small');
+      price.textContent = dollars(arm.costPerSuccess);
+      row.insertCell().append(arm.first + '/' + arm.attempts, price);
+    }
+  }
+  const r = soloReport.intent.code;
+  document.getElementById('solo-result').textContent = 'Codex completed ' + soloReport.completed + ' of ' +
+    soloReport.planned + ' planned attempts. The second setup timed out during warmup. Its token use is unknown, so savings cannot be estimated.';
+  document.getElementById('solo-decision').textContent = 'Keep the standard role. A separate language check found ' +
+    r.falseSelections + ' false selections among ' + r.other + ' other requests. One asked for two functions and the other referred to a missing build log.';
 }
 
 function briefUsage(panel, id, report, agent) {
@@ -301,8 +336,11 @@ function card(id, agent, mode, dataset, label) {
   const badge = panel.querySelector('.badge');
   const conditional = !cacheInfo.hidden && !eligible && report.meetsTarget && !report.inconclusive;
   const diagnostic = freshStudy() && prefixMode.value !== 'both';
-  const missedRepeat = variant.value === 'prefix' && id === 'extraction' && eligible &&
-    !Object.values(recheckReport.both).every(view => view[agent].extraction.meetsTarget);
+  const missedRepeat = eligible && (
+    variant.value === 'prefix' && id === 'extraction' &&
+      !Object.values(recheckReport.both).every(view => view[agent].extraction.meetsTarget) ||
+    variant.value === 'brief' && agent === 'codex' && id === 'code' &&
+      !Object.values(soloReport.results).every(view => view.codex.code.meetsTarget));
   badge.textContent = diagnostic ? 'Diagnostic' : missedRepeat ? 'First study only' :
     eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') : 'Keep original';
   badge.classList.toggle('conditional', conditional || missedRepeat);
@@ -334,6 +372,8 @@ function card(id, agent, mode, dataset, label) {
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
   if (variant.value === 'brief') {
     briefUsage(panel, id, report, agent);
+    if (missedRepeat) panel.querySelector('.reason').textContent =
+      'Both prices passed in this study. The follow-up stopped during warmup and found two selection errors.';
   } else if (report.resolved !== undefined) {
     const note = document.createElement('p');
     note.className = 'guide-note';
@@ -481,6 +521,8 @@ function render() {
   if (!cacheInfo.hidden) tokenChart(reports, mode, label);
   batchInfo.hidden = variant.value !== 'batch';
   briefPanel.hidden = variant.value !== 'brief';
+  solo.hidden = briefPanel.hidden || agent !== 'codex';
+  if (!solo.hidden) showFollowUp(mode);
   if (!briefPanel.hidden) previewBrief();
   if (!batchInfo.hidden) batchTotals(reports);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
@@ -539,8 +581,9 @@ function render() {
   } else if (variant.value === 'batch') {
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
   } else if (variant.value === 'brief') {
-    decision.textContent = name + ' · ' + count + ' of 4 workloads passed both price checks, accuracy and role selection. ' +
-      'The experimental roles stay off in the regular launcher.';
+    decision.textContent = name + ' · ' + (agent === 'codex' ?
+      'Code fixes passed in the mixed study only. The follow-up found two role selection errors.' :
+      'No workload passed every check.') + ' The regular launcher keeps its original role.';
   } else if (variant.value === 'decision') {
     decision.textContent = name + ' · ' + (count ? 'Repeat the study before enabling this example.' :
       'Keep the original request. The example missed the deployment criteria.');
@@ -617,7 +660,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
     typeof prefixReport === 'undefined' || typeof recheckReport === 'undefined' ||
-    typeof briefReport === 'undefined' || typeof briefRules === 'undefined' ||
+    typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
@@ -637,6 +680,8 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     ['brief-label', 'Classify the request as billing, technical or sales. Give one label only. I need to correct a duplicate charge.'],
     ['brief-previous', 'Write a short email to the team with the date and location from our previous message.'],
     ['brief-missing', "Extract the fields into one JSON object for me. I'll send the receipt in a minute."],
+    ['brief-log', "Fix the JS function below and return its code. You'll need the error log from last night's build to know which inputs failed.\n\nfunction parseRow(row) { return row.split(','); }"],
+    ['brief-two', "Fix both JavaScript functions so they return zero when the input is empty. Return only the corrected functions.\nfunction min(x) { return Math.min(...x); }\nfunction max(x) { return Math.max(...x); }"],
   ]) {
     document.getElementById(id).addEventListener('click', () => {
       briefRequest.value = text;

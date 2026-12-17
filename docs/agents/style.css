@@ -48,6 +48,14 @@ aside p{margin:8px 0}
 #try-brief #brief-match{color:var(--ink);font-weight:600;margin:0}
 #try-brief details{border:0;margin:0;padding:0}
 #try-brief summary{justify-content:start;padding:2px 0}
+#solo{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px}
+.repair-study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;color:var(--muted);font-size:14px}
+.repair-study p+p{margin-top:10px}
+.repair-study small{display:block;color:var(--muted);font-size:13px}
+.repair-study th{font-size:13px}
+.repair-study td,#solo-decision{font-weight:600;color:var(--ink)}
+.repair-study table+p{margin-top:12px;font-size:13px}
+@media(max-width:780px){#solo{padding:16px 14px}.repair-study{grid-template-columns:1fr;gap:12px}}
 .brief-usage{display:grid;gap:5px;margin:12px 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .brief-usage div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px}
 .brief-usage dd{margin:0;color:var(--ink)}
