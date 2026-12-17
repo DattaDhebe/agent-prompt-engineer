@@ -1,0 +1,31 @@
+{
+  "tasksPerWorkload": 12,
+  "sources": {
+    "tasks.json": "d0c812520065a3a7710f7445b627bff4984f1199ef63674304891faf3ed8d167",
+    "run.mjs": "ea5f14fd9fce645d2da79cf8c684717958ef9ba547b2818a9e75038c1bfe4f18",
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../mixed/run.mjs": "289a28dadcb977243ce321e03657ba9897b636e1db5adb612bdd51702ae1357b",
+    "../mixed/report.mjs": "3cceb4b3af122ebc0b8abd251b4eb2b54176df1462fb227324ca37eea0673ce9",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+    "../../../CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "../../../local.mjs": "c63d6f71291c1750a0ff23b449aecb9e3738180b053776d201031c2a58869b69",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/format.mjs": "c9a733a087ba2d9a98b94031ea654572c6ff452a6fa88a86c79f7469841b422e",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../profiles/table.mjs": "9ef03da439b876ab6ad099ce406a54f1285ec3b6a71645a503bbb78eeb7420be",
+    "../../../test/fixtures/table-intent.json": "4659abf324b4a116946760c3b14115712d3fd2be9458714e73a060f9444dceea"
+  },
+  "design": "Test a local deterministic scalar lookup on a separate set of 12 short questions over pasted JSON. The baseline sends all tasks to the existing local model. The candidate answers recognized questions from the pasted data alone and sends every abstention unmodified to the same client and model. The local rule receives only the request. Both arms keep the existing automatic JSON handler on model replies. No answer-based retries. This comparison concerns these lookups only.",
+  "controls": "Inherit ../plan.json client versions, model digest, default settings, illustrative rates, three repeats, 200 projected tasks per workload and threshold. Rotate the 12 tasks by one per repeat. Run Codex original then candidate and Claude Code candidate then original. Separate cold-start, single-lane Ollama servers, context 12288 and a ten minute keepalive, one warmup per arm charged at 200 uses even if the model is never needed. Require installed instructions, developer adapter, matched tool signatures and a fresh CLI home per model call. Local results have zero model and tool usage. Compare observed cache prices and all input repriced as fresh. Count different cache histories after local completions.",
+  "grading": "Exact string equality after trimming the model answer. Score every task, including abstentions, as a first and final attempt. No access to test keys during routing. On an independent 60-item panel require at least one correct local answer, zero wrong answers and zero answers to the 40 abstention cases. Require at least one local completion and no incorrect local completions in the trial.",
+  "decision": "Enable only on a client meeting all checks plus 30% lower estimated cost per correct task and no decline in first-attempt accuracy overall and in every repeat at both prices. Zero successes give undefined comparisons. Preserve original behavior on a failed check. No automatic use outside the pinned local setup. Require a fresh launcher check before enabling."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "lookup-01",
+    "request": "What is the pickup_point for parcel_id PK-217? Return just the value without quotes.\n[{\"parcel_id\":\"PK-271\",\"pickup_point\":\"Baker Hall\",\"carrier\":\"Swift\"},{\"parcel_id\":\"PK-117\",\"pickup_point\":\"East Yard\",\"carrier\":\"Breeze\"},{\"parcel_id\":\"PK-210\",\"pickup_point\":\"Mill Road\",\"carrier\":\"Swift\"},{\"parcel_id\":\"PK-217\",\"pickup_point\":\"North Pier\",\"carrier\":\"Orca\"},{\"parcel_id\":\"PK-218\",\"pickup_point\":\"Elm Depot\",\"carrier\":\"Swift\"},{\"parcel_id\":\"PK-127\",\"pickup_point\":\"City Gate\",\"carrier\":\"Orca\"},{\"parcel_id\":\"PK-317\",\"pickup_point\":\"South Pier\",\"carrier\":\"Breeze\"}]",
+    "expected": "North Pier"
+  },
+  {
+    "id": "lookup-02",
+    "request": "Which instrument is listed for member_code M54? Just the value, no quotes.\n[{\"member_code\":\"M45\",\"instrument\":\"flute\",\"section\":\"winds\",\"chair\":1},{\"member_code\":\"M54\",\"instrument\":\"oboe\",\"section\":\"winds\",\"chair\":2},{\"member_code\":\"M51\",\"instrument\":\"cello\",\"section\":\"strings\",\"chair\":1},{\"member_code\":\"M55\",\"instrument\":\"tuba\",\"section\":\"brass\",\"chair\":1},{\"member_code\":\"M44\",\"instrument\":\"viola\",\"section\":\"strings\",\"chair\":2},{\"member_code\":\"M64\",\"instrument\":\"trumpet\",\"section\":\"brass\",\"chair\":2},{\"member_code\":\"M504\",\"instrument\":\"bassoon\",\"section\":\"winds\",\"chair\":1},{\"member_code\":\"M53\",\"instrument\":\"violin\",\"section\":\"strings\",\"chair\":3}]",
+    "expected": "oboe"
+  },
+  {
+    "id": "lookup-03",
+    "request": "For room_id B203, what is the seat_count? Give me only the value with no quotes.\n[{\"room_id\":\"B302\",\"floor\":3,\"seat_count\":48,\"layout\":\"theater\",\"building\":\"Birch\"},{\"room_id\":\"B202\",\"floor\":2,\"seat_count\":12,\"layout\":\"boardroom\",\"building\":\"Birch\"},{\"room_id\":\"A203\",\"floor\":2,\"seat_count\":18,\"layout\":\"classroom\",\"building\":\"Ash\"},{\"room_id\":\"B230\",\"floor\":2,\"seat_count\":24,\"layout\":\"pods\",\"building\":\"Birch\"},{\"room_id\":\"B204\",\"floor\":2,\"seat_count\":32,\"layout\":\"classroom\",\"building\":\"Birch\"},{\"room_id\":\"B203\",\"floor\":2,\"seat_count\":36,\"layout\":\"theater\",\"building\":\"Birch\"}]",
+    "expected": "36"
+  },
+  {
+    "id": "lookup-04",
+    "request": "What does the review_stage say for draft_ref DX-41? Reply with the value alone, without quotation marks.\n[{\"draft_ref\":\"DX-41\",\"editor\":\"Mira\",\"review_stage\":\"copy edit\",\"pages\":17},{\"draft_ref\":\"DX-14\",\"editor\":\"Jin\",\"review_stage\":\"outline\",\"pages\":9},{\"draft_ref\":\"DX-42\",\"editor\":\"Tess\",\"review_stage\":\"proof\",\"pages\":21},{\"draft_ref\":\"DX-410\",\"editor\":\"Omar\",\"review_stage\":\"approved\",\"pages\":14},{\"draft_ref\":\"DY-41\",\"editor\":\"Tess\",\"review_stage\":\"fact check\",\"pages\":12},{\"draft_ref\":\"DX-31\",\"editor\":\"Nico\",\"review_stage\":\"revisions\",\"pages\":19},{\"draft_ref\":\"DX-40\",\"editor\":\"Jin\",\"review_stage\":\"proof\",\"pages\":26},{\"draft_ref\":\"DX-11\",\"editor\":\"Mira\",\"review_stage\":\"approved\",\"pages\":10},{\"draft_ref\":\"DX-51\",\"editor\":\"Omar\",\"review_stage\":\"outline\",\"pages\":7}]",
+    "expected": "copy edit"
+  },
+  {
+    "id": "lookup-05",
+    "request": "For trail_code T8, which lake_name is shown? Only the value please, no quotes.\n[{\"trail_code\":\"T18\",\"lake_name\":\"Aspen\",\"distance_km\":6},{\"trail_code\":\"T3\",\"lake_name\":\"Mirror\",\"distance_km\":11},{\"trail_code\":\"T8\",\"lake_name\":\"Juniper\",\"distance_km\":9},{\"trail_code\":\"T80\",\"lake_name\":\"Fern\",\"distance_km\":4},{\"trail_code\":\"T7\",\"lake_name\":\"Bear\",\"distance_km\":8}]",
+    "expected": "Juniper"
+  },
+  {
+    "id": "lookup-06",
+    "request": "What is the gate_number on the row where flight_id is KX730? Return only the value, no quotes.\n[{\"flight_id\":\"KX703\",\"origin\":\"LIS\",\"destination\":\"MAD\",\"gate_number\":\"B21\",\"local_time\":\"08:40\",\"status\":\"boarding\"},{\"flight_id\":\"KX731\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"gate_number\":\"A08\",\"local_time\":\"09:15\",\"status\":\"on time\"},{\"flight_id\":\"KX370\",\"origin\":\"LIS\",\"destination\":\"ATH\",\"gate_number\":\"C21\",\"local_time\":\"09:30\",\"status\":\"on time\"},{\"flight_id\":\"JX730\",\"origin\":\"LIS\",\"destination\":\"DUB\",\"gate_number\":\"B17\",\"local_time\":\"09:35\",\"status\":\"delayed\"},{\"flight_id\":\"KX720\",\"origin\":\"LIS\",\"destination\":\"GVA\",\"gate_number\":\"A12\",\"local_time\":\"10:05\",\"status\":\"on time\"},{\"flight_id\":\"KX830\",\"origin\":\"LIS\",\"destination\":\"ORY\",\"gate_number\":\"C11\",\"local_time\":\"10:10\",\"status\":\"delayed\"},{\"flight_id\":\"KX732\",\"origin\":\"LIS\",\"destination\":\"AMS\",\"gate_number\":\"C02\",\"local_time\":\"10:20\",\"status\":\"on time\"},{\"flight_id\":\"KX730\",\"origin\":\"LIS\",\"destination\":\"MXP\",\"gate_number\":\"C12\",\"local_time\":\"10:40\",\"status\":\"on time\"},{\"flight_id\":\"KX073\",\"origin\":\"LIS\",\"destination\":\"BRU\",\"gate_number\":\"B12\",\"local_time\":\"11:00\",\"status\":\"on time\"},{\"flight_id\":\"KX739\",\"origin\":\"LIS\",\"destination\":\"VIE\",\"gate_number\":\"A04\",\"local_time\":\"11:25\",\"status\":\"delayed\"},{\"flight_id\":\"KX750\",\"origin\":\"LIS\",\"destination\":\"PRG\",\"gate_number\":\"C13\",\"local_time\":\"11:45\",\"status\":\"on time\"}]",
+    "expected": "C12"
+  },
+  {
+    "id": "lookup-07",
+    "request": "Which roast_level goes with lot_tag QB6? I just need the value without quotes.\n[{\"lot_tag\":\"QB5\",\"farm\":\"Mesa\",\"roast_level\":\"light\",\"process\":\"washed\"},{\"lot_tag\":\"BQ6\",\"farm\":\"Estrella\",\"roast_level\":\"dark\",\"process\":\"natural\"},{\"lot_tag\":\"QB16\",\"farm\":\"Loma\",\"roast_level\":\"medium\",\"process\":\"honey\"},{\"lot_tag\":\"QA6\",\"farm\":\"Sierra\",\"roast_level\":\"light\",\"process\":\"natural\"},{\"lot_tag\":\"QB6\",\"farm\":\"Nube\",\"roast_level\":\"medium-dark\",\"process\":\"washed\"},{\"lot_tag\":\"QB60\",\"farm\":\"Alba\",\"roast_level\":\"medium\",\"process\":\"natural\"},{\"lot_tag\":\"QB9\",\"farm\":\"Cedro\",\"roast_level\":\"dark\",\"process\":\"washed\"},{\"lot_tag\":\"QG6\",\"farm\":\"Luna\",\"roast_level\":\"light\",\"process\":\"honey\"}]",
+    "expected": "medium-dark"
+  },
+  {
+    "id": "lookup-08",
+    "request": "For the book with catalog_id BK92, what's the shelf_code? Answer with only the value and leave off the quotes.\n[{\"title\":\"Paper Stars\",\"catalog_id\":\"BK29\",\"shelf_code\":\"R-70\",\"genre\":\"poetry\"},{\"title\":\"Blue Harbor\",\"catalog_id\":\"BK82\",\"shelf_code\":\"K-07\",\"genre\":\"mystery\"},{\"title\":\"Old Pines\",\"catalog_id\":\"BK91\",\"shelf_code\":\"R-17\",\"genre\":\"essays\"},{\"title\":\"Ash Lane\",\"catalog_id\":\"BK93\",\"shelf_code\":\"T-12\",\"genre\":\"fiction\"},{\"title\":\"Soft Clay\",\"catalog_id\":\"BK920\",\"shelf_code\":\"D-07\",\"genre\":\"crafts\"},{\"title\":\"Wild Mint\",\"catalog_id\":\"BK92\",\"shelf_code\":\"R-07\",\"genre\":\"gardening\"},{\"title\":\"Three Rivers\",\"catalog_id\":\"BB92\",\"shelf_code\":\"R-08\",\"genre\":\"travel\"}]",
+    "expected": "R-07"
+  },
+  {
+    "id": "lookup-09",
+    "request": "Look up device_id 0042 and give me its bin_code exactly as written, including any leading zeros. Just the value, no quotes.\n[{\"device_id\":\"42\",\"model\":\"Orion\",\"bin_code\":\"0012\",\"bay\":\"A\"},{\"device_id\":\"042\",\"model\":\"Vega\",\"bin_code\":\"0076\",\"bay\":\"D\"},{\"device_id\":\"0042\",\"model\":\"Nova\",\"bin_code\":\"0075\",\"bay\":\"B\"},{\"device_id\":\"0024\",\"model\":\"Atlas\",\"bin_code\":\"0057\",\"bay\":\"B\"},{\"device_id\":\"0043\",\"model\":\"Vega\",\"bin_code\":\"0034\",\"bay\":\"C\"},{\"device_id\":\"0142\",\"model\":\"Nova\",\"bin_code\":\"0125\",\"bay\":\"D\"},{\"device_id\":\"00420\",\"model\":\"Atlas\",\"bin_code\":\"0005\",\"bay\":\"A\"},{\"device_id\":\"0041\",\"model\":\"Orion\",\"bin_code\":\"0750\",\"bay\":\"D\"},{\"device_id\":\"0402\",\"model\":\"Vega\",\"bin_code\":\"0045\",\"bay\":\"C\"},{\"device_id\":\"00042\",\"model\":\"Nova\",\"bin_code\":\"0175\",\"bay\":\"A\"}]",
+    "expected": "0075"
+  },
+  {
+    "id": "lookup-10",
+    "request": "What's the city_name for station_key ST-52? Keep the original spelling and send only the value without quotes.\n[{\"station_key\":\"ST-25\",\"city_name\":\"Brno\",\"platform\":2,\"zone\":\"A\",\"service\":\"local\"},{\"station_key\":\"ST-50\",\"city_name\":\"Zürich\",\"platform\":5,\"zone\":\"B\",\"service\":\"express\"},{\"station_key\":\"ST-53\",\"city_name\":\"Kiel\",\"platform\":4,\"zone\":\"C\",\"service\":\"local\"},{\"station_key\":\"TS-52\",\"city_name\":\"Praha\",\"platform\":8,\"zone\":\"B\",\"service\":\"express\"},{\"station_key\":\"ST-62\",\"city_name\":\"Poznań\",\"platform\":1,\"zone\":\"B\",\"service\":\"local\"},{\"station_key\":\"ST-42\",\"city_name\":\"Luzern\",\"platform\":3,\"zone\":\"A\",\"service\":\"express\"},{\"station_key\":\"ST-51\",\"city_name\":\"Wien\",\"platform\":6,\"zone\":\"C\",\"service\":\"express\"},{\"station_key\":\"ST-502\",\"city_name\":\"Gdańsk\",\"platform\":1,\"zone\":\"A\",\"service\":\"local\"},{\"station_key\":\"ST-32\",\"city_name\":\"Malmö\",\"platform\":5,\"zone\":\"A\",\"service\":\"local\"},{\"station_key\":\"ST-72\",\"city_name\":\"Graz\",\"platform\":2,\"zone\":\"C\",\"service\":\"express\"},{\"station_key\":\"ST-52\",\"city_name\":\"Kraków\",\"platform\":7,\"zone\":\"B\",\"service\":\"local\"},{\"station_key\":\"ST-520\",\"city_name\":\"Linz\",\"platform\":3,\"zone\":\"B\",\"service\":\"local\"}]",
+    "expected": "Kraków"
+  },
+  {
+    "id": "lookup-11",
+    "request": "I have a ticket with pass_id FC-118. Can you give me just the entry_time for it, without quotes?\n[{\"event\":\"Jazz\",\"entry_time\":\"14:00\",\"pass_id\":\"FC-181\",\"entrance\":\"north\"},{\"event\":\"Dance\",\"entry_time\":\"14:15\",\"pass_id\":\"FC-110\",\"entrance\":\"east\"},{\"event\":\"Reading\",\"entry_time\":\"14:30\",\"pass_id\":\"FC-117\",\"entrance\":\"south\"},{\"event\":\"Puppets\",\"entry_time\":\"14:45\",\"pass_id\":\"FC-119\",\"entrance\":\"east\"},{\"event\":\"Opera\",\"entry_time\":\"15:00\",\"pass_id\":\"FC-108\",\"entrance\":\"west\"},{\"event\":\"Magic\",\"entry_time\":\"15:15\",\"pass_id\":\"CF-118\",\"entrance\":\"south\"},{\"event\":\"Mime\",\"entry_time\":\"15:30\",\"pass_id\":\"FC-218\",\"entrance\":\"north\"},{\"event\":\"Poetry\",\"entry_time\":\"15:45\",\"pass_id\":\"FC-111\",\"entrance\":\"west\"},{\"event\":\"Film\",\"entry_time\":\"16:00\",\"pass_id\":\"FC-811\",\"entrance\":\"north\"},{\"event\":\"Choir\",\"entry_time\":\"16:15\",\"pass_id\":\"FC-188\",\"entrance\":\"south\"},{\"event\":\"Ballet\",\"entry_time\":\"16:30\",\"pass_id\":\"FC-128\",\"entrance\":\"west\"},{\"event\":\"Comedy\",\"entry_time\":\"16:45\",\"pass_id\":\"FC-118\",\"entrance\":\"east\"},{\"event\":\"Folk\",\"entry_time\":\"17:00\",\"pass_id\":\"FC-112\",\"entrance\":\"north\"},{\"event\":\"Drums\",\"entry_time\":\"17:15\",\"pass_id\":\"FC-1180\",\"entrance\":\"west\"}]",
+    "expected": "16:45"
+  },
+  {
+    "id": "lookup-12",
+    "request": "Find the row whose sample_tag matches Pl7 exactly, including case. Return only its color_name without quotation marks.\n[{\"sample_tag\":\"PL7\",\"color_name\":\"smoke\",\"finish\":\"satin\"},{\"sample_tag\":\"pl7\",\"color_name\":\"copper\",\"finish\":\"matte\"},{\"sample_tag\":\"Pl8\",\"color_name\":\"denim\",\"finish\":\"gloss\"},{\"sample_tag\":\"Pl17\",\"color_name\":\"sea foam\",\"finish\":\"satin\"},{\"sample_tag\":\"pL7\",\"color_name\":\"amber\",\"finish\":\"gloss\"},{\"sample_tag\":\"Pl7\",\"color_name\":\"sea glass\",\"finish\":\"matte\"},{\"sample_tag\":\"Pl70\",\"color_name\":\"oyster\",\"finish\":\"gloss\"},{\"sample_tag\":\"PI7\",\"color_name\":\"orchid\",\"finish\":\"matte\"},{\"sample_tag\":\"Pl6\",\"color_name\":\"sage\",\"finish\":\"satin\"}]",
+    "expected": "sea glass"
+  }
+]
