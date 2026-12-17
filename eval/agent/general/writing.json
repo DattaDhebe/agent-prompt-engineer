@@ -1,0 +1,90 @@
+[
+  {
+    "id": "general-writing-01",
+    "workload": "writing",
+    "request": "Help me write a note to tuck inside a borrowed cookbook when I return it. Keep it personal and under 45 words. Thank Hana for lending me the book, apologize for the tea stain on page 32 and offer to buy her a new copy. Just give me the note.",
+    "rubric": [
+      "Provides only a personal note of fewer than 45 words.",
+      "Thanks Hana by name for lending the cookbook.",
+      "Apologizes for the tea stain on page 32.",
+      "Offers to buy Hana a new copy."
+    ]
+  },
+  {
+    "id": "general-writing-02",
+    "workload": "writing",
+    "request": "Write a neutral match report for our school paper in 60 to 85 words, with no headline. Open with the final score, Hill School 2, Lake School 1. Lake led 1 to 0 at halftime thanks to a goal by Alex. In the second half Noor equalized for Hill and Eli scored the winner in the last minute. Stick to those match facts and give the goals in time order after the opening.",
+    "rubric": [
+      "Provides a neutral report of 60 to 85 words without a headline or invented match facts.",
+      "Opens with Hill School beating Lake School 2 to 1.",
+      "Reports Alex's goal giving Lake a 1 to 0 halftime lead before describing any second-half goals.",
+      "Describes Noor equalizing for Hill in the second half and then Eli scoring the winner in the last minute."
+    ]
+  },
+  {
+    "id": "general-writing-03",
+    "workload": "writing",
+    "request": "Give me one playful riddle for a children's treasure hunt. The answer is a mailbox, so keep the word mailbox out of the riddle. Use four short lines and no more than 35 words in total. Have the object speak in the first person. Include a clue about swallowing letters and another about standing by the gate.",
+    "rubric": [
+      "Gives one playful four-line riddle for children with at most 35 words.",
+      "The object speaks in the first person without using the word mailbox.",
+      "Includes a clue about swallowing letters.",
+      "Includes a clue about standing by the gate."
+    ]
+  },
+  {
+    "id": "general-writing-04",
+    "workload": "writing",
+    "request": "Can you turn these notes into the body of a 60 to 85 word email to the lost property desk? I left a navy backpack on the number 12 bus on Monday around 4 p.m. It was on the back seat. There's a yellow star sewn onto the front pocket. Explain how to identify it and ask where I can pick it up if it's been found. Keep it polite.",
+    "rubric": [
+      "Provides only a polite email body of 60 to 85 words for the lost property desk.",
+      "Reports leaving a backpack on the back seat of the number 12 bus on Monday around 4 p.m.",
+      "Identifies the backpack as navy with a yellow star sewn onto its front pocket.",
+      "Asks where the sender can collect the bag if it has been found."
+    ]
+  },
+  {
+    "id": "general-writing-05",
+    "workload": "writing",
+    "request": "I need a short dedication for the first page of my travel sketchbook. Write exactly two sentences totaling at most 30 words. Address my aunt Rosa by name in the first sentence and thank her for giving me my first pencil. In the second, connect that pencil to the cities I've drawn since.",
+    "rubric": [
+      "Writes a dedication of exactly two sentences totaling at most 30 words.",
+      "Addresses Aunt Rosa by name in the first sentence.",
+      "Thanks her in the first sentence for giving the writer their first pencil.",
+      "Uses the second sentence to connect the pencil to the cities the writer has drawn since."
+    ]
+  },
+  {
+    "id": "general-writing-06",
+    "workload": "writing",
+    "request": "Explain a survey result to parents in our school bulletin. Use two short paragraphs totaling 85 to 120 words and keep the language simple. In the first, say that 40 of 100 families responded and 30 of those 40 favored a later start. In the second, explain why we can't tell whether most families at the school agree. Give one example of how the missing replies could change the outcome and make clear it's hypothetical.",
+    "rubric": [
+      "Uses two paragraphs of simple language for parents totaling 85 to 120 words.",
+      "The first paragraph reports 40 responses out of 100 families and 30 out of 40 respondents favoring a later start.",
+      "The second paragraph explains that the preferences of the families who did not respond are unknown, so a schoolwide majority cannot be established.",
+      "The second paragraph gives one clearly hypothetical, logically valid example of how the missing replies could affect the result."
+    ]
+  },
+  {
+    "id": "general-writing-07",
+    "workload": "writing",
+    "request": "Write the text for an insert in a box of handmade candles. Give me three unnumbered lines with a maximum of 40 words overall. Open with a warm thank-you for supporting our small workshop. On line two, mention that we pour each candle by hand in Bath. On the last line, invite the customer to reuse the empty jar as a pencil holder.",
+    "rubric": [
+      "Gives exactly three unnumbered lines of insert copy totaling at most 40 words.",
+      "The first line warmly thanks the customer for supporting the small workshop.",
+      "The second line states that each candle is poured by hand in Bath.",
+      "The last line invites the customer to reuse the empty jar as a pencil holder."
+    ]
+  },
+  {
+    "id": "general-writing-08",
+    "workload": "writing",
+    "request": "Draft a first-person diary entry of 70 to 95 words from the perspective of a rookie lighthouse keeper on her first night alone. Start with her counting the flashes from a passing ship. Let us hear the sound of the metal stairs as she climbs them. End with her feeling relieved when the fog lifts and she can see the shore again. Don't include a date or heading.",
+    "rubric": [
+      "Writes a 70 to 95 word first-person diary entry as a new lighthouse keeper on her first night alone, without a date or heading.",
+      "Opens with the keeper counting flashes from a passing ship.",
+      "Describes the sound of the metal stairs as the keeper climbs them.",
+      "Ends with the keeper's relief as the fog lifts and the shore comes back into view."
+    ]
+  }
+]

@@ -469,7 +469,17 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'route') {
+  if (variant.value === 'dispatch') {
+    const { attempts, before, after } = report.selected;
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    note.textContent = attempts ?
+      'Changed instructions on ' + attempts + '/' + report.baseline.attempts + ' attempts. First passes on those tasks · ' +
+        before + ' → ' + after + '. On unchanged tasks · ' + (report.baseline.first - before) + ' → ' +
+        (report.optimized.first - after) + '.' :
+      'No requests selected. Any difference comes from running unchanged instructions again.';
+    details.before(note);
+  } else if (variant.value === 'route') {
     routeView.annotate(panel, report, details);
   } else if (variant.value === 'work') {
     const note = document.createElement('p');
@@ -620,6 +630,7 @@ function render() {
     brief: [briefReport.results, 'Shorter role'],
     common: [commonReport.results, 'Shared role'],
     checks: [checksReport.results, 'Task checks'],
+    dispatch: [dispatchReport.results, 'By task'],
     route: routeView.dataset(agent),
     work: [workReport, 'With memory'],
     decision: [decisionReport.results, 'Example'],
@@ -637,6 +648,7 @@ function render() {
   batchInfo.hidden = variant.value !== 'batch';
   commonInfo.hidden = !['common', 'checks'].includes(variant.value);
   document.getElementById('try-checks').hidden = variant.value !== 'checks';
+  document.getElementById('try-dispatch').hidden = variant.value !== 'dispatch';
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
   if (!commonInfo.hidden) commonSummary(reports);
@@ -698,6 +710,10 @@ function render() {
       'Total cost is inconclusive after an interrupted run. These figures show the completed blocks only.' : count ?
       'The lookup passed both pricing checks and preserved first-attempt accuracy.' :
       'Keep the original procedure. This comparison did not pass all checks.');
+  } else if (variant.value === 'dispatch') {
+    decision.textContent = reports.code.interruption ?
+      name + ' · Inconclusive. Two client exits left total cost unknown. Only round 1 has a complete pair.' :
+      name + ' · ' + count + ' of 4 workloads passed at both cache prices. Keep the standard role.';
   } else if (variant.value === 'route') {
     if (routeView.switching()) {
       const trials = Object.values(reports).map(routeView.scaled);
@@ -741,6 +757,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    dispatch: 'The selector chose 4 out of 32 requests on Qwen3 4B Instruct. ' +
+      (reports.code?.interruption ? 'The study includes partial results from rounds 2 and 3 in the public record.' :
+        'All three rounds count, including failures and unchanged requests.') +
+      (agent === 'codex' ? ' Selected Codex turns also reused a path to an empty home.' : ''),
     route: (routeView.confirming() ? 'Eight' : 'Six') + ' tasks per workload, three repeats and one attempt per task. Prices include failures and one warmup per 200 requests. ' +
       (routeView.switching() ? 'Switching models cannot establish savings from a prompt change.' :
         'These results are experimental. The launcher is unchanged.'),
@@ -817,6 +837,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
     typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
     typeof checksReport === 'undefined' || typeof checkRules !== 'function' ||
+    typeof dispatchReport === 'undefined' || typeof dispatchRule !== 'function' ||
     typeof confirmReport === 'undefined' || typeof routeReport === 'undefined' || typeof routeView === 'undefined' || typeof switchPrice !== 'function' ||
     typeof workReport === 'undefined' || typeof workRules === 'undefined' || typeof workScreens === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||

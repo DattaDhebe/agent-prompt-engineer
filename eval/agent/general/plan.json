@@ -1,0 +1,26 @@
+{
+  "question": "Can a small locally trained selector reach more independent tasks and lower estimated cost per correct result in the two read-only agents?",
+  "selection": "Fit one confidence score per task family on 633 labeled language examples. A separate 128-case panel identified two wrong writing selections. Keep the fitted model unchanged and add a guard for external context and multiple outputs. Treat these 761 cases as development examples. Check a new 128-request language screen once. Disable each family with any wrong match or no true match on either set before using any agent. The independently authored 32 agent tasks have no role in learning or setting selection rules. Keep all unchanged turns and all errors. Use the original shared role and reminders from the rule study. No classifier API calls, local training uses no inference tokens.",
+  "intervention": "Match the previous 4B study's pinned native clients, project guide, default reasoning, tool definitions, one local inference and automatic JSON formatting on both sides. The small arm keeps the standard role. In the compact arm, only when a single task is selected, use the earlier common role with a fixed task-specific reminder after the reusable context. On selected Codex turns keep the path to a fresh empty client home stable within the block. This measures both changes together. Other requests and both warmups use the standard role and fresh path. Do not reuse replies or include user text in system instructions. Reject project or packet drift. No tools, paid APIs, retries or fallback calls.",
+  "design": "A second, disjoint sample of 32 independently authored self-contained tasks, eight per workload. Use the same temporary project and rotated task order in each pair. Alternate setup and agent order across three repeats. Each block starts with an empty cache, a new local server with one slot, 12288 context, ten minute keepalive, a metered warmup and 32 individual requests. Six blocks per client, 384 attempted tasks and 12 warmups. Keep the relay and client deadlines of 300 and 330 seconds and the original per-turn checks. Retain all interruptions. Any unknown usage disqualifies the affected comparisons.",
+  "grading": "Require all executable checks on a single JavaScript function, an exact JSON object or exact case-sensitive label, or all four writing criteria by majority of three independent blinded AI reviewers per distinct response to the same writing request. No task edits, answer edits, tuning or case exclusions. Publish only synthetic tasks, sanitized grades, votes, usage and configuration identifiers. Record both raw and delivered grades.",
+  "decision": "Use discounted cache reads and full-price input as in the previous study. Include one warmup at 200 future requests, mean setup for the pooled calculation and each block's actual setup for its repeat. Charge all usage including failures. Zero successes leave cost per success undefined. Per workload require at least one activation, no incorrect selection on the held-out suite, at least 30 percent estimated savings per success, and first-pass accuracy holding or improving overall and in each repeat across all requests and separately among selected requests. Require both prices and no inconclusive comparison. All four workloads must qualify together for a client. Keep the normal launcher unchanged on any failure. An independent repetition is needed before enabling the combination. Keep separate studies and clients separate. Do not infer an effect of changing selectors alone across different tasks.",
+  "sources": {
+    "code.json": "182b10da4502e4316ddeb4d83b08bf7a5c986e4502e7e2f12c6fa794ce8f7781",
+    "exact.json": "f4c6f319cd3d574ac5d77cea9de967c172653643f72bda2cc3e90d02bfe3d884",
+    "writing.json": "ed6d994572958f1d6ff6a0f49b82af3b05e5f88de6de8d33c36820f2e061366b",
+    "run.mjs": "bc4205a65802813bec982374a2c8f3d96b475d3aaa970bcdbe0e3caf9c2f8f28",
+    "report.mjs": "3e03e474383282120928c9e6f44945c33d86b420cf238eda3d85f6e762ad79dc",
+    "screen.mjs": "2bf7e9da7083d61579b2756c093c090a6a075d801f66842914c9a3f289077cc9",
+    "../dispatch/plan.json": "c2672dc8b9fac4fbf5522842e7a00c9069b87726504364eb913564f70dd10bec",
+    "../dispatch/run.mjs": "372a5d8fca03ec7831aa1a4de58a1db9d6041fb5e9b8acfbe9d74141ad4d9c86",
+    "../dispatch/client.mjs": "9ed8fe480cf1c4f64eb6049064bf26cd375f209a14bd7a38a572d0ee3715ec81",
+    "../dispatch/report.mjs": "4f3126d94b68544eb8d0c850c2a83630f9fad8c8433db792fd38e484877ece06",
+    "../dispatch/screen.mjs": "662325a4e636303b3549d62ffb4a738360c0ad1857a22b9b76af0a492796ebd3",
+    "../dispatch/transfer.mjs": "057984c31a6fb8b5d49379a634e7bf5159ac56e34baf521dac2c90a0c8fe0156",
+    "../../../profiles/intent-model.mjs": "24bcda5cbefb0fb5641abbcf1d10f5154f95c664fd01c59876c431d4509a6733",
+    "../../../profiles/independent.mjs": "c2b11284548f3d2ec0006eb0fada62f7e83eae436a3d32392d5f37c3bd32dd92",
+    "../../../test/fixtures/intent-transfer.json": "0ee0cd1d1fa48b2a2217d27d92aeb01de47d06a2a37b651f1f99e7ef1e2c7080",
+    "../../../test/fixtures/intent-generalization.json": "5a182493a90805abdf5485226fd67f988e3a59d449a2b9dece263b87e09bdb88"
+  }
+}

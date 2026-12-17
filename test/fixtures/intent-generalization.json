@@ -1,0 +1,514 @@
+[
+  {
+    "request": "Fix this JavaScript function so a zero count stays zero and only null or undefined fall back to 10. Send back just the corrected function.\nfunction countOrDefault(count) { return count || 10; }",
+    "topic": "code"
+  },
+  {
+    "request": "My JS helper for the last item always returns undefined. Keep undefined for an empty array. Reply with the fixed function only.\nfunction lastItem(items) {\n  return items[items.length];\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Repair the JavaScript below. It should sort an array of numbers from smallest to largest without changing the original array. Return only the repaired function.\nfunction inOrder(values) { return values.sort(); }",
+    "topic": "code"
+  },
+  {
+    "request": "This JavaScript total skips the first invoice. All amounts are numbers. Please give me only the corrected function, keeping its name and arguments.\nfunction subtotal(invoices) {\n  let total = 0;\n  for (let i = 1; i < invoices.length; i++) total += invoices[i].amount;\n  return total;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "I need just the fixed function in your reply. In JavaScript, a score exactly equal to the cutoff should pass too.\nfunction hasPassed(score, cutoff) { return score > cutoff; }",
+    "topic": "code"
+  },
+  {
+    "request": "Correct this JS function to return a boolean for whether the array contains the requested string, including at index zero. Output the function alone.\nfunction isListed(names, name) { return Boolean(names.indexOf(name)); }",
+    "topic": "code"
+  },
+  {
+    "request": "Please debug my JavaScript helper. It should turn an integer number of minutes into the number of complete hours. For example, 119 minutes is one complete hour. Inputs are nonnegative. Return the corrected function and nothing else.\nfunction fullHours(minutes) { return Math.round(minutes / 60); }",
+    "topic": "code"
+  },
+  {
+    "request": "Fix the JavaScript function below so it removes all ordinary spaces from a string while preserving tabs and newlines. Only include the fixed function.\nfunction stripSpaces(text) { return text.replace(' ', ''); }",
+    "topic": "code"
+  },
+  {
+    "request": "I'm getting a string here. Fix this JavaScript function to add two decimal numbers supplied as strings and return a number. Answer with the corrected function only, no explanation.\nfunction addPrices(a, b) { return a + b; }",
+    "topic": "code"
+  },
+  {
+    "request": "This JS function should make a fresh array with duplicate numbers removed in first-seen order. It currently returns a Set. Give me only the corrected function.\nfunction dedupe(numbers) {\n  return new Set(numbers);\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Patch this JavaScript helper so it returns true for any odd integer, even a negative one. Respond with just the repaired function.\nfunction isOdd(n) { return n % 2 === 1; }",
+    "topic": "code"
+  },
+  {
+    "request": "The JavaScript function below mutates the settings object. Fix it so I get a new shallow copy with the theme changed and the rest of the keys intact. Reply only with the corrected function.\nfunction withTheme(settings, theme) {\n  settings.theme = theme;\n  return settings;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Please return only a corrected version of this JS function. I want the number of nonblank lines in a string, ignoring lines that contain only whitespace. The input may have Unix or Windows line endings.\nfunction countLines(s) {\n  return s.split('\\n').length;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "This JavaScript function should return the first n characters of a string for any nonnegative integer n. It gives me one extra character. Just send the fixed function.\nfunction prefix(s, n) { return s.slice(0, n + 1); }",
+    "topic": "code"
+  },
+  {
+    "request": "Fix this JavaScript function to clamp a numeric volume to the inclusive range 0 through 100 while leaving in-range values alone. The only thing in the response should be the corrected function.\nfunction clampVolume(v) { return Math.min(0, Math.max(100, v)); }",
+    "topic": "code"
+  },
+  {
+    "request": "Can you repair this JavaScript function? The input is a nonempty array of finite numbers. The result needs to be its largest value, even if every number is negative. Return just the corrected function.\nfunction peak(samples) {\n  let best = 0;\n  for (const x of samples) if (x > best) best = x;\n  return best;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Extract the room name, seat count and projector availability into a single JSON object with keys room, seats and projector. Use a number and a boolean for the last two. Only output JSON.\nThe Juniper room seats 14 and has a projector.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Pull the order details out of the receipt below. Return just one JSON object with order_id as a string, quantity as an integer and item as a string.\nReceipt #00481 | 3 × linen napkin | paid",
+    "topic": "extraction"
+  },
+  {
+    "request": "Please convert this festival listing to one JSON object. Use title, date and venue as the only keys and copy the date exactly.\nKite Day runs on 15 May 2027 at East Meadow.",
+    "topic": "extraction"
+  },
+  {
+    "request": "From the text between the dashes, extract the book title and author. Output a single JSON object using the keys title and author. No extra text.\n---\nThis month we're reading Glass Orchards by Lio Quill. Copies are on the front desk.\n---",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the maintenance log and return a single JSON object with fields unit, fault and status. Keep each value verbatim.\nUnit = C7\nFault = uneven belt tension\nStatus = awaiting parts",
+    "topic": "extraction"
+  },
+  {
+    "request": "Give me one JSON object for this recipe with the keys name, servings and ingredients. Servings is a number. Ingredients should be an array of names in source order, without amounts.\nMint cooler (serves 2) — 2 limes, 6 mint leaves, 400 ml sparkling water.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Extract only the departure time, arrival time and platform from this mock train board as one JSON object. Use the string keys departure, arrival and platform and keep the values as strings.\nExpress 42 • dep 08:05 • arr 10:17 • platform 03 • on time",
+    "topic": "extraction"
+  },
+  {
+    "request": "Can you pull out the quoted product name and the price in euros? Return only one JSON object with a string called product and a number called price_eur.\nA new batch of “Pocket Loom” is in stock at €18.50 apiece.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Turn the following note into a single JSON object containing only the fields owner, task and due. Use null for a missing due date.\nTask — order extra folding chairs\nOwner — Events team",
+    "topic": "extraction"
+  },
+  {
+    "request": "Extract the ticket number and all affected browsers from this report. Respond with one JSON object with keys ticket (string) and browsers (array of strings). Preserve the listed order.\nBug T-824 affects Firefox, Edge and Safari. The search field vanishes on resize.",
+    "topic": "extraction"
+  },
+  {
+    "request": "I only need the measurement data as one JSON object. Use numeric values for width_cm, height_cm and depth_cm.\nSample box dimensions in centimetres\nWidth 48 | Height 11 | Depth 26\nColour sea green",
+    "topic": "extraction"
+  },
+  {
+    "request": "Parse this release note into a single JSON object with version as a string and fixes as a list of strings. Keep each fix as written and omit the bullets.\nVersion 2.4.1\n- Restored export button\n- Fixed page numbering",
+    "topic": "extraction"
+  },
+  {
+    "request": "Please extract city and country from the destination line only. Return a single JSON object with those two lowercase keys.\nOrigin — Bergen, Norway\nDestination — Porto, Portugal",
+    "topic": "extraction"
+  },
+  {
+    "request": "From this short event report, extract the final attendance as an integer and the event name as written. Output a single JSON object with keys attendance and event.\nThe organizers of Night Sketch expected 70 people. Final attendance was 63.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the package label and return just one JSON object with fields sku, weight_g and fragile. Keep the SKU as a string, use a number for grams and a boolean for the fragile flag.\nSKU 00-AX9 / 850 g / Fragile YES",
+    "topic": "extraction"
+  },
+  {
+    "request": "Extract the two opening times in the notice below. I want one JSON object only, with weekday_open and weekend_open as strings in the original time format.\nDoors open at 9 am Monday through Friday and 11 am on Saturday and Sunday. We close at 6 pm daily.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Classify this customer comment as Positive, Negative or Neutral. Use Positive for praise, Negative for dissatisfaction and Neutral for a factual observation without judgment. Return one exact label only.\n“The hinge broke the first time I opened it. Very disappointing.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Choose the right queue for this support ticket. Billing handles charges and refunds, Access handles sign-in trouble, and Shipping handles parcel tracking. Reply with the queue name alone, exactly as listed.\n“I was billed twice for the same order.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Label the sentence Question, Command or Statement according to whether it asks for information, gives an instruction or states a fact. Output only the chosen label.\nPlease fold the map along the dotted line.",
+    "topic": "classification"
+  },
+  {
+    "request": "Sort this expense into one category. Travel covers transit fares, Meals covers food and drink, and Supplies covers office materials. Give just the exact category name.\nReceipt for two boxes of printer paper.",
+    "topic": "classification"
+  },
+  {
+    "request": "Is this RSVP a Yes, No or Maybe? Yes means confirmed attendance, No means a definite decline and Maybe means undecided. Respond with exactly one of those words.\n“I can make it if my shift ends early. I'll know tomorrow.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Pick a single label from Bug, Feature, Help. Use Bug for a broken existing behavior, Feature for a proposed addition and Help for a request for instructions. Output only that label.\n“Could you add a dark mode to the calendar?”",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify this warehouse item by stock count. Use Empty for zero units, Low for one to nine units, or Available for ten or more. Return the exact label and nothing else.\nItem M32 • units on hand 9",
+    "topic": "classification"
+  },
+  {
+    "request": "Tell me whether the email is an Invitation, Reminder or Cancellation. An Invitation asks someone to join a new event. A Reminder prompts them about an existing plan. A Cancellation calls an event off. Give one exact label only.\n“Tomorrow's rehearsal is off because the hall has flooded.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Tag this note with one of the following English labels and nothing else. Lost means the writer is looking for an item they misplaced. Found means the writer has an item and is looking for its owner.\n“I picked up a striped scarf in the lobby. Tell me the colors to claim it.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Choose exactly one status word. Early means before the scheduled time, OnTime means at the scheduled time, and Late means after it.\nScheduled arrival 16:20\nActual arrival 16:21\nReturn only the status word.",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify the following message using the exact label Request if it asks the reader to act, Offer if the writer volunteers to act, or Update if it only reports progress. No explanation.\n“I can take care of the name tags if that helps.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Assign one label to this review based on its star rating. Use Poor for 1 or 2 stars, Fair for 3, and Great for 4 or 5. Output the label alone.\nRating 3/5 — solid basics, small portions.",
+    "topic": "classification"
+  },
+  {
+    "request": "Which section should carry this headline? Use Sports for athletic competitions, Arts for creative performances and Business for company news. Reply with the exact section name only.\n“Local relay team wins regional final by half a second”",
+    "topic": "classification"
+  },
+  {
+    "request": "Select one exact label for the order below. Pickup means the customer collects the goods. Delivery means the store sends them to an address. Return only the label.\n“Please hold my order at the counter. I'll come in after lunch.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Use one of Open, Blocked or Done to classify this task. Open means work can proceed, Blocked means progress must wait for a dependency, and Done means work is complete. Only respond with that word.\n“We cannot print the badges until the organizer confirms the spelling.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify the text as Past, Present or Future by the time of the action relative to now. Reply with exactly one listed label, no punctuation.\n“The new exhibit will open next month.”",
+    "topic": "classification"
+  },
+  {
+    "request": "Draft a friendly email of 70–90 words to our pottery club. Saturday's glazing session moves from Studio A to Studio C, still at 2 pm. Ask everyone to bring an apron. Skip the subject line.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write a single museum label for a hand-carved wooden compass case made in 1890 by an unknown sailor. It was found in a shipyard locker. Use plain language for visitors aged ten and up and keep it under 65 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Compose a brief text message to my cycling group saying I have a flat tire and will meet them at Oak Bridge at 8:20 instead of the trailhead at 8. Keep it casual and under 160 characters.",
+    "topic": "writing"
+  },
+  {
+    "request": "I need a 100-word newsletter item for the neighborhood garden. Volunteers planted 30 native shrubs last weekend, and the next workday is June 8 at 9 am. Thank the helpers and end with an invitation to join.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write one product description for a washable canvas lunch bag with a cotton drawstring and an inside pocket. It comes in rust and navy. Keep it to two sentences and avoid superlatives.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please compose a warm thank-you note to the backstage crew for repairing the curtain just before opening night. Mention that the audience never noticed the delay. Use fewer than 60 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Draft a short announcement for the library loudspeaker. The reading room closes in 15 minutes, and returns can go in the blue bin by the exit. Make it polite and easy to read aloud in under 40 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write an informal birthday toast for my friend Jo, who tells terrible puns and taught our whole group to kayak. Keep it affectionate, about 80 words, and finish with a cheer.",
+    "topic": "writing"
+  },
+  {
+    "request": "Create a four-line poem about the last ferry leaving a foggy pier at dusk. Include a brass bell and a red scarf. Use free verse.",
+    "topic": "writing"
+  },
+  {
+    "request": "Give me a single paragraph for a volunteer handbook explaining how to open our book stall. Unlock the cash box, count the starting float of £30 and record it in the green notebook before the first sale. Use direct instructions and stay under 75 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write a 120–150 word scene in the first person. A night porter finds a wet umbrella in a hotel lobby after three months without rain. Set it at midnight and leave the mystery unsolved.",
+    "topic": "writing"
+  },
+  {
+    "request": "Compose a concise out-of-office reply. I'm away through 7 April, will respond from 8 April and won't check email while away. For urgent requests, direct readers to the service desk. Use a professional tone and no more than four sentences.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write one social media caption for the reopening of our riverside café on Friday at 7 am. Mention the new outdoor tables and cinnamon buns. Keep it under 35 words with no hashtags or emojis.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please draft a 90-word biography in the third person for fictional illustrator Mira Vale. She grew up by the sea, works in cut paper and has just completed her first picture book, The Tiny Harbour. Use a playful tone and stick to these facts.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write a short sign for the entrance to our community kitchen. Guests should wash their hands, tie back long hair and put bags on the shelf by the door. Make it welcoming and limit it to 30 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Prepare a two-sentence apology for a customer whose custom notebook arrived with a blank cover. We have already shipped a replacement with the correct initials at no charge. Sound sincere and avoid blaming the printer.",
+    "topic": "writing"
+  },
+  {
+    "request": "Fix the JavaScript function I forgot to paste. It returns the wrong number on weekends. Return only the corrected function.",
+    "topic": null
+  },
+  {
+    "request": "Can you repair the function from my previous chat? The failing tests are there too.",
+    "topic": null
+  },
+  {
+    "request": "This JS function gives the wrong result for some orders. Correct it to match our internal pricing rules and return only the function.\nfunction quote(order) { return order.total * 0.95; }",
+    "topic": null
+  },
+  {
+    "request": "Extract the sender, invoice number and total from the receipt below. Return one JSON object.\n[receipt text goes here]",
+    "topic": null
+  },
+  {
+    "request": "Pull the date and room number from the attached invitation into a JSON object. I haven't uploaded the invitation yet.",
+    "topic": null
+  },
+  {
+    "request": "I need a JSON object with the fields we agreed on in yesterday's meeting. Use this record.\nUnit G12, blue door, inspection due May 2, key held at reception.",
+    "topic": null
+  },
+  {
+    "request": "Classify the message as Happy, Unhappy or Neutral and give the label only. I'll send the actual message in my next turn.",
+    "topic": null
+  },
+  {
+    "request": "Use our escalation matrix to label this ticket Gold, Silver or Bronze. Return just the tier.\n“The side door sticks on rainy days.”",
+    "topic": null
+  },
+  {
+    "request": "Apply the unpublished house rules to decide whether this submission is Allowed or Rejected. Output one label only.\nEntry — a hand-drawn map on recycled paper.",
+    "topic": null
+  },
+  {
+    "request": "Pick the correct label from the list in our onboarding deck. Respond with one word.\n“My delivery arrived early but the box was torn.”",
+    "topic": null
+  },
+  {
+    "request": "Write a short announcement of the final contest results. Include the exact names and scores of all winners from the spreadsheet I'll share later.",
+    "topic": null
+  },
+  {
+    "request": "Draft an email to the team explaining the policy changes we discussed. Include the new deadlines and every exception from our meeting notes.",
+    "topic": null
+  },
+  {
+    "request": "Turn the paragraph below into a 60-word newsletter item without adding facts.",
+    "topic": null
+  },
+  {
+    "request": "Write a formal reply to the last complaint in our private support system using the resolution my manager approved. I don't have the complaint or resolution here.",
+    "topic": null
+  },
+  {
+    "request": "Give me the corrected JS function only. It should return the standard status defined in our missing requirements document.\nfunction getStatus(n) { return n > 3 ? 'red' : 'blue'; }",
+    "topic": null
+  },
+  {
+    "request": "Classify this applicant under the exact grade boundaries in our staff handbook. Choose Junior, Associate or Senior. Output the label only.\nThe applicant has four years of experience.",
+    "topic": null
+  },
+  {
+    "request": "Fix this JavaScript function so it doubles a number, then explain the bug in two sentences.\nfunction double(n) { return n + 2; }",
+    "topic": null
+  },
+  {
+    "request": "Correct the zero-based index error in this JavaScript function and write three unit tests for the fix.\nfunction first(a) { return a[1]; }",
+    "topic": null
+  },
+  {
+    "request": "Please repair both of these JS functions and return them in a code block.\nfunction plus(a,b) { return a-b; }\nfunction minus(a,b) { return a+b; }",
+    "topic": null
+  },
+  {
+    "request": "Extract the order number and amount into a JSON object, then draft a refund email to the buyer.\nOrder K-41 was charged $26 twice.",
+    "topic": null
+  },
+  {
+    "request": "From this bulletin, give me one JSON object with the venue and time, followed by a plain-English summary.\nThe choir will rehearse at the gym at 6 pm while the auditorium is closed.",
+    "topic": null
+  },
+  {
+    "request": "Classify this comment as positive or negative and provide a one-sentence justification.\n“The lid snapped off on day one.”",
+    "topic": null
+  },
+  {
+    "request": "Label each of these reviews Good or Bad depending on whether the reviewer liked the product. Give two labels in order.\n1. Loved the grip.\n2. Hated the smell.",
+    "topic": null
+  },
+  {
+    "request": "Choose all applicable tags from Billing, Shipping and Returns. Billing is for payments, Shipping for transit and Returns for sending goods back.\n“My parcel arrived late and I want to send it back.”",
+    "topic": null
+  },
+  {
+    "request": "Classify the request as Access or Payment, then write a polite response. Access is for login problems and Payment is for card charges.\n“I can't sign in with my temporary password.”",
+    "topic": null
+  },
+  {
+    "request": "Write two different invitation emails for a Friday rooftop dinner at 7 pm, one formal and one funny. Keep each under 80 words.",
+    "topic": null
+  },
+  {
+    "request": "Give me five alternative headlines for an article about a local bakery that donated 200 loaves on Sunday. Use fewer than ten words each.",
+    "topic": null
+  },
+  {
+    "request": "Create a short launch post for our ceramic travel mug and a separate FAQ covering the silicone lid and 300 ml capacity.",
+    "topic": null
+  },
+  {
+    "request": "Draft a note announcing that rehearsal starts at 5 pm on Thursday. Then translate your note into Italian.",
+    "topic": null
+  },
+  {
+    "request": "Write an opening paragraph for a story set in a flooded city, and suggest three possible endings in bullet points.",
+    "topic": null
+  },
+  {
+    "request": "Produce a thank-you email and a distinct handwritten card message for the donor who gave our club six new chess sets.",
+    "topic": null
+  },
+  {
+    "request": "Take the minutes below, identify every action item in a JSON array and assign a priority label to each. Explain any assumptions afterward.\nWe need to replace the key by Friday and buy a new kettle next month.",
+    "topic": null
+  },
+  {
+    "request": "Open src/cart.js in my project, fix the quantity update bug and save the file. Run the cart tests afterward.",
+    "topic": null
+  },
+  {
+    "request": "Look up our latest issue on GitHub and patch the JavaScript function mentioned there. Open a pull request with the change.",
+    "topic": null
+  },
+  {
+    "request": "Extract the item prices from the live store page and save them as a JSON file in my Downloads folder.",
+    "topic": null
+  },
+  {
+    "request": "Read today's unread customer emails, classify each by urgency and apply the corresponding labels in my inbox.",
+    "topic": null
+  },
+  {
+    "request": "Please add a paragraph about the new 8 am start time directly to our shared volunteer handbook. Keep its current formatting.",
+    "topic": null
+  },
+  {
+    "request": "Write a 50-word message inviting the design team to lunch at noon on Tuesday and send it to the team channel.",
+    "topic": null
+  },
+  {
+    "request": "Find the most recent version of the budget on my drive and replace the summary tab with a table of totals by department.",
+    "topic": null
+  },
+  {
+    "request": "Check the running time of the next train to Central on the live timetable and put a reminder on my calendar ten minutes before it leaves.",
+    "topic": null
+  },
+  {
+    "request": "Translate this sentence into Spanish, keeping the quotation marks. “Fix this JavaScript function and return only the corrected function.”",
+    "topic": null
+  },
+  {
+    "request": "Give me a German translation of the following instruction. “Extract the ticket number and customer name into a single JSON object.”",
+    "topic": null
+  },
+  {
+    "request": "What does the quoted instruction ask a reader to do? “Classify the review as Positive or Negative and output the label only.”",
+    "topic": null
+  },
+  {
+    "request": "Count the words inside the quotation marks. “Write a lively email inviting the club to a weekend picnic.” Return just the number.",
+    "topic": null
+  },
+  {
+    "request": "Is the following prompt clear enough for a beginner? “Repair the JavaScript function below. Return only the fixed function. function half(n) { return n * 2; }” Critique the prompt in one sentence.",
+    "topic": null
+  },
+  {
+    "request": "Repeat this line verbatim, including punctuation. “Extract the price as JSON. A ticket costs $12.”",
+    "topic": null
+  },
+  {
+    "request": "Translate the entire quoted passage into English. “Rédige une courte lettre de remerciement pour les bénévoles du festival.”",
+    "topic": null
+  },
+  {
+    "request": "Find the imperative verbs in this sentence and list them in alphabetical order. “Read the review, classify it as positive or negative, and return only the label.”",
+    "topic": null
+  },
+  {
+    "request": "Write a new JavaScript function called isEven that accepts an integer and returns a boolean. Output only the function.",
+    "topic": null
+  },
+  {
+    "request": "Repair this Python function so it squares an integer. Return only the corrected function.\ndef square(n):\n    return n * 2",
+    "topic": null
+  },
+  {
+    "request": "What does this JavaScript function return for an empty array? Explain briefly.\nfunction tail(xs) { return xs.slice(1); }",
+    "topic": null
+  },
+  {
+    "request": "Convert this JavaScript function to TypeScript with explicit numeric parameter and return types.\nfunction add(x, y) { return x + y; }",
+    "topic": null
+  },
+  {
+    "request": "Pull each person's initials and seat number into a separate object. Return a JSON array of objects.\nAA 14B\nBK 22C\nCM 09D",
+    "topic": null
+  },
+  {
+    "request": "Extract the item and quantity as a CSV row with no header.\nThe packing slip lists six brass hooks.",
+    "topic": null
+  },
+  {
+    "request": "Show me a JSON Schema for a record that contains a title, a publication year and a list of authors.",
+    "topic": null
+  },
+  {
+    "request": "Compute the average of 11, 19, 24 and 30. Put the result in one JSON object under the key mean.",
+    "topic": null
+  },
+  {
+    "request": "Rank these three tasks by how long they take, from quickest to slowest. Filing takes 10 minutes, packing takes 7 and sweeping takes 15.",
+    "topic": null
+  },
+  {
+    "request": "How should I categorize incoming feedback about the new cafeteria? Help me design a small set of labels with definitions.",
+    "topic": null
+  },
+  {
+    "request": "Rate the clarity of this sentence on a scale of 1 to 10. “The person who said they knew them left.”",
+    "topic": null
+  },
+  {
+    "request": "What's the difference between a press release and a newsletter article? Keep the explanation short.",
+    "topic": null
+  },
+  {
+    "request": "Make it more appropriate.",
+    "topic": null
+  },
+  {
+    "request": "Could you sort this out for me?\nBlue — 16\nGreen — 21\nRed — 8",
+    "topic": null
+  },
+  {
+    "request": "Is this okay as it stands, or do you think something should change?\nThe side gate will be locked after 6 pm.",
+    "topic": null
+  },
+  {
+    "request": "Here's the line I'm stuck on. “A narrow path ran past the station.” Any thoughts?",
+    "topic": null
+  }
+]

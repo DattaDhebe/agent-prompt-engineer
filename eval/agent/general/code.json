@@ -1,0 +1,138 @@
+[
+  {
+    "id": "general-code-01",
+    "workload": "code",
+    "request": "The timer on my JavaScript dashboard wraps after 24 hours. Given an integer from 0 to 999999 seconds, return the elapsed time as a string in HH:MM:SS format. Show total hours with at least two digits, even when that takes three. Minutes and seconds each need exactly two digits from 00 to 59. Send back only the corrected function solve(input).\n\nfunction solve(input) {\n  return new Date(input * 1000).toISOString().slice(11, 19);\n}",
+    "tests": [
+      {"input":0,"expected":"00:00:00"},
+      {"input":9,"expected":"00:00:09"},
+      {"input":59,"expected":"00:00:59"},
+      {"input":60,"expected":"00:01:00"},
+      {"input":3599,"expected":"00:59:59"},
+      {"input":3600,"expected":"01:00:00"},
+      {"input":86399,"expected":"23:59:59"},
+      {"input":86400,"expected":"24:00:00"},
+      {"input":360127,"expected":"100:02:07"},
+      {"input":999999,"expected":"277:46:39"}
+    ]
+  },
+  {
+    "id": "general-code-02",
+    "workload": "code",
+    "request": "Can you repair this JavaScript bill splitter? The shares sometimes add up to the wrong amount. Divide input.cents, a nonnegative integer, among input.people, a positive integer. Return an array of whole cents in seating order. Give everyone the same base share, then hand out any remaining cents one per person starting at the first seat. For example, 8 cents for 3 people gives [3,3,2]. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  return Array(input.people).fill(Math.round(input.cents / input.people));\n}",
+    "tests": [
+      {"input":{"cents":0,"people":1},"expected":[0]},
+      {"input":{"cents":0,"people":4},"expected":[0,0,0,0]},
+      {"input":{"cents":375,"people":1},"expected":[375]},
+      {"input":{"cents":1,"people":2},"expected":[1,0]},
+      {"input":{"cents":3,"people":5},"expected":[1,1,1,0,0]},
+      {"input":{"cents":4,"people":4},"expected":[1,1,1,1]},
+      {"input":{"cents":8,"people":3},"expected":[3,3,2]},
+      {"input":{"cents":100,"people":3},"expected":[34,33,33]},
+      {"input":{"cents":2100,"people":6},"expected":[350,350,350,350,350,350]},
+      {"input":{"cents":1299,"people":4},"expected":[325,325,325,324]}
+    ]
+  },
+  {
+    "id": "general-code-03",
+    "workload": "code",
+    "request": "Our print scheduler drops jobs if one queue runs out first. Fix this JavaScript function so it returns all job IDs in one array. Alternate between the two arrays input.left and input.right, starting on the left. Once either is empty, append the rest of the other in order. Both queues contain strings and can have duplicates. Keep both original queues unchanged. Reply with only the corrected function solve(input).\n\nfunction solve(input) {\n  const jobs = [];\n  while (input.left.length && input.right.length) {\n    jobs.push(input.left.shift(), input.right.shift());\n  }\n  return jobs;\n}",
+    "tests": [
+      {"input":{"left":[],"right":[]},"expected":[],"preserveInput":true},
+      {"input":{"left":["L"],"right":[]},"expected":["L"],"preserveInput":true},
+      {"input":{"left":[],"right":["r1","r2"]},"expected":["r1","r2"],"preserveInput":true},
+      {"input":{"left":["x"],"right":["y"]},"expected":["x","y"],"preserveInput":true},
+      {"input":{"left":["d","a"],"right":["c","b"]},"expected":["d","c","a","b"],"preserveInput":true},
+      {"input":{"left":["a","b","c"],"right":["z"]},"expected":["a","z","b","c"],"preserveInput":true},
+      {"input":{"left":["a"],"right":["x","y","z"]},"expected":["a","x","y","z"],"preserveInput":true},
+      {"input":{"left":["a","b","c"],"right":["x","y"]},"expected":["a","x","b","y","c"],"preserveInput":true},
+      {"input":{"left":["b","a"],"right":["b","b","a"]},"expected":["b","b","a","b","a"],"preserveInput":true},
+      {"input":{"left":["10","2","1"],"right":["8","12","5","7","3"]},"expected":["10","8","2","12","1","5","7","3"],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "general-code-04",
+    "workload": "code",
+    "request": "Please fix the JavaScript find and replace tool in our notes app. All three fields are strings. Return input.text with every nonoverlapping occurrence of input.find replaced by input.insert, scanning left to right and matching case exactly. Both find and insert are literal text, including punctuation and dollar signs. Skip over inserted text. An empty find string leaves the text unchanged. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  return input.text.replace(new RegExp(input.find, 'g'), input.insert);\n}",
+    "tests": [
+      {"input":{"text":"","find":"x","insert":"y"},"expected":""},
+      {"input":{"text":"draft","find":"","insert":"-"},"expected":"draft"},
+      {"input":{"text":"a.b..c","find":".","insert":"/"},"expected":"a/b//c"},
+      {"input":{"text":"[x] x [x]","find":"[x]","insert":"done"},"expected":"done x done"},
+      {"input":{"text":"ababa","find":"aba","insert":"!"},"expected":"!ba"},
+      {"input":{"text":"aaaaa","find":"aa","insert":""},"expected":"a"},
+      {"input":{"text":"AaA","find":"a","insert":"aa"},"expected":"AaaA"},
+      {"input":{"text":"Q Q","find":"Q","insert":"$&$$"},"expected":"$&$$ $&$$"},
+      {"input":{"text":"cost $5 or $50","find":"$5","insert":"$7"},"expected":"cost $7 or $70"},
+      {"input":{"text":"first\nsecond","find":"third","insert":"last"},"expected":"first\nsecond"}
+    ]
+  },
+  {
+    "id": "general-code-05",
+    "workload": "code",
+    "request": "I need to show each player's rank beside their original score. The JavaScript function below receives an array of integer scores and should return the ranks in that same player order. Each rank is one plus the number of players with a strictly higher score. For example, [8,10,10,2] should give [3,1,1,4]. Leave the scores unchanged and return [] for an empty list. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  const board = [...new Set(input)].sort((a, b) => b - a);\n  return input.map(score => board.indexOf(score) + 1);\n}",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0],"expected":[1],"preserveInput":true},
+      {"input":[4,4,4],"expected":[1,1,1],"preserveInput":true},
+      {"input":[8,10,10,2],"expected":[3,1,1,4],"preserveInput":true},
+      {"input":[12,2,11,1],"expected":[1,3,2,4],"preserveInput":true},
+      {"input":[1,2,3,4],"expected":[4,3,2,1],"preserveInput":true},
+      {"input":[9,8,8,7,7,7,6],"expected":[1,2,2,4,4,4,7],"preserveInput":true},
+      {"input":[-5,-10,-5,-1],"expected":[2,4,2,1],"preserveInput":true},
+      {"input":[0,0,-1,3,0],"expected":[2,2,5,1,2],"preserveInput":true},
+      {"input":[3,10,3,10,4,1],"expected":[4,1,4,1,3,6],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "general-code-06",
+    "workload": "code",
+    "request": "A link to '/art/../music' still opens the art folder in my file browser. Repair the JavaScript path cleanup below. Input is an absolute path string starting with '/'. Read its slash-separated parts from left to right. Ignore empty parts and '.', go up one folder for '..' without going above root, and keep every other part verbatim. Return an absolute path with single separators and no trailing slash except for root itself ('/'). Send only the corrected function solve(input).\n\nfunction solve(input) {\n  const parts = input.split('/').filter(s => s && s !== '.' && s !== '..');\n  return '/' + parts.join('/');\n}",
+    "tests": [
+      {"input":"/","expected":"/"},
+      {"input":"////","expected":"/"},
+      {"input":"/art/../music","expected":"/music"},
+      {"input":"/./docs//inbox/./","expected":"/docs/inbox"},
+      {"input":"/../../home","expected":"/home"},
+      {"input":"/one/two/../..","expected":"/"},
+      {"input":"/a/b/c/../../d/","expected":"/a/d"},
+      {"input":"/a/../../../b//../c","expected":"/c"},
+      {"input":"/.cache/../.../..x/.hidden","expected":"/.../..x/.hidden"},
+      {"input":"/My Work/ .. /./Q1.2/../Drafts","expected":"/My Work/ .. /Drafts"}
+    ]
+  },
+  {
+    "id": "general-code-07",
+    "workload": "code",
+    "request": "The Recent Files menu in my JavaScript app keeps showing old files at the top. Starting with an empty list, process input.opens, an array of case-sensitive filenames in chronological order. Each open moves that file to the front or adds it there if absent. Drop the last file whenever the list exceeds input.capacity, a nonnegative integer. Return the final list, most recent first. Reply with only the corrected function solve(input).\n\nfunction solve(input) {\n  return [...new Set(input.opens)].slice(0, input.capacity);\n}",
+    "tests": [
+      {"input":{"opens":[],"capacity":4},"expected":[]},
+      {"input":{"opens":["a","b","a"],"capacity":0},"expected":[]},
+      {"input":{"opens":["old","new"],"capacity":1},"expected":["new"]},
+      {"input":{"opens":["A","A","A"],"capacity":3},"expected":["A"]},
+      {"input":{"opens":["draft","cover","notes"],"capacity":5},"expected":["notes","cover","draft"]},
+      {"input":{"opens":["a","b","c","b"],"capacity":3},"expected":["b","c","a"]},
+      {"input":{"opens":["a","b","a","c"],"capacity":2},"expected":["c","a"]},
+      {"input":{"opens":["a","b","c","a"],"capacity":2},"expected":["a","c"]},
+      {"input":{"opens":["A","a","A"],"capacity":2},"expected":["A","a"]},
+      {"input":{"opens":["1","2","3","4","3","2","5","5"],"capacity":3},"expected":["5","2","3"]}
+    ]
+  },
+  {
+    "id": "general-code-08",
+    "workload": "code",
+    "request": "My JavaScript floor plan tool counts tiles behind walls. Can you fix it? input is a rectangular array of equal-length strings. Each 'S' marks a starting tile, '.' is open floor and '#' is a wall. There is at most one 'S'. Return the number of distinct tiles reachable from 'S', including 'S' itself. Walk up, down, left or right through open tiles only, staying inside the grid. Return 0 if there's no start, including on an empty grid. Give me only the corrected function solve(input).\n\nfunction solve(input) {\n  return input.join('').split('').filter(tile => tile !== '#').length;\n}",
+    "tests": [
+      {"input":[],"expected":0},
+      {"input":["..","#."],"expected":0},
+      {"input":["S"],"expected":1},
+      {"input":["S#","#."],"expected":1},
+      {"input":["..S.#.."],"expected":4},
+      {"input":[".","#",".","S","."],"expected":3},
+      {"input":["...",".S.","..."],"expected":9},
+      {"input":[".#..",".#S.","##.#"],"expected":5},
+      {"input":["S...","###.","....",".###","..#."],"expected":12},
+      {"input":[".....",".###.",".#.#.",".###.","..S.."],"expected":16}
+    ]
+  }
+]

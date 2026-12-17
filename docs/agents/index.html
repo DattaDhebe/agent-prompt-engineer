@@ -12,6 +12,7 @@
   <script src="results.js" defer></script>
   <script src="route.js" defer></script>
   <script src="view.js" defer></script>
+  <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
   <script src="work.js" defer></script>
 </head>
@@ -35,6 +36,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="dispatch">Choose by task</option>
         <option value="route">Model and prompt costs</option>
         <option value="checks">Automatic task checks</option>
         <option value="work">Project commands and retries</option>
@@ -147,6 +149,55 @@
         </table>
       </div>
     </div>
+  </section>
+  <section id="try-dispatch" hidden aria-labelledby="dispatch-title">
+    <div class="heading">
+      <h2 id="dispatch-title">When would the instructions change?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/dispatch">Read the study ↗</a>
+    </div>
+    <p id="dispatch-help">Test the local selector on an example or paste a request. No model runs here. The text stays in this tab.</p>
+    <div class="samples" role="group" aria-label="Request examples and controls">
+      <button id="dispatch-code" type="button">Fix JavaScript</button>
+      <button id="dispatch-extraction" type="button">Café ticket</button>
+      <button id="dispatch-classification" type="button">Choose a label</button>
+      <button id="dispatch-writing" type="button">Write a message</button>
+      <button id="dispatch-missing" type="button">Missing context</button>
+      <button id="dispatch-mixed" type="button">Two tasks</button>
+      <button id="dispatch-clear" type="button">Clear</button>
+    </div>
+    <div class="pair">
+      <label>Request
+        <textarea id="dispatch-request" rows="9" aria-describedby="dispatch-help" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </label>
+      <div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="dispatch-match"></p>
+          <p id="dispatch-hint"></p>
+        </div>
+        <p id="dispatch-note"></p>
+        <div id="dispatch-evidence" hidden>
+          <strong>Expected answer</strong>
+          <code id="dispatch-answer"></code>
+          <p id="dispatch-outcome"></p>
+        </div>
+        <details id="dispatch-details">
+          <summary><span>Read the shared instructions</span></summary>
+          <p id="dispatch-base"></p>
+        </details>
+      </div>
+    </div>
+    <details id="dispatch-audit">
+      <summary><span>How often did it recognize the task?</span></summary>
+      <p id="dispatch-coverage"></p>
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Matched</th><th scope="col">Wrong picks</th><th scope="col">Trial uses</th></tr></thead>
+        <tbody id="dispatch-counts"></tbody>
+      </table>
+      <p>Recognition and wrong picks come from the separate language screen. Trial uses count distinct requests that received new instructions in the agent comparison.</p>
+      <h3>Did a learned selector help?</h3>
+      <p>On another panel the rules recognized 26 of 64 eligible requests. A classifier trained on 633 examples recognized 47. Both made two wrong writing selections.</p>
+      <p>After adding safeguards, the classifier made six wrong selections in a fresh test. Every task type had at least one error. It stayed off and made no model calls. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/general">See the failed checks ↗</a></p>
+    </details>
   </section>
   <section id="try-checks" hidden aria-labelledby="checks-title">
     <div class="heading">

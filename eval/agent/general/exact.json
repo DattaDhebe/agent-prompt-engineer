@@ -1,0 +1,140 @@
+[
+  {
+    "id": "general-extraction-01",
+    "workload": "extraction",
+    "request": "I'm moving foster records into a database. The card says 'Cat 0083 | Name Pickle | Age 11 months | Foster carer Neil | Good with dogs? No | Good with other cats? Yes'. Return only one JSON object with exactly tag (cat number as a string, keeping leading zeros), name (string with the cat's name as printed), age_months (integer) and dog_friendly (boolean).",
+    "expected": {
+      "tag": "0083",
+      "name": "Pickle",
+      "age_months": 11,
+      "dog_friendly": false
+    }
+  },
+  {
+    "id": "general-extraction-02",
+    "workload": "extraction",
+    "request": "Copy the second low tide from this harbor table into a single JSON object. Give only time (HH:MM string) and height_m (number, keeping the sign). The entries for today are 01:08 low 0.3 m, 07:22 high 3.6 m, 13:44 low -0.2 m, 19:56 high 3.8 m. Output nothing else.",
+    "expected": {
+      "time": "13:44",
+      "height_m": -0.2
+    }
+  },
+  {
+    "id": "general-extraction-03",
+    "workload": "extraction",
+    "request": "Can you digitize this postcard for my family archive? The front shows Sunset Pier. On the back, the writer dated the message 3 August 1962 and signed it Nell. The postmark reads 5 August 1962. The recipient's name has faded completely. I need only one JSON object with exactly sender and recipient (name strings, using null for an unreadable name), written and posted (date strings in YYYY-MM-DD format).",
+    "expected": {
+      "sender": "Nell",
+      "recipient": null,
+      "written": "1962-08-03",
+      "posted": "1962-08-05"
+    }
+  },
+  {
+    "id": "general-extraction-04",
+    "workload": "extraction",
+    "request": "For choir rehearsal I need the altos who actually sang, in roll call order. The roll reads 'Tess / alto / present | Jo / tenor / present | Anu / alto / absent | Max / alto / present | Ivo / alto / present'. Everyone present sang except Max, who played piano for the whole session. Give me only one JSON object with exactly altos (array of first names as strings) and pianist (first name as a string). Copy names as printed.",
+    "expected": {
+      "altos": [
+        "Tess",
+        "Ivo"
+      ],
+      "pianist": "Max"
+    }
+  },
+  {
+    "id": "general-extraction-05",
+    "workload": "extraction",
+    "request": "Please log the van's mileage readings from these dashboard photos. At pickup the main odometer shows 48,102 km and the trip meter shows 0.0 km. At drop-off the trip meter shows 76.4 km and the main odometer shows 48,178 km. Reply with one JSON object only. Use exactly pickup_km and dropoff_km for the two main odometer readings (integers) and trip_km for the final trip meter reading (number).",
+    "expected": {
+      "pickup_km": 48102,
+      "dropoff_km": 48178,
+      "trip_km": 76.4
+    }
+  },
+  {
+    "id": "general-extraction-06",
+    "workload": "extraction",
+    "request": "Make a record for pottery sample K4. The studio sheet has columns in this order, sample / glaze / coats / cracked. The rows are K3 / Juniper / 1 / no, K4 / Honey Ash / 2 / yes, K5 / Honey Ash / 3 / no. All three samples went into kiln B. Return just one JSON object containing exactly glaze (string with the name as printed), coats (integer), cracked (boolean) and kiln (single letter as a string).",
+    "expected": {
+      "glaze": "Honey Ash",
+      "coats": 2,
+      "cracked": true,
+      "kiln": "B"
+    }
+  },
+  {
+    "id": "general-extraction-07",
+    "workload": "extraction",
+    "request": "I'm entering the contents of a stationery set. The box contains four highlighters in this order from left to right, pink, yellow, green, yellow. Underneath are two black pens and a pencil. The purple highlighter on the box lid is just an illustration. Output a single JSON object and nothing else with exactly highlighters (array of lowercase color strings in left-to-right order, including repeats), pens (integer count) and pencils (integer count).",
+    "expected": {
+      "highlighters": [
+        "pink",
+        "yellow",
+        "green",
+        "yellow"
+      ],
+      "pens": 2,
+      "pencils": 1
+    }
+  },
+  {
+    "id": "general-extraction-08",
+    "workload": "extraction",
+    "request": "I want the settings for the batch of coffee we liked best. Our tasting notes list batch A at grind 14, 18 g of beans, 270 g of water, score 8. Batch B used grind 16, 18 g of beans, 288 g of water, score 9. Batch C used grind 15, 20 g of beans, 300 g of water, score 7. For the highest score, give only one JSON object with exactly batch (single uppercase letter as a string), grind, beans_g and water_g (all three integers).",
+    "expected": {
+      "batch": "B",
+      "grind": 16,
+      "beans_g": 18,
+      "water_g": 288
+    }
+  },
+  {
+    "id": "general-classification-01",
+    "workload": "classification",
+    "request": "Which shelf should I use for this puzzle book? File it under Words if players work with letters, Numbers if they do arithmetic, or Shapes if they fit pieces together. Go by the activity inside the book. It's called Nine Squares and the cover is full of numbers, but every puzzle asks readers to rearrange letters to spell a word. Reply with the single shelf label exactly as written.",
+    "expected": "Words"
+  },
+  {
+    "id": "general-classification-02",
+    "workload": "classification",
+    "request": "Classify the water level at our campsite. Use DRY for an empty tank, LOW for a tank above zero but below a quarter full, OK for a tank from one quarter up to but excluding full, and FULL at capacity. The tank holds 240 liters and currently contains 60 liters. Give the uppercase label alone.",
+    "expected": "OK"
+  },
+  {
+    "id": "general-classification-03",
+    "workload": "classification",
+    "request": "I need a tag for the narrator's point of view. Ignore speech inside quotation marks. Use first if the narrator calls themselves I or we, second if the narration addresses the reader as you, or third if it describes others without either of those forms. The passage reads 'Mara nudged the gate open. \"I thought you had the key,\" she said to Dan.' Answer with just the exact lowercase tag.",
+    "expected": "third"
+  },
+  {
+    "id": "general-classification-04",
+    "workload": "classification",
+    "request": "At our craft fair each stall gets one badge. Maker means the stallholder made everything on sale. Dealer means they made none of it. Mix means they made some items and bought others to resell. Ignore display props. Lian carved the bowls and bought the spoons from a wholesaler. Both are for sale. The borrowed tablecloth is for display only. Return only the exact badge name with the capitalization shown.",
+    "expected": "Mix"
+  },
+  {
+    "id": "general-classification-05",
+    "workload": "classification",
+    "request": "Do these two contacts count as a duplicate by our address book rules? Use Merge if both the full name and phone number match, Check if exactly one matches, or Separate if neither matches. Ignore spaces and hyphens in phone numbers and capitalization in names. Record A has Mina Shah and 555-0162. Record B has MINA SHAH and 555 0126. Give one case-sensitive label and nothing else.",
+    "expected": "Check"
+  },
+  {
+    "id": "general-classification-06",
+    "workload": "classification",
+    "request": "Pick a layout for this panorama after cropping. Choose portrait when the final height exceeds the width, square when equal, or landscape when the width is greater. The original is 1600 pixels wide and 900 pixels tall. We removed 350 pixels from each side and kept the full height. Output only the lowercase label.",
+    "expected": "square"
+  },
+  {
+    "id": "general-classification-07",
+    "workload": "classification",
+    "request": "Our neighborhood repair club tracks how people first heard about us. Use Friend for a personal recommendation, Print for a flyer or poster, and Web for an online search or public web post. Classify this answer by the earliest source mentioned in the person's timeline. 'I signed up through your website after a neighbor recommended you yesterday. I first learned about the club a month ago from a flyer at the laundromat.' Reply with only the exact case-sensitive label.",
+    "expected": "Print"
+  },
+  {
+    "id": "general-classification-08",
+    "workload": "classification",
+    "request": "Which way is the parade float facing at the finish? The possible labels in clockwise order are North, East, South and West. It starts facing East, makes two quarter turns clockwise, then one quarter turn counterclockwise. It backs up the final few meters without turning. Give only the exact label for the direction its front faces.",
+    "expected": "South"
+  }
+]

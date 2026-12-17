@@ -29,6 +29,7 @@ import { comparison as verifiedCommon, reprice } from '../eval/agent/common/pric
 import { commonRole } from '../eval/agent/common/role.mjs';
 import { published as verifiedChecks } from '../eval/agent/checks/interrupted.mjs';
 import { browserChecks } from './export-check-preview.mjs';
+import { published as verifiedDispatch } from '../eval/agent/dispatch/interrupted.mjs';
 import { published as verifiedConfirm } from '../eval/agent/confirm/report.mjs';
 import { published as verifiedRoute } from '../eval/agent/route/report.mjs';
 import { switchPrice } from '../eval/agent/route/scenario.mjs';
@@ -146,7 +147,24 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch };
+
+export async function browserDispatch() {
+  const script = await Promise.all(['dispatch', 'dispatch-role'].map(async id =>
+    (await readText(new URL('../profiles/' + id + '.mjs', import.meta.url)))
+      .replaceAll('export function ', 'function ').trim()));
+  const report = await verifiedDispatch();
+  // The only selected extraction is public. Its paired scores are the
+  // selected-subset totals, including all three attempts for Claude Code.
+  const tasks = JSON.parse(await readText(new URL('../eval/agent/dispatch/exact.json', import.meta.url)));
+  const { request, expected } = tasks.find(t => t.id === 'dispatch-extraction-01');
+  if (report.audit.selected.extraction !== 1) throw new Error('Expected one selected extraction.');
+  return 'const dispatchReport = ' + JSON.stringify(report) + ';\n' +
+    'const dispatchTicket = ' + JSON.stringify({ request, expected }) + ';\n' +
+    'const dispatchRule = (() => {\n' + script.join('\n') +
+    '\nreturn request => {\n  const topic = dispatch(request);\n' +
+    '  return dispatchReport.audit.enabled.includes(topic) ? { topic, hint: dispatchHint(topic) } : null;\n};\n})();\n';
+}
 
 export async function browserWork() {
   const body = (await readText(new URL('../profiles/work.mjs', import.meta.url)))
@@ -246,6 +264,7 @@ export async function agentScript() {
     await browserRoles() +
     await browserChecks() +
     await browserWork() +
+    await browserDispatch() +
     switchPrice.toString().replaceAll('\r\n', '\n') + '\n' +
     'const confirmReport = ' + JSON.stringify(await verifiedConfirm()) + ';\n' +
     'const routeReport = ' + JSON.stringify(await verifiedRoute()) + ';\n' +

@@ -71,14 +71,14 @@ article{background:white;border:1px solid var(--line);border-radius:16px;padding
 aside{padding:18px 22px;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:14px}
 aside h2,.gain{color:var(--ink)}
 aside p{margin:8px 0}
-#try-json,#try-lookup,#try-brief,#try-checks{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;font-size:14px}
-#try-json p,#try-lookup p,#try-brief p,#try-checks p{color:var(--muted);margin:6px 0 12px}
-:is(#try-brief,#try-checks) .pair>div{font-weight:400;padding:12px 16px;background:#f8f9fc;border-radius:10px}
-#try-brief #brief-match,#try-checks #checks-match{color:var(--ink);font-weight:600;margin:0}
+#try-json,#try-lookup,#try-brief,:is(#try-checks,#try-dispatch){margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;font-size:14px}
+#try-json p,#try-lookup p,#try-brief p,:is(#try-checks,#try-dispatch) p{color:var(--muted);margin:6px 0 12px}
+:is(#try-brief,#try-checks,#try-dispatch) .pair>div{font-weight:400;padding:12px 16px;background:#f8f9fc;border-radius:10px}
+#try-brief #brief-match,#try-checks #checks-match,#try-dispatch #dispatch-match{color:var(--ink);font-weight:600;margin:0}
 #try-brief details{border:0;margin:0;padding:0}
 #try-brief summary{justify-content:start;padding:2px 0}
-#try-checks .samples [aria-current=true]{background:#f0edfe;border-color:var(--purple)}
-#try-checks{margin-bottom:18px}
+:is(#try-checks,#try-dispatch) .samples [aria-current=true]{background:#f0edfe;border-color:var(--purple)}
+:is(#try-checks,#try-dispatch){margin-bottom:18px}
 #route-info{font-size:14px}
 .route-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
 .route-grid>div{min-width:0}
@@ -101,10 +101,20 @@ aside p{margin:8px 0}
 #work-events code{color:var(--ink)}
 #try-work table{font-size:13px}
 #try-work :is(th,td){padding:7px 2px;overflow-wrap:anywhere}
-#checks-clear{margin-left:auto;color:var(--muted)}
-#try-checks #checks-hint{color:var(--ink);border-left:3px solid var(--purple);padding-left:12px}
-#try-checks p:empty{display:none}
-#try-checks summary{justify-content:start;padding:10px 0 0}
+#dispatch-audit{margin-top:16px}
+#dispatch-answer{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-top:4px;font-size:13px}
+#dispatch-audit h3{font-size:15px;margin:14px 0 2px}
+#dispatch-audit table{font-size:14px}
+#dispatch-audit :is(th,td){padding:7px 2px;overflow-wrap:anywhere}
+@media(max-width:470px){
+  #dispatch-audit table{table-layout:fixed;font-size:12px}
+  #dispatch-audit :is(th,td):first-child{width:32%}
+  #dispatch-audit thead th{font-size:11px}
+}
+#dispatch-clear,#checks-clear{margin-left:auto;color:var(--muted)}
+#try-checks #checks-hint,#try-dispatch #dispatch-hint{color:var(--ink);border-left:3px solid var(--purple);padding-left:12px}
+:is(#try-checks,#try-dispatch) p:empty{display:none}
+:is(#try-checks,#try-dispatch) summary{justify-content:start;padding:10px 0 0}
 #solo{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px}
 .repair-study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;color:var(--muted);font-size:14px}
 .repair-study p+p{margin-top:10px}
@@ -209,12 +219,14 @@ code{overflow-wrap:anywhere}
   .bar,nav,#controls,fieldset{justify-content:center}
   #raw-request{min-height:9.5em}
   .samples button{flex:1 1 132px}
+  #try-dispatch .samples button{flex-basis:114px;padding-inline:4px}
+  #dispatch-request{field-sizing:content;min-height:8em;max-height:25em}
   #controls{align-items:stretch;flex-direction:column}
   fieldset label{flex:1;text-align:center}
   fieldset span{padding:9px 6px}
   .cache{justify-content:space-between}
   article{padding:16px 14px 0}
-  aside,#try-json,#try-lookup,#try-brief,#try-checks,#cache-info,#batch-info,#common-info{padding:16px 14px}
+  aside,#try-json,#try-lookup,#try-brief,:is(#try-checks,#try-dispatch),#cache-info,#batch-info,#common-info{padding:16px 14px}
   h2{font-size:17px}
   th,td{padding:7px 2px}
   table{font-size:14px}
