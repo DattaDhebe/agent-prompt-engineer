@@ -121,7 +121,7 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
-**What happens inside a real agent?** [Compare 144 local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). An experimental set of routine checks loaded in every fresh session where we installed it. It missed the 30% savings and accuracy target on all eight comparisons. We kept the default setup unchanged. [See the method and failures](eval/agent/README.md).
+**What happens inside a real agent?** [Compare 216 local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). We tried loading all four checks and selecting one relevant check. Neither experiment consistently saved 30% per successful task while preserving accuracy. We kept the default setup unchanged. [See the method and failures](eval/agent/README.md).
 
 **Without a model** — [Open the browser editor](https://dattadhebe.github.io/agent-prompt-engineer/) or [download the offline HTML](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
 

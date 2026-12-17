@@ -68,14 +68,16 @@ export async function collect(agent, arm = 'baseline', options = {}) {
   const { plan, schedule, planSha256 } = await protocol();
   if (!Object.hasOwn(plan.agents, agent)) throw new Error('Choose codex or claude.');
   if (arm !== 'baseline' && arm !== 'optimized') throw new Error('Unknown arm.');
-  if ((arm === 'optimized') !== Boolean(options.prepare && options.marker)) throw new Error('Invalid setup.');
+  const adaptive = options.variant === 'selective';
+  const profile = adaptive ? options.forRequest : options.prepare && options.marker;
+  if ((arm === 'optimized') !== Boolean(profile)) throw new Error('Invalid setup.');
   const cliVersion = execFileSync(executable(agent), ['--version'], { encoding: 'utf8' }).trim();
   if (plan.agents[agent] !== cliVersion) throw new Error('Agent version differs from plan.');
   if (!isDeepStrictEqual(plan.runtime, await localModel(plan.runtime.model))) throw new Error('Runtime mismatch.');
   const runtimeSha256 = sha256(await readText(path('runtime.mjs')));
   const header = { agent, arm, cliVersion, planSha256, runtimeSha256, optimizer: options.identity ?? null };
   await mkdir(local, { recursive: true });
-  const file = join(local, agent + '-' + arm + '.jsonl');
+  const file = join(local, agent + '-' + (adaptive ? 'selective' : arm) + '.jsonl');
   try {
     await writeFile(file, JSON.stringify(header) + '\n', { flag: 'wx' });
   } catch (error) {
@@ -85,11 +87,12 @@ export async function collect(agent, arm = 'baseline', options = {}) {
   if (!isDeepStrictEqual(existing, header) || done.some((row, i) =>
       row.id !== schedule[i]?.id || row.repeat !== schedule[i]?.repeat)) throw new Error('Unmatched checkpoint.');
   for (const { id, repeat, request } of schedule.slice(done.length)) {
-    const { stdout, calls } = await session({ agent, model: plan.runtime.model, request,
-      prepare: options.prepare, marker: options.marker });
+    const { prepare, marker, route } = adaptive ? options.forRequest(agent, request) : options;
+    const { stdout, calls } = await session({ agent, model: plan.runtime.model, request, prepare, marker });
     if (!calls.length || !calls.some(c => c.task)) throw new Error('Unobserved local request.');
     const row = { id, repeat, calls, ...parseTurn(agent, stdout) };
-    if (row.calls.some(c => c.marker) !== (arm === 'optimized')) throw new Error('Activation mismatch.');
+    if (adaptive) row.route = route;
+    if (row.calls.some(c => c.marker) !== Boolean(marker)) throw new Error('Activation mismatch.');
     await appendFile(file, JSON.stringify(row) + '\n');
     done.push(row);
     console.log(agent, arm, done.length + '/' + schedule.length, 'calls', calls.length,

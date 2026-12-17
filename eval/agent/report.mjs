@@ -7,17 +7,20 @@ import { local, protocol } from './collect.mjs';
 import { gradeCode } from './code-grade.mjs';
 import { score } from './score.mjs';
 import { routine } from './routine.mjs';
+import { selective } from './selective.mjs';
 
 const units = ['input', 'output', 'cacheRead', 'cacheWrite'];
 const usage = row => Object.fromEntries([...units, 'extraCost'].map(k => [k, row[k]]));
 const reviewKey = (item, answer) => sha256(JSON.stringify([item.id, item.rubric, answer]));
 const json = value => JSON.stringify(value, null, 2) + '\n';
 
-export async function readRun(frozen, agent, arm) {
-  const text = await readFile(join(local, agent + '-' + arm + '.jsonl'), 'utf8');
+export async function readRun(frozen, agent, arm, stage = 'paired') {
+  const routed = stage === 'selective' && arm === 'optimized';
+  const text = await readFile(join(local, agent + '-' + (routed ? stage : arm) + '.jsonl'), 'utf8');
   const [header, ...rows] = text.trimEnd().split('\n').map(line => JSON.parse(line));
   const runtime = await readText(new URL('runtime.mjs', import.meta.url));
-  const identity = arm === 'baseline' ? null : (await routine()).identity;
+  const profile = routed ? await selective() : await routine();
+  const identity = arm === 'baseline' ? null : profile.identity;
   if (header.agent !== agent || header.arm !== arm || header.cliVersion !== frozen.plan.agents[agent] ||
       !isDeepStrictEqual(identity, header.optimizer) ||
       header.planSha256 !== frozen.planSha256 || header.runtimeSha256 !== sha256(runtime) ||
@@ -25,9 +28,11 @@ export async function readRun(frozen, agent, arm) {
   const toolsHash = rows[0].calls[0].toolsHash;
   for (const [index, row] of rows.entries()) {
     const task = frozen.schedule[index];
+    if (routed && row.route !== profile.forRequest(agent, task.request).route) throw new Error('Route mismatch.');
+    const active = routed ? row.route !== null : arm === 'optimized';
     if (row.id !== task.id || row.repeat !== task.repeat || typeof row.answer !== 'string' ||
         row.calls.length !== 1 || row.calls[0].task !== true || row.calls[0].toolsHash !== toolsHash ||
-        row.calls[0].marker !== (arm === 'optimized')) throw new Error('Unmatched trial at ' + index);
+        row.calls[0].marker !== active) throw new Error('Unmatched trial at ' + index);
   }
   const [warmup, ...trials] = rows;
   return { header, toolsHash, warmup, trials };
@@ -67,7 +72,8 @@ export async function measure(items, run, reviews) {
   for (const row of run.trials) {
     const item = items.find(t => t.id === row.id);
     const result = await assess(item, row.answer, reviews);
-    trials.push({ id: row.id, repeat: row.repeat, ...usage(row), first: result.success, ...result });
+    const route = row.route === undefined ? {} : { route: row.route };
+    trials.push({ id: row.id, repeat: row.repeat, ...route, ...usage(row), first: result.success, ...result });
   }
   return { setup: usage(run.warmup), trials };
 }
@@ -101,18 +107,24 @@ export function compareWorkloads({ plan, items }, arms, cold = false) {
 
 async function main() {
   const [action, stage] = process.argv.slice(2);
-  if (!['blind', 'score'].includes(action) || !['baseline', 'paired'].includes(stage)) {
-    throw new Error('Use node eval/agent/report.mjs blind|score baseline|paired');
+  if (!['blind', 'score'].includes(action) || !['baseline', 'paired', 'selective'].includes(stage)) {
+    throw new Error('Use node eval/agent/report.mjs blind|score baseline|paired|selective');
   }
   const frozen = await protocol();
   const arms = stage === 'baseline' ? ['baseline'] : ['baseline', 'optimized'];
   const runs = [];
   for (const agent of Object.keys(frozen.plan.agents)) {
-    for (const arm of arms) runs.push(await readRun(frozen, agent, arm));
+    for (const arm of arms) runs.push(await readRun(frozen, agent, arm, stage));
   }
   const form = join(local, stage + '-review.local.json');
   if (action === 'blind') {
-    await writeFile(form, json(blind(frozen.items, runs)), { flag: 'wx' });
+    const forms = blind(frozen.items, runs);
+    if (stage !== 'baseline') {
+      const prior = stage === 'paired' ? 'baseline' : 'paired';
+      const graded = JSON.parse(await readText(join(local, prior + '-review.local.json')));
+      for (const item of forms) item.checks = graded.find(x => x.key === item.key)?.checks ?? '';
+    }
+    await writeFile(form, json(forms), { flag: 'wx' });
     console.log('Fill checks in', form);
     return;
   }

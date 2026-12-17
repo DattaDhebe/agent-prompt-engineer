@@ -2,7 +2,7 @@
 
 [Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) or inspect the [per-attempt counts and grades](results.json). These figures describe two local command-line clients running the same Ollama model. They cannot predict the bill or accuracy of a hosted Codex or Claude model.
 
-## Results
+## All four checks
 
 The profile loaded in all 72 experimental trials. **Keep the original behavior on this configuration.** None of the eight comparisons met the target. Codex passed 10/36 without the profile and 8/36 with it. Claude Code passed 11/36 without it and 10/36 with it.
 
@@ -18,6 +18,40 @@ The profile loaded in all 72 experimental trials. **Keep the original behavior o
 | Claude Code | Writing | 5 → 3 | $0.001843 → $0.002708 |
 
 Every row represents nine attempts in each setup. Prices use observed cache counts. Improvements from zero passes are worth investigating, but there is no baseline cost per success in those rows. The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/) shows the three repeats separately.
+
+## One relevant check
+
+The [local selector](../../profiles/select.mjs) looks for an explicit task in English. It skips quoted examples and marked input where possible. It chooses no extra instruction when it finds competing requests or cannot identify the task. None of the rules can rewrite the original request. Across the 12 questions it identified eight correctly and skipped four. The 24 selected calls per agent include nine code, nine writing, three classification and three extraction attempts. There was no additional inference call.
+
+The [second experiment](selective-results.json) added 72 attempts to the initial 144 and reused the same original comparison group. The selector author used separate development examples. Reuse of this small evaluation suite makes the comparison exploratory. **Neither experiment qualified for deployment.**
+
+| Agent | Workload | Original → selective passes | Estimated cost per success, original → selective |
+| --- | --- | ---: | ---: |
+| Codex | Code fixes | 3 → 0 | $0.001304 → undefined |
+| Codex | Extraction | 3 → 1 | $0.001311 → $0.004225 |
+| Codex | Classification | 4 → 2 | $0.000795 → $0.002379 |
+| Codex | Writing | 0 → 0 | undefined → undefined |
+| Claude Code | Code fixes | 0 → 2 | undefined → $0.005123 |
+| Claude Code | Extraction | 1 → 0 | $0.009266 → undefined |
+| Claude Code | Classification | 5 → 6 | $0.001505 → $0.001273 |
+| Claude Code | Writing | 5 → 4 | $0.001843 → $0.002371 |
+
+Claude Code classification improved by one answer and cost an estimated 15.4% less per success. Its repeated results varied. Unchanged questions also varied across separate runs. We include those attempts in every total. A gain on one small sample does not justify enabling this policy.
+
+Claude Code ran a local [UserPromptSubmit hook](https://code.claude.com/docs/en/hooks#userpromptsubmit) automatically in a fresh project. The Codex hook did not run in an untrusted project. Codex [requires hook review](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks). For Codex only, the test runner selected the check before launch and wrote it to the temporary project's AGENTS.md. That measures the effect of the selected instruction, without establishing automatic hook activation in Codex. No user configuration or hook trust was changed.
+
+## Independent component tests
+
+We also tested two optional behaviors on synthetic sequences. Both remain off in the installer. Neither sequence measures actual task performance or spending.
+
+- **Remembering project commands.** Run `node eval/agent/learn.mjs`. An in-memory learner required two distinct successful sessions for the same project fingerprint. Out of 15 requests it offered four useful hints, skipped ten and gave one stale hint after an environment change. A failed outcome cleared that hint. The hints added 149 characters.
+- **Repeated failures.** Run `node eval/agent/loops.mjs`. One advisory was allowed per turn after three identical failures with no progress. It caught two of three stalls and one stall after a state change. It missed an alternating cycle and warned on one of four productive retries. It never stops a turn.
+
+## Learning from a rejected rewrite
+
+In a separate direct Ollama test, a failed answer repeated a label requested inside a ticket. The [feedback experiment](feedback.mjs) detected the match and added a fixed reminder to classify the underlying issue. It kept all previous fixed requirements and copied no customer text into the prompt. Run `node eval/agent/feedback.mjs --uses 200` with the recorded model to repeat the 30 calls.
+
+The [recorded result](feedback-results.json) was a rejection. Both prompts passed 5/6 development checks. On nine separate tickets the original passed 9/9 and the revised candidate passed 7/9. Token use fell from 1,218 to 876. With a projected 200 future requests, estimated cost per correct answer **rose 18.8%** from $0.000141 to $0.000168. The revised path paid 5,077 setup tokens including the original experiment and both test rounds. The nine tickets had been used in earlier work, so this test is exploratory. These are direct model calls outside both agents.
 
 ## Experiment
 
@@ -60,3 +94,5 @@ node eval/agent/report.mjs blind paired
 ```
 
 Review `paired-review.local.json` in the same way, keeping earlier grades for identical answers. Run `node eval/agent/report.mjs score paired` for the local comparison. Publish only the reviewed structured measurements. Run `node scripts/export-agent-results.mjs` after updating the public record to refresh the demo.
+
+For the selective experiment, run `node eval/agent/selective.mjs codex` and `node eval/agent/selective.mjs claude`, then `node eval/agent/report.mjs blind selective`. Review only the ungraded answers in `selective-review.local.json` and run `node eval/agent/report.mjs score selective`. It is important to use the same baseline records. The public exporter rejects a changed baseline or tool configuration.
