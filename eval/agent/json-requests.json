@@ -1,0 +1,125 @@
+[
+  {
+    "id": "json-01",
+    "workload": "extraction",
+    "request": "Prepare a record for our expense tracker from this receipt. Return exactly one raw JSON object with all five keys. Use null for any missing value. merchant is a string with the business name, purchased_on is a date string in YYYY-MM-DD format, currency is the three-letter currency code as a string, total is a number in major currency units, and receipt_id is a string that preserves leading zeros.\n\nHarbor Office Supply\nReceipt 004381 | 9 April 2026\nPaper and envelopes   USD 31.00\nSales tax             USD 2.48\nAmount paid           USD 33.48",
+    "expected": {
+      "merchant": "Harbor Office Supply",
+      "purchased_on": "2026-04-09",
+      "currency": "USD",
+      "total": 33.48,
+      "receipt_id": "004381"
+    }
+  },
+  {
+    "id": "json-02",
+    "workload": "extraction",
+    "request": "Update the appointment calendar using the latest details in this call note. The calendar accepts exactly one raw JSON object. Include only patient (string, pet's name), visit_date (string, YYYY-MM-DD), start_time (string, local 24-hour HH:MM), first_visit (boolean indicating whether this is the pet's first visit), and contact_phone (string). Keep all keys and use null when a detail is absent.\n\nMira called about her dog Otis, who has been coming here for three years. We moved his checkup from 12 June 2026 at 8 am to 15 June 2026 at 3:20 pm. Mira confirmed the new slot.",
+    "expected": {
+      "patient": "Otis",
+      "visit_date": "2026-06-15",
+      "start_time": "15:20",
+      "first_visit": false,
+      "contact_phone": null
+    }
+  },
+  {
+    "id": "json-03",
+    "workload": "extraction",
+    "request": "Log this delivery in the warehouse system. Supply exactly one raw JSON object containing these four fields and no others. Use a string for order_ref, an integer for cartons_received, an integer for cartons_damaged, and a boolean for driver_signed indicating whether the driver signed the damage report. Set any unreported field to null and include its key.\n\nReceiving desk, bay 2. Order PO-7019 called for 30 cartons. The truck delivered 28 cartons, including two with crushed corners. The driver signed our damage report before leaving.",
+    "expected": {
+      "order_ref": "PO-7019",
+      "cartons_received": 28,
+      "cartons_damaged": 2,
+      "driver_signed": true
+    }
+  },
+  {
+    "id": "json-04",
+    "workload": "extraction",
+    "request": "Turn the mechanic's note into exactly one raw JSON object for the repair queue. Always include exactly the following keys. ticket is a string, bike_brand is a string, estimate_usd is a number for the quoted repair price, and approved is a boolean for whether the customer authorized the work. Use null for any information the note leaves out.\n\nJob B-283. Rear wheel needs truing. I quoted $45 for the repair and mentioned a separate optional tune-up for $30. The customer asked us to hold off and hasn't authorized the repair.",
+    "expected": {
+      "ticket": "B-283",
+      "bike_brand": null,
+      "estimate_usd": 45,
+      "approved": false
+    }
+  },
+  {
+    "id": "json-05",
+    "workload": "extraction",
+    "request": "Read this catering email and return exactly one raw JSON object for the kitchen. Include only event_name (string), guests (integer, final head count), avoid (array of strings naming ingredients to exclude, in the order listed and with the original spelling), and delivery (boolean, true for delivery and false for pickup). Include all keys, using null for any missing field, including a missing list.\n\nFor the Orchard Workshop, please revise our booking from 24 guests to 21. Please exclude sesame, walnuts and coconut from all dishes. We'll pick everything up at the kitchen at noon.",
+    "expected": {
+      "event_name": "Orchard Workshop",
+      "guests": 21,
+      "avoid": [
+        "sesame",
+        "walnuts",
+        "coconut"
+      ],
+      "delivery": false
+    }
+  },
+  {
+    "id": "json-06",
+    "workload": "extraction",
+    "request": "Extract a lodging reservation from this confirmation. Return exactly one raw JSON object using all and only these keys. booking_code and lead_guest are strings, check_in is a YYYY-MM-DD string, nights is an integer, and deposit_paid_eur is a number for the deposit already collected in euros. Enter null for any missing value.\n\nBooking GH7K2, lead guest Luis Costa. Arrival 3 September 2026 for four nights. Room rate EUR 96 per night. We received your EUR 75.50 deposit on 22 August.",
+    "expected": {
+      "booking_code": "GH7K2",
+      "lead_guest": "Luis Costa",
+      "check_in": "2026-09-03",
+      "nights": 4,
+      "deposit_paid_eur": 75.5
+    }
+  },
+  {
+    "id": "json-07",
+    "workload": "extraction",
+    "request": "Enter this volunteer shift into our time log as exactly one raw JSON object. The only keys are volunteer (string, full name), project (string, project name), hours (number, approved hours in decimal form), and supervisor (string, supervisor's name). Include every key and use null if the source omits its value.\n\nVolunteer log for the Riverbank Cleanup project. Tara Singh signed up for 4 hours. The coordinator approved 3 hours and 30 minutes of service after the event.",
+    "expected": {
+      "volunteer": "Tara Singh",
+      "project": "Riverbank Cleanup",
+      "hours": 3.5,
+      "supervisor": null
+    }
+  },
+  {
+    "id": "json-08",
+    "workload": "extraction",
+    "request": "Our maintenance tracker needs exactly one raw JSON object from this handover note. Provide all five keys and no additional fields. Use strings for room and asset_tag, an integer for affected_units, a boolean for resolved indicating whether the problem has been fixed, and a string for assigned_to containing the technician's name. Put null in any field whose value is unknown.\n\nIn room 012, one of the three ceiling fans is rattling. Its asset tag is CF-009. The ticket is still open and the fan still rattles. We're waiting for a technician to be assigned.",
+    "expected": {
+      "room": "012",
+      "asset_tag": "CF-009",
+      "affected_units": 1,
+      "resolved": false,
+      "assigned_to": null
+    }
+  },
+  {
+    "id": "json-09",
+    "workload": "extraction",
+    "request": "Convert the archivist's entry to exactly one raw JSON object for the catalog. Include only collection (string, collection title), box (integer, box number), folders (array of strings, one per folder title in shelf order, preserving capitalization), and digitized (boolean, true if the entire box has been scanned and false if any material remains to scan). Include every field and use null for any missing value, including a missing folder list.\n\nCollection title — North Pier Records. Box 17 contains three folders. From left to right on the shelf they read “Lease Maps”, “Dock Repairs” and “Staff Rosters”. Scanning is complete for the entire box.",
+    "expected": {
+      "collection": "North Pier Records",
+      "box": 17,
+      "folders": [
+        "Lease Maps",
+        "Dock Repairs",
+        "Staff Rosters"
+      ],
+      "digitized": true
+    }
+  },
+  {
+    "id": "json-10",
+    "workload": "extraction",
+    "request": "Prepare the latest greenhouse reading for ingestion. Respond with exactly one raw JSON object containing all and only the keys sensor_id (string), time (string, 24-hour HH:MM), temperature_c (number in degrees Celsius), humidity_pct (number in percentage points), and battery_pct (number in percentage points). For each value missing from the latest reading, enter null. Use only that reading.\n\nSensor GL-14 readings for 8 January 2026, local time\n08:00 | 17.2 °C | humidity 78% | battery 94%\n10:00 | 19.6 °C | humidity 71% | battery reading unavailable",
+    "expected": {
+      "sensor_id": "GL-14",
+      "time": "10:00",
+      "temperature_c": 19.6,
+      "humidity_pct": 71,
+      "battery_pct": null
+    }
+  }
+]

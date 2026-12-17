@@ -1,0 +1,10 @@
+{
+  "basePlanSha256": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+  "suiteSha256": "5b59455f45770dc69b1e88035f3db0adc9b33a83cef00f1e6548b20d8c6d0ec2",
+  "runtimeSha256": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+  "filterSha256": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+  "workloads": ["extraction"],
+  "tasksPerWorkload": 10,
+  "design": "Inherit both CLI settings, model, warmup, repeats, volume, rates, exact JSON grading and decision rule from plan.json. Use only json-requests.json. Collect one set of unmodified baseline responses per agent (Codex, then Claude Code). Feed the exact same response to a consumer with and without profiles/json-object.mjs. Use no other instructions, recovery steps, retries or output edits.",
+  "decision": "Score first delivery to an explicitly configured raw JSON consumer. Report raw first passes separately from filtered first passes and preserve all inference costs in both comparisons. Require the target overall and in each repeat at both observed and uncached prices. No general agent, prompt, token reduction or billing claims."
+}
