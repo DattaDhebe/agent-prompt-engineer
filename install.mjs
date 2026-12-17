@@ -16,7 +16,10 @@ files return exit code 1. A file check cannot confirm your agent loaded the rule
   claude   Add .claude/skills/agent-prompt-engineer/ for on-demand use in Claude Code.
 
 Matching files are left alone. Conflicting files and symbolic links stop installation.
-Project and agents modes warn if AGENTS.override.md hides the shared rules in Codex.`;
+Project and agents modes warn if AGENTS.override.md hides the shared rules in Codex.
+
+Run a local read-only task after setup with agent-prompt-engineer ask codex|claude [--full].
+Use ask --help for the local model and client requirements.`;
 
 const inspect = path => lstatSync(path, { throwIfNoEntry: false });
 
@@ -165,9 +168,14 @@ function main() {
   }
 }
 
+const ask = process.argv[2] === 'ask';
 try {
-  main();
+  if (ask) {
+    const { runAsk } = await import('./ask.mjs');
+    await runAsk(process.argv.slice(3), 'agent-prompt-engineer ask');
+  } else main();
 } catch (error) {
-  console.error('Installation failed: ' + error.message + '\nSee node install.mjs --help.');
+  if (ask) console.error(error.message);
+  else console.error('Installation failed: ' + error.message + '\nSee node install.mjs --help.');
   process.exitCode = 1;
 }

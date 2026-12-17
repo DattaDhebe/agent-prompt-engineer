@@ -37,6 +37,20 @@ test('help and invalid options never write to the working directory', t => {
   assert.deepEqual(readdirSync(cwd), []);
 });
 
+test('the ask command dispatches without entering the project installer', t => {
+  const { cwd, run } = fixture(t);
+  const result = run('ask', '--help');
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /agent-prompt-engineer ask codex\|claude \[--full\]/);
+  for (const args of [[], ['unknown'], ['codex', '--target', '.'], ['claude', '--full', 'extra']]) {
+    const bad = run('ask', ...args);
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /Usage: agent-prompt-engineer ask/);
+    assert.doesNotMatch(bad.stderr, /Installation failed/);
+  }
+  assert.deepEqual(readdirSync(cwd), []);
+});
+
 test('default install handles spaces, repeated runs and manual edits', t => {
   const { cwd, run } = fixture(t);
   const root = join(cwd, 'project with spaces');

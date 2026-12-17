@@ -9,7 +9,7 @@ vm.runInNewContext(read('docs/workbench.js'), context);
 const { buildTemplate, project, presets } = context;
 const defaults = { pi: '1', po: '4', uses: 200 };
 
-test('setup commands use one fixed GitHub release and the chosen project mode', () => {
+test('setup uses the current Git tag and published instruction assets for the chosen mode', () => {
   const version = JSON.parse(read('package.json')).version;
   const base = 'npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v' + version + ' --target .';
   for (const [mode, file] of Object.entries({
@@ -18,7 +18,15 @@ test('setup commands use one fixed GitHub release and the chosen project mode', 
   })) {
     const { command, url } = context.setupFor(mode, version);
     assert.equal(command, mode === 'project' ? base : base + ' --mode ' + mode);
-    assert.equal(url, 'https://github.com/DattaDhebe/agent-prompt-engineer/releases/download/v' + version + '/' + file);
+    assert.equal(url, 'https://github.com/DattaDhebe/agent-prompt-engineer/releases/download/v0.4.1/' + file);
+  }
+  for (const agent of ['codex', 'claude']) {
+    const item = context.setupFor('local-' + agent, version);
+    assert.equal(item.command, base.replace(' --target .', ' ask ' + agent));
+    assert.equal(item.local, true);
+    assert.match(item.advice, /read-only/);
+    assert.match(item.advice, /qwen2.5-coder:7b/);
+    assert.ok(read('docs/index.html').includes('value="local-' + agent + '"'));
   }
   assert.throws(() => context.setupFor('unknown', version));
   assert.throws(() => context.setupFor('project', '1.2.3 --other'));

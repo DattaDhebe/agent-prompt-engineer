@@ -67,11 +67,12 @@ export async function respond(turn, full = false) {
   return { text, status, result };
 }
 
-async function main() {
-  const [agent, mode, ...rest] = process.argv.slice(2);
-  const help = 'Usage: node ask.mjs codex|claude [--full]\n' +
+export async function runAsk(args, command = 'node ask.mjs') {
+  const [agent, mode, ...rest] = args;
+  const help = 'Usage: ' + command + ' codex|claude [--full]\n' +
     'From a trusted Git project root, enter independent read-only tasks or pipe one multiline request.\n' +
     'Requires local Ollama with qwen2.5-coder:7b and the chosen native CLI.\n' +
+    'Paste the relevant code or data. This read-only session cannot inspect source files or make edits.\n' +
     'Verified project rules apply automatically. --full keeps all references and the original reply.';
   if (agent === '--help' || agent === '-h') return console.log(help);
   if (!['codex', 'claude'].includes(agent) || (mode !== undefined && mode !== '--full') || rest.length) {
@@ -81,5 +82,5 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+  runAsk(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
 }

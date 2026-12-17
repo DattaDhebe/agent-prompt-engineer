@@ -8,11 +8,23 @@ function setupFor(mode, version) {
     copilot: ['.github/copilot-instructions.md', 'AGENTS.md'],
     skill: ['.agents/skills/agent-prompt-engineer/', 'agent-prompt-engineer.zip'],
     claude: ['.claude/skills/agent-prompt-engineer/', 'agent-prompt-engineer.zip'],
+    'local-codex': ['codex', 'agent-instructions.zip'],
+    'local-claude': ['claude', 'agent-instructions.zip'],
   };
   if (!Object.hasOwn(descriptions, mode)) throw new Error('Unknown mode');
   const [files, asset] = descriptions[mode];
   const repo = 'DattaDhebe/agent-prompt-engineer';
-  const command = 'npx --ignore-scripts github:' + repo + '#v' + version + ' --target .' +
+  const base = 'npx --ignore-scripts github:' + repo + '#v' + version;
+  // The v0.5.0 launcher ships from the Git tag. Instruction downloads
+  // are unchanged from the last release containing the ZIP assets.
+  const downloads = version === '0.5.0' ? '0.4.1' : version;
+  const url = 'https://github.com/' + repo + '/releases/download/v' + downloads + '/' + asset;
+  if (mode.startsWith('local-')) {
+    return { command: base + ' ask ' + files, asset, url, local: true,
+      advice: 'Install the project rules first. Requires the native client and local Ollama with qwen2.5-coder:7b already installed. ' +
+        'Paste the relevant code or data. Each request starts a read-only session. Use /exit to finish.' };
+  }
+  const command = base + ' --target .' +
     (mode === 'project' ? '' : ' --mode ' + mode);
   const onDemand = mode === 'skill' || mode === 'claude';
   const next = onDemand
@@ -20,7 +32,7 @@ function setupFor(mode, version) {
     : 'Start a new session and give your agent a task.';
   return {
     command, asset,
-    url: 'https://github.com/' + repo + '/releases/download/v' + version + '/' + asset,
+    url,
     advice: 'The command installs ' + files + '. ' +
       (mode === 'copilot' ? 'For manual setup, save the download at that path. ' : '') + next,
   };

@@ -29,8 +29,12 @@ jobs:
       - name: Test the packaged installer offline
         run: |
           archive=$(npm pack --offline --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          unpacked=$(mktemp -d)
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$unpacked"
+          node scripts/check-package.mjs "$unpacked/package"
           project=$(mktemp -d)
           cd "$project"
+          npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer ask --help
           npx --yes --offline --ignore-scripts --package="$RUNNER_TEMP/$archive" agent-prompt-engineer --target .
           node "$GITHUB_WORKSPACE/install.mjs" --target . --check
           empty=$(mktemp -d)

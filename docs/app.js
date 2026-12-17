@@ -35,7 +35,7 @@ el('installMode').onchange = () => {
   const item = setupFor(el('installMode').value, installVersion);
   text('installCommand', item.command);
   text('setupAdvice', item.advice);
-  text('manualDownload', item.asset.endsWith('.zip') ? 'Download ZIP' : 'Download AGENTS.md');
+  text('manualDownload', item.local ? 'Project rules ZIP' : item.asset.endsWith('.zip') ? 'Download ZIP' : 'Download AGENTS.md');
   el('manualDownload').href = item.url;
 };
 el('installMode').onchange();

@@ -6,14 +6,14 @@ When a program expects one JSON object, surrounding Markdown can turn an otherwi
 
 ## Run it locally
 
-Use Node.js 22 or 24, Git, local Ollama with `qwen2.5-coder:7b` already installed and the native client you want to run. Start in the root of a trusted Git project. These commands assume a full checkout of this repository next to your project. Adjust the path as needed. If Claude Code is outside PATH, set `APE_CLAUDE_BIN` to the executable.
+Use Node.js 22 or 24, Git, local Ollama with `qwen2.5-coder:7b` already installed and the native client you want to run. Start in the root of a trusted Git project. If Claude Code is outside PATH, set `APE_CLAUDE_BIN` to the executable. Install the project instructions once, then start a read-only session. The first use of npx downloads the package from GitHub. The model runs locally.
 
 ```sh
-node ../agent-prompt-engineer/install.mjs --target .
-node ../agent-prompt-engineer/ask.mjs codex
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 --target .
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 ask codex
 ```
 
-Use `node ../agent-prompt-engineer/ask.mjs claude` for Claude Code. Enter a request such as this one.
+For Claude Code, change `ask codex` to `ask claude`. With a full checkout next to your project you can also run `node ../agent-prompt-engineer/ask.mjs codex` or `node ../agent-prompt-engineer/ask.mjs claude`. Paste the source material in the request. This launcher cannot inspect other source files or edit them.
 
 > A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.
 

@@ -7,12 +7,21 @@
 Open this repo as your project in **Codex, Claude Code or Gemini CLI** with project instructions enabled. To use it in another project, run this command at the project root with Node.js 22 or 24 and Git.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.4.1 --target .
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 --target .
 ```
 
 Start a new session and give your agent a task. The installer adds three instruction files, leaves existing files alone and stops on conflicts. The rules require no extra model call. [Choose your agent](https://dattadhebe.github.io/agent-prompt-engineer/#setup) or [install the on-demand plugin](#install-the-on-demand-plugin).
 
-**Using local Ollama with Codex or Claude Code?** [Try automatic JSON delivery](https://dattadhebe.github.io/agent-prompt-engineer/agents/#raw). The [local launcher](eval/agent/automatic/README.md#run-it-locally) recognizes requests for one raw JSON object and can remove an unwanted Markdown fence without another model call. It checks your project and client before changing a reply. The instruction files alone cannot change an agent's output after generation.
+**Use the local launcher with Ollama.** After setup, choose one command in your trusted Git project. You need the native client and a local copy of `qwen2.5-coder:7b`. No separate checkout is needed.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 ask codex
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 ask claude
+```
+
+Try “A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.” The [verified launcher](eval/agent/automatic/README.md#run-it-locally) recognizes requests for one raw JSON object and can remove an unwanted Markdown fence without another model call. [Try the detection rule in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#raw).
+
+Each line starts an independent read-only turn. Paste the relevant data or code. For repository edits, start your regular agent in the project with the installed rules. Append `--full` to the launcher command for unchanged replies, or type `/exit` to finish.
 
 ## Test a prompt on your model
 
@@ -55,7 +64,7 @@ A GitHub connection can give an agent access to files without making this reposi
 The [npx](https://docs.npmjs.com/cli/v11/commands/npx/) command above runs the [installer](install.mjs) from the tagged GitHub project. Append `--dry-run` to preview changes or `--check` to verify files. If you prefer to inspect the source locally, run these commands from the directory containing your project and replace `my-project` with its folder name.
 
 ```sh
-git clone --branch v0.4.1 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
+git clone --branch v0.5.0 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
 node agent-prompt-engineer/install.mjs --target my-project --dry-run
 node agent-prompt-engineer/install.mjs --target my-project
 node agent-prompt-engineer/install.mjs --target my-project --check
@@ -100,7 +109,7 @@ Start a fresh session. In Codex, select the installed skill from the skills pick
 With Node.js 22.20 or newer, install the on-demand skill for both clients in the current project. Review the destinations and any conflicts before confirming.
 
 ```sh
-npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.4.1 --skill agent-prompt-engineer -a codex claude-code --copy
+npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.5.0 --skill agent-prompt-engineer -a codex claude-code --copy
 ```
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) can also write `skills-lock.json`. Its [telemetry](https://github.com/vercel-labs/skills#telemetry) can be disabled with `DISABLE_TELEMETRY=1`.
