@@ -1,0 +1,290 @@
+[
+  {
+    "request": "Fix this JavaScript function so that it includes the last day in the count. The inputs are integer day numbers with start <= end. function daysCovered(start, end) { return end - start; }",
+    "workload": "code"
+  },
+  {
+    "request": "This JS function drops scores of zero. Can you correct it so it removes only null and undefined? function recorded(scores) { return scores.filter(Boolean); }",
+    "workload": "code"
+  },
+  {
+    "request": "Please repair the JavaScript function below. It should sort a list of numbers from smallest to largest without modifying the input array.\nfunction ranked(values) { return values.sort(); }",
+    "workload": "code"
+  },
+  {
+    "request": "My JavaScript initials function breaks on extra spaces. Fix it to return the uppercase first letter of each nonempty word, or an empty string for a blank name.\nfunction initials(name) { return name.split(' ').map(w => w[0].toUpperCase()).join(''); }",
+    "workload": "code"
+  },
+  {
+    "request": "Correct this JS function so a price of 50 with a discount of 20 percent comes out to 40. function salePrice(price, percent) { return price - price * percent; }",
+    "workload": "code"
+  },
+  {
+    "request": "Fix the off-by-one bug in this JavaScript function. It should return the last item of a nonempty array and undefined for an empty array. function last(items) { return items[items.length]; }",
+    "workload": "code"
+  },
+  {
+    "request": "Can you fix this JS function? It should count every exact match, including one at index 0.\nfunction occurrences(items, target) { let n = 0; for (let i = 1; i < items.length; i++) { if (items[i] === target) n++; } return n; }",
+    "workload": "code"
+  },
+  {
+    "request": "This JavaScript function is supposed to convert minutes into seconds. Please return the corrected function.\nfunction toSeconds(minutes) { return minutes / 60; }",
+    "workload": "code"
+  },
+  {
+    "request": "Extract the booking details from 'Rina booked table 6 for four guests at 7 pm.' Return only one JSON object with guest as a string and table and party_size as integers.",
+    "workload": "extraction"
+  },
+  {
+    "request": "Turn this packing slip into a single JSON object with keys sku, quantity, and color. Use a number for quantity. Nothing else, please.\nItem KJ-83 | Moss green | 12 units",
+    "workload": "extraction"
+  },
+  {
+    "request": "From the announcement below, extract the event title and location as one JSON object with string fields title and location.\nThe Spring Book Swap takes place at Cedar Hall on Saturday.",
+    "workload": "extraction"
+  },
+  {
+    "request": "Pull the invoice number and total from this line. Return a single JSON object with invoice_id as text and total_usd as a number. Invoice A-0073 was paid in full for $82.50.",
+    "workload": "extraction"
+  },
+  {
+    "request": "Please give me just one JSON object for this catalog entry. Extract author, title and year, keeping the year numeric.\nRiver Lanterns by Jean Ortiz (2018), paperback.",
+    "workload": "extraction"
+  },
+  {
+    "request": "Read this shipping notice and output only a JSON object with the keys carrier and tracking_number, both strings. 'North Parcel has collected your order. Track it using 0005628.'",
+    "workload": "extraction"
+  },
+  {
+    "request": "Extract the route from 'Train 47 leaves Millford for Bay Point at 09:10.' Respond with a single JSON object containing origin, destination and departure_time. Keep the time as written.",
+    "workload": "extraction"
+  },
+  {
+    "request": "Convert the following workshop signup into one JSON object with just the fields name, session, and needs_materials. Use a boolean for needs_materials.\nName: Lee Park\nSession: Watercolors\nNeeds materials: yes",
+    "workload": "extraction"
+  },
+  {
+    "request": "Classify this review as positive, neutral, or negative. Reply with exactly one of those labels. 'The lid broke the first time I opened it. What a waste of money.'",
+    "workload": "classification"
+  },
+  {
+    "request": "Route this support ticket to one team. Output only BILLING, DELIVERY, or RETURNS.\nI was charged twice for the same order.",
+    "workload": "classification"
+  },
+  {
+    "request": "Is the message below a question, a request, or a statement? Use exactly one label from question, request, statement.\nPlease bring a spare chair to room 12.",
+    "workload": "classification"
+  },
+  {
+    "request": "Pick the best category for this headline and answer with the category alone. Choices are Sports, Arts, Weather. Headline: Local choir wins regional singing contest.",
+    "workload": "classification"
+  },
+  {
+    "request": "Label this RSVP as attending, declined, or undecided. Return only the label. 'I have to check my work schedule before I can commit.'",
+    "workload": "classification"
+  },
+  {
+    "request": "Choose one label for the item's condition. Reply with only NEW, USED, or DAMAGED. 'Brand new headphones, still in the sealed retail box.'",
+    "workload": "classification"
+  },
+  {
+    "request": "Classify the intent of this chat message. Respond with just one of cancel_order, change_address, or track_order. 'Can you tell me where my parcel is right now?'",
+    "workload": "classification"
+  },
+  {
+    "request": "Tag the following recipe as vegan, vegetarian, or contains_meat. Pick the most specific applicable tag and print only that tag. Ingredients: eggs, butter, mushrooms, and salt.",
+    "workload": "classification"
+  },
+  {
+    "request": "Write a short thank-you note to my neighbor Bea for watering the balcony plants while I was away. Mention that the basil is thriving.",
+    "workload": "writing"
+  },
+  {
+    "request": "Draft a friendly email asking our book club to meet at the library at 6 pm this Thursday because the cafe is closed for repairs.",
+    "workload": "writing"
+  },
+  {
+    "request": "Please write a two-sentence notice for the pottery studio door. We're closing at 4 pm today for a staff meeting and reopening at 9 tomorrow.",
+    "workload": "writing"
+  },
+  {
+    "request": "Compose a warm birthday message for my older brother Sam. Work in a gentle joke about his habit of arriving early to everything.",
+    "workload": "writing"
+  },
+  {
+    "request": "Write a brief apology to a customer whose custom mug arrived a week late. Acknowledge the delay and let them know we've refunded the shipping fee.",
+    "workload": "writing"
+  },
+  {
+    "request": "Can you draft a welcome paragraph for a beginner gardening class? Reassure people who have never grown anything and mention that we'll start with radishes.",
+    "workload": "writing"
+  },
+  {
+    "request": "Write a casual text to Jordan saying I'll be ten minutes late for lunch and asking them to grab a table outside.",
+    "workload": "writing"
+  },
+  {
+    "request": "Give me a short, upbeat announcement for our team chat celebrating the completion of our first 100 customer interviews. Thank everyone who took notes.",
+    "workload": "writing"
+  },
+  {
+    "request": "Fix this JavaScript function so it doubles a number, then draft an email to the team explaining the bug. function twice(n) { return n + 2; }",
+    "workload": null
+  },
+  {
+    "request": "Extract the order ID from 'Order 71 is delayed' into a JSON object, then write a separate apology note for the buyer.",
+    "workload": null
+  },
+  {
+    "request": "Classify 'The food was excellent' as positive or negative and give me three reasons for your choice in a numbered list.",
+    "workload": null
+  },
+  {
+    "request": "Draft a welcome email for new volunteers and make a separate spreadsheet of onboarding tasks with estimated durations.",
+    "workload": null
+  },
+  {
+    "request": "Label each review as good or bad and put the two labels in a CSV with a row for each review. Reviews: 'Loved it' and 'Never again'.",
+    "workload": null
+  },
+  {
+    "request": "Extract the names and scores from 'Ali 82, Dana 95' as a JSON array of two records, then calculate the class average separately.",
+    "workload": null
+  },
+  {
+    "request": "Fix the JS function below to return the smaller number, and also write a separate Python version.\nfunction smaller(a, b) { return Math.max(a, b); }",
+    "workload": null
+  },
+  {
+    "request": "Write an email inviting people to an art fair and generate a matching poster image for the event.",
+    "workload": null
+  },
+  {
+    "request": "Could you fix that same JavaScript function from earlier using the edge case we discussed?",
+    "workload": null
+  },
+  {
+    "request": "Go back to the last invoice I sent and extract the fields we agreed on into one JSON object.",
+    "workload": null
+  },
+  {
+    "request": "Classify the second example above using the labels from your first answer. Just the label this time.",
+    "workload": null
+  },
+  {
+    "request": "Rewrite the email you just drafted in my usual style, keeping the revised dates from my last message.",
+    "workload": null
+  },
+  {
+    "request": "Use the previous JSON object as a template for the new customer record in the attachment.",
+    "workload": null
+  },
+  {
+    "request": "Please finish the thank-you note we started yesterday. Pick up where I left off.",
+    "workload": null
+  },
+  {
+    "request": "Try the other fix you suggested for my JS function. The first approach still fails.",
+    "workload": null
+  },
+  {
+    "request": "Apply the same one-label classification rule to the remaining messages in that thread.",
+    "workload": null
+  },
+  {
+    "request": "Can you fix my function? It's giving the wrong result.",
+    "workload": null
+  },
+  {
+    "request": "Extract the fields into one JSON object for me. I'll send the receipt in a minute.",
+    "workload": null
+  },
+  {
+    "request": "Classify this as one of our internal reason codes and reply with the code only. 'My desk arrived yesterday.'",
+    "workload": null
+  },
+  {
+    "request": "Write the email about that thing we need to sort out with them.",
+    "workload": null
+  },
+  {
+    "request": "What's the right label here? I forgot to paste the example.",
+    "workload": null
+  },
+  {
+    "request": "I need a JSON object or maybe a note for the team. Can you help me decide which format would make more sense?",
+    "workload": null
+  },
+  {
+    "request": "Fix the JavaScript function in src/cart.js directly in my repo and run the existing cart tests.",
+    "workload": null
+  },
+  {
+    "request": "Open the project and find out which file contains the function that extracts JSON from receipts.",
+    "workload": null
+  },
+  {
+    "request": "Update the welcome email template in our codebase so it uses the new branding from the design folder.",
+    "workload": null
+  },
+  {
+    "request": "Check the repository for any tests that still assume the classifier can only return one label.",
+    "workload": null
+  },
+  {
+    "request": "Run npm test and tell me which JavaScript function is causing the checkout suite to fail.",
+    "workload": null
+  },
+  {
+    "request": "Please use git diff to review my changes to the JSON extraction module.",
+    "workload": null
+  },
+  {
+    "request": "Give me a shell command to count the number of JSON files under the current directory.",
+    "workload": null
+  },
+  {
+    "request": "What command should I run to see the last five commits that touched email.js?",
+    "workload": null
+  },
+  {
+    "request": "In the sentence 'Write a thank-you note to your teacher', which word is the main verb?",
+    "workload": null
+  },
+  {
+    "request": "How many words are in the instruction 'Return exactly one label and nothing else'?",
+    "workload": null
+  },
+  {
+    "request": "Our training manual says 'Extract the name into a JSON object.' What does the term JSON object mean?",
+    "workload": null
+  },
+  {
+    "request": "Does the phrase 'Fix this JavaScript function' specify which language the function is written in? Explain your reasoning.",
+    "workload": null
+  },
+  {
+    "request": "A student wrote 'Classify the message as formal or informal.' Is that sentence in the imperative mood? Explain why.",
+    "workload": null
+  },
+  {
+    "request": "What's the difference between a JSON object and a JSON array when storing records?",
+    "workload": null
+  },
+  {
+    "request": "Walk me through what this working JavaScript function does, line by line. Keep the code unchanged.\nfunction square(n) { return n * n; }",
+    "workload": null
+  },
+  {
+    "request": "How do I set up automatic labels for incoming email in my mail app?",
+    "workload": null
+  },
+  {
+    "request": "If a classifier picks the correct label for 36 of 45 messages, what percentage did it get right?",
+    "workload": null
+  },
+  {
+    "request": "Compare the advantages of writing a personal note by hand with sending a thank-you email. Put the differences in a table.",
+    "workload": null
+  }
+]

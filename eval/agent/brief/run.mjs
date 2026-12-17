@@ -2,7 +2,7 @@ import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { briefTopic } from '../../../profiles/brief.mjs';
+import { standaloneTopic as briefTopic } from '../../../profiles/standalone.mjs';
 import { readText, sha256 } from '../../run.mjs';
 import { local } from '../collect.mjs';
 import { protocol as original, expectedHeader } from '../prefix/run.mjs';
@@ -21,10 +21,10 @@ export async function protocol() {
   }
   const sets = ['code.json', 'exact.json', 'writing.json'];
   const items = (await Promise.all(sets.map(async name => JSON.parse(await source(name))))).flat();
-  const panel = JSON.parse(await source('../../../test/fixtures/brief-intent.json'));
+  const panel = JSON.parse(await source('../../../test/fixtures/standalone-intent.json'));
   const plan = { ...prior.plan, tasksPerWorkload: 8, suiteSha256: sha256(JSON.stringify(items)) };
   const all = [...items, ...panel];
-  if (items.length !== 32 || panel.length !== 48 || panel.filter(t => t.workload === null).length !== 24 ||
+  if (items.length !== 32 || panel.length !== 72 || panel.filter(t => t.workload === null).length !== 40 ||
       new Set(all.map(t => t.request)).size !== all.length || all.some(t => !t.request.trim() ||
         t.request === plan.warmup || prior.items.some(p => p.request === t.request))) throw new Error('Invalid suite.');
   const groups = plan.workloads.map(w => items.filter(t => t.workload === w));
@@ -32,7 +32,7 @@ export async function protocol() {
   for (const [i, workload] of plan.workloads.entries()) {
     const tasks = groups[i];
     const eligible = panel.filter(t => t.workload === workload);
-    if (eligible.length !== 6 || tasks.length !== 8 ||
+    if (eligible.length !== 8 || tasks.length !== 8 ||
         tasks.some((t, n) => t.id !== 'brief-' + workload + '-0' + (n + 1) ||
           (workload === 'code' ? !(t.tests?.length >= 8) :
             workload === 'writing' ? t.rubric?.length !== 4 :
