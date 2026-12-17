@@ -31,10 +31,11 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="raw">Automatic JSON</option>
         <option value="decision">Classification example</option>
         <option value="reuse">Cache reuse</option>
         <option value="mixed">Mixed requests</option>
-        <option value="automatic">Project · auto-detection</option>
+        <option value="automatic">Earlier JSON detector</option>
         <option value="json">JSON without a project</option>
         <option value="context">Project guide</option>
         <option value="direct">Direct answers</option>
@@ -79,7 +80,17 @@
   </section>
   <section id="try-json" hidden aria-labelledby="try-title">
     <h2 id="try-title">Try the JSON filter</h2>
-    <p>Paste a reply or edit the example. Your text stays in this tab. Check the fields and values before using the result.</p>
+    <p id="try-help">Paste a reply or edit the example. Your text stays in this tab. Check the fields and values before using the result.</p>
+    <div id="request-preview" hidden>
+      <label>Request
+        <textarea id="raw-request" rows="2" spellcheck="false" autocomplete="off">Extract the owner and deadline. Return only one JSON object. Maya owns the demo. No deadline was set.</textarea>
+      </label>
+      <div class="samples">
+        <button type="button" id="require-object">Require raw JSON</button>
+        <button type="button" id="require-fence">Ask for Markdown</button>
+        <button type="button" id="no-format">Leave format open</button>
+      </div>
+    </div>
     <div class="pair">
       <label>Agent reply
         <textarea id="reply" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off">```json
@@ -98,11 +109,11 @@
   </section>
   <section class="notes" aria-labelledby="method">
     <h2 id="method">How to read the results</h2>
-    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Classification example has ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Each JSON study has ten extraction tasks. Every task was repeated three times. No failed answer was retried, so eventual and first-attempt pass counts agree.</p>
+    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every task was repeated three times. No failed answer was retried, so eventual and first-attempt pass counts agree.</p>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
     <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/delivery">Read the project study ↗</a></p>
-    <p>Earlier Codex runs used a local model template that omitted developer messages. The Project JSON, Mixed requests, Classification example and Cache reuse studies preserve those instructions. Compare results only within an experiment. All four checks and One relevant check share a baseline. The first Claude Code baseline block had fewer cache hits.</p>
+    <p>Earlier Codex runs used a local model template that omitted developer messages. Automatic JSON, the two project JSON views, Mixed requests, Classification example and Cache reuse preserve those instructions. Compare results only within an experiment. All four checks and One relevant check share a baseline. The first Claude Code baseline block had fewer cache hits.</p>
     <p>These are estimates in US dollars. We count failed requests and include one warmup per 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
     <p>Project guide used a new team handbook and an empty cache for every request. Its setup switch compares two estimates. One counts a warmup on each side. The other charges the optimizer for all 74 calibration calls for that client and charges the original setup nothing to start. Each workload is a separate 200-request projection.</p>
     <p>Illustrative rates per million tokens are $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes. Uncached pricing treats all input as fresh.</p>

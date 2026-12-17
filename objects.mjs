@@ -1,14 +1,10 @@
-import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { createInterface } from 'node:readline';
+import { session } from './profiles/session.mjs';
 import { answer } from './local.mjs';
 import { jsonObject } from './profiles/json-object.mjs';
-import { codexContext } from './profiles/ollama.mjs';
 import { projectGuide } from './profiles/verified.mjs';
 import { readText, sha256 } from './eval/run.mjs';
-import { executable } from './eval/agent/runtime.mjs';
-import { withLocalServer } from './eval/agent/context/cold.mjs';
 import { protocol, validateUsage, verify } from './eval/agent/delivery/run.mjs';
 
 // Only for consumers with a fixed one-object contract. Never infer that
@@ -30,19 +26,24 @@ export async function objectPolicy(agent, cwd, version) {
   }
 }
 
-export function objectDelivery(policy, result) {
-  const { call, runtime, answer } = result;
-  if (!policy || !call || !isDeepStrictEqual(policy.runtime, runtime) || call.topic !== null ||
+export function verifiedTurn(policy, result) {
+  const { call, runtime } = result;
+  if (!policy || !call || result.extraCost !== 0 || !isDeepStrictEqual(policy.runtime, runtime) || call.topic !== null ||
       call.guide !== policy.guide || call.tools !== policy.toolsHash ||
       (call.developerParts ?? 0) !== policy.developerParts) {
-    return { text: answer, eligible: false };
+    return false;
   }
   try {
     validateUsage(policy.agent, result, false);
   } catch {
-    return { text: answer, eligible: false };
+    return false;
   }
-  return { text: jsonObject(answer), eligible: true };
+  return true;
+}
+
+export function objectDelivery(policy, result) {
+  const { answer } = result;
+  return verifiedTurn(policy, result) ? { text: jsonObject(answer), eligible: true } : { text: answer, eligible: false };
 }
 
 async function main() {
@@ -54,41 +55,14 @@ or pipe one complete task. Use /exit to finish. Validate the result downstream.
 --raw disables fence removal. Unverified setups always keep the original reply.`;
   if (agent === '--help' || agent === '-h') return console.log(help);
   if (!['codex', 'claude'].includes(agent) || (mode && mode !== '--raw') || other.length) throw new Error(help);
-  const cwd = process.cwd();
-  const options = { encoding: 'utf8', windowsHide: true };
-  if (execFileSync('git', ['rev-parse', '--show-prefix'], options).trim()) throw new Error('Run at the Git project root.');
-  const version = execFileSync(executable(agent), ['--version'], options).trim();
-  await withLocalServer(async endpoint => {
-    async function ask(request) {
-      const policy = mode === '--raw' ? null : await objectPolicy(agent, cwd, version);
-      const result = await answer({ agent, cwd, request, endpoint });
-      if (agent === 'codex' && !result.call.developerParts) console.error('Unverified local developer role support.');
-      const { text, eligible } = objectDelivery(policy, result);
-      console.error(!eligible ? 'Original reply. Filter disabled or checks did not pass.' :
-        text === result.answer ? 'Original reply. No single valid object fence.' : 'Removed one JSON object fence.');
-      console.error('Tokens · fresh', result.input, '· cached', result.cacheRead,
-        '· cache writes', result.cacheWrite, '· output', result.output);
-      process.stdout.write(text + '\n');
-    }
-    if (!process.stdin.isTTY) {
-      let text = '';
-      for await (const chunk of process.stdin.setEncoding('utf8')) text += chunk;
-      return ask(text.replace(/\r?\n$/, ''));
-    }
-    const terminal = createInterface({ input: process.stdin, output: process.stderr, historySize: 0 });
-    console.error('Single JSON object workflows only. Use /exit to finish.');
-    try {
-      terminal.setPrompt('Task > ');
-      terminal.prompt();
-      for await (const line of terminal) {
-        if (line.trim() === '/exit') break;
-        if (line.trim()) await ask(line);
-        terminal.prompt();
-      }
-    } finally {
-      terminal.close();
-    }
-  }, { context: codexContext, warm: true });
+  await session(agent, 'Single JSON object workflows only.', async ({ cwd, version, endpoint, request }) => {
+    const policy = mode === '--raw' ? null : await objectPolicy(agent, cwd, version);
+    const result = await answer({ agent, cwd, request, endpoint });
+    const { text, eligible } = objectDelivery(policy, result);
+    const status = !eligible ? 'Original reply. Filter disabled or checks did not pass.' :
+      text === result.answer ? 'Original reply. No single valid object fence.' : 'Removed one JSON object fence.';
+    return { text, status, result };
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1,21 +1,37 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
+import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
-import { agentScript, verifiedCache, verifiedContext, verifiedDecision, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { agentScript, browserDetector, verifiedCache, verifiedContext, verifiedDecision, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes all ten comparison views', async () => {
+test('the demo includes all eleven comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
+});
+
+test('the browser and local launcher use the same automatic delivery rule on all 112 requests', async () => {
+  const browser = runInNewContext(await browserDetector() + '\ndetector', { jsonObject });
+  const samples = JSON.parse(await read('test/fixtures/automatic-intent.json'))
+    .concat(JSON.parse(await read('eval/agent/automatic/tasks.json')));
+  assert.equal(samples.length, 112);
+  for (const { request } of samples) {
+    assert.equal(browser.rawJSON(request), rawJSON(request));
+    for (const answer of ['```json\n{"ref":9007199254740993}\n```', 'original', '```\n[]\n```']) {
+      assert.equal(browser.automaticJSON(request, answer), automaticJSON(request, answer));
+    }
+  }
 });
 
 test('classification projections charge development once and keep the recorded calls unchanged', async () => {

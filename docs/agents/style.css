@@ -42,6 +42,10 @@ aside p{margin:8px 0}
 textarea{display:block;resize:vertical;width:100%;margin-top:6px;border:1px solid #cdd1e1;border-radius:8px;padding:10px;color:var(--ink);font:14px/1.5 Consolas,monospace}
 textarea[readonly]{background:#f8f9fc}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px}
+#request-preview label{font-weight:600}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 17px}
+.samples button{font-size:13px}
+.samples button:hover{background:#f0edfe}
 #filter-status{margin-right:auto;color:var(--muted)}
 button{font:inherit;font-weight:600;color:var(--purple);background:white;padding:7px 14px;border-radius:8px;border:1px solid #d7dae6;cursor:pointer}
 #copy{background:var(--purple);color:white;border-color:var(--purple)}
@@ -114,6 +118,8 @@ code{overflow-wrap:anywhere}
 }
 @media(max-width:590px){
   .bar,nav,#controls,fieldset{justify-content:center}
+  #raw-request{min-height:9.5em}
+  .samples button{flex:1 1 132px}
   #controls{align-items:stretch;flex-direction:column}
   fieldset label{flex:1;text-align:center}
   fieldset span{padding:9px 6px}

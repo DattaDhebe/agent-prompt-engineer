@@ -12,6 +12,9 @@ const setup = document.getElementById('setup');
 const variant = document.getElementById('variant');
 const methodNote = document.getElementById('methodNote');
 const demo = document.getElementById('try-json');
+const promptBox = document.getElementById('raw-request');
+const help = document.getElementById('try-help');
+const originalHelp = help.textContent;
 const reply = document.getElementById('reply');
 const delivered = document.getElementById('delivered');
 const statusText = document.getElementById('filter-status');
@@ -81,11 +84,15 @@ function tokenChart(reports, mode) {
 
 function preview() {
   const input = reply.value;
-  const result = jsonObject(input);
+  const auto = variant.value === 'raw';
+  const eligible = !auto || detector.rawJSON(promptBox.value);
+  const result = auto ? detector.automaticJSON(promptBox.value, input) : jsonObject(input);
   delivered.value = result;
   copy.disabled = !result;
-  statusText.textContent = !input ? 'Waiting for a reply.' : result === input ?
-    'Unchanged. No single fenced JSON object found.' : 'Removed one Markdown fence.';
+  statusText.textContent = !input ? 'Waiting for a reply.' : !eligible ?
+    'Unchanged. No clear request for one raw JSON object detected.' :
+    auto && input.length > 65536 ? 'Unchanged. Reply exceeds the size limit.' : result === input ?
+      'Unchanged. No single fenced JSON object found.' : 'Removed one Markdown fence.';
 }
 
 function dollars(value) {
@@ -234,6 +241,7 @@ function render() {
     context: [contextReport, 'Scoped'],
     mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
     decision: [decisionReport.results, 'Example'],
+    raw: [autoReport.results, 'Auto'],
   }[variant.value];
   const scoped = variant.value === 'context';
   cache.parentElement.hidden = scoped;
@@ -248,21 +256,28 @@ function render() {
   const count = grid.querySelectorAll('.eligible').length;
   const name = agent === 'codex' ? 'Codex' : 'Claude Code';
   const pipeline = ['json', 'contract'].includes(variant.value);
-  const automatic = variant.value === 'automatic';
-  demo.hidden = !pipeline;
+  const raw = variant.value === 'raw';
+  const automatic = variant.value === 'automatic' || raw;
+  demo.hidden = !pipeline && !raw;
+  document.getElementById('request-preview').hidden = !raw;
+  document.getElementById('try-title').textContent = raw ? 'Try the detector' : 'Try the JSON filter';
+  help.textContent = raw ? 'Change the request to see when the detector removes a Markdown fence. ' +
+    'This local preview runs the rule independently of client eligibility. It makes no model calls and cannot check facts.' : originalHelp;
+  preview();
   const { baseline, optimized } = reports.extraction ?? reports.classification;
   if (pipeline || automatic) {
     const note = document.getElementById('delivery').content.firstElementChild.cloneNode(true);
     const gained = optimized.first - baseline.first;
     if (automatic) {
-      const { truePositive, falsePositive, trueNegative, falseNegative } = projectReport.intent;
+      const { truePositive, falsePositive, trueNegative, falseNegative } = (raw ? autoReport : projectReport).intent;
       note.querySelector('h2').textContent = 'Did it recognize the request?';
       note.querySelector('p:not(.gain)').textContent = 'On a separate language test, it recognized ' +
         truePositive + '/' + (truePositive + falseNegative) + ' explicit requests and selected ' +
         falsePositive + '/' + (trueNegative + falsePositive) + ' unrelated or unclear requests.';
       const link = note.querySelector('a');
-      link.textContent = 'Review the language test ↗';
-      link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/blob/main/test/fixtures/raw-object-intent.json';
+      link.textContent = raw ? 'Review the automatic delivery study ↗' : 'Review the language test ↗';
+      link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/' +
+        (raw ? 'tree/main/eval/agent/automatic' : 'blob/main/test/fixtures/raw-object-intent.json');
     } else if (variant.value === 'contract') {
       const link = note.querySelector('a');
       link.textContent = count ? 'Run the local JSON pipeline ↗' : 'Read the project study ↗';
@@ -290,6 +305,11 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    raw: raw ? 'The detector recognized ' + reports.extraction.selected / reports.extraction.repeats +
+      ' of 16 requests. Of ' + reports.extraction.unwrapped + ' unwrapped replies, ' +
+      reports.extraction.stillWrong + ' still failed the exact answer check. ' +
+      (count ? 'This client qualifies on the tested local configuration.' :
+        'Keep the original delivery for this client.') : '',
     decision: 'This test added one example to requests that appeared to ask for a single label. ' +
       'On a separate language test, the detector recognized ' + selected + '/' + eligible +
       ' eligible requests and selected ' + falseSelections + '/' + unrelated + ' other requests.',
@@ -323,7 +343,8 @@ function render() {
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
-    typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function') {
+    typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
+    typeof detector === 'undefined' || typeof autoReport === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   function openView() {
@@ -342,8 +363,20 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   });
   preview();
   reply.addEventListener('input', preview);
+  promptBox.addEventListener('input', preview);
+  for (const [id, text] of [
+    ['require-object', promptBox.defaultValue],
+    ['require-fence', 'Return the owner and deadline as one JSON object in a Markdown code block. Maya owns the demo. No deadline was set.'],
+    ['no-format', 'Maya owns the demo. No deadline was set. Who owns it and when is it due?'],
+  ]) {
+    document.getElementById(id).addEventListener('click', () => {
+      promptBox.value = text;
+      preview();
+    });
+  }
   document.getElementById('clear').addEventListener('click', () => {
     reply.value = '';
+    if (variant.value === 'raw') promptBox.value = '';
     preview();
     reply.focus();
   });
