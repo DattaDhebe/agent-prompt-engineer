@@ -158,6 +158,8 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 **What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
 
+**Would your agent remember the right command?** [Try the project memory and retry preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#work). Change a simulated lockfile or repeat a failed command. The [study](eval/agent/work/README.md) found missed questions and missed stalls, so both experiments stay off.
+
 **How do other tools compare?** [Check the cost and accuracy evidence](eval/agent/comparisons.md) for TokenEconomizer, Parsec, RTK and other approaches. Compare the cost of a correct result and check how often each tool solved the task.
 
 **Which checks would your request trigger?** [Try the local selector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#checks) and enter your token prices. The [new experiment](eval/agent/checks/README.md) cut estimated Codex spending by 65.7% on 72 attempts per setup. Extraction and classification improved, but repairs and writing lost accuracy. Claude Code had one unmetered failure. The experiment stays off in both clients.

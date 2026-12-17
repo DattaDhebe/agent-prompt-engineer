@@ -1,6 +1,7 @@
 'use strict';
 
 const workloads = {
+  test: 'Test command', build: 'Build command',
   code: 'Code fixes', extraction: 'Data extraction',
   classification: 'Classification', writing: 'Writing',
 };
@@ -465,7 +466,16 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (['brief', 'common', 'checks'].includes(variant.value)) {
+  if (variant.value === 'work') {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    const r = report.selectedPasses;
+    note.textContent = 'Earlier command added on ' + r.attempts + '/' + report.optimized.attempts +
+      ' attempts. First passes on those questions · ' + r.original + ' → ' + r.learned +
+      '. On the other questions · ' + (report.baseline.first - r.original) + ' → ' +
+      (report.optimized.first - r.learned) + '.';
+    details.before(note);
+  } else if (['brief', 'common', 'checks'].includes(variant.value)) {
     briefUsage(panel, id, report, agent);
     if (missedRepeat) panel.querySelector('.reason').textContent =
       'Both prices passed in this study. The follow-up stopped during warmup and found two selection errors.';
@@ -605,6 +615,7 @@ function render() {
     brief: [briefReport.results, 'Shorter role'],
     common: [commonReport.results, 'Shared role'],
     checks: [checksReport.results, 'Task checks'],
+    work: [workReport, 'With memory'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
@@ -620,6 +631,7 @@ function render() {
   batchInfo.hidden = variant.value !== 'batch';
   commonInfo.hidden = !['common', 'checks'].includes(variant.value);
   document.getElementById('try-checks').hidden = variant.value !== 'checks';
+  document.getElementById('try-work').hidden = variant.value !== 'work';
   if (!commonInfo.hidden) commonSummary(reports);
   briefPanel.hidden = variant.value !== 'brief';
   solo.hidden = briefPanel.hidden || agent !== 'codex';
@@ -647,7 +659,7 @@ function render() {
   help.textContent = raw ? 'Change the request to see when the detector removes a Markdown fence. ' +
     'This local preview runs the rule independently of client eligibility. It makes no model calls and cannot check facts.' : originalHelp;
   preview();
-  const { baseline, optimized } = reports.extraction ?? reports.classification;
+  const { baseline, optimized } = reports.extraction ?? reports.classification ?? reports.test;
   if (pipeline || automatic) {
     const note = document.getElementById('delivery').content.firstElementChild.cloneNode(true);
     const gained = optimized.first - baseline.first;
@@ -679,6 +691,8 @@ function render() {
       'Total cost is inconclusive after an interrupted run. These figures show the completed blocks only.' : count ?
       'The lookup passed both pricing checks and preserved first-attempt accuracy.' :
       'Keep the original procedure. This comparison did not pass all checks.');
+  } else if (variant.value === 'work') {
+    decision.textContent = name + ' · Keep the standard setup. The selector missed too many command questions in an independent test.';
   } else if (variant.value === 'batch') {
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
   } else if (variant.value === 'checks' && reports.code.interruption) {
@@ -710,6 +724,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    work: 'Each setup answered 12 questions three times in a read-only npm project. The model received a verified command on three questions. ' +
+      'The separate retry test used scripted calls and has no cost estimate. ' +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
     checks: (reports.code?.interruption ? 'The first baseline stopped at task 12. Only rounds ' +
       checksReport.rounds[agent].join(' and ') + ' are compared. ' : 'Each task ran three times per setup. ') +
       'The experiment used a shorter role every time and added a reminder on 6 of 24 tasks. ' +
@@ -780,6 +797,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
     typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
     typeof checksReport === 'undefined' || typeof checkRules !== 'function' ||
+    typeof workReport === 'undefined' || typeof workRules === 'undefined' || typeof workScreens === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {

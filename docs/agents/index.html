@@ -12,6 +12,7 @@
   <script src="results.js" defer></script>
   <script src="view.js" defer></script>
   <script src="checks.js" defer></script>
+  <script src="work.js" defer></script>
 </head>
 <body>
 <header>
@@ -34,6 +35,7 @@
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
         <option value="checks">Automatic task checks</option>
+        <option value="work">Project commands and retries</option>
         <option value="common">One shared role</option>
         <option value="brief">Shorter agent instructions</option>
         <option value="recheck">Extraction · repeat study</option>
@@ -67,6 +69,56 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="try-work" hidden aria-labelledby="work-title">
+    <div class="heading">
+      <h2 id="work-title">When would the agent get a hint?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/work">Read the study ↗</a>
+    </div>
+    <p>Try two independent experiments. This preview uses a sample project. Everything stays in this tab, and no commands run.</p>
+    <div class="pair">
+      <div>
+        <h3>Remember a project command</h3>
+        <label>Question
+          <textarea id="work-request" rows="2" spellcheck="false" autocomplete="off">How do I run tests?</textarea>
+        </label>
+        <div class="samples">
+          <button id="work-test" type="button">Tests</button>
+          <button id="work-build" type="button">Build</button>
+          <button id="work-mixed" type="button">Multiple requests</button>
+        </div>
+        <label>Earlier successes
+          <select id="work-history">
+            <option value="confirmed">Two different sessions</option>
+            <option value="replay">Twice in the same session</option>
+            <option value="changed">Lockfile changed since then</option>
+            <option value="failed">Latest attempt failed</option>
+          </select>
+        </label>
+        <p id="work-hint" role="status"></p>
+        <p id="work-recognition"></p>
+      </div>
+      <div>
+        <h3>Detect a stalled retry</h3>
+        <label>Command history
+          <select id="work-cycle">
+            <option value="same">Same missing script</option>
+            <option value="alternate">Two alternating failures</option>
+            <option value="triple">Three repeating failures</option>
+            <option value="timeout">Network timeouts</option>
+            <option value="progress">Project changes between calls</option>
+            <option value="new">Different user requests</option>
+          </select>
+        </label>
+        <ol id="work-events"></ol>
+        <p id="work-advice" role="status"></p>
+        <table>
+          <caption>48 separate retry traces</caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Detected</th><th scope="col">False alarms</th></tr></thead>
+          <tbody id="work-detections"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
   <section id="try-checks" hidden aria-labelledby="checks-title">
     <div class="heading">
       <h2 id="checks-title">Which check would this request get?</h2>

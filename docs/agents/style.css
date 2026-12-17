@@ -79,6 +79,17 @@ aside p{margin:8px 0}
 #try-brief summary{justify-content:start;padding:2px 0}
 #try-checks .samples [aria-current=true]{background:#f0edfe;border-color:var(--purple)}
 #try-checks{margin-bottom:18px}
+#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#try-work .pair>div{background:#f8f9fc;border-radius:12px;padding:clamp(12px,1.6vw,18px);font-weight:400}
+#try-work :is(h3,label){color:var(--ink);font-weight:600}
+#try-work h3{margin:0 0 14px;font-size:16px}
+#try-work :is(select,textarea){width:100%;display:block;margin-top:6px}
+#try-work p{color:var(--muted);margin:8px 0 15px}
+#try-work :is(#work-hint,#work-advice){color:var(--ink);border-left:3px solid var(--purple);padding-left:12px;margin:16px 0}
+#work-events{padding-left:23px;color:var(--muted)}
+#work-events code{color:var(--ink)}
+#try-work table{font-size:13px}
+#try-work :is(th,td){padding:7px 2px;overflow-wrap:anywhere}
 #checks-clear{margin-left:auto;color:var(--muted)}
 #try-checks #checks-hint{color:var(--ink);border-left:3px solid var(--purple);padding-left:12px}
 #try-checks p:empty{display:none}

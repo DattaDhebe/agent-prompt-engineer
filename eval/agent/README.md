@@ -1,8 +1,14 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 2,531 recorded single-turn replies, plus one attempted request with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 2,675 recorded single-turn replies, plus one attempted request with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
+
+## Project commands and repeated failures
+
+[Try the memory and retry preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#work). Across [144 command attempts](work/README.md), Codex improved from 0 to 4 exact command-only answers in 36 attempts. Claude Code improved from 0 to 1. Both baseline costs per success are undefined. Neither result supports a savings claim.
+
+A separate diagnostic recognized 8 of 20 stalls with no false alarms on 28 controls. Claude Code received the warning on its third repeated failure in a scripted native session. The isolated Codex session rejected the commands before execution. Both helpers remain experimental.
 
 ## Automatic task checks
 

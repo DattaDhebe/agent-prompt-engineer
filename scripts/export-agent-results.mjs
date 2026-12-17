@@ -29,6 +29,9 @@ import { comparison as verifiedCommon, reprice } from '../eval/agent/common/pric
 import { commonRole } from '../eval/agent/common/role.mjs';
 import { published as verifiedChecks } from '../eval/agent/checks/interrupted.mjs';
 import { browserChecks } from './export-check-preview.mjs';
+import { published as verifiedWork } from '../eval/agent/work/report.mjs';
+import { audit as commandAudit } from '../eval/agent/work/audit.mjs';
+import { within } from '../eval/agent/work/within.mjs';
 import { screen } from '../eval/agent/solo/screen.mjs';
 import { protocol as pastedProtocol, audit as pastedAudit } from '../eval/agent/pasted/run.mjs';
 import { pastedValue } from '../profiles/pasted.mjs';
@@ -140,7 +143,17 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork };
+
+export async function browserWork() {
+  const body = (await readText(new URL('../profiles/work.mjs', import.meta.url)))
+    .replaceAll('export function ', 'function ').replaceAll('export const ', 'const ').trim();
+  const { commands, untouchedControls } = await commandAudit();
+  const { monitors } = await within();
+  return 'const workRules = (() => {\n' + body +
+    '\nreturn { commandMemory, commandTopic, stallMonitor };\n})();\n' +
+    'const workScreens = ' + JSON.stringify({ commands, untouchedControls, monitors }) + ';\n';
+}
 
 // The formatter can only change extraction. Share the remaining verified
 // cards between all three views instead of shipping two more copies.
@@ -229,6 +242,7 @@ export async function agentScript() {
     await browserLookups() +
     await browserRoles() +
     await browserChecks() +
+    await browserWork() +
     atReadRate.toString().replaceAll('\r\n', '\n') + '\n' +
     reprice.toString().replaceAll('\r\n', '\n') + '\n' +
     accuracyBudget.toString().replaceAll('\r\n', '\n') + '\n' +
@@ -246,6 +260,7 @@ export async function agentScript() {
     'const soloReport = ' + JSON.stringify({ ...await verifiedSolo(), screen: await screen() }) + ';\n' +
     'const commonReport = ' + JSON.stringify({ ...await verifiedCommon(), role: commonRole }) + ';\n' +
     'const checksReport = ' + JSON.stringify(await verifiedChecks()) + ';\n' +
+    'const workReport = ' + JSON.stringify(await verifiedWork()) + ';\n' +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
     'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
     'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n' +
