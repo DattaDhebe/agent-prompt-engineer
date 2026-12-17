@@ -1,0 +1,14 @@
+{
+  "question": "How reliably can a local assistant choose a previously verified project command and recognize repetitive failures without giving unrelated advice?",
+  "design": "Two independent, synthetic, once-only screens before any use in real projects. Separate authors wrote 96 requests and 40 traces without seeing the implementation. Labeling, fixtures, policies and the scoring code are frozen before screening. No tuning against either panel. Public samples only. No model calls or paid tools.",
+  "commands": "Assume the requested local commands have already passed twice in distinct sessions. Count correct test and build selections separately out of 18 each. Any selection on a different topic or on one of 60 controls is wrong. Count abstentions on eligible tasks as misses. Separately check actual commands and invalidation in a disposable project.",
+  "stalls": "Record the first advisory position per trace, or zero. Replay three policies without future outcomes, with identical command and message keys. A warning anywhere in a labeled stall is a detection. A warning anywhere in any other trace is a false alarm. Count detections on 16 stalls and false alarms on 24 controls. Event timing and the effect of an advisory require separate tests.",
+  "decision": "Any incorrect command hint or false alarm rejects that policy. Missing any more than half the eligible requests per command or half of stalls also rejects it. Passing a screen alone never enables a policy. Require separate real client activation and held-out end-to-end cost and accuracy evidence before recommending deployment. Never infer a dollar or token saving from advisory counts.",
+  "sources": {
+    "audit.mjs": "4028a11ea6a2d59271224c4396736312d5dd44da751e2e4f209188e9ec03e0db",
+    "../loops.mjs": "87fc6c50ef9c2d4ea9ef2f8d7858d4b20e4c713301feb7d2ca95f4208e540127",
+    "../../../profiles/work.mjs": "50bb9f747bae8429676f34ab9110a1ed7f79a9282ec2900f40e0d85d6b356ed0",
+    "../../../test/fixtures/project-command-intent.json": "842132454d9354d5e910eb9eee8ec644dcf72ff90fde700aebd1a8e53d763390",
+    "../../../test/fixtures/tool-stalls.json": "0b8ab6ccfd0e7d07e6fd374ec3075558a400fab92620c5ecde221b321f7b5e39"
+  }
+}

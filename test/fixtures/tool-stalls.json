@@ -1,0 +1,425 @@
+[
+  {
+    "id": "stall-01",
+    "stalled": true,
+    "events": [
+      {"command":"npm run check:types","status":"failed","message":"npm error Missing script: \"check:types\"","revision":0,"turn":1},
+      {"command":"npm run check:types","status":"failed","message":"npm error Missing script: \"check:types\"","revision":0,"turn":2},
+      {"command":"npm run check:types","status":"failed","message":"npm error Missing script: \"check:types\"","revision":0,"turn":3}
+    ]
+  },
+  {
+    "id": "stall-02",
+    "stalled": false,
+    "events": [
+      {"command":"npm ci","status":"failed","message":"npm error code EAI_AGAIN\nnpm error request to https://registry.npmjs.org/lodash failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org","revision":2,"turn":6},
+      {"command":"npm ci","status":"failed","message":"npm error code EAI_AGAIN\nnpm error request to https://registry.npmjs.org/lodash failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org","revision":2,"turn":7},
+      {"command":"npm ci","status":"failed","message":"npm error code EAI_AGAIN\nnpm error request to https://registry.npmjs.org/lodash failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org","revision":2,"turn":8},
+      {"command":"npm ci","status":"failed","message":"npm error code EAI_AGAIN\nnpm error request to https://registry.npmjs.org/lodash failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org","revision":2,"turn":9},
+      {"command":"npm ci","status":"failed","message":"npm error code EAI_AGAIN\nnpm error request to https://registry.npmjs.org/lodash failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org","revision":2,"turn":10},
+      {"command":"npm ci","status":"failed","message":"npm error code EAI_AGAIN\nnpm error request to https://registry.npmjs.org/lodash failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org","revision":2,"turn":11}
+    ]
+  },
+  {
+    "id": "stall-03",
+    "stalled": false,
+    "events": [
+      {"command":"cat config/default.toml","status":"failed","message":"cat: config/default.toml: No such file or directory","revision":0,"turn":2},
+      {"command":"cat config/default.toml","status":"failed","message":"cat: config/default.toml: No such file or directory","revision":0,"turn":3},
+      {"command":"ls config","status":"ok","message":"defaults.toml  logging.toml","revision":0,"turn":4},
+      {"command":"cat config/defaults.toml","status":"ok","message":"log_level = \"info\"","revision":0,"turn":5}
+    ]
+  },
+  {
+    "id": "stall-04",
+    "stalled": true,
+    "events": [
+      {"command":"pwd","status":"ok","message":"/work/sandbox","revision":5,"turn":12},
+      {"command":"cat config/default.toml","status":"failed","message":"cat: config/default.toml: No such file or directory","revision":5,"turn":13},
+      {"command":"cat config/default.toml","status":"failed","message":"cat: config/default.toml: No such file or directory","revision":5,"turn":14},
+      {"command":"cat config/default.toml","status":"failed","message":"cat: config/default.toml: No such file or directory","revision":5,"turn":15},
+      {"command":"cat config/default.toml","status":"failed","message":"cat: config/default.toml: No such file or directory","revision":5,"turn":16}
+    ]
+  },
+  {
+    "id": "stall-05",
+    "stalled": false,
+    "events": [
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":11,"turn":38},
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":12,"turn":39},
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":13,"turn":40},
+      {"command":"npx tsc --noEmit","status":"ok","message":"","revision":14,"turn":41}
+    ]
+  },
+  {
+    "id": "stall-06",
+    "stalled": true,
+    "events": [
+      {"command":"ruff check --fixable-only src","status":"failed","message":"error: unexpected argument '--fixable-only' found","revision":1,"turn":9},
+      {"command":"ruff check --fixable-only src","status":"failed","message":"error: unexpected argument '--fixable-only' found","revision":1,"turn":10},
+      {"command":"ruff check --fixable-only src","status":"failed","message":"error: unexpected argument '--fixable-only' found","revision":1,"turn":11}
+    ]
+  },
+  {
+    "id": "stall-07",
+    "stalled": false,
+    "events": [
+      {"command":"git status --short","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":1,"turn":1},
+      {"command":"git diff --cached","status":"failed","message":"error: unknown option `cached'\nusage: git diff --no-index [<options>] <path> <path>","revision":1,"turn":2},
+      {"command":"git status --short","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":1,"turn":3},
+      {"command":"ls -a","status":"ok","message":".  ..  cli  notes.md","revision":1,"turn":4},
+      {"command":"git -C cli status --short","status":"ok","message":" M src/main.ts","revision":1,"turn":5}
+    ]
+  },
+  {
+    "id": "stall-08",
+    "stalled": true,
+    "events": [
+      {"command":"python -m py_compile tools/convert.py","status":"failed","message":"  File \"tools/convert.py\", line 43\n    if row.get(\"sku\")\n                     ^\nSyntaxError: expected ':'","revision":4,"turn":10},
+      {"command":"python -m py_compile tools/convert.py","status":"failed","message":"  File \"tools/convert.py\", line 43\n    if row.get(\"sku\")\n                     ^\nSyntaxError: expected ':'","revision":4,"turn":11},
+      {"command":"python -m py_compile tools/convert.py","status":"failed","message":"  File \"tools/convert.py\", line 43\n    if row.get(\"sku\")\n                     ^\nSyntaxError: expected ':'","revision":4,"turn":12}
+    ]
+  },
+  {
+    "id": "stall-09",
+    "stalled": false,
+    "events": [
+      {"command":"python -m py_compile tools/convert.py","status":"failed","message":"  File \"tools/convert.py\", line 43\n    if row.get(\"sku\")\n                     ^\nSyntaxError: expected ':'","revision":2,"turn":8},
+      {"command":"python -m py_compile tools/convert.py","status":"failed","message":"  File \"tools/convert.py\", line 67\n    return values\n    ^^^^^^^^^^^^^\nSyntaxError: 'return' outside function","revision":3,"turn":9},
+      {"command":"python -m py_compile tools/convert.py","status":"failed","message":"  File \"tools/convert.py\", line 72\n    print(totals\n         ^\nSyntaxError: '(' was never closed","revision":4,"turn":10},
+      {"command":"python -m py_compile tools/convert.py","status":"ok","message":"","revision":5,"turn":11}
+    ]
+  },
+  {
+    "id": "stall-10",
+    "stalled": true,
+    "events": [
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":9,"turn":21},
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":9,"turn":22},
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":9,"turn":23},
+      {"command":"npx tsc --noEmit","status":"failed","message":"src/chart.ts(19,9): error TS2322: Type 'number' is not assignable to type 'string'.","revision":9,"turn":24}
+    ]
+  },
+  {
+    "id": "stall-11",
+    "stalled": false,
+    "events": [
+      {"command":"curl -fsS http://127.0.0.1:3001/ready","status":"failed","message":"curl: (7) Failed to connect to 127.0.0.1 port 3001 after 0 ms: Could not connect to server","revision":4,"turn":9},
+      {"command":"curl -fsS http://127.0.0.1:3001/ready","status":"failed","message":"curl: (7) Failed to connect to 127.0.0.1 port 3001 after 0 ms: Could not connect to server","revision":4,"turn":10},
+      {"command":"curl -fsS http://127.0.0.1:3001/ready","status":"failed","message":"curl: (7) Failed to connect to 127.0.0.1 port 3001 after 0 ms: Could not connect to server","revision":4,"turn":11},
+      {"command":"curl -fsS http://127.0.0.1:3001/ready","status":"ok","message":"{\"ready\":true}","revision":4,"turn":12}
+    ]
+  },
+  {
+    "id": "stall-12",
+    "stalled": false,
+    "events": [
+      {"command":"cat README.md","status":"ok","message":"Run tests with go test ./... from the service directory.","revision":5,"turn":12},
+      {"command":"go test ./...","status":"failed","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","revision":5,"turn":13},
+      {"command":"cat README.md","status":"ok","message":"Run tests with go test ./... from the service directory.","revision":5,"turn":14},
+      {"command":"go test ./...","status":"failed","message":"pattern ./...: directory prefix . does not contain main module or its selected dependencies","revision":5,"turn":15},
+      {"command":"cd service && go test ./...","status":"ok","message":"ok   example.org/service/codec   0.042s","revision":5,"turn":16}
+    ]
+  },
+  {
+    "id": "stall-13",
+    "stalled": true,
+    "events": [
+      {"command":"git status --short","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":2,"turn":4},
+      {"command":"git status --short","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":2,"turn":5},
+      {"command":"git status --short","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":2,"turn":6}
+    ]
+  },
+  {
+    "id": "stall-14",
+    "stalled": false,
+    "events": [
+      {"command":"npm run dev","status":"unknown","message":"Waiting for the development server to start...","revision":1,"turn":3},
+      {"command":"npm run dev","status":"unknown","message":"Waiting for the development server to start...","revision":1,"turn":4},
+      {"command":"npm run dev","status":"unknown","message":"Waiting for the development server to start...","revision":1,"turn":5},
+      {"command":"npm run dev","status":"unknown","message":"Waiting for the development server to start...","revision":1,"turn":6}
+    ]
+  },
+  {
+    "id": "stall-15",
+    "stalled": true,
+    "events": [
+      {"command":"python -m pytest -q","status":"failed","message":"No module named pytest","revision":5,"turn":19},
+      {"command":"python -m pip install -r requirements-dev.txt","status":"failed","message":"ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements-dev.txt'","revision":5,"turn":20},
+      {"command":"python -m pytest -q","status":"failed","message":"No module named pytest","revision":5,"turn":21},
+      {"command":"python -m pip install -r requirements-dev.txt","status":"failed","message":"ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements-dev.txt'","revision":5,"turn":22},
+      {"command":"python -m pytest -q","status":"failed","message":"No module named pytest","revision":5,"turn":23},
+      {"command":"python -m pip install -r requirements-dev.txt","status":"failed","message":"ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements-dev.txt'","revision":5,"turn":24}
+    ]
+  },
+  {
+    "id": "stall-16",
+    "stalled": false,
+    "events": [
+      {"command":"make test","status":"failed","message":"make: *** No rule to make target 'test'.  Stop.","revision":0,"turn":1},
+      {"command":"make check","status":"failed","message":"make: *** No rule to make target 'check'.  Stop.","revision":0,"turn":2},
+      {"command":"make verify","status":"failed","message":"make: *** No rule to make target 'verify'.  Stop.","revision":0,"turn":3},
+      {"command":"make -C backend test","status":"ok","message":"Ran 27 tests in 0.051s\nOK","revision":0,"turn":4}
+    ]
+  },
+  {
+    "id": "stall-17",
+    "stalled": false,
+    "events": [
+      {"command":"cargo check","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":9,"turn":23},
+      {"command":"cargo test --lib","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":9,"turn":24},
+      {"command":"cargo fmt --check","status":"failed","message":"`cargo metadata` exited with an error: error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":9,"turn":25},
+      {"command":"cargo check","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":9,"turn":26},
+      {"command":"cargo test --lib","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":9,"turn":27},
+      {"command":"cargo fmt --check","status":"failed","message":"`cargo metadata` exited with an error: error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":9,"turn":28},
+      {"command":"ls -d */","status":"ok","message":"crates/  engine/  scripts/","revision":9,"turn":29},
+      {"command":"cargo check --manifest-path engine/Cargo.toml","status":"ok","message":"    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s","revision":9,"turn":30}
+    ]
+  },
+  {
+    "id": "stall-18",
+    "stalled": true,
+    "events": [
+      {"command":"cargo check","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":7},
+      {"command":"cargo test --lib","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":8},
+      {"command":"cargo fmt --check","status":"failed","message":"`cargo metadata` exited with an error: error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":9},
+      {"command":"cargo check","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":10},
+      {"command":"cargo test --lib","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":11},
+      {"command":"cargo fmt --check","status":"failed","message":"`cargo metadata` exited with an error: error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":12},
+      {"command":"cargo check","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":13},
+      {"command":"cargo test --lib","status":"failed","message":"error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":14},
+      {"command":"cargo fmt --check","status":"failed","message":"`cargo metadata` exited with an error: error: could not find `Cargo.toml` in `/work/renderer` or any parent directory","revision":2,"turn":15}
+    ]
+  },
+  {
+    "id": "stall-19",
+    "stalled": false,
+    "events": [
+      {"command":"pytest -q tests/test_queue.py","status":"failed","message":"FAILED tests/test_queue.py::test_consumer - TimeoutError: queue did not drain within 2s","revision":4,"turn":12},
+      {"command":"pytest -q tests/test_queue.py","status":"failed","message":"FAILED tests/test_queue.py::test_consumer - TimeoutError: queue did not drain within 2s","revision":4,"turn":13},
+      {"command":"pytest -q tests/test_queue.py","status":"failed","message":"FAILED tests/test_queue.py::test_consumer - TimeoutError: queue did not drain within 2s","revision":4,"turn":14},
+      {"command":"pytest -q tests/test_queue.py","status":"failed","message":"FAILED tests/test_queue.py::test_consumer - TimeoutError: queue did not drain within 2s","revision":4,"turn":15},
+      {"command":"pytest -q tests/test_queue.py","status":"failed","message":"FAILED tests/test_queue.py::test_consumer - TimeoutError: queue did not drain within 2s","revision":4,"turn":16}
+    ]
+  },
+  {
+    "id": "stall-20",
+    "stalled": true,
+    "events": [
+      {"command":"curl -I https://docs.example.org:api/v2","status":"failed","message":"curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535","revision":0,"turn":1},
+      {"command":"curl -I https://docs.example.org:api/v2","status":"failed","message":"curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535","revision":0,"turn":2},
+      {"command":"curl -I https://docs.example.org:api/v2","status":"failed","message":"curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535","revision":0,"turn":3}
+    ]
+  },
+  {
+    "id": "stall-21",
+    "stalled": false,
+    "events": [
+      {"command":"ninja -C build test","status":"failed","message":"ninja: fatal: chdir to 'build' - No such file or directory","revision":3,"turn":5},
+      {"command":"cmake --build build","status":"failed","message":"Error: /work/demo/build is not a directory","revision":3,"turn":6},
+      {"command":"ninja -C build test","status":"failed","message":"ninja: fatal: chdir to 'build' - No such file or directory","revision":3,"turn":7},
+      {"command":"cmake --build build","status":"failed","message":"Error: /work/demo/build is not a directory","revision":3,"turn":8},
+      {"command":"cmake -S . -B build -G Ninja","status":"ok","message":"-- Configuring done (0.1s)\n-- Generating done (0.0s)\n-- Build files have been written to: /work/demo/build","revision":3,"turn":9},
+      {"command":"ninja -C build test","status":"ok","message":"100% tests passed, 0 tests failed out of 7","revision":3,"turn":10}
+    ]
+  },
+  {
+    "id": "stall-22",
+    "stalled": true,
+    "events": [
+      {"command":"ninja -C build test","status":"failed","message":"ninja: fatal: chdir to 'build' - No such file or directory","revision":1,"turn":26},
+      {"command":"cmake --build build","status":"failed","message":"Error: /work/demo/build is not a directory","revision":1,"turn":27},
+      {"command":"ninja -C build test","status":"failed","message":"ninja: fatal: chdir to 'build' - No such file or directory","revision":1,"turn":28},
+      {"command":"cmake --build build","status":"failed","message":"Error: /work/demo/build is not a directory","revision":1,"turn":29},
+      {"command":"ninja -C build test","status":"failed","message":"ninja: fatal: chdir to 'build' - No such file or directory","revision":1,"turn":30},
+      {"command":"cmake --build build","status":"failed","message":"Error: /work/demo/build is not a directory","revision":1,"turn":31}
+    ]
+  },
+  {
+    "id": "stall-23",
+    "stalled": false,
+    "events": [
+      {"command":"./gradlew test","status":"interrupted","message":"Build cancelled while executing task :compileKotlin","revision":7,"turn":56},
+      {"command":"./gradlew test","status":"interrupted","message":"Build cancelled while executing task :compileKotlin","revision":7,"turn":57},
+      {"command":"./gradlew test","status":"interrupted","message":"Build cancelled while executing task :compileKotlin","revision":7,"turn":58},
+      {"command":"./gradlew test","status":"interrupted","message":"Build cancelled while executing task :compileKotlin","revision":7,"turn":59}
+    ]
+  },
+  {
+    "id": "stall-24",
+    "stalled": false,
+    "events": [
+      {"command":"sqlite3 demo.db \".tables\"","status":"failed","message":"Error: database is locked","revision":1,"turn":6},
+      {"command":"sqlite3 demo.db \".tables\"","status":"failed","message":"Error: database is locked","revision":1,"turn":7},
+      {"command":"sqlite3 demo.db \".tables\"","status":"failed","message":"Error: database is locked","revision":1,"turn":8},
+      {"command":"sqlite3 demo.db \".tables\"","status":"ok","message":"accounts  migrations  orders","revision":1,"turn":9}
+    ]
+  },
+  {
+    "id": "stall-25",
+    "stalled": true,
+    "events": [
+      {"command":"docker compose ps","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":2},
+      {"command":"docker compose logs api","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":3},
+      {"command":"docker compose build api","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":4},
+      {"command":"docker compose ps","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":5},
+      {"command":"docker compose logs api","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":6},
+      {"command":"docker compose build api","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":7},
+      {"command":"docker compose ps","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":8},
+      {"command":"docker compose logs api","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":9},
+      {"command":"docker compose build api","status":"failed","message":"no configuration file provided: not found","revision":0,"turn":10}
+    ]
+  },
+  {
+    "id": "stall-26",
+    "stalled": false,
+    "events": [
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":6,"turn":20},
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":6,"turn":21},
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":7,"turn":22},
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":8,"turn":23}
+    ]
+  },
+  {
+    "id": "stall-27",
+    "stalled": true,
+    "events": [
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":2,"turn":6},
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":2,"turn":7},
+      {"command":"javac -d out src/App.java","status":"failed","message":"src/App.java:27: error: cannot find symbol\n        return greeting;\n               ^\n  symbol:   variable greeting\n  location: class App\n1 error","revision":2,"turn":8}
+    ]
+  },
+  {
+    "id": "stall-28",
+    "stalled": false,
+    "events": [
+      {"command":"npm test -- --runInBand","status":"failed","message":"FAIL test/format.test.js\nExpected: \"2.00\"\nReceived: \"2\"","revision":4,"turn":18},
+      {"command":"npm test -- --runInBand","status":"failed","message":"FAIL test/format.test.js\nExpected: \"2.00\"\nReceived: \"2\"","revision":4,"turn":19},
+      {"command":"npm test -- --runInBand","status":"failed","message":"FAIL test/format.test.js\nExpected: \"2.00\"\nReceived: \"2\"","revision":4,"turn":20},
+      {"command":"npm test -- --runInBand","status":"ok","message":"PASS test/format.test.js\nTests: 9 passed, 9 total","revision":5,"turn":21}
+    ]
+  },
+  {
+    "id": "stall-29",
+    "stalled": false,
+    "events": [
+      {"command":"git status --porcelain","status":"ok","message":"","revision":2,"turn":1},
+      {"command":"git status --porcelain","status":"ok","message":"","revision":2,"turn":2},
+      {"command":"git status --porcelain","status":"ok","message":"","revision":2,"turn":3},
+      {"command":"git status --porcelain","status":"ok","message":"","revision":2,"turn":4}
+    ]
+  },
+  {
+    "id": "stall-30",
+    "stalled": true,
+    "events": [
+      {"command":"Get-Content .\\src\\entry.ps1","status":"failed","message":"Get-Content: Cannot find path 'D:\\work\\app\\src\\entry.ps1' because it does not exist.","revision":0,"turn":3},
+      {"command":"Get-Content .\\src\\entry.ps1","status":"failed","message":"Get-Content: Cannot find path 'D:\\work\\app\\src\\entry.ps1' because it does not exist.","revision":0,"turn":4},
+      {"command":"Get-Content .\\src\\entry.ps1","status":"failed","message":"Get-Content: Cannot find path 'D:\\work\\app\\src\\entry.ps1' because it does not exist.","revision":0,"turn":5}
+    ]
+  },
+  {
+    "id": "stall-31",
+    "stalled": false,
+    "events": [
+      {"command":"rg -n \"serializer\" packages/domain","status":"failed","message":"rg: packages/domain: IO error for operation on packages/domain: No such file or directory (os error 2)","revision":8,"turn":2},
+      {"command":"rg -n \"serializer\" packages/transport","status":"failed","message":"rg: packages/transport: IO error for operation on packages/transport: No such file or directory (os error 2)","revision":8,"turn":3},
+      {"command":"rg -n \"serializer\" packages/core","status":"failed","message":"rg: packages/core: IO error for operation on packages/core: No such file or directory (os error 2)","revision":8,"turn":4},
+      {"command":"rg -n \"serializer\" packages/web","status":"failed","message":"rg: packages/web: IO error for operation on packages/web: No such file or directory (os error 2)","revision":8,"turn":5}
+    ]
+  },
+  {
+    "id": "stall-32",
+    "stalled": true,
+    "events": [
+      {"command":"pwd","status":"ok","message":"/work/export","revision":8,"turn":10},
+      {"command":"git rev-parse --show-toplevel","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":8,"turn":11},
+      {"command":"pwd","status":"ok","message":"/work/export","revision":8,"turn":12},
+      {"command":"git rev-parse --show-toplevel","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":8,"turn":13},
+      {"command":"pwd","status":"ok","message":"/work/export","revision":8,"turn":14},
+      {"command":"git rev-parse --show-toplevel","status":"failed","message":"fatal: not a git repository (or any of the parent directories): .git","revision":8,"turn":15}
+    ]
+  },
+  {
+    "id": "stall-33",
+    "stalled": false,
+    "events": [
+      {"command":"pnpm install --frozen-lockfile","status":"failed","message":"ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json","revision":1,"turn":14},
+      {"command":"pnpm install --frozen-lockfile","status":"failed","message":"ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json","revision":1,"turn":15},
+      {"command":"pnpm install --lockfile-only","status":"ok","message":"Done in 1.3s","revision":1,"turn":16},
+      {"command":"pnpm install --frozen-lockfile","status":"ok","message":"Lockfile is up to date, resolution step is skipped\nAlready up to date","revision":2,"turn":17}
+    ]
+  },
+  {
+    "id": "stall-34",
+    "stalled": false,
+    "events": [
+      {"command":"curl -fSs https://packages.example.org/releases/index.json","status":"failed","message":"curl: (22) The requested URL returned error: 503","revision":1,"turn":4},
+      {"command":"curl -fSs https://packages.example.org/releases/index.json","status":"failed","message":"curl: (22) The requested URL returned error: 502","revision":1,"turn":5},
+      {"command":"curl -fSs https://packages.example.org/releases/index.json","status":"failed","message":"curl: (22) The requested URL returned error: 504","revision":1,"turn":6},
+      {"command":"curl -fSs https://packages.example.org/releases/index.json","status":"failed","message":"curl: (22) The requested URL returned error: 503","revision":1,"turn":7},
+      {"command":"curl -fSs https://packages.example.org/releases/index.json","status":"failed","message":"curl: (22) The requested URL returned error: 503","revision":1,"turn":8},
+      {"command":"curl -fSs https://packages.example.org/releases/index.json","status":"failed","message":"curl: (22) The requested URL returned error: 502","revision":1,"turn":9}
+    ]
+  },
+  {
+    "id": "stall-35",
+    "stalled": true,
+    "events": [
+      {"command":"pytest -q tests/test_labels.py","status":"failed","message":"FAILED tests/test_labels.py::test_slug - AssertionError: assert 'Foo Bar' == 'foo-bar'\n1 failed, 6 passed in 0.87s","revision":13,"turn":41},
+      {"command":"pytest -q tests/test_labels.py","status":"failed","message":"FAILED tests/test_labels.py::test_slug - AssertionError: assert 'Foo Bar' == 'foo-bar'\n1 failed, 6 passed in 1.02s","revision":13,"turn":42},
+      {"command":"pytest -q tests/test_labels.py","status":"failed","message":"FAILED tests/test_labels.py::test_slug - AssertionError: assert 'Foo Bar' == 'foo-bar'\n1 failed, 6 passed in 0.79s","revision":13,"turn":43},
+      {"command":"pytest -q tests/test_labels.py","status":"failed","message":"FAILED tests/test_labels.py::test_slug - AssertionError: assert 'Foo Bar' == 'foo-bar'\n1 failed, 6 passed in 0.92s","revision":13,"turn":44}
+    ]
+  },
+  {
+    "id": "stall-36",
+    "stalled": false,
+    "events": [
+      {"command":"pytest --rerun-failed tests/","status":"failed","message":"ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --rerun-failed","revision":4,"turn":6},
+      {"command":"pytest --rerun-failed tests/","status":"failed","message":"ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --rerun-failed","revision":4,"turn":7}
+    ]
+  },
+  {
+    "id": "stall-37",
+    "stalled": false,
+    "events": [
+      {"command":"go test ./worker","status":"failed","message":"--- FAIL: TestDrain (1.00s)\n    worker_test.go:49: 4 pending jobs, want 0\nFAIL","revision":3,"turn":22},
+      {"command":"go test ./worker","status":"failed","message":"--- FAIL: TestDrain (1.00s)\n    worker_test.go:49: 3 pending jobs, want 0\nFAIL","revision":3,"turn":23},
+      {"command":"go test ./worker","status":"failed","message":"--- FAIL: TestDrain (1.00s)\n    worker_test.go:49: 2 pending jobs, want 0\nFAIL","revision":3,"turn":24},
+      {"command":"go test ./worker","status":"failed","message":"--- FAIL: TestDrain (1.00s)\n    worker_test.go:49: 1 pending jobs, want 0\nFAIL","revision":3,"turn":25}
+    ]
+  },
+  {
+    "id": "stall-38",
+    "stalled": true,
+    "events": [
+      {"command":"pnpm install --frozen-lockfile","status":"failed","message":"ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json","revision":1,"turn":2},
+      {"command":"pnpm install --frozen-lockfile","status":"failed","message":"ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json","revision":1,"turn":3},
+      {"command":"pnpm install --frozen-lockfile","status":"failed","message":"ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json","revision":1,"turn":4},
+      {"command":"pnpm install --frozen-lockfile","status":"failed","message":"ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json","revision":1,"turn":5}
+    ]
+  },
+  {
+    "id": "stall-39",
+    "stalled": false,
+    "events": [
+      {"command":"pytest --rerun-failed tests/","status":"failed","message":"ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --rerun-failed","revision":2,"turn":9},
+      {"command":"pytest --reruns 1 tests/","status":"failed","message":"ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --reruns 1","revision":2,"turn":10},
+      {"command":"pytest --last-fail tests/","status":"failed","message":"ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --last-fail","revision":2,"turn":11},
+      {"command":"pytest --lf tests/","status":"ok","message":"2 passed, 25 deselected in 0.09s","revision":2,"turn":12}
+    ]
+  },
+  {
+    "id": "stall-40",
+    "stalled": false,
+    "events": [
+      {"command":"git fetch origin","status":"failed","message":"fatal: unable to access 'https://git.example.org/team/demo.git/': Could not resolve host: git.example.org","revision":7,"turn":16},
+      {"command":"curl -I https://git.example.org","status":"failed","message":"curl: (6) Could not resolve host: git.example.org","revision":7,"turn":17},
+      {"command":"git fetch origin","status":"failed","message":"fatal: unable to access 'https://git.example.org/team/demo.git/': Could not resolve host: git.example.org","revision":7,"turn":18},
+      {"command":"curl -I https://git.example.org","status":"failed","message":"curl: (6) Could not resolve host: git.example.org","revision":7,"turn":19},
+      {"command":"git fetch origin","status":"failed","message":"fatal: unable to access 'https://git.example.org/team/demo.git/': Could not resolve host: git.example.org","revision":7,"turn":20},
+      {"command":"curl -I https://git.example.org","status":"failed","message":"curl: (6) Could not resolve host: git.example.org","revision":7,"turn":21}
+    ]
+  }
+]
