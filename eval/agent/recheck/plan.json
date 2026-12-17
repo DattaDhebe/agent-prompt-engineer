@@ -1,0 +1,14 @@
+{
+  "prior": "0cf2e4ab03b2ed5997a436a47269c0fa583ef506dd6d9c4533dcb840030a2673",
+  "question": "Does the previous Codex extraction result hold on sixteen independent self-contained requests? Run the same follow-up separately on Claude Code, whose original comparison did not qualify.",
+  "design": "Inherit the frozen prefix protocol and its pinned client, cache, model, tool, project and scoring controls. Replace each mixed sequence with one warmup and sixteen distinct extraction questions, rotating the first item by one per repeat. Start with an empty local model cache every time. Three repeats of two setups per client. No answer reuse, retries, paid tools, model changes or new prompt instructions. No extra development runs. Include every outcome, count setup once per 200 future tasks and keep the three repeats separate.",
+  "decision": "Score both setups with the same existing automatic JSON delivery. Report raw and combined comparisons as diagnostics only. Require at least 30% lower estimated cost per correct answer and no first-attempt decline overall and per repeat under observed and full input prices, plus more cache reads and fewer fresh tokens. Zero successes leave cost per success undefined. An unmetered failure invalidates the comparison. Report both studies separately. Only qualify if both studies pass for that client. Do not enable caching on untested workloads or infer a general saving.",
+  "sources": {
+    "tasks.json": "fea89f96082d06c8ed286b1ddf5bf6a826b841fe4498b3ba8cc60989cc39e67d",
+    "run.mjs": "1b472b5c908b3485d4a10252a79642ac79481eaf329c210437e1582e0825b69e",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../cache/pricing.mjs": "d282f896023be1d972de873a39badce8565bf5671035d79c3f27543bca3bca3f",
+    "../prefix/plan.json": "0cf2e4ab03b2ed5997a436a47269c0fa583ef506dd6d9c4533dcb840030a2673",
+    "../prefix/results.json": "1557b531bd0ab0282bd57bafcd413aebc5584f985d29021fe3afa6a3ff41eb29"
+  }
+}

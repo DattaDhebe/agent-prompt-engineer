@@ -1,0 +1,161 @@
+[
+  {
+    "id": "recheck-01",
+    "workload": "extraction",
+    "request": "Our book club picked The Orchard Map for May. We're meeting in the Fern Room and reading through chapter 6. For my calendar, give me just one JSON object with book and room as strings and last_chapter as a number.",
+    "expected": {
+      "book": "The Orchard Map",
+      "room": "Fern Room",
+      "last_chapter": 6
+    }
+  },
+  {
+    "id": "recheck-02",
+    "workload": "extraction",
+    "request": "I need the latest pickup details in raw JSON. The bakery first told me 2 pm, then sent a correction moving pickup to 3:45 pm. It's still at counter 7. Return only an object with pickup_time as a 24-hour HH:MM string and counter as an integer.",
+    "expected": {
+      "pickup_time": "15:45",
+      "counter": 7
+    }
+  },
+  {
+    "id": "recheck-03",
+    "workload": "extraction",
+    "request": "Turn this fabric label into a single JSON object and skip any commentary. The label says 'Brushed cotton, sage green, 140 cm wide'. Use color for the color exactly as written, width_cm for the width and length_cm for the length. Measurements should be numbers. Put JSON null for a measurement the label leaves out.",
+    "expected": {
+      "color": "sage green",
+      "width_cm": 140,
+      "length_cm": null
+    }
+  },
+  {
+    "id": "recheck-04",
+    "workload": "extraction",
+    "request": "My bird log needs a count for each species. I saw 12 sparrows and 2 robins at the feeder this morning. No finches showed up. Reply with the JSON object alone, using the integer fields sparrows, robins and finches.",
+    "expected": {
+      "sparrows": 12,
+      "robins": 2,
+      "finches": 0
+    }
+  },
+  {
+    "id": "recheck-05",
+    "workload": "extraction",
+    "request": "Here's the exact wording for a batch of stickers, between brackets.\n[Ask me about my \"tiny\" garden!]\nI want 30 copies. Give the printer one raw JSON object with text (the string inside the brackets, keeping the double quotes and punctuation) and copies (a number). Nothing else.",
+    "expected": {
+      "text": "Ask me about my \"tiny\" garden!",
+      "copies": 30
+    }
+  },
+  {
+    "id": "recheck-06",
+    "workload": "extraction",
+    "request": "Could you pull the details for the outbound leg only? I'm taking train D18 from Lark Hill to Bell Quay on Monday and train D81 back on Friday. Output only a JSON object with four strings named train, from, to and weekday. Use the full station names.",
+    "expected": {
+      "train": "D18",
+      "from": "Lark Hill",
+      "to": "Bell Quay",
+      "weekday": "Monday"
+    }
+  },
+  {
+    "id": "recheck-07",
+    "workload": "extraction",
+    "request": "For the campsite listing, fill in the boolean fields dogs_allowed, fires_allowed and drinking_water. Dogs are welcome on a leash. Campfires are banned all year. There's a drinking water tap by the gate. Send just one JSON object.",
+    "expected": {
+      "dogs_allowed": true,
+      "fires_allowed": false,
+      "drinking_water": true
+    }
+  },
+  {
+    "id": "recheck-08",
+    "workload": "extraction",
+    "request": "The gallery card reads 'South Steps — lino print by Ari Vale, made in 1987, acquired in 2004'. I only need the work's title and the year it was made. Send a bare JSON object using title (string) and year_made (integer).",
+    "expected": {
+      "title": "South Steps",
+      "year_made": 1987
+    }
+  },
+  {
+    "id": "recheck-09",
+    "workload": "extraction",
+    "request": "I'm entering a dry cleaning ticket. Ticket 00428 is for 3 shirts, 1 jacket and 2 scarves. The total came to $26.50. Can you give me only a JSON object with ticket as a string preserving all digits, shirts, jackets and scarves as integer counts, and total_usd as a number?",
+    "expected": {
+      "ticket": "00428",
+      "shirts": 3,
+      "jackets": 1,
+      "scarves": 2,
+      "total_usd": 26.5
+    }
+  },
+  {
+    "id": "recheck-10",
+    "workload": "extraction",
+    "request": "Please update my reminder from this note. 'The seed swap has moved from 8 March 2027 to 15 March 2027. We'll still be at Copper Hall. The start time will be announced later.' Return one JSON object only. Use date as a YYYY-MM-DD string for the new date, venue as a string and start_time as an HH:MM string or null if unknown.",
+    "expected": {
+      "date": "2027-03-15",
+      "venue": "Copper Hall",
+      "start_time": null
+    }
+  },
+  {
+    "id": "recheck-11",
+    "workload": "extraction",
+    "request": "My recipe app accepts a plain JSON object with just two numeric fields, oven_c and bake_minutes. The instructions say to preheat to 190°C, chill the dough for 25 minutes, bake for 14 minutes and let it cool for 10 minutes. Send only the object for the baking step.",
+    "expected": {
+      "oven_c": 190,
+      "bake_minutes": 14
+    }
+  },
+  {
+    "id": "recheck-12",
+    "workload": "extraction",
+    "request": "Make one JSON record for the finished photo and leave out all other text. The original was 4032 pixels wide by 3024 high. I cropped it to 1800 pixels wide by 2400 high and saved it as porch-final.jpg. Include filename as a string and width_px and height_px as integers.",
+    "expected": {
+      "filename": "porch-final.jpg",
+      "width_px": 1800,
+      "height_px": 2400
+    }
+  },
+  {
+    "id": "recheck-13",
+    "workload": "extraction",
+    "request": "The library charges $4 to replace a lost card, but a first card is free. You can apply in person without an appointment. For first-time applicants, what's the fee and do they need an appointment? Answer exclusively with a JSON object containing fee_usd (number) and appointment_required (boolean).",
+    "expected": {
+      "fee_usd": 0,
+      "appointment_required": false
+    }
+  },
+  {
+    "id": "recheck-14",
+    "workload": "extraction",
+    "request": "I'm cataloging a secondhand bike from an ad that says 'Blue commuter bike, 54 cm frame, 7 gears. Message me for the price.' Extract the frame size, gear count and asking price in dollars into one raw JSON object. Name the fields frame_cm, gears and price_usd. Use numbers for stated values and null for anything missing. No extra text.",
+    "expected": {
+      "frame_cm": 54,
+      "gears": 7,
+      "price_usd": null
+    }
+  },
+  {
+    "id": "recheck-15",
+    "workload": "extraction",
+    "request": "From the race results below, give me the row for bib 62 as a single JSON object with no formatting around it. I need bib and place as integers and finish as the exact time string shown.\nBib 26 | place 4 | 00:21:52\nBib 62 | place 9 | 00:23:08\nBib 92 | place 16 | 00:26:12",
+    "expected": {
+      "bib": 62,
+      "place": 9,
+      "finish": "00:23:08"
+    }
+  },
+  {
+    "id": "recheck-16",
+    "workload": "extraction",
+    "request": "Here's the final version of our pottery order. We originally asked for 8 mugs in sand and 4 bowls in slate. We cut the mugs to 6 and changed their glaze to moss. The bowls stayed the same. Respond with only one JSON object using mug_count and bowl_count for the final quantities (integers) and mug_glaze and bowl_glaze for the final glaze names (lowercase strings).",
+    "expected": {
+      "mug_count": 6,
+      "bowl_count": 4,
+      "mug_glaze": "moss",
+      "bowl_glaze": "slate"
+    }
+  }
+]
