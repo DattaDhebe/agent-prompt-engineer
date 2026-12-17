@@ -1,0 +1,259 @@
+{
+  "blocks": [
+    {
+      "agent":"codex","arm":"baseline","repeat":1,"version":"codex-cli 0.177.4","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af","developerParts":3,"attribution":null,"setup":{"input":5228,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-01","repeat":1,"input":1602,"output":30,"cacheRead":3666,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-02","repeat":1,"input":1620,"output":26,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":1,"input":1625,"output":33,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":1,"input":1609,"output":32,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":1,"input":1618,"output":25,"cacheRead":3666,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":1,"input":1614,"output":37,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-07","repeat":1,"input":1604,"output":25,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-08","repeat":1,"input":1617,"output":27,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":1,"input":1630,"output":51,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-10","repeat":1,"input":1641,"output":163,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":1,"input":1623,"output":27,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":1,"input":1627,"output":34,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":1,"input":1616,"output":19,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-14","repeat":1,"input":1634,"output":32,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":1,"input":1659,"output":31,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-16","repeat":1,"input":1643,"output":43,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true}
+      ]
+    },
+    {
+      "agent":"codex","arm":"optimized","repeat":1,"version":"codex-cli 0.177.4","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af","developerParts":3,"attribution":null,"setup":{"input":5227,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-01","repeat":1,"input":53,"output":25,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-02","repeat":1,"input":69,"output":26,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":1,"input":74,"output":33,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":1,"input":59,"output":32,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":1,"input":69,"output":21,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":1,"input":65,"output":37,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-07","repeat":1,"input":55,"output":25,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-08","repeat":1,"input":67,"output":23,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-09","repeat":1,"input":81,"output":55,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":1,"input":92,"output":52,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":1,"input":72,"output":23,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-12","repeat":1,"input":78,"output":30,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-13","repeat":1,"input":67,"output":19,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-14","repeat":1,"input":84,"output":25,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":1,"input":107,"output":22,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-16","repeat":1,"input":93,"output":43,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true}
+      ]
+    },
+    {
+      "agent":"claude","arm":"optimized","repeat":1,"version":"2.1.351 (Claude Code)","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","developerParts":0,"attribution":false,"setup":{"input":1541,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-01","repeat":1,"input":53,"output":34,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-02","repeat":1,"input":69,"output":26,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":1,"input":74,"output":33,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":1,"input":59,"output":32,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":1,"input":69,"output":30,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":1,"input":65,"output":41,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":1,"input":55,"output":29,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":1,"input":67,"output":27,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":1,"input":81,"output":55,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":1,"input":92,"output":39,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":1,"input":72,"output":27,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":1,"input":78,"output":39,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":1,"input":67,"output":23,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":1,"input":84,"output":32,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":1,"input":107,"output":31,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-16","repeat":1,"input":93,"output":47,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true}
+      ]
+    },
+    {
+      "agent":"claude","arm":"baseline","repeat":1,"version":"2.1.351 (Claude Code)","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","developerParts":0,"attribution":true,"setup":{"input":1571,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-01","repeat":1,"input":1590,"output":34,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-02","repeat":1,"input":1606,"output":26,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":1,"input":1610,"output":33,"cacheRead":23,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":1,"input":1596,"output":32,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":1,"input":1607,"output":30,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":1,"input":1601,"output":37,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-07","repeat":1,"input":1592,"output":29,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":1,"input":1603,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":1,"input":1618,"output":55,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":1,"input":1630,"output":39,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":1,"input":1608,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":1,"input":1615,"output":39,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":1,"input":1604,"output":23,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":1,"input":1621,"output":32,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":1,"input":1644,"output":26,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-16","repeat":1,"input":1630,"output":43,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true}
+      ]
+    },
+    {
+      "agent":"claude","arm":"baseline","repeat":2,"version":"2.1.351 (Claude Code)","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","developerParts":0,"attribution":true,"setup":{"input":1571,"output":3,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-02","repeat":2,"input":1606,"output":26,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":2,"input":1610,"output":33,"cacheRead":23,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":2,"input":1596,"output":32,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":2,"input":1607,"output":30,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":2,"input":1601,"output":41,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":2,"input":1592,"output":29,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":2,"input":1603,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":2,"input":1618,"output":55,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":2,"input":1630,"output":42,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":2,"input":1608,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":2,"input":1615,"output":39,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":2,"input":1604,"output":23,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":2,"input":1621,"output":32,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":2,"input":1644,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-16","repeat":2,"input":1630,"output":47,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-01","repeat":2,"input":1590,"output":34,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true}
+      ]
+    },
+    {
+      "agent":"claude","arm":"optimized","repeat":2,"version":"2.1.351 (Claude Code)","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","developerParts":0,"attribution":false,"setup":{"input":1541,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-02","repeat":2,"input":69,"output":26,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":2,"input":74,"output":33,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":2,"input":59,"output":32,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":2,"input":69,"output":30,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":2,"input":65,"output":47,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":false},
+        {"id":"recheck-07","repeat":2,"input":55,"output":29,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":2,"input":67,"output":27,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":2,"input":81,"output":55,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":2,"input":92,"output":39,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":2,"input":72,"output":27,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":2,"input":78,"output":39,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":2,"input":67,"output":23,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":2,"input":84,"output":32,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":2,"input":107,"output":31,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-16","repeat":2,"input":93,"output":43,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-01","repeat":2,"input":53,"output":30,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true}
+      ]
+    },
+    {
+      "agent":"codex","arm":"optimized","repeat":2,"version":"codex-cli 0.177.4","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af","developerParts":3,"attribution":null,"setup":{"input":5227,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-02","repeat":2,"input":69,"output":26,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":2,"input":74,"output":33,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":2,"input":59,"output":28,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-05","repeat":2,"input":69,"output":26,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":2,"input":65,"output":41,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":2,"input":55,"output":29,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":2,"input":67,"output":27,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":2,"input":81,"output":55,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":2,"input":92,"output":40,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":2,"input":72,"output":23,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":2,"input":78,"output":39,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":2,"input":67,"output":19,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-14","repeat":2,"input":84,"output":32,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":2,"input":107,"output":31,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-16","repeat":2,"input":93,"output":30,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-01","repeat":2,"input":53,"output":30,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true}
+      ]
+    },
+    {
+      "agent":"codex","arm":"baseline","repeat":2,"version":"codex-cli 0.177.4","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af","developerParts":3,"attribution":null,"setup":{"input":5226,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-02","repeat":2,"input":1619,"output":26,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-03","repeat":2,"input":1624,"output":29,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-04","repeat":2,"input":1607,"output":28,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-05","repeat":2,"input":1619,"output":30,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":2,"input":1616,"output":41,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":2,"input":1605,"output":29,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":2,"input":1617,"output":27,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":2,"input":1631,"output":51,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-10","repeat":2,"input":1643,"output":69,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":2,"input":1622,"output":23,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":2,"input":1628,"output":35,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-13","repeat":2,"input":1617,"output":23,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":2,"input":1634,"output":32,"cacheRead":3666,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":2,"input":1656,"output":26,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-16","repeat":2,"input":1643,"output":43,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-01","repeat":2,"input":1603,"output":34,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true}
+      ]
+    },
+    {
+      "agent":"codex","arm":"baseline","repeat":3,"version":"codex-cli 0.177.4","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af","developerParts":3,"attribution":null,"setup":{"input":5227,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-03","repeat":3,"input":1624,"output":20,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-04","repeat":3,"input":1609,"output":32,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":3,"input":1619,"output":30,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":3,"input":1615,"output":37,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-07","repeat":3,"input":1604,"output":29,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":3,"input":1618,"output":27,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":3,"input":1631,"output":51,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-10","repeat":3,"input":1643,"output":39,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":3,"input":1622,"output":27,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":3,"input":1628,"output":39,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":3,"input":1618,"output":19,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-14","repeat":3,"input":1633,"output":32,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":3,"input":1658,"output":27,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-16","repeat":3,"input":1643,"output":37,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-01","repeat":3,"input":1605,"output":34,"cacheRead":3665,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-02","repeat":3,"input":1619,"output":26,"cacheRead":3666,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false}
+      ]
+    },
+    {
+      "agent":"codex","arm":"optimized","repeat":3,"version":"codex-cli 0.177.4","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af","developerParts":3,"attribution":null,"setup":{"input":5227,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-03","repeat":3,"input":74,"output":29,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-04","repeat":3,"input":59,"output":32,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":3,"input":69,"output":30,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":3,"input":65,"output":41,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":3,"input":55,"output":29,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":3,"input":67,"output":23,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-09","repeat":3,"input":81,"output":51,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-10","repeat":3,"input":92,"output":26,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-11","repeat":3,"input":72,"output":19,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-12","repeat":3,"input":78,"output":39,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":3,"input":67,"output":23,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":3,"input":84,"output":32,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":3,"input":107,"output":27,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-16","repeat":3,"input":93,"output":47,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-01","repeat":3,"input":53,"output":34,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-02","repeat":3,"input":69,"output":26,"cacheRead":5215,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false}
+      ]
+    },
+    {
+      "agent":"claude","arm":"optimized","repeat":3,"version":"2.1.351 (Claude Code)","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","developerParts":0,"attribution":false,"setup":{"input":1541,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-03","repeat":3,"input":74,"output":42,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":false},
+        {"id":"recheck-04","repeat":3,"input":59,"output":32,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":3,"input":69,"output":30,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":3,"input":65,"output":41,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":3,"input":55,"output":29,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":3,"input":67,"output":27,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":3,"input":81,"output":55,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":3,"input":92,"output":39,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":3,"input":72,"output":27,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":3,"input":78,"output":39,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":3,"input":67,"output":23,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":3,"input":84,"output":32,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":3,"input":107,"output":22,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-16","repeat":3,"input":93,"output":47,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-01","repeat":3,"input":53,"output":34,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-02","repeat":3,"input":69,"output":26,"cacheRead":1529,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false}
+      ]
+    },
+    {
+      "agent":"claude","arm":"baseline","repeat":3,"version":"2.1.351 (Claude Code)","planSha256":"d00dff0530dfbf51be06a71ca9256f3673782d2b818d77c372f6928edf9b48d6","toolsHash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","developerParts":0,"attribution":true,"setup":{"input":1571,"output":2,"cacheRead":0,"cacheWrite":0,"extraCost":0},
+      "trials": [
+        {"id":"recheck-03","repeat":3,"input":1611,"output":33,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-04","repeat":3,"input":1596,"output":32,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-05","repeat":3,"input":1607,"output":30,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-06","repeat":3,"input":1601,"output":41,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-07","repeat":3,"input":1592,"output":29,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-08","repeat":3,"input":1603,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-09","repeat":3,"input":1618,"output":55,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-10","repeat":3,"input":1630,"output":47,"cacheRead":21,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-11","repeat":3,"input":1608,"output":27,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-12","repeat":3,"input":1615,"output":39,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-13","repeat":3,"input":1604,"output":23,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false},
+        {"id":"recheck-14","repeat":3,"input":1621,"output":32,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-15","repeat":3,"input":1644,"output":22,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":true,"success":true,"changed":false,"delivered":true},
+        {"id":"recheck-16","repeat":3,"input":1630,"output":47,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-01","repeat":3,"input":1590,"output":34,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":true,"delivered":true},
+        {"id":"recheck-02","repeat":3,"input":1606,"output":26,"cacheRead":22,"cacheWrite":0,"extraCost":0,"first":false,"success":false,"changed":false,"delivered":false}
+      ]
+    }
+  ],
+  "reviews": [
+
+  ]
+}

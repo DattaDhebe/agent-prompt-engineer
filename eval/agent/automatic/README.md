@@ -83,3 +83,5 @@ node scripts/check-automatic.mjs
 ```
 
 The last command runs a separate launch check excluded from the evaluation. It installs the standard rules in two temporary Git projects and starts the real CLI entry point. In the original six-call run, both clients removed one unwanted fence and delivered the exact object for the pear example. Both kept replies untouched for a Markdown request and for `--full`. The project instructions still passed the installation check afterward. The current eight-call check also verifies that each client still forwards a [record lookup](../records/README.md) to the model. Samples can vary.
+
+We also ran the pear example with the packaged [v0.5.0 launcher](https://github.com/DattaDhebe/agent-prompt-engineer/tree/v0.5.0) in a fresh project. Both clients activated the formatter in automatic mode and bypassed it with `--full`. Codex delivered the exact object in both modes. Claude Code missed the exact answer in both. These four calls checked the installed launcher separately from the benchmark. Always check the values when consuming JSON.

@@ -1,10 +1,23 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,380 single-turn attempts, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,572 single-turn attempts, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
 
 ## Cache reuse across different requests
 
-The [new comparison](prefix/README.md) starts the server with an empty cache before each repeat. In 240 attempts, only **Codex extraction** passed the cost and accuracy checks at both prices, rising from 6 to 9 correct answers out of 15. Each setup used the same automatic JSON formatter. Claude Code writing fell from three correct answers to one. All other workloads lost a pass or had no successes in at least one repeat. Keep the regular launcher pending replication. [Explore cache prices and scores with or without JSON formatting](https://dattadhebe.github.io/agent-prompt-engineer/agents/#prefix).
+The [first study](prefix/README.md) started the server with an empty cache before each repeat. In 240 attempts, only **Codex extraction** passed the cost and accuracy checks at both prices, rising from 6 to 9 correct answers out of 15. Claude Code writing fell from three correct answers to one. Every other comparison lost a pass or had no successes in at least one repeat.
+
+The [independent extraction study](recheck/README.md) added 192 attempts. Both setups again used the same automatic JSON formatter. Codex improved from 31/48 to 34/48, but estimated savings fell to 9.1% at full input prices. Claude Code dropped from 27/48 to 25/48. Neither cache change qualifies. [Compare the studies at different cache prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#recheck).
+
+## JavaScript repair requests
+
+We screened two reminders for users who supply a single function and want only the corrected function back. Each selector had to recognize at least one new task and leave every ambiguous or unrelated request unchanged.
+
+| Selector | Clear requests recognized | Other requests changed | New tasks selected | Result |
+| --- | ---: | ---: | ---: | --- |
+| [First](repair/screen.json) | 6/24 | 0/36 | 0/10 | Reached no tasks |
+| [Broader](function/screen.json) | 6/30 | 1/45 | 3/10 | Selected a request that relied on an earlier message |
+
+Each screen used different requests. Neither advanced to model calls or changed the launcher. There are no accuracy or savings estimates for these reminders. Reproduce both checks with `node eval/agent/repair/screen.mjs` and `node eval/agent/function/screen.mjs`.
 
 ## Single-value lookups
 

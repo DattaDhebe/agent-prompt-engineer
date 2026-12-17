@@ -22,6 +22,7 @@ import { published as verifiedAutomatic } from '../eval/agent/automatic/run.mjs'
 import { published as verifiedBatch } from '../eval/agent/batch/report.mjs';
 import { published as verifiedRecords } from '../eval/agent/records/evidence.mjs';
 import { published as verifiedPrefix } from '../eval/agent/prefix/report.mjs';
+import { published as verifiedRecheck } from '../eval/agent/recheck/run.mjs';
 import { protocol as pastedProtocol, audit as pastedAudit } from '../eval/agent/pasted/run.mjs';
 import { pastedValue } from '../profiles/pasted.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
@@ -131,7 +132,7 @@ export async function verifiedMixed() {
   return verifyMixed(await mixedProtocol(), JSON.parse(await readText(source('mixed/results.json'))));
 }
 
-export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix };
+export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix, verifiedRecheck };
 
 // The formatter can only change extraction. Share the remaining verified
 // cards between all three views instead of shipping two more copies.
@@ -219,6 +220,7 @@ export async function agentScript() {
     'const mixedReport = ' + JSON.stringify(await verifiedMixed()) + ';\n' +
     'const cacheReport = ' + JSON.stringify(await verifiedCache()) + ';\n' +
     await prefixScript() +
+    'const recheckReport = ' + JSON.stringify(await verifiedRecheck()) + ';\n' +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
     'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
     'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n' +

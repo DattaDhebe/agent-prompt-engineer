@@ -2,7 +2,7 @@
 
 [Compare the prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#prefix) · [Frozen design](plan.json) · [All 240 attempts and 12 warmups](results.json)
 
-**Leave the regular launcher in place.** Codex data extraction was the only comparison to pass at both prices in all three repeats. With the existing JSON formatter on both sides, it went from two to three correct answers out of five each time. At the assumed discount the estimated cost per correct answer fell 76.4%. With reads priced as fresh input, it fell 33.3%. The task set is small and this result needs independent replication.
+**Leave the regular launcher in place.** Codex data extraction was the only comparison to pass at both prices in all three repeats. With the existing JSON formatter on both sides, it went from two to three correct answers out of five each time. At the assumed discount the estimated cost per correct answer fell 76.4%. With reads priced as fresh input, it fell 33.3%. On [16 independent extraction requests](../recheck/README.md) the full-price saving fell to 9.1%, below the required 30%.
 
 ## Accuracy and cost per success
 
@@ -11,7 +11,7 @@ This table uses the existing JSON formatter in both setups. Each pair shows orig
 | Client and workload | First passes by repeat | Total out of 15 | Estimated cost per correct task | Decision |
 | --- | --- | ---: | ---: | --- |
 | Codex code repairs | 0→0, 0→0, 0→0 | 0→0 | Undefined → undefined | No successful repairs |
-| Codex extraction | 2→3, 2→3, 2→3 | 6→9 | $0.005414 → $0.001279 | Replicate |
+| Codex extraction | 2→3, 2→3, 2→3 | 6→9 | $0.005414 → $0.001279 | Passed here only |
 | Codex classification | 2→2, 3→2, 1→3 | 6→7 | $0.005067 → $0.001349 | Lost one in repeat 2 |
 | Codex writing | 0→0, 1→0, 0→1 | 1→1 | $0.033262 → $0.012046 | Zero passes in some repeats |
 | Claude Code repairs | 1→2, 0→1, 0→0 | 1→3 | $0.027402 → $0.002796 | Zero passes in some repeats |

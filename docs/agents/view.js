@@ -30,11 +30,33 @@ const lookupCopy = document.getElementById('lookup-copy');
 const lookupMode = document.getElementById('lookup-mode');
 const readPrice = document.getElementById('read-price');
 const number = n => n.toLocaleString('en-US');
+const freshStudy = () => ['prefix', 'recheck'].includes(variant.value);
+
+function replication(agent, mode) {
+  const box = document.getElementById('replication').content.firstElementChild.cloneNode(true);
+  const body = box.querySelector('tbody');
+  const results = [prefixReport, recheckReport].map(study => study[prefixMode.value][mode][agent].extraction);
+  for (const [i, report] of results.entries()) {
+    const row = newRow(body, i ? '16 new tasks' : '5 tasks');
+    for (const run of [report.baseline, report.optimized]) {
+      const cost = document.createElement('small');
+      cost.textContent = dollars(run.costPerSuccess);
+      row.insertCell().append(run.first + '/' + run.attempts, cost);
+    }
+  }
+  box.querySelector('.replication-help').textContent =
+    'Each study ran three times. The first mixed extraction with other work. The second used only new extraction requests.';
+  box.querySelector('.replication-decision').textContent = prefixMode.value !== 'both'
+    ? 'Diagnostic only. The main test uses automatic JSON in both setups.'
+    : agent === 'codex' ? 'Accuracy held or improved in each repeat. At full input prices the saving fell below 30% in the new study.'
+    : 'The new study lost one correct answer in each of the last two repeats. A lower price cannot make up for that loss.';
+  return box;
+}
 
 function simulate() {
   const agent = controls.querySelector('input:checked').value;
-  const prefix = variant.value === 'prefix';
-  const dataset = prefix ? prefixReport[prefixMode.value] : cacheReport;
+  const prefix = freshStudy();
+  const dataset = prefix ? (variant.value === 'recheck' ? recheckReport : prefixReport)[prefixMode.value] : cacheReport;
   const body = document.getElementById('price-rows');
   body.replaceChildren();
   document.getElementById('price-value').value = readPrice.value + '%';
@@ -52,10 +74,11 @@ function simulate() {
 }
 
 function tokenChart(reports, mode, label) {
-  const prefix = variant.value === 'prefix';
+  const prefix = freshStudy();
   prefixMode.parentElement.hidden = !prefix;
   document.getElementById('prefix-help').hidden = !prefix;
-  document.getElementById('prefix-protocol').hidden = !prefix;
+  document.getElementById('prefix-protocol').hidden = variant.value !== 'prefix';
+  document.getElementById('recheck-protocol').hidden = variant.value !== 'recheck';
   document.getElementById('reuse-help').hidden = prefix;
   document.getElementById('cache-protocol').hidden = prefix;
   document.getElementById('price-optimized').textContent = label;
@@ -97,7 +120,8 @@ function tokenChart(reports, mode, label) {
     group.append(title, svg, legend);
     bars.append(group);
   }
-  document.getElementById('cache-totals').textContent = 'Estimated total for the 60 attempts in each setup ' +
+  const attempts = rows.reduce((n, r) => n + r.baseline.attempts, 0);
+  document.getElementById('cache-totals').textContent = 'Estimated total for the ' + attempts + ' attempts in each setup ' +
     (mode === 'observed' ? 'with cache discounts' : 'at fresh input prices') + ' · ' + amounts.join(' → ') +
     '. The chart shows each category as a share of its own total.';
 }
@@ -228,9 +252,13 @@ function card(id, agent, mode, dataset, label) {
   panel.setAttribute('aria-labelledby', id);
   const badge = panel.querySelector('.badge');
   const conditional = !cacheInfo.hidden && !eligible && report.meetsTarget && !report.inconclusive;
-  badge.textContent = eligible ? 'Meets target' : conditional ? 'At this rate only' : 'Keep original';
-  badge.classList.toggle('conditional', conditional);
-  badge.classList.toggle('eligible', eligible);
+  const diagnostic = freshStudy() && prefixMode.value !== 'both';
+  const missedRepeat = variant.value === 'prefix' && id === 'extraction' && eligible &&
+    !Object.values(recheckReport.both).every(view => view[agent].extraction.meetsTarget);
+  badge.textContent = diagnostic ? 'Diagnostic' : missedRepeat ? 'First study only' :
+    eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') : 'Keep original';
+  badge.classList.toggle('conditional', conditional || missedRepeat);
+  badge.classList.toggle('eligible', eligible && !diagnostic && !missedRepeat);
   const body = panel.querySelector('tbody');
   for (const [name, run] of [['Original', report.baseline], [label, report.optimized]]) {
     const row = newRow(body, name);
@@ -281,17 +309,23 @@ function card(id, agent, mode, dataset, label) {
     note.className = 'guide-note';
     const share = r => (100 * r.cacheRead / (r.input + r.cacheWrite + r.cacheRead)).toFixed(1) + '%';
     note.textContent = 'Share of input served from cache · ' + share(report.baseline) + ' → ' + share(report.optimized);
-    if (variant.value === 'prefix') {
+    if (freshStudy()) {
       const prices = report.prices;
       note.textContent += '. Passes gained ' + report.gained + ', lost ' + report.lost + '.';
       const range = document.createElement('p');
       range.className = 'price-range';
-      range.textContent = prices?.min === 0 && prices.max === 100 ? 'Passes at all tested prices. Needs replication.' :
+      range.textContent = prices?.min === 0 && prices.max === 100 ? 'Passes at all tested prices in this study.' :
         prices ? 'Meets the target with cached input at ' +
         (prices.min === prices.max ? prices.max + '%' : prices.min + '–' + prices.max + '%') +
         ' of the fresh rate.' : 'No tested cache price passes every check.';
       if (report.savings === null && !report.baseline.success && !report.optimized.success) {
         panel.querySelector('.reason').textContent = 'Neither setup produced a correct answer. Cost per success is undefined.';
+      }
+      if (variant.value === 'prefix' && id === 'extraction' && !diagnostic) {
+        const link = document.createElement('a');
+        link.href = '#recheck';
+        link.textContent = 'See why the repeat study fell short ↗';
+        range.append(' ', link);
       }
       details.before(note, range);
     } else details.before(note);
@@ -381,6 +415,7 @@ function render() {
     context: [contextReport, 'Scoped'],
     mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
     prefix: [prefixReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
+    recheck: [recheckReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
@@ -391,11 +426,12 @@ function render() {
   setup.parentElement.hidden = !scoped;
   const mode = scoped ? setup.value : cache.value;
   const reports = dataset[mode][agent];
-  cacheInfo.hidden = !['reuse', 'prefix'].includes(variant.value);
+  cacheInfo.hidden = variant.value !== 'reuse' && !freshStudy();
   if (!cacheInfo.hidden) tokenChart(reports, mode, label);
   batchInfo.hidden = variant.value !== 'batch';
   if (!batchInfo.hidden) batchTotals(reports);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
+  if (variant.value === 'recheck') cards.push(replication(agent, mode));
   const lookup = variant.value === 'records';
   lookupPanel.hidden = !lookup;
   if (lookup) {
@@ -452,11 +488,15 @@ function render() {
   } else if (variant.value === 'decision') {
     decision.textContent = name + ' · ' + (count ? 'Repeat the study before enabling this example.' :
       'Keep the original request. The example missed the deployment criteria.');
+  } else if (variant.value === 'recheck') {
+    decision.textContent = name + ' · ' + (prefixMode.value === 'both'
+      ? 'Keep the original launcher. The repeat study missed at least one required check.'
+      : 'Diagnostic only. Changing the JSON setting does not qualify the cache change.');
   } else if (!cacheInfo.hidden) {
     const passing = Object.values(reports).filter(r => r.meetsTarget && !r.inconclusive).length;
     decision.textContent = name + ' · ' + passing + ' of 4 workloads meet the target ' +
       (mode === 'observed' ? 'at the assumed cache discount.' : 'when all input is charged at the fresh rate.') +
-      ' Keep the original setup pending replication.';
+      ' Keep the original setup.';
   } else {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads meet the target under both pricing options. The goal is 30% lower cost with no loss in accuracy.';
@@ -478,6 +518,11 @@ function render() {
       ' eligible requests and selected ' + falseSelections + '/' + unrelated + ' other requests.',
     reuse: 'Only the temporary folder path is reused. No files or answers carry over. The two runs have separate cold starts and the same task order. ' +
       (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'This reprices the same calls. It does not simulate an empty cache.'),
+    recheck: (agent === 'codex' ? 'Codex keeps the empty client folder at the same path.' :
+      'Claude Code omits a request fingerprint from its prompt.') +
+      ' Each setup started each of three repeats with an empty cache, one warmup and 16 distinct extraction requests. ' +
+      prefixMode.selectedOptions[0].textContent + '. ' +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
     prefix: (agent === 'codex' ? 'Codex keeps the temporary folder path stable.' :
       'Claude Code uses its built-in option to omit the header containing a request fingerprint.') +
       ' Every request starts in an empty client home. Each of three repeats starts a fresh local server per setup for one warmup and 20 distinct requests. ' +
@@ -511,7 +556,7 @@ function render() {
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
-    typeof prefixReport === 'undefined' ||
+    typeof prefixReport === 'undefined' || typeof recheckReport === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
