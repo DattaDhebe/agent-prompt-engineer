@@ -29,6 +29,7 @@ import { comparison as verifiedCommon, reprice } from '../eval/agent/common/pric
 import { commonRole } from '../eval/agent/common/role.mjs';
 import { published as verifiedChecks } from '../eval/agent/checks/interrupted.mjs';
 import { browserChecks } from './export-check-preview.mjs';
+import { published as verifiedConfirm } from '../eval/agent/confirm/report.mjs';
 import { published as verifiedRoute } from '../eval/agent/route/report.mjs';
 import { switchPrice } from '../eval/agent/route/scenario.mjs';
 import { published as verifiedWork } from '../eval/agent/work/report.mjs';
@@ -145,7 +146,7 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm };
 
 export async function browserWork() {
   const body = (await readText(new URL('../profiles/work.mjs', import.meta.url)))
@@ -246,6 +247,7 @@ export async function agentScript() {
     await browserChecks() +
     await browserWork() +
     switchPrice.toString().replaceAll('\r\n', '\n') + '\n' +
+    'const confirmReport = ' + JSON.stringify(await verifiedConfirm()) + ';\n' +
     'const routeReport = ' + JSON.stringify(await verifiedRoute()) + ';\n' +
     atReadRate.toString().replaceAll('\r\n', '\n') + '\n' +
     reprice.toString().replaceAll('\r\n', '\n') + '\n' +

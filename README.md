@@ -158,7 +158,7 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 **What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
 
-**Would a smaller model cost less per correct answer?** [Compare model prices and shorter instructions](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route) using [432 local attempts](eval/agent/route/README.md). Move the price slider to see where the 4B model could save 30% or 50% while keeping first-attempt accuracy at least level.
+**Would a smaller model cost less per correct answer?** [Compare model prices and shorter instructions](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route) using [432 local attempts](eval/agent/route/README.md). In a [192-attempt Claude Code follow-up](https://dattadhebe.github.io/agent-prompt-engineer/agents/#confirm), a shorter role helped code repair but reduced writing accuracy. The launcher keeps the standard instructions.
 
 **Would your agent remember the right command?** [Try the project memory and retry preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#work). Change a simulated lockfile or repeat a failed command. The [study](eval/agent/work/README.md) found missed questions and missed stalls, so both experiments stay off.
 

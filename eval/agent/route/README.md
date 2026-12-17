@@ -2,7 +2,7 @@
 
 [Explore cost and accuracy](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route) · [Study plan](plan.json) · [Public results](results.json)
 
-**Claude Code on Qwen3 4B Instruct passed the first same-model comparison.** Shortening the agent role lowered estimated cost per correct answer by 41.8% to 54.2% across the four workloads with discounted cache reads. Both setups passed 36/72 attempts. Code repair remained weak. Just one of six functions passed, three times. A second sample is needed before changing the launcher.
+**Claude Code on Qwen3 4B Instruct passed the first same-model comparison.** Shortening the agent role lowered estimated cost per correct answer by 41.8% to 54.2% across the four workloads with discounted cache reads. Both setups passed 36/72 attempts. Code repair remained weak. Just one of six functions passed, three times. The [independent follow-up](../confirm/README.md) lost three writing passes, so the launcher retains the standard role.
 
 **Codex did not qualify.** A compact role and stable home path helped extraction and classification. Code repairs had zero successes in both setups. Writing lost one pass. Both clients retain their original behavior.
 
@@ -81,7 +81,7 @@ The illustrative USD prices per million tokens are $1 for fresh input, $0.10 for
 
 For each workload, divide the spend on all attempts, including failures, by attempts and multiply by 200. Add one warmup and divide by the projected number of correct tasks. Each repeat pays its own warmup. Pooled results use the mean of the three warmups. Each workload is a separate projection. Zero successes make the cost per success undefined.
 
-For the same-model test, at least 30% savings and no first-pass decline must hold overall and in all three repeats at both cache prices. A mixed decision across repeats is inconclusive. A role used on every request must pass all four workloads in a client. Deployment would also need independent confirmation.
+For the same-model test, at least 30% savings and no first-pass decline must hold overall and in all three repeats at both cache prices. A mixed decision across repeats is inconclusive. A role used on every request must pass all four workloads in a client. The [follow-up](../confirm/README.md) uses 32 new requests and scores them separately.
 
 The separate model comparison uses equal rates as a reference. The [price ceiling](limits.mjs) scales **all** 4B rates, including warmup, together. For a 30% saving it takes the smallest value of `0.70 × 7B cost per success ÷ 4B cost per success` across the pooled comparison and each repeat. For 50% it uses 0.50. A first-pass decline rules out that comparison at any price. Zero passes in any comparison leave the ceiling undefined. A cheaper token price cannot demonstrate a prompt improvement.
 

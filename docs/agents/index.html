@@ -81,9 +81,11 @@
         <label for="route-mode" class="sr-only">Model comparison</label>
         <select id="route-mode">
           <option value="results">Same 4B model · shorter role</option>
+          <option value="confirm" hidden disabled>Same 4B model · new tasks</option>
           <option value="switchModel">Switch models · 7B to 4B</option>
         </select>
         <p id="route-description"></p>
+        <p id="route-follow" hidden></p>
       </div>
       <div id="route-rates" hidden>
         <label for="route-price">4B token prices relative to 7B <output id="route-value" for="route-price">100%</output></label>

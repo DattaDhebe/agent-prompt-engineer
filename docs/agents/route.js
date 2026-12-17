@@ -7,11 +7,25 @@ const routeView = (() => {
   const selector = document.getElementById('route-mode');
   const slider = document.getElementById('route-price');
   const switching = () => selector.value === 'switchModel';
+  const confirming = () => selector.value === 'confirm';
+  const firstLink = panel.querySelector('.heading a').href;
   const price = () => Number(slider.value);
 
   function show(active, agent) {
     panel.hidden = !active;
     if (!active) return;
+    panel.querySelector('.heading a').href = confirming() ? firstLink.replace('/agent/route', '/agent/confirm') : firstLink;
+    const follow = document.getElementById('route-follow');
+    follow.hidden = agent !== 'claude' || switching();
+    follow.textContent = (confirming() ? 'The follow-up uses 32 new tasks and the same instructions.' :
+      'Choose “Same 4B model · new tasks” to see the follow-up.') +
+      (routeReport.qualifies.claude && confirmReport.qualifies.claude ? ' All four workloads passed the cost and accuracy checks in both studies.' :
+        ' The shorter role missed at least one required check. Keep the standard role.');
+    if (!follow.hidden) {
+      const { baseline, optimized } = confirmReport.results.observed.claude.writing;
+      follow.textContent += ' Writing passes in the follow-up · ' + baseline.first + ' → ' +
+        optimized.first + ' out of ' + baseline.attempts + '.';
+    }
     document.getElementById('route-rates').hidden = !switching();
     document.getElementById('route-role').hidden = switching();
     document.getElementById('route-text').textContent = commonReport.role;
@@ -57,8 +71,17 @@ const routeView = (() => {
   }
 
   return {
-    show, annotate, switching,
-    dataset: () => [routeReport[selector.value], switching() ? '4B' : 'Shorter'],
+    show, annotate, switching, confirming,
+    selectFollowUp() {
+      controls.querySelector('input[value="claude"]').checked = true;
+      selector.value = 'confirm';
+    },
+    dataset(agent) {
+      const option = selector.querySelector('[value="confirm"]');
+      option.hidden = option.disabled = agent !== 'claude';
+      if (option.disabled && confirming()) selector.value = 'results';
+      return [confirming() ? confirmReport.results : routeReport[selector.value], switching() ? '4B' : 'Shorter'];
+    },
     scaled: report => switchPrice(report, price()),
     listen(render) {
       selector.addEventListener('change', render);

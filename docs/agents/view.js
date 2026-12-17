@@ -407,7 +407,8 @@ function change(savings) {
   if (!Number.isFinite(savings)) return 'Undefined';
   if (!savings) return 'Unchanged';
   const percent = Math.abs(savings * 100);
-  const label = percent < 0.1 ? '<0.1' : percent < 30 && percent >= 29.95 ? '<30' : percent.toFixed(1);
+  const label = percent < 0.1 ? '<0.1' : percent < 30 && percent >= 29.95 ? '<30' :
+    percent < 50 && percent >= 49.95 ? '<50' : percent.toFixed(1);
   return label + '% ' + (savings > 0 ? 'lower' : 'higher');
 }
 
@@ -619,7 +620,7 @@ function render() {
     brief: [briefReport.results, 'Shorter role'],
     common: [commonReport.results, 'Shared role'],
     checks: [checksReport.results, 'Task checks'],
-    route: routeView.dataset(),
+    route: routeView.dataset(agent),
     work: [workReport, 'With memory'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
@@ -740,7 +741,7 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
-    route: 'Six tasks per workload, three repeats and one attempt per task. Prices include failures and one warmup per 200 requests. ' +
+    route: (routeView.confirming() ? 'Eight' : 'Six') + ' tasks per workload, three repeats and one attempt per task. Prices include failures and one warmup per 200 requests. ' +
       (routeView.switching() ? 'Switching models cannot establish savings from a prompt change.' :
         'These results are experimental. The launcher is unchanged.'),
     work: 'Each setup answered 12 questions three times in a read-only npm project. The model received a verified command on three questions. ' +
@@ -816,7 +817,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
     typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
     typeof checksReport === 'undefined' || typeof checkRules !== 'function' ||
-    typeof routeReport === 'undefined' || typeof routeView === 'undefined' || typeof switchPrice !== 'function' ||
+    typeof confirmReport === 'undefined' || typeof routeReport === 'undefined' || typeof routeView === 'undefined' || typeof switchPrice !== 'function' ||
     typeof workReport === 'undefined' || typeof workRules === 'undefined' || typeof workScreens === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
@@ -826,6 +827,11 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   function openView() {
     const id = location.hash.slice(1);
     if ([...variant.options].some(option => option.value === id)) variant.value = id;
+    if (id === 'route') document.getElementById('route-mode').value = 'results';
+    if (id === 'confirm') {
+      variant.value = 'route';
+      routeView.selectFollowUp();
+    }
     if (id === 'try-json' || !id) variant.value = 'contract';
     render();
   }

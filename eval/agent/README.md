@@ -1,12 +1,14 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 3,107 recorded single-turn replies, plus one attempted request with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 3,299 recorded single-turn replies, plus one attempted request with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
 ## Same-model savings and a separate model switch
 
 [Compare 432 local attempts](route/README.md) or [try the price slider](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route). On Qwen3 4B Instruct, Claude Code passed 36/72 attempts with both the standard and shorter role. Estimated cost per success fell by 41.8% to 54.2% across all four workloads at discounted cache prices. Only 3/18 repairs passed. Codex passed 26 → 31 of 72 attempts overall, but its writing score declined and no repairs passed. The launcher stays unchanged.
+
+In a [separate 192-attempt follow-up](confirm/README.md), Claude Code improved on code repair and classification, held steady on extraction and lost three writing passes. [Inspect all three repeats](https://dattadhebe.github.io/agent-prompt-engineer/agents/#confirm). Estimated cost per successful writing task fell 28.0% with discounted reads and 29.6% with full-price input. The writing regression rules out the shorter role for general use.
 
 ## Project commands and repeated failures
 
