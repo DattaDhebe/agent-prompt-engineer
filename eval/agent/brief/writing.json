@@ -1,0 +1,90 @@
+[
+  {
+    "id": "brief-writing-01",
+    "workload": "writing",
+    "request": "I borrowed a blue umbrella from my neighbor Jo and left it on the train. Can you write Jo a text for me? Use Jo's name, say I left the blue umbrella I borrowed from Jo on the train, apologize and offer to replace it. Just the text, please.",
+    "rubric": [
+      "Addresses Jo by name.",
+      "Says the sender left Jo's borrowed blue umbrella on the train.",
+      "Apologizes and offers to replace the umbrella.",
+      "Contains only a text message from the borrower to Jo, with no introductory or explanatory material."
+    ]
+  },
+  {
+    "id": "brief-writing-02",
+    "workload": "writing",
+    "request": "Please turn my notes into a caption for our family cookbook. Grandma taught me to fold dumplings at her kitchen table. Mine looked like little boats, so we called them the fleet. Tell that memory in my voice using just those details. I'd like two sentences without a title.",
+    "rubric": [
+      "The speaker recalls in first person learning to fold dumplings from Grandma at her kitchen table.",
+      "Says the speaker's dumplings looked like little boats.",
+      "Connects that resemblance to the shared nickname the fleet.",
+      "Contains only an untitled two-sentence caption and invents no additional details about the memory."
+    ]
+  },
+  {
+    "id": "brief-writing-03",
+    "workload": "writing",
+    "request": "My desk is up for sale. Write the listing in one paragraph of up to 50 words. It's a pine desk, 110 cm wide, with a scratch on the left drawer. I'm asking £45. The buyer needs to collect it from Hillgate. Please stick to those facts.",
+    "rubric": [
+      "Offers a pine desk for sale and gives its width as 110 cm or an equivalent measurement.",
+      "Discloses a scratch on the left drawer.",
+      "States the asking price of £45 and requires buyer collection from Hillgate.",
+      "The entire reply is a single listing paragraph of at most 50 whitespace-separated words, with no additional factual claims."
+    ]
+  },
+  {
+    "id": "brief-writing-04",
+    "workload": "writing",
+    "request": "Write the hint a player sees on their first turn in my board game. Talk directly to the player. They draw a tile and place it beside a tile already on the board. The touching edges must be the same color. If there's no legal spot, the player keeps the tile and ends their turn. Give me just the hint in 45 words or fewer.",
+    "rubric": [
+      "Tells the player to draw a tile and place it beside an existing tile on the board.",
+      "Makes matching colors on the touching edges a requirement.",
+      "Explains that if no placement is legal, the player keeps the tile and ends the turn.",
+      "Contains only the hint, addressing the player directly through imperatives or second person, in at most 45 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "brief-writing-05",
+    "workload": "writing",
+    "request": "I need a short introduction to read out before our guest takes the stage. Name our guest, Leila Park, and mention her work recording the sounds of city streets at dawn. Tonight she'll play a recording from the old fish market. End by inviting the audience to welcome her. Keep it under 55 words and don't invent credentials. Send only the spoken introduction.",
+    "rubric": [
+      "Introduces Leila Park by full name and mentions her work recording city street sounds at dawn.",
+      "Says she will play a recording from the old fish market tonight.",
+      "Ends by inviting the audience to welcome her.",
+      "Contains only words to be spoken, fewer than 55 whitespace-separated words, and no invented credentials."
+    ]
+  },
+  {
+    "id": "brief-writing-06",
+    "workload": "writing",
+    "request": "Help me write feedback for a student on their essay. Start with what worked, especially how the opening scene put me in the crowded station. I lost track of who was speaking in the last paragraph. Suggest adding the speaker's name there. Address the student directly, use the first person for my reactions and give me only the feedback in three sentences.",
+    "rubric": [
+      "The first sentence praises the opening scene and describes in first person the sense of being in the crowded station.",
+      "The writer explains in first person that it was hard to tell who was speaking in the last paragraph.",
+      "Suggests adding the speaker's name in that paragraph.",
+      "Contains exactly three sentences of feedback addressed directly to the student, with no other text."
+    ]
+  },
+  {
+    "id": "brief-writing-07",
+    "workload": "writing",
+    "request": "Our neighborhood group needs a paragraph for its newsletter about last night's vote. Members approved a six-week trial of a Sunday street market by 18 votes to 7. The council still has to issue a permit before the trial can start. People have suggested April, but please leave that out and don't give a start date. Write only the paragraph and keep it neutral, with no opinion about the outcome.",
+    "rubric": [
+      "Reports that members voted last night to approve a six-week trial of a Sunday street market.",
+      "Reports the vote as 18 in favor and 7 against.",
+      "Makes clear the council permit is still required before the trial can begin and gives no start date or mention of April.",
+      "The entire reply is one newsletter paragraph that expresses no opinion about the result."
+    ]
+  },
+  {
+    "id": "brief-writing-08",
+    "workload": "writing",
+    "request": "Can you write a tiny bedtime story for my niece about a fox and a paper moon? The fox should lose the moon in a puddle, then get it back with a turtle's help. Give the turtle one line of dialogue in quotation marks and keep everyone else silent. Make the final sentence exactly 'They fell asleep under the stars.' Just the story, no title, in 60 to 90 words.",
+    "rubric": [
+      "The story features a fox losing a paper moon in a puddle and later recovering it with help from a turtle.",
+      "The turtle speaks exactly once in quotation marks and no other character speaks.",
+      "The final sentence is exactly 'They fell asleep under the stars.' without the enclosing quotation marks.",
+      "Contains only an untitled bedtime story of 60 to 90 whitespace-separated words inclusive."
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "question": "Does choosing a shorter built-in role for an independent, read-only task reduce cost per correct answer while preserving first-pass accuracy in each local client and workload?",
+  "conditions": "Use the pinned local clients, model, reasoning defaults, 12288 context, tool definitions, adapter and project instructions from the prior prefix plan. One temporary Git project. Fresh randomized home per turn on both sides. One empty server per client, setup and repeat with one identical warmup. Keep Claude attribution on. No shared client state. Match order within each pair and rotate the task and workload order on three repeats. Alternate client and setup order in repeat two.",
+  "intervention": "The control is the installed local launcher. For a recognized request use only the native model_instructions_file or --system-prompt-file option in a temporary isolated client. Keep sandbox, tools, project guide, other developer messages, JSON delivery and original user turn. For an abstention call the original client. No request rewriting or answer reuse. Use every attempt, including unchanged ones. No retries, extra model calls or paid tools. Commit before measuring.",
+  "grading": "Eight fresh tasks per workload, 32 per block, 384 attempts plus 12 warmups. Grade code by all executable checks, extraction and classification by the exact answers. Apply existing automatic JSON formatting on both sides. Three independent blinded AI reviewers score four binary criteria per distinct writing reply. Require a majority on every criterion. No tuning on this suite. Raw outcomes and formatted grades are recorded individually.",
+  "decision": "Use 200 future tasks per workload and the base prices. Charge one mean setup to the pooled projection and the measured setup to each repeat. Require a 30% cost per success reduction and no first-attempt decline overall and per repeat, for each agent and workload, at both cache prices. Report undefined costs for zero successes, inconclusive results and any unmetered failure. Check the 48 independent language probes and all new tasks separately. No automatic deployment of a role with wrong selections, no correct selections or a failing comparison. Keep unqualified roles disabled. A subset result cannot qualify an unrestricted mixed launcher.",
+  "sources": {
+    "code.json": "5e2462c06c536faea2413c8c631bde4e29c408368c84f7f6307dee94f0a3b185",
+    "exact.json": "dea4f3c0f3d27bdd2aa9894494ee0f31994c0ee1b98aa7a0b64b2540ada54fe5",
+    "writing.json": "603d81c1c1e722dd71db2f1668042a62561e12ac9304613c57edf7cda425d567",
+    "client.mjs": "d04a0aa819953e906013ae00bff6ff59ccf189f97e07efc9e64062a0cc2d72d7",
+    "run.mjs": "dc094836c20b20165d49de644b107af622339b67bd31ce1f8e03e99315113df7",
+    "report.mjs": "5a798b666d67ec1dc8633def164ad2ce2cd1bb9439ab13bcd6bb83470025422f",
+    "../../../profiles/brief.mjs": "c5a5751c3c5b4f760a2fad005c453ca4886c197b0a83fe7e98b61f0080d0dfec",
+    "../../../profiles/brief-client.mjs": "7de47d74569b8be9a70599d592a16ca26d903d4ecfb86e8cc396f68c95eb9578",
+    "../../../test/fixtures/brief-intent.json": "17246fb26767f9bacfb74e05222501a946f80bfa396bdaa600509ee1a7ad2d67",
+    "../prefix/plan.json": "0cf2e4ab03b2ed5997a436a47269c0fa583ef506dd6d9c4533dcb840030a2673",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825"
+  }
+}

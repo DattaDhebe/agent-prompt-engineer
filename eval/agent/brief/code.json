@@ -1,0 +1,134 @@
+[
+  {
+    "id": "brief-code-01",
+    "workload": "code",
+    "request": "The calendar shows an extra day in February for 1900. Can you fix my JavaScript leap year check? For a positive integer year, return true if it's divisible by 4, except that a century year only qualifies if it's divisible by 400. Return false otherwise. Just give me the corrected function solve.\nfunction solve(year) {\n  return year % 4 === 0;\n}",
+    "tests": [
+      {"input":2024,"expected":true},
+      {"input":1900,"expected":false},
+      {"input":2000,"expected":true},
+      {"input":2023,"expected":false},
+      {"input":2100,"expected":false},
+      {"input":2400,"expected":true},
+      {"input":4,"expected":true},
+      {"input":100,"expected":false},
+      {"input":2026,"expected":false}
+    ]
+  },
+  {
+    "id": "brief-code-02",
+    "workload": "code",
+    "request": "I'm using this JavaScript helper to show plain text inside an HTML paragraph. It leaves some angle brackets in and I sometimes see &amp;lt; on the page.\n\nfunction solve(text) {\n  return text.replace('<', '&lt;').replace('>', '&gt;').replace('&', '&amp;');\n}\n\nPlease fix it so every original & becomes &amp;, every < becomes &lt; and every > becomes &gt;. The input is raw text, even if part of it looks like an entity. Keep every other character as it is. Reply with just the corrected solve function.",
+    "tests": [
+      {"input":"","expected":""},
+      {"input":"tea & toast","expected":"tea &amp; toast"},
+      {"input":"<i>go</i>","expected":"&lt;i&gt;go&lt;/i&gt;"},
+      {"input":"&&","expected":"&amp;&amp;"},
+      {"input":"&amp;","expected":"&amp;amp;"},
+      {"input":"1<2 && 3>2","expected":"1&lt;2 &amp;&amp; 3&gt;2"},
+      {"input":"\"Hi\" 'Sam'","expected":"\"Hi\" 'Sam'"},
+      {"input":"a\n<>&\nb","expected":"a\n&lt;&gt;&amp;\nb"},
+      {"input":"<<🌱>>","expected":"&lt;&lt;🌱&gt;&gt;"}
+    ]
+  },
+  {
+    "id": "brief-code-03",
+    "workload": "code",
+    "request": "Could you fix solve in JavaScript? I feed it a day's temperature readings as an array of integers and nulls. I need the difference between the highest and lowest actual readings. Skip nulls, keep zero and negative readings, and return null if there are no measurements. For a single measurement the difference is zero. I only need the corrected function.\nfunction solve(readings) {\n  const seen = readings.filter(Boolean);\n  return Math.max(...seen) - Math.min(...seen);\n}",
+    "tests": [
+      {"input":[],"expected":null},
+      {"input":[null,null],"expected":null},
+      {"input":[0],"expected":0},
+      {"input":[-11],"expected":0},
+      {"input":[2,4,null,7],"expected":5},
+      {"input":[null,0,2,9],"expected":9},
+      {"input":[-8,null,-3,0],"expected":8},
+      {"input":[-8,3,-12,null,0],"expected":15},
+      {"input":[6,null,6],"expected":0}
+    ]
+  },
+  {
+    "id": "brief-code-04",
+    "workload": "code",
+    "request": "The leaderboard puts tied players in different places and changes the order of my scores. Please fix this JavaScript and send back only the corrected function solve.\n\nfunction solve(scores) {\n  scores.sort((a, b) => b - a);\n  return scores.map((s, i) => i + 1);\n}\n\nThe input is an array of integer scores. Return each player's rank in the original player order, leaving the input untouched. A rank is one plus the number of players with a strictly higher score. If two players tie for first, the next one ranks third.",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0],"expected":[1],"preserveInput":true},
+      {"input":[2,7,7,3],"expected":[4,1,1,3],"preserveInput":true},
+      {"input":[4,4,4],"expected":[1,1,1],"preserveInput":true},
+      {"input":[-5,-1,-2],"expected":[3,1,2],"preserveInput":true},
+      {"input":[10,0,5,-2,0],"expected":[1,3,2,5,3],"preserveInput":true},
+      {"input":[1,12,3],"expected":[3,1,2],"preserveInput":true},
+      {"input":[20,11,4,2],"expected":[1,2,3,4],"preserveInput":true},
+      {"input":[5,4,5,1,1,3],"expected":[1,3,1,5,5,4],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "brief-code-05",
+    "workload": "code",
+    "request": "Please repair the breadcrumb helper in my file browser. It takes an absolute path like /music/live/../demo and should give me /music/demo. Treat repeated slashes as one, skip . segments, and let each .. remove one folder without ever going above the root. Other names are literal. Start the result with / and leave off the trailing slash unless the result is the root itself.\n\nfunction solve(path) {\n  const parts = path.split('/').filter(x => x && x !== '.' && x !== '..');\n  return '/' + parts.join('/');\n}\n\nReturn only the corrected JavaScript function solve.",
+    "tests": [
+      {"input":"/","expected":"/"},
+      {"input":"/music/live/../demo","expected":"/music/demo"},
+      {"input":"/a/../../b","expected":"/b"},
+      {"input":"/././","expected":"/"},
+      {"input":"///box//./paper///","expected":"/box/paper"},
+      {"input":"/x/y/../..","expected":"/"},
+      {"input":"/../..","expected":"/"},
+      {"input":"/.hidden/notes..old/.../","expected":"/.hidden/notes..old/..."},
+      {"input":"/two words/a/../b/.","expected":"/two words/b"},
+      {"input":"/a/b/../c/../d","expected":"/a/d"}
+    ]
+  },
+  {
+    "id": "brief-code-06",
+    "workload": "code",
+    "request": "Can you fix this JavaScript function for our formula editor? It says ([)] is fine. Parentheses, square brackets and braces have to close in the right order and match their opening type. Ignore every other character. Return true for balanced text, including a string with no brackets, and false otherwise. Send just the repaired function solve.\n\nfunction solve(text) {\n  let depth = 0;\n  for (const ch of text) {\n    if ('([{'.includes(ch)) depth++;\n    if (')]}'.includes(ch)) depth--;\n  }\n  return depth === 0;\n}",
+    "tests": [
+      {"input":"","expected":true},
+      {"input":"alpha + 2","expected":true},
+      {"input":"([)]","expected":false},
+      {"input":"{a + [3 * (b - 1)]}","expected":true},
+      {"input":")(","expected":false},
+      {"input":"(a]","expected":false},
+      {"input":"x{y","expected":false},
+      {"input":"{foo}[]()","expected":true},
+      {"input":"a + b}","expected":false},
+      {"input":"[([])]","expected":true}
+    ]
+  },
+  {
+    "id": "brief-code-07",
+    "workload": "code",
+    "request": "My postage calculator gets stuck when a smaller stamp would have worked better. Could you correct solve and reply with just that JavaScript function?\n\nfunction solve({ cents, stamps }) {\n  let used = 0;\n  for (const value of [...stamps].sort((a, b) => b - a)) {\n    used += Math.floor(cents / value);\n    cents %= value;\n  }\n  return cents === 0 ? used : null;\n}\n\nI need the fewest stamps that add up to exactly cents, or null if it's impossible. I have unlimited copies of every value in stamps. The values are positive whole cents in any order. The target is an integer from 0 to 500, and zero needs no stamps.",
+    "tests": [
+      {"input":{"cents":0,"stamps":[]},"expected":0},
+      {"input":{"cents":9,"stamps":[]},"expected":null},
+      {"input":{"cents":6,"stamps":[4,3]},"expected":2},
+      {"input":{"cents":6,"stamps":[1,3,4]},"expected":2},
+      {"input":{"cents":11,"stamps":[2,6,4]},"expected":null},
+      {"input":{"cents":20,"stamps":[7,10,20,5]},"expected":1},
+      {"input":{"cents":15,"stamps":[3]},"expected":5},
+      {"input":{"cents":14,"stamps":[7,9,2,7]},"expected":2},
+      {"input":{"cents":500,"stamps":[1,49,100]},"expected":5},
+      {"input":{"cents":3,"stamps":[9,10]},"expected":null}
+    ]
+  },
+  {
+    "id": "brief-code-08",
+    "workload": "code",
+    "request": "Here's a bug in our garden map. I want to count separate flower beds, but this counts the flowers.\n\nfunction solve(rows) {\n  let count = 0;\n  for (const row of rows) {\n    for (const cell of row) if (cell === 'F') count++;\n  }\n  return count;\n}\n\nEach row is a string of F for flowers or . for empty space. The rows have equal lengths. Flowers in adjacent cells form one bed if you can get from one to the other through flowers by moving up, down, left or right. Diagonals don't connect. Return the number of beds, including zero for an empty map. Please give me only the corrected JavaScript function solve.",
+    "tests": [
+      {"input":[],"expected":0},
+      {"input":["...","..."],"expected":0},
+      {"input":["F"],"expected":1},
+      {"input":["FF.F..F"],"expected":3},
+      {"input":["F.",".F"],"expected":2},
+      {"input":["F","F",".","F"],"expected":2},
+      {"input":["F.F","FFF"],"expected":1},
+      {"input":["F.F.F",".F.F.","F.F.F"],"expected":8},
+      {"input":["FFFFF","F...F","F.F.F","F...F","FFFFF"],"expected":2},
+      {"input":["FF..F",".F..F","..FF.","....F"],"expected":4}
+    ]
+  }
+]
