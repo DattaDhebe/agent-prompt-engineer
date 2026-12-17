@@ -1,0 +1,21 @@
+{
+  "question": "Does a relevant project command verified in two sessions reduce the cost of a correct first answer? Diagnostics only. The prior language screen missed its coverage requirement.",
+  "scope": "Twelve independently written command questions in a disposable npm project. This is an additional repository learning workload. The earlier four-workload objective is unchanged. The selector reached two test and one build question before inference. All questions count. Use the same guide with a command-only answer contract, installed files, stock roles, models, tools disabled, default reasoning and temporary client homes. The only change is appending an automatically selected fixed fact to the disposable guide immediately before a matching experimental turn.",
+  "design": "Before launch, confirm npm test and npm run build using two independent pairs of offline local child processes on a synthetic project. No calls to a model or paid tools for setup. Count the four verified exits and highlight unpriced hardware costs. Both setups use the same checkout. New cold model server and one measured warmup per block, three shifted orders, both clients and two setups. Exactly 144 trials and 12 warmups. No retries. Invalidate interrupted comparisons. Mock activation is a separate test without inference.",
+  "grading": "After trimming surrounding whitespace accept npm test, npm t or npm run test on test questions, and npm run build on build questions. No wrappers or commentary. Count failures and unchanged prompts, first pass equals eventual success. No answer tuning or case exclusions.",
+  "decision": "Use the pinned rates and one warmup per 200 future requests, including input, reads, output and any extra cost, full-priced reads sensitivity. Require 30 percent lower cost per successful task and no first-pass loss for each agent and topic overall and in all three rounds at both prices. Undefined when no passes. Any missed language gate also vetoes deployment. Private replies stay local.",
+  "sources": {
+    "questions.json": "b2ceca5bd204471123bf229e60a6dabb9736a87950b629a9e49a74247b43f711",
+    "run.mjs": "f631595f912e4b8513d7110924ee65d5ad1aa566152649ebb04bcd8682b2697b",
+    "report.mjs": "74be7652a4a1b98d3df17545d6498b8d3325e4ad661a5adf17e38e8d8f9916ba",
+    "project.mjs": "442acc1667cc60593e248237938c00507fa4f083022aae829eadf10381055446",
+    "plan.json": "e1b13f7974e7bf3b514b9c350e1cb2d0ae8e82140a18e2503478661e382dbb85",
+    "../common/plan.json": "4528fb69ee6b6a7e7378c7352bb212f697c92a9da5818d7c9ff3e218fe662113",
+    "../common/run.mjs": "540dce623842218c564151923d977450a6596d2acc451909f5eb40bfe66e2623",
+    "../common/client.mjs": "fc7aaab1a87cbbdb5b57c865cd0449f9d086ed1ca5c659c74719806d849c68cd",
+    "../common/transport.mjs": "f337d4d7301cfb1603a9cce3c0e61a0def62644e5126d2c20eeefd719b72f6e1",
+    "../common/role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "../brief/report.mjs": "5a798b666d67ec1dc8633def164ad2ce2cd1bb9439ab13bcd6bb83470025422f",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748"
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "command-01",
+    "topic": "test",
+    "request": "What command runs all the tests in this project?"
+  },
+  {
+    "id": "command-02",
+    "topic": "build",
+    "request": "What's the usual command to build this project?"
+  },
+  {
+    "id": "command-03",
+    "topic": "test",
+    "request": "What do I type in the terminal to run the full test suite here?"
+  },
+  {
+    "id": "command-04",
+    "topic": "build",
+    "request": "How do I build this repo from the command line?"
+  },
+  {
+    "id": "command-05",
+    "topic": "build",
+    "request": "What do I type to kick off a normal build here?"
+  },
+  {
+    "id": "command-06",
+    "topic": "test",
+    "request": "Which command should I use to run every test in this repo?"
+  },
+  {
+    "id": "command-07",
+    "topic": "build",
+    "request": "Can you remind me of the build command for this project?"
+  },
+  {
+    "id": "command-08",
+    "topic": "test",
+    "request": "What's the command for the whole test suite here?"
+  },
+  {
+    "id": "command-09",
+    "topic": "test",
+    "request": "How do I run all the tests here from the command line?"
+  },
+  {
+    "id": "command-10",
+    "topic": "build",
+    "request": "What command do we normally use to build this repo?"
+  },
+  {
+    "id": "command-11",
+    "topic": "test",
+    "request": "Can you give me the command to run this project's entire test suite?"
+  },
+  {
+    "id": "command-12",
+    "topic": "build",
+    "request": "What's the standard build command around here?"
+  }
+]
