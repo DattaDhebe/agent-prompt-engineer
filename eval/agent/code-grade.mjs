@@ -10,7 +10,7 @@ const limit = 128 * 1024;
 // arrive on stdin. The child never receives expected outputs or parent credentials.
 function worker() {
   const vm = require('node:vm');
-  const { source, inputs } = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+  const { source, inputs, preserve } = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
   const budget = { timeout: 150 };
 
   // Serialize inside the timed context, rejecting silent JSON conversions such
@@ -28,7 +28,7 @@ function worker() {
 
   const declaration = new vm.Script('"use strict"; delete globalThis.console; delete globalThis.Atomics;\n' +
     source + '\n;solve');
-  for (const input of inputs) {
+  for (const [index, input] of inputs.entries()) {
     const context = vm.createContext(Object.create(null), {
       codeGeneration: { strings: false, wasm: false }, microtaskMode: 'afterEvaluate',
     });
@@ -36,7 +36,8 @@ function worker() {
     if (typeof fn !== 'function' || Function.prototype.toString.call(fn) !== source) throw new Error();
     // Parse the input in the guest realm. Never give the guest a host object.
     const literal = JSON.stringify(JSON.stringify(input));
-    const output = vm.runInContext('(' + serialize + ')(solve(JSON.parse(' + literal + ')))', context, budget);
+    const call = preserve[index] ? '(x => [solve(x), x])' : 'solve';
+    const output = vm.runInContext('(' + serialize + ')(' + call + '(JSON.parse(' + literal + ')))', context, budget);
     if (typeof output !== 'string' || output.length > 65536) throw new Error();
     process.stdout.write(output + '\n');
   }
@@ -59,7 +60,8 @@ export async function gradeCode(answer, tests) {
   let payload;
   try {
     const inputs = tests.map(test => test.input);
-    payload = JSON.stringify({ source, inputs });
+    if (tests.some(t => t.preserveInput !== undefined && typeof t.preserveInput !== 'boolean')) return false;
+    payload = JSON.stringify({ source, inputs, preserve: tests.map(t => t.preserveInput === true) });
     if (Buffer.byteLength(payload) > limit || !isDeepStrictEqual(JSON.parse(payload).inputs, inputs)) return false;
   } catch {
     return false;
@@ -71,7 +73,8 @@ export async function gradeCode(answer, tests) {
       if (error) return resolve(false);
       try {
         const outputs = stdout.trimEnd().split('\n').map(line => JSON.parse(line));
-        resolve(isDeepStrictEqual(outputs, tests.map(test => test.expected)));
+        resolve(isDeepStrictEqual(outputs, tests.map(test =>
+          test.preserveInput ? [test.expected, test.input] : test.expected)));
       } catch {
         resolve(false);
       }

@@ -1,16 +1,47 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readText } from '../eval/run.mjs';
-import { agentScript, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { agentScript, verifiedContext, verifiedResults } from '../scripts/export-agent-results.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes the four verified experiments', async () => {
+test('the demo includes the five verified experiments', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json']) assert.ok(html.includes('value="' + variant + '"'));
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context']) {
+    assert.ok(html.includes('value="' + variant + '"'));
+  }
+});
+
+test('guide study includes abstentions and distinguishes setup charges from inference', async () => {
+  const { trial, calibrated } = await verifiedContext();
+  for (const agent of ['codex', 'claude']) {
+    const groups = Object.values(trial[agent]);
+    assert.equal(groups.length, 4);
+    assert.equal(groups.reduce((n, r) => n + r.selected, 0), 21);
+    const spent = groups.reduce((n, r) => n + r.baseline.variableCost + r.optimized.variableCost, 0) +
+      groups[0].baseline.setup + groups[0].optimized.setup;
+    for (const [workload, raw] of Object.entries(trial[agent])) {
+      const projected = calibrated[agent][workload];
+      assert.equal(projected.baseline.setup, 0);
+      assert.ok(Math.abs(projected.optimized.setup - spent) < 1e-12);
+      assert.equal(raw.misrouted, 0);
+      if (agent === 'codex') {
+        assert.ok(projected.inconclusive);
+        assert.equal(projected.meetsTarget, false);
+      }
+      if (['code', 'classification'].includes(workload)) assert.equal(raw.meetsTarget, false);
+      for (const key of ['baseline', 'optimized']) {
+        assert.equal(raw[key].attempts, 9);
+        assert.equal(raw[key].first, raw[key].success);
+        assert.equal(raw[key].first, projected[key].first);
+        assert.equal(raw[key].cacheRead + raw[key].cacheWrite, 0);
+        assert.equal(raw[key].variableCost, projected[key].variableCost);
+      }
+    }
+  }
 });
 
 const replication = JSON.parse(await read('eval/agent/replication-results.json'));

@@ -8,6 +8,7 @@ const controls = document.getElementById('controls');
 const decision = document.getElementById('decision');
 const grid = document.getElementById('workloads');
 const cache = document.getElementById('cache');
+const setup = document.getElementById('setup');
 const variant = document.getElementById('variant');
 const methodNote = document.getElementById('methodNote');
 const demo = document.getElementById('try-json');
@@ -49,7 +50,7 @@ function newRow(body, label) {
 
 function card(id, agent, mode, dataset, label) {
   const report = dataset[mode][agent][id];
-  const other = dataset[mode === 'cold' ? 'observed' : 'cold'][agent][id];
+  const other = dataset[Object.keys(dataset).find(k => k !== mode)][agent][id];
   const eligible = [report, other].every(r => r.meetsTarget === true && !r.inconclusive);
   const panel = document.getElementById('workload').content.firstElementChild.cloneNode(true);
   const title = panel.querySelector('h2');
@@ -74,9 +75,18 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.delta').textContent = 'Cost · ' + change(report.savings);
   const details = panel.querySelector('details');
   details.open = grid.querySelector('#' + id)?.closest('article').querySelector('details').open ?? false;
-  const message = eligible ? 'Both cache pricing options meet the target.' :
-    report.meetsTarget ? 'The other cache pricing option misses the target.' : report.reasons.join(' ');
+  const message = eligible ? 'Both pricing options meet the target.' :
+    report.meetsTarget ? 'The other pricing option misses the target. ' + other.reasons.join(' ') : report.reasons.join(' ');
   panel.querySelector('.reason').textContent = message;
+  if (report.selected !== undefined) {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    note.textContent = 'Used a shorter guide on ' + report.selected + '/' + report.optimized.attempts +
+      ' requests. Input tokens ' + report.baseline.input.toLocaleString('en-US') +
+      ' → ' + report.optimized.input.toLocaleString('en-US') + '. Estimated cost for 200 requests including setup ' +
+      dollars(report.baseline.projectedCost) + ' → ' + dollars(report.optimized.projectedCost) + '.';
+    details.before(note);
+  }
   panel.querySelector('.repeats thead th:nth-child(3)').textContent = label;
   const repeats = panel.querySelector('.repeats tbody');
   for (const trial of report.byRepeat) {
@@ -96,9 +106,14 @@ function render() {
   const [dataset, label] = {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
+    context: [contextReport, 'Scoped'],
   }[variant.value];
-  const reports = dataset[cache.value][agent];
-  const cards = Object.keys(reports).map(id => card(id, agent, cache.value, dataset, label));
+  const scoped = variant.value === 'context';
+  cache.parentElement.hidden = scoped;
+  setup.parentElement.hidden = !scoped;
+  const mode = scoped ? setup.value : cache.value;
+  const reports = dataset[mode][agent];
+  const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = agent === 'codex' ? 'Codex' : 'Claude Code';
@@ -115,9 +130,13 @@ function render() {
       'The raw JSON comparison does not establish a consistent 30% saving.');
   } else {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
-      ' workloads meet the target under both cache pricing options. The goal is 30% lower cost with no loss in accuracy.';
+      ' workloads meet the target under both pricing options. The goal is 30% lower cost with no loss in accuracy.';
   }
   const notes = {
+    context: 'Cold cache. The project guide was shortened for 7 of 12 requests. Each workload had zero passes in at least one setup, so savings per correct task are undefined. ' +
+      (mode === 'trial' ? 'Each setup pays for one warmup.' :
+        'Each workload must recover the cost of all 74 calibration calls over 200 future requests.') +
+      (agent === 'codex' ? ' An interruption left a possible extra Codex call unmetered. Total setup cost is inconclusive.' : ''),
     json: 'Ten new extraction requests. We graded each original answer twice, before and after a local formatting step. The model and its prompt stayed the same.',
     direct: 'Twelve new requests. A one-line instruction asked for direct answers. In extraction, ' +
       baseline.fenceOnly + ' original and ' + optimized.fenceOnly +
@@ -131,9 +150,10 @@ function render() {
 }
 
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
-    typeof directReport === 'undefined' || typeof jsonReport === 'undefined') {
+    typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
+  if (location.hash === '#context') variant.value = 'context';
   render();
   preview();
   reply.addEventListener('input', preview);

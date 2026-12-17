@@ -1,8 +1,12 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 420 single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 564 completed single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
 
-The only result to clear the 30% threshold was **Claude Code delivering raw JSON through a local filter**. All three prompt experiments fell short of consistent savings. The project installer remains unchanged.
+The only result to clear the 30% threshold was **Claude Code delivering raw JSON through a local filter**. All four prompt experiments fell short of consistent savings. The project installer remains unchanged.
+
+## Project guide
+
+We ran [144 more attempts](context/results.json) with the same team handbook in every project. A local selector could omit only sections the owner had marked as optional. It shortened the guide in 21/36 requests per client. Input tokens fell 21.9% in Codex and 14.1% in Claude Code. Codex passed 1/36 with the full guide and 0/36 with selection. Claude Code passed 0/36 and 2/36. Every comparison had a zero-success arm. Keep the full guide. [Read the protocol, setup costs and interruption disclosure](context/README.md#results).
 
 ## Raw JSON delivery
 

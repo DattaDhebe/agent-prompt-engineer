@@ -86,7 +86,11 @@ export async function answer({ agent, cwd, request, enabled = [], endpoint = loo
       if (turn) {
         const packet = JSON.parse(body);
         if (packet.model !== model || calls.length) return res.writeHead(400).end();
-        const choice = projectTurn(agent, packet, request, source, enabled);
+        // An installed policy must match the actual relay packet. Frozen
+        // experiments pass their predeclared topic arrays directly.
+        const topics = typeof enabled === 'function'
+          ? await enabled({ agent, source, request, runtime, packet }) : enabled;
+        const choice = projectTurn(agent, packet, request, source, topics);
         if (choice?.topic) body = JSON.stringify(packet);
         calls.push({ topic: choice?.topic ?? null, guide: choice ? sha256(choice.guide) : null,
           tools: sha256(JSON.stringify(packet.tools ?? [])) });
@@ -124,17 +128,47 @@ export async function answer({ agent, cwd, request, enabled = [], endpoint = loo
 
 async function main() {
   const [agent, mode] = process.argv.slice(2);
-  if (!['codex', 'claude'].includes(agent) || (mode && mode !== '--full')) {
+  if (agent === '--help' || agent === '-h') {
+    console.log(`Usage: node local.mjs codex|claude [--full]
+
+Run in a trusted Git project. Requires local Ollama with qwen2.5-coder:7b.
+Enter independent read-only requests, one per line, or pipe one multiline task.
+Verified project references load automatically after local calibration.
+--full always keeps the original instructions. Use /exit to finish.`);
+    return;
+  }
+  if (!['codex', 'claude'].includes(agent) || (mode && mode !== '--full') || process.argv.length > 4) {
     throw new Error('Use node local.mjs codex|claude [--full] with a task on standard input.');
   }
   const { enabledFor } = await import('./profiles/verified.mjs');
-  let input = '';
-  for await (const chunk of process.stdin.setEncoding('utf8')) input += chunk;
   const cwd = process.cwd();
-  const enabled = mode === '--full' ? [] : await enabledFor(agent, cwd);
-  const response = await answer({ agent, cwd, request: input.replace(/\r?\n$/, ''), enabled });
-  console.error(response.call.topic ? 'Selected ' + response.call.topic + ' references.' : 'Kept original context.');
-  process.stdout.write(response.answer + '\n');
+  async function ask(request) {
+    const enabled = mode === '--full' ? [] : await enabledFor(agent, cwd);
+    const response = await answer({ agent, cwd, request, enabled });
+    console.error(response.call.topic ? 'Selected ' + response.call.topic + ' references.' : 'Kept original context.');
+    console.error('Tokens · fresh', response.input, '· cached', response.cacheRead,
+      '· cache writes', response.cacheWrite, '· output', response.output);
+    process.stdout.write(response.answer + '\n');
+  }
+  if (!process.stdin.isTTY) {
+    let input = '';
+    for await (const chunk of process.stdin.setEncoding('utf8')) input += chunk;
+    return ask(input.replace(/\r?\n$/, ''));
+  }
+  const { createInterface } = await import('node:readline');
+  const terminal = createInterface({ input: process.stdin, output: process.stderr, historySize: 0 });
+  console.error('Independent, read-only local tasks. Enter one request per line. Use /exit to finish.');
+  try {
+    terminal.setPrompt('Task > ');
+    terminal.prompt();
+    for await (const line of terminal) {
+      if (line.trim() === '/exit') break;
+      if (line.trim()) await ask(line);
+      terminal.prompt();
+    }
+  } finally {
+    terminal.close();
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

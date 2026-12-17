@@ -71,6 +71,7 @@ details[open] summary span:after{transform:rotate(225deg);margin-bottom:0}
 summary:hover span{text-decoration:underline}
 .delta{font-weight:600}
 .reason{background:#f6f5ff;border-radius:8px;padding:9px 12px;font-size:14px}
+.guide-note{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 12px}
 .repeats{margin:12px 0 14px;font-size:14px}
 .repeats small{display:block;font-size:13px;color:var(--muted)}
 .notes{max-width:85ch;margin:32px 0 50px;font-size:14px;color:var(--muted)}

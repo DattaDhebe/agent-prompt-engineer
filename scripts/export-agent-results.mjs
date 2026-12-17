@@ -9,6 +9,9 @@ import { deliveryPair } from '../eval/agent/json.mjs';
 import { select } from '../profiles/select.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { compareWorkloads } from '../eval/agent/report.mjs';
+import { study } from '../eval/agent/context/run.mjs';
+import { evaluate } from '../eval/agent/context/report.mjs';
+import { intentAudit } from '../eval/agent/context/intent.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
 
 const source = file => new URL('../eval/agent/' + file, import.meta.url);
@@ -81,6 +84,33 @@ export async function verifiedResults(records) {
   return results;
 }
 
+export async function verifiedContext() {
+  const frozen = await study();
+  const records = JSON.parse(await readText(source('context/results.json')));
+  const trial = evaluate(frozen, records);
+  const calibrated = evaluate(frozen, records, { chargeCalibration: true });
+  const { unsafe } = await intentAudit();
+  for (const reports of [trial, calibrated]) {
+    for (const [agent, groups] of Object.entries(reports)) {
+      for (const [key, report] of Object.entries(groups)) {
+        if (unsafe.includes(key)) {
+          report.meetsTarget = false;
+          report.reasons.push('The selector matched unrelated requests in a separate language test.');
+        }
+        // Windows interrupted the Codex run between slots 11 and 12.
+        // Only the affected code trial and total Codex calibration might have
+        // unmetered work. The recorded costs are estimates for completed calls.
+        if (agent === 'codex' && (key === 'code' || reports === calibrated)) {
+          report.meetsTarget = false;
+          report.inconclusive = true;
+          report.reasons.push('The cost of a possible interrupted Codex call is unknown.');
+        }
+      }
+    }
+  }
+  return { trial, calibrated };
+}
+
 export async function agentScript() {
   const records = JSON.parse(await readText(source('results.json')));
   const candidate = JSON.parse(await readText(source('selective-results.json')));
@@ -99,7 +129,8 @@ export async function agentScript() {
     'const agentReport = ' + JSON.stringify(await verifiedResults(records)) + ';\n' +
     'const selectiveReport = ' + JSON.stringify(await verifiedResults(candidate)) + ';\n' +
     'const directReport = ' + JSON.stringify(await verifiedResults(replication)) + ';\n' +
-    'const jsonReport = ' + JSON.stringify(await verifiedResults(delivery)) + ';\n';
+    'const jsonReport = ' + JSON.stringify(await verifiedResults(delivery)) + ';\n' +
+    'const contextReport = ' + JSON.stringify(await verifiedContext()) + ';\n';
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

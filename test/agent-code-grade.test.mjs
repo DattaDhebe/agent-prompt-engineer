@@ -5,6 +5,17 @@ import { gradeCode } from '../eval/agent/code-grade.mjs';
 const sample = [{ input: 1, expected: 2 }];
 const add = 'function solve(value) { return value + 1; }';
 
+test('a repair can require the original nested input to survive unchanged', async () => {
+  const input = { items: [3, 1, 2] };
+  const check = { input, expected: [1, 2, 3] };
+  const mutates = 'function solve(value) { return value.items.sort(); }';
+  const copies = 'function solve(value) { return value.items.slice().sort(); }';
+  assert.equal(await gradeCode(mutates, [check]), true);
+  assert.equal(await gradeCode(mutates, [{ ...check, preserveInput: true }]), false);
+  assert.equal(await gradeCode(copies, [check, { ...check, preserveInput: true }]), true);
+  assert.equal(await gradeCode(copies, [{ ...check, preserveInput: 'yes' }]), false);
+});
+
 test('checks each solve result as JSON and recognizes a single optional code fence', async () => {
   const cases = [
     { input: { items: [1, 2], label: 'こんにちは\n"quoted"' }, expected: { total: 3, label: 'こんにちは\n"quoted"' } },
