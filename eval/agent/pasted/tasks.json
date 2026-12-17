@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cell-01",
+    "request": "need qty for sku K-07. number only\n\n[{\"sku\":\"K-70\",\"item\":\"Glue pen\",\"qty\":7},{\"sku\":\"K-7\",\"item\":\"Marker\",\"qty\":12},{\"sku\":\"K-07A\",\"item\":\"Binder\",\"qty\":1},{\"sku\":\"K-07\",\"item\":\"Notepad\",\"qty\":0},{\"sku\":\"K-17\",\"item\":\"Envelope\",\"qty\":20},{\"sku\":\"K-007\",\"item\":\"Eraser\",\"qty\":5}]",
+    "expected": "0"
+  },
+  {
+    "id": "cell-02",
+    "request": "[{\"flight\":\"PJ61\",\"gate\":\"A7\",\"to\":\"Dublin\"},{\"flight\":\"PJ16\",\"gate\":\"C04\",\"to\":\"Lyon\"},{\"flight\":\"PJ116\",\"gate\":\"B11\",\"to\":\"Prague\"},{\"flight\":\"JP16\",\"gate\":\"D2\",\"to\":\"Riga\"},{\"flight\":\"PJ160\",\"gate\":\"A1\",\"to\":\"Oslo\"}]\n\nWhat's the gate for flight \"PJ16\"? Just the gate.",
+    "expected": "C04"
+  },
+  {
+    "id": "cell-03",
+    "request": "site B40 → lead, please. Just the name.\n[\n  {\n    \"city\": \"Porto\",\n    \"lead\": \"Lina Lopes\",\n    \"site\": \"B04\",\n    \"crew\": 4\n  },\n  {\n    \"city\": \"Aveiro\",\n    \"lead\": \"João Pires\",\n    \"site\": \"B4O\",\n    \"crew\": 3\n  },\n  {\n    \"city\": \"Braga\",\n    \"lead\": \"Marta Vaz\",\n    \"site\": \"B41\",\n    \"crew\": 6\n  },\n  {\n    \"city\": \"Faro\",\n    \"lead\": \"Rui Costa\",\n    \"site\": \"B-40\",\n    \"crew\": 5\n  },\n  {\n    \"city\": \"Leiria\",\n    \"lead\": \"Inês Melo\",\n    \"site\": \"B400\",\n    \"crew\": 8\n  },\n  {\n    \"city\": \"Coimbra\",\n    \"lead\": \"Sónia Reis\",\n    \"site\": \"B40\",\n    \"crew\": 7\n  },\n  {\n    \"city\": \"Évora\",\n    \"lead\": \"Paulo Luz\",\n    \"site\": \"B4\",\n    \"crew\": 2\n  }\n]",
+    "expected": "Sónia Reis"
+  },
+  {
+    "id": "cell-04",
+    "request": "[{\"room\":\"A09\",\"floor\":1,\"seats\":24},{\"room\":\"A9\",\"floor\":1,\"seats\":12},{\"room\":\"A90\",\"floor\":2,\"seats\":42},{\"room\":\"A09B\",\"floor\":1,\"seats\":6},{\"room\":\"A08\",\"floor\":1,\"seats\":15},{\"room\":\"A009\",\"floor\":3,\"seats\":18}]\nHow many seats for room 'A09'? Just the value.",
+    "expected": "24"
+  },
+  {
+    "id": "cell-05",
+    "request": "Give me due for ticket T513 and nothing else.\n\n[{\"ticket\":\"T531\",\"topic\":\"Menu\",\"due\":\"2026-09-06\",\"status\":\"open\"},{\"ticket\":\"T5130\",\"topic\":\"Search\",\"due\":\"2026-09-14\",\"status\":\"closed\"},{\"ticket\":\"T53\",\"topic\":\"Theme\",\"due\":\"2026-10-01\",\"status\":\"open\"},{\"ticket\":\"T-513\",\"topic\":\"Cart\",\"due\":\"2026-07-29\",\"status\":\"open\"},{\"ticket\":\"T153\",\"topic\":\"Banner\",\"due\":\"2026-10-03\",\"status\":\"closed\"},{\"ticket\":\"T515\",\"topic\":\"Mobile\",\"due\":\"2026-07-08\",\"status\":\"open\"},{\"ticket\":\"T513\",\"topic\":\"Login\",\"due\":\"2026-08-21\",\"status\":\"open\"}]",
+    "expected": "2026-08-21"
+  },
+  {
+    "id": "cell-06",
+    "request": "I'm putting together the festival programme. Could you tell me the title for film_code \"S8R\"? Please send just the title as it appears here.\n\n```json\n[\n  {\n    \"title\": \"Glass Orchard\",\n    \"minutes\": 22,\n    \"film_code\": \"SR8\",\n    \"language\": \"English\"\n  },\n  {\n    \"title\": \"Costa Norte\",\n    \"minutes\": 13,\n    \"film_code\": \"SBR\",\n    \"language\": \"Spanish\"\n  },\n  {\n    \"title\": \"夏の手紙\",\n    \"minutes\": 18,\n    \"film_code\": \"S8R\",\n    \"language\": \"Japanese\"\n  },\n  {\n    \"title\": \"Au loin\",\n    \"minutes\": 11,\n    \"film_code\": \"S8P\",\n    \"language\": \"French\"\n  },\n  {\n    \"title\": \"Open Field\",\n    \"minutes\": 28,\n    \"film_code\": \"S8R2\",\n    \"language\": \"English\"\n  },\n  {\n    \"title\": \"모래\",\n    \"minutes\": 9,\n    \"film_code\": \"58R\",\n    \"language\": \"Korean\"\n  }\n]\n```",
+    "expected": "夏の手紙"
+  },
+  {
+    "id": "cell-07",
+    "request": "[{\"stop_id\":\"N1\",\"station\":\"Fern Hill\",\"platform\":\"3\"},{\"stop_id\":\"N11A\",\"station\":\"Market\",\"platform\":\"5\"},{\"stop_id\":\"N01\",\"station\":\"Parkside\",\"platform\":\"4\"},{\"stop_id\":\"NII\",\"station\":\"Beacon\",\"platform\":\"1\"},{\"stop_id\":\"N111\",\"station\":\"Bay Road\",\"platform\":\"8\"},{\"stop_id\":\"N21\",\"station\":\"Museum\",\"platform\":\"6\"},{\"stop_id\":\"N11\",\"station\":\"West End\",\"platform\":\"2\"},{\"stop_id\":\"N12\",\"station\":\"Orchard\",\"platform\":\"7\"}]\n\nI keep mixing up these stops. Which platform is listed for stop_id N11? I only need the platform number.",
+    "expected": "2"
+  },
+  {
+    "id": "cell-08",
+    "request": "Can you pull out the pH reading for sample 'BW-6'? I'm pasting it into one cell, so just the number would be great.\n\n[{\"tank\":\"Pond\",\"sample\":\"BW-6\",\"pH\":7.25,\"temp_c\":21.4,\"time\":\"11:40\"},{\"tank\":\"West\",\"sample\":\"BW-06\",\"pH\":6.82,\"temp_c\":22.1,\"time\":\"11:43\"},{\"tank\":\"North\",\"sample\":\"BW-8\",\"pH\":7.52,\"temp_c\":21.6,\"time\":\"11:48\"},{\"tank\":\"East\",\"sample\":\"WB-6\",\"pH\":7.18,\"temp_c\":20.7,\"time\":\"12:00\"},{\"tank\":\"South\",\"sample\":\"BW-60\",\"pH\":6.91,\"temp_c\":22.2,\"time\":\"12:04\"}]",
+    "expected": "7.25"
+  },
+  {
+    "id": "cell-09",
+    "request": "Here's our reading list.\n\n[\n  {\n    \"ref\": \"L3A\",\n    \"year\": 2019,\n    \"title\": \"Wind Song\",\n    \"author\": \"Sofia Hale\"\n  },\n  {\n    \"ref\": \"L03a\",\n    \"year\": 2020,\n    \"title\": \"Red Hill\",\n    \"author\": \"John Wu\"\n  },\n  {\n    \"ref\": \"L3b\",\n    \"year\": 2002,\n    \"title\": \"Meadow\",\n    \"author\": \"Priya Raman\"\n  },\n  {\n    \"ref\": \"L3a\",\n    \"year\": 2017,\n    \"title\": \"Paper Bridges\",\n    \"author\": \"Noor Aziz\"\n  },\n  {\n    \"ref\": \"L3a1\",\n    \"year\": 2008,\n    \"title\": \"Salt and Tin\",\n    \"author\": \"Amélie Blanc\"\n  },\n  {\n    \"ref\": \"I3a\",\n    \"year\": 2012,\n    \"title\": \"Inside Out\",\n    \"author\": \"Yuki Ono\"\n  }\n]\n\nWho’s the author on the entry with ref \"L3a\"? Just their name please.",
+    "expected": "Noor Aziz"
+  },
+  {
+    "id": "cell-10",
+    "request": "I'm checking an order before pickup. For order_id 0064, what does the pickup_time field say? Please reply with only that time.\n[{\"customer\":\"Ada\",\"order_id\":\"64\",\"bags\":2,\"pickup_time\":\"09:15\"},{\"customer\":\"Bryn\",\"order_id\":\"0064\",\"bags\":3,\"pickup_time\":\"12:05\"},{\"customer\":\"Cleo\",\"order_id\":\"064\",\"bags\":2,\"pickup_time\":\"09:45\"},{\"customer\":\"Dara\",\"order_id\":\"00640\",\"bags\":4,\"pickup_time\":\"10:20\"},{\"customer\":\"Emil\",\"order_id\":\"0046\",\"bags\":2,\"pickup_time\":\"11:15\"},{\"customer\":\"Finn\",\"order_id\":\"0640\",\"bags\":1,\"pickup_time\":\"13:10\"},{\"customer\":\"Gita\",\"order_id\":\"0065\",\"bags\":1,\"pickup_time\":\"14:55\"}]",
+    "expected": "12:05"
+  },
+  {
+    "id": "cell-11",
+    "request": "Return the raw `build` value from the object whose `job` is `x-25`. Omit quotes and Markdown.\n\n```json\n[{\"job\":\"x-52\",\"os\":\"Linux\",\"build\":\"1.4.2\",\"result\":\"pass\"},{\"job\":\"x-25e\",\"os\":\"macOS\",\"build\":\"1.4.8\",\"result\":\"pass\"},{\"job\":\"X-25\",\"os\":\"Linux\",\"build\":\"1.8.3\",\"result\":\"pass\"},{\"job\":\"x-025\",\"os\":\"Windows\",\"build\":\"1.5.7\",\"result\":\"fail\"},{\"job\":\"x-25\",\"os\":\"Windows\",\"build\":\"1.12.0\",\"result\":\"pass\"},{\"job\":\"x25\",\"os\":\"macOS\",\"build\":\"1.2.0\",\"result\":\"fail\"}]\n```",
+    "expected": "1.12.0"
+  },
+  {
+    "id": "cell-12",
+    "request": "[\n  {\n    \"unit_id\": \"HV01\",\n    \"model\": \"Beacon\",\n    \"offset_mm\": 0.5\n  },\n  {\n    \"unit_id\": \"VH1\",\n    \"model\": \"Glider\",\n    \"offset_mm\": -1.5\n  },\n  {\n    \"unit_id\": \"HV1\",\n    \"model\": \"Wharf\",\n    \"offset_mm\": -0.75\n  },\n  {\n    \"unit_id\": \"HVI\",\n    \"model\": \"Steer\",\n    \"offset_mm\": 0.75\n  },\n  {\n    \"unit_id\": \"HV11\",\n    \"model\": \"Deck\",\n    \"offset_mm\": -0.5\n  },\n  {\n    \"unit_id\": \"HV10\",\n    \"model\": \"Point\",\n    \"offset_mm\": 0\n  },\n  {\n    \"unit_id\": \"HV-1\",\n    \"model\": \"Loft\",\n    \"offset_mm\": 0.25\n  },\n  {\n    \"unit_id\": \"HV1A\",\n    \"model\": \"Dock\",\n    \"offset_mm\": -0.25\n  },\n  {\n    \"unit_id\": \"HV2\",\n    \"model\": \"Wind\",\n    \"offset_mm\": 1.5\n  }\n]\n\nFor `unit_id` equal to \"HV1\", extract `offset_mm` as a bare number.",
+    "expected": "-0.75"
+  },
+  {
+    "id": "cell-13",
+    "request": "Look up the value of label_fr where the field `key` is exactly \"m.02\". Output the text alone, no enclosing quotes.\n\n```json\n[\n  {\n    \"label_en\": \"Save\",\n    \"key\": \"m.2\",\n    \"label_fr\": \"Enregistrer\",\n    \"module\": \"edit\"\n  },\n  {\n    \"label_en\": \"Zoom\",\n    \"key\": \"m.20\",\n    \"label_fr\": \"Zoom\",\n    \"module\": \"view\"\n  },\n  {\n    \"label_en\": \"Preview\",\n    \"key\": \"m.002\",\n    \"label_fr\": \"Aperçu\",\n    \"module\": \"view\"\n  },\n  {\n    \"label_en\": \"Print\",\n    \"key\": \"m-02\",\n    \"label_fr\": \"Imprimer\",\n    \"module\": \"file\"\n  },\n  {\n    \"label_en\": \"Close\",\n    \"key\": \"m.02b\",\n    \"label_fr\": \"Fermer\",\n    \"module\": \"file\"\n  },\n  {\n    \"label_en\": \"Export\",\n    \"key\": \"M.02\",\n    \"label_fr\": \"Exporter\",\n    \"module\": \"file\"\n  },\n  {\n    \"label_en\": \"Page setup\",\n    \"key\": \"m.02\",\n    \"label_fr\": \"Mise en page\",\n    \"module\": \"file\"\n  }\n]\n```",
+    "expected": "Mise en page"
+  },
+  {
+    "id": "cell-14",
+    "request": "[{\"duration_s\":12,\"run_id\":\"R85\",\"error_count\":8,\"suite\":\"api\"},{\"duration_s\":13,\"run_id\":\"R58\",\"error_count\":0,\"suite\":\"ui\"},{\"duration_s\":9,\"run_id\":\"R58a\",\"error_count\":1,\"suite\":\"ui\"},{\"duration_s\":24,\"run_id\":\"R5B\",\"error_count\":5,\"suite\":\"core\"},{\"duration_s\":11,\"run_id\":\"R058\",\"error_count\":2,\"suite\":\"core\"},{\"duration_s\":15,\"run_id\":\"R59\",\"error_count\":3,\"suite\":\"api\"},{\"duration_s\":20,\"run_id\":\"B58\",\"error_count\":9,\"suite\":\"ui\"},{\"duration_s\":16,\"run_id\":\"R580\",\"error_count\":4,\"suite\":\"core\"}]\n\nWhich `error_count` goes with `run_id` R58? Respond with one integer, no field name.",
+    "expected": "0"
+  },
+  {
+    "id": "cell-15",
+    "request": "I need one plain string for a test fixture. Copy `hex` exactly from the record with `swatch` set to 'c_4'. Leave off the string delimiters.\n\n[\n  {\n    \"swatch\": \"c_04\",\n    \"name\": \"Clay\",\n    \"hex\": \"#BD7449\"\n  },\n  {\n    \"swatch\": \"c-4\",\n    \"name\": \"Ocean\",\n    \"hex\": \"#17708B\"\n  },\n  {\n    \"swatch\": \"C_4\",\n    \"name\": \"Orchid\",\n    \"hex\": \"#8844AC\"\n  },\n  {\n    \"swatch\": \"c_40\",\n    \"name\": \"Fern\",\n    \"hex\": \"#237451\"\n  },\n  {\n    \"swatch\": \"c_4\",\n    \"name\": \"Moss\",\n    \"hex\": \"#4F6936\"\n  }\n]",
+    "expected": "#4F6936"
+  },
+  {
+    "id": "cell-16",
+    "request": "Dispatch sheet\n[{\"load\":\"LD18\",\"depot\":\"West\",\"carrier\":\"Cormorant\",\"bay\":\"D2\",\"pallets\":6},{\"load\":\"LD81B\",\"depot\":\"South\",\"carrier\":\"Jet\",\"bay\":\"C8\",\"pallets\":4},{\"load\":\"LD8I\",\"depot\":\"South\",\"carrier\":\"Petrel\",\"bay\":\"C7\",\"pallets\":5},{\"load\":\"LD081\",\"depot\":\"North\",\"carrier\":\"Owl\",\"bay\":\"A5\",\"pallets\":12},{\"load\":\"LD80\",\"depot\":\"East\",\"carrier\":\"Lark\",\"bay\":\"B3\",\"pallets\":3},{\"load\":\"DL81\",\"depot\":\"East\",\"carrier\":\"Kite\",\"bay\":\"B6\",\"pallets\":8},{\"load\":\"LD811\",\"depot\":\"West\",\"carrier\":\"Wren\",\"bay\":\"D1\",\"pallets\":9},{\"load\":\"LD81\",\"depot\":\"North\",\"carrier\":\"Heron\",\"bay\":\"A09\",\"pallets\":2},{\"load\":\"LD-81\",\"depot\":\"West\",\"carrier\":\"Wren\",\"bay\":\"D3\",\"pallets\":14},{\"load\":\"L081\",\"depot\":\"East\",\"carrier\":\"Owl\",\"bay\":\"B1\",\"pallets\":7}]\n\nFill in bay for load LD81. Reply with the bay code alone.",
+    "expected": "A09"
+  },
+  {
+    "id": "cell-17",
+    "request": "The gallery caption needs the medium from the piece marked art_id \"Q-3\". Copy only the medium below, exactly as written.\n\n[\n  {\n    \"title\": \"Sea Light\",\n    \"art_id\": \"Q-3\",\n    \"medium\": \"Ink on paper\"\n  },\n  {\n    \"title\": \"Passing\",\n    \"art_id\": \"Q-03\",\n    \"medium\": \"Bronze\"\n  },\n  {\n    \"title\": \"Mirror\",\n    \"art_id\": \"Q3\",\n    \"medium\": \"Glass\"\n  },\n  {\n    \"title\": \"Chalk Path\",\n    \"art_id\": \"Q-30\",\n    \"medium\": \"Oil on canvas\"\n  },\n  {\n    \"title\": \"Window\",\n    \"art_id\": \"O-3\",\n    \"medium\": \"Watercolour\"\n  },\n  {\n    \"title\": \"Music\",\n    \"art_id\": \"Q-3a\",\n    \"medium\": \"Pencil\"\n  }\n]",
+    "expected": "Ink on paper"
+  },
+  {
+    "id": "cell-18",
+    "request": "[{\"part\":\"V9\",\"item\":\"Seal\",\"unit_price\":2.15,\"stock\":15},{\"part\":\"V90\",\"item\":\"Joint\",\"unit_price\":4.75,\"stock\":16},{\"part\":\"V009\",\"item\":\"Ring\",\"unit_price\":1.25,\"stock\":7},{\"part\":\"V09\",\"item\":\"Valve\",\"unit_price\":14.95,\"stock\":3},{\"part\":\"V09P\",\"item\":\"Clip\",\"unit_price\":0.45,\"stock\":50},{\"part\":\"VO9\",\"item\":\"Pump\",\"unit_price\":27.85,\"stock\":8},{\"part\":\"V08\",\"item\":\"Cap\",\"unit_price\":1.65,\"stock\":30}]\n\nInvoice line for part 'V09'. What goes in the unit_price box? Amount only, without a currency sign.",
+    "expected": "14.95"
+  },
+  {
+    "id": "cell-19",
+    "request": "I'm missing one entry on the seed packet. Please copy the variety listed under lot A2F into your reply. Leave everything else out.\n\n```json\n[\n  {\n    \"crop\": \"Bean\",\n    \"variety\": \"Blue Lake\",\n    \"lot\": \"A2F0\",\n    \"grams\": 50\n  },\n  {\n    \"crop\": \"Carrot\",\n    \"variety\": \"Nantes\",\n    \"lot\": \"AF2\",\n    \"grams\": 5\n  },\n  {\n    \"crop\": \"Pea\",\n    \"variety\": \"Green Arrow\",\n    \"lot\": \"A2F\",\n    \"grams\": 25\n  },\n  {\n    \"crop\": \"Basil\",\n    \"variety\": \"Genovese\",\n    \"lot\": \"A2E\",\n    \"grams\": 2\n  },\n  {\n    \"crop\": \"Lettuce\",\n    \"variety\": \"Little Gem\",\n    \"lot\": \"A02F\",\n    \"grams\": 1\n  }\n]\n```",
+    "expected": "Green Arrow"
+  },
+  {
+    "id": "cell-20",
+    "request": "Workshop roster\n\n[{\"pass_id\":\"P17\",\"display_name\":\"Ana Silva\",\"track\":\"Clay\"},{\"pass_id\":\"P071\",\"display_name\":\"Samir Rao\",\"track\":\"Wood\"},{\"pass_id\":\"P71A\",\"display_name\":\"Mia Chen\",\"track\":\"Ink\"},{\"pass_id\":\"P7I\",\"display_name\":\"Kofi Mensah\",\"track\":\"Wood\"},{\"pass_id\":\"P71\",\"display_name\":\"नील शाह\",\"track\":\"Clay\"},{\"pass_id\":\"P710\",\"display_name\":\"Ezra Kim\",\"track\":\"Ink\"},{\"pass_id\":\"P-71\",\"display_name\":\"Dina Ali\",\"track\":\"Clay\"},{\"pass_id\":\"P72\",\"display_name\":\"Lea Beck\",\"track\":\"Wood\"}]\n\nFor the badge marked pass_id \"P71\", all I need is the display_name. Please send that alone.",
+    "expected": "नील शाह"
+  }
+]
