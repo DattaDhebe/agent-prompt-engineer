@@ -5,7 +5,10 @@ import { verify } from './report.mjs';
 // A user can reprice warmups only if we retain their separate token counts.
 export async function comparison() {
   const data = JSON.parse(await source('results.json'));
-  const report = verify(await protocol(), data);
+  return withWarmups(verify(await protocol(), data), data);
+}
+
+export function withWarmups(report, data) {
   const warmups = {};
   for (const { agent, arm, repeat, setup } of data.blocks) {
     const byArm = warmups[agent] ??= { baseline: [], optimized: [] };

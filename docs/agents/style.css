@@ -61,6 +61,7 @@ input:focus-visible+span,:is(a,select,summary):focus-visible{outline:3px solid #
   #price-table tbody th{color:var(--ink)}
   #price-table td:nth-child(2):before{display:block;content:"Original";font-size:12px}
   #price-table td:nth-child(3):before{display:block;content:"Shared role";font-size:12px}
+  .task-checks #price-table td:nth-child(3):before{content:"Task checks"}
   #price-table td:nth-child(3){text-align:right}
   #price-table td:nth-child(4){grid-row:1;grid-column:2;text-align:right}
   #price-table td:last-child{grid-column:1/-1}
@@ -70,12 +71,18 @@ article{background:white;border:1px solid var(--line);border-radius:16px;padding
 aside{padding:18px 22px;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:14px}
 aside h2,.gain{color:var(--ink)}
 aside p{margin:8px 0}
-#try-json,#try-lookup,#try-brief{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;font-size:14px}
-#try-json p,#try-lookup p,#try-brief p{color:var(--muted);margin:6px 0 12px}
-#try-brief .pair>div{font-weight:400;padding:12px 16px;background:#f8f9fc;border-radius:10px}
-#try-brief #brief-match{color:var(--ink);font-weight:600;margin:0}
+#try-json,#try-lookup,#try-brief,#try-checks{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;font-size:14px}
+#try-json p,#try-lookup p,#try-brief p,#try-checks p{color:var(--muted);margin:6px 0 12px}
+:is(#try-brief,#try-checks) .pair>div{font-weight:400;padding:12px 16px;background:#f8f9fc;border-radius:10px}
+#try-brief #brief-match,#try-checks #checks-match{color:var(--ink);font-weight:600;margin:0}
 #try-brief details{border:0;margin:0;padding:0}
 #try-brief summary{justify-content:start;padding:2px 0}
+#try-checks .samples [aria-current=true]{background:#f0edfe;border-color:var(--purple)}
+#try-checks{margin-bottom:18px}
+#checks-clear{margin-left:auto;color:var(--muted)}
+#try-checks #checks-hint{color:var(--ink);border-left:3px solid var(--purple);padding-left:12px}
+#try-checks p:empty{display:none}
+#try-checks summary{justify-content:start;padding:10px 0 0}
 #solo{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px}
 .repair-study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;color:var(--muted);font-size:14px}
 .repair-study p+p{margin-top:10px}
@@ -185,7 +192,7 @@ code{overflow-wrap:anywhere}
   fieldset span{padding:9px 6px}
   .cache{justify-content:space-between}
   article{padding:16px 14px 0}
-  aside,#try-json,#try-lookup,#try-brief,#cache-info,#batch-info,#common-info{padding:16px 14px}
+  aside,#try-json,#try-lookup,#try-brief,#try-checks,#cache-info,#batch-info,#common-info{padding:16px 14px}
   h2{font-size:17px}
   th,td{padding:7px 2px}
   table{font-size:14px}

@@ -27,6 +27,8 @@ import { breakdown as verifiedBrief } from '../eval/agent/brief/breakdown.mjs';
 import { published as verifiedSolo } from '../eval/agent/solo/interruption.mjs';
 import { comparison as verifiedCommon, reprice } from '../eval/agent/common/prices.mjs';
 import { commonRole } from '../eval/agent/common/role.mjs';
+import { published as verifiedChecks } from '../eval/agent/checks/interrupted.mjs';
+import { browserChecks } from './export-check-preview.mjs';
 import { screen } from '../eval/agent/solo/screen.mjs';
 import { protocol as pastedProtocol, audit as pastedAudit } from '../eval/agent/pasted/run.mjs';
 import { pastedValue } from '../profiles/pasted.mjs';
@@ -138,7 +140,7 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks };
 
 // The formatter can only change extraction. Share the remaining verified
 // cards between all three views instead of shipping two more copies.
@@ -226,6 +228,7 @@ export async function agentScript() {
     await browserDetector() +
     await browserLookups() +
     await browserRoles() +
+    await browserChecks() +
     atReadRate.toString().replaceAll('\r\n', '\n') + '\n' +
     reprice.toString().replaceAll('\r\n', '\n') + '\n' +
     accuracyBudget.toString().replaceAll('\r\n', '\n') + '\n' +
@@ -242,6 +245,7 @@ export async function agentScript() {
     'const briefReport = ' + JSON.stringify(await verifiedBrief()) + ';\n' +
     'const soloReport = ' + JSON.stringify({ ...await verifiedSolo(), screen: await screen() }) + ';\n' +
     'const commonReport = ' + JSON.stringify({ ...await verifiedCommon(), role: commonRole }) + ';\n' +
+    'const checksReport = ' + JSON.stringify(await verifiedChecks()) + ';\n' +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
     'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
     'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n' +

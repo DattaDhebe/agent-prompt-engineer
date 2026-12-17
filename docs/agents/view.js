@@ -85,6 +85,7 @@ function showFollowUp(mode) {
 }
 
 function customPrices() {
+  const study = variant.value === 'checks' ? checksReport : commonReport;
   const agent = controls.querySelector('input:checked').value;
   const [input, cacheRead, output] = customRates.map(field => field.valueAsNumber);
   const summary = document.getElementById('price-conclusion');
@@ -92,8 +93,8 @@ function customPrices() {
   const body = table.querySelector('tbody');
   body.replaceChildren();
   let count = 0;
-  for (const [id, report] of Object.entries(commonReport.results.observed[agent])) {
-    const prices = reprice(report, commonReport.warmups[agent], { input, cacheRead, output });
+  for (const [id, report] of Object.entries(study.results.observed[agent])) {
+    const prices = reprice(report, study.warmups[agent], { input, cacheRead, output });
     if (!prices) {
       summary.textContent = 'Enter prices up to 1,000,000. Fresh input and output must be positive. Cache reads can be zero.';
       table.hidden = true;
@@ -106,17 +107,28 @@ function customPrices() {
     row.insertCell().textContent = change(pooled.savings);
     const round = prices.runs.findIndex(r => prices.undefinedCost ? r.savings === null :
       prices.lostAccuracy ? r.declined : r.savings < 0.3 - 8 * Number.EPSILON);
-    const scope = round > 0 ? 'Round ' + round : 'Overall';
-    row.insertCell().textContent = prices.meets ? 'Meets both checks' : scope + ' · ' +
+    const scope = round > 0 ? 'Round ' + (study.rounds?.[agent]?.[round - 1] ?? round) : 'Overall';
+    row.insertCell().textContent = report.interruption ? 'Incomplete study' : prices.meets ? 'Meets both checks' : scope + ' · ' +
       (prices.undefinedCost ? 'zero passes in a setup' : prices.lostAccuracy ? 'accuracy dropped' : 'under 30% savings');
     if (prices.meets) count++;
   }
   table.hidden = false;
+  if (study.results.observed[agent].code.interruption) {
+    summary.textContent = 'Only complete pairs are priced here. Missing usage prevents a full cost comparison at any price.';
+    return;
+  }
   summary.textContent = (agent === 'codex' ? 'Codex' : 'Claude Code') + ' · ' + count +
     ' of 4 workloads met both checks at your prices. Each needs 30% savings and no accuracy loss overall and in every round.';
 }
 
 function commonSummary(reports) {
+  const checks = variant.value === 'checks';
+  commonInfo.querySelector('.heading a').hidden = checks;
+  commonInfo.querySelector('.common-summary details').hidden = checks;
+  for (const cell of commonInfo.querySelectorAll('th:nth-child(3)')) {
+    cell.textContent = checks ? 'Task checks' : 'Shared role';
+  }
+  commonInfo.classList.toggle('task-checks', checks);
   const total = arm => {
     const sum = key => Object.values(reports).reduce((n, r) => n + r[arm][key], 0);
     const tokens = sum('input') + sum('cacheRead') + sum('cacheWrite') + sum('output');
@@ -125,6 +137,11 @@ function commonSummary(reports) {
   };
   const original = total('baseline');
   const candidate = total('optimized');
+  const attempts = Object.values(reports).reduce((n, r) => n + r.baseline.attempts, 0);
+  document.getElementById('common-title').textContent = 'What changed across ' + attempts + ' attempts per setup?';
+  document.getElementById('comparison-scope').textContent = (reports.code.interruption ?
+    'Only complete paired rounds are shown. ' : 'Each setup used the same 24 requests three times. ') +
+    'Trial spend excludes warmups. Cost per success includes every failure in those rounds and one warmup per 200 tasks.';
   const body = document.getElementById('common-usage');
   body.replaceChildren();
   for (const [label, key] of [['Fresh input', 'input'], ['Cached input', 'reads'],
@@ -160,6 +177,20 @@ function briefUsage(panel, id, report, agent) {
   entry('Passes gained / lost', gained + ' / ' + lost);
   const note = document.createElement('p');
   note.className = 'guide-note';
+  if (variant.value === 'checks') {
+    const { reminder, noReminder } = report;
+    const pair = r => r.before + ' → ' + r.after + ' out of ' + r.attempts;
+    note.textContent = 'Extra reminders · ' + reminder.attempts + '/' + optimized.attempts + ' attempts.';
+    const details = panel.querySelector('details');
+    const split = document.createElement('p');
+    split.className = 'guide-note';
+    split.textContent = (reminder.attempts ? 'Passes on tasks selected for reminders · ' + pair(reminder) + '. ' : '') +
+      'Passes on tasks without reminders · ' + pair(noReminder) +
+      (reminder.attempts ? '. The shorter role applied to both groups.' : '. All experimental attempts used the shorter role.');
+    details.before(usage, note);
+    details.append(split);
+    return;
+  }
   if (variant.value === 'common') {
     note.textContent = 'Estimated trial spend · ' + dollars(baseline.variableCost) + ' → ' + dollars(optimized.variableCost);
     panel.querySelector('details').before(usage, note);
@@ -434,7 +465,7 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'brief' || variant.value === 'common') {
+  if (['brief', 'common', 'checks'].includes(variant.value)) {
     briefUsage(panel, id, report, agent);
     if (missedRepeat) panel.querySelector('.reason').textContent =
       'Both prices passed in this study. The follow-up stopped during warmup and found two selection errors.';
@@ -516,7 +547,8 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.repeats thead th:nth-child(3)').textContent = label;
   const repeats = panel.querySelector('.repeats tbody');
   for (const trial of report.byRepeat) {
-    const row = newRow(repeats, trial.repeat);
+    const round = variant.value === 'checks' ? checksReport.rounds[agent][trial.repeat - 1] : trial.repeat;
+    const row = newRow(repeats, round);
     for (const run of [trial.baseline, trial.optimized]) {
       const cost = document.createElement('small');
       cost.textContent = dollars(run.costPerSuccess);
@@ -572,6 +604,7 @@ function render() {
     recheck: [recheckReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
     brief: [briefReport.results, 'Shorter role'],
     common: [commonReport.results, 'Shared role'],
+    checks: [checksReport.results, 'Task checks'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
@@ -585,7 +618,8 @@ function render() {
   cacheInfo.hidden = variant.value !== 'reuse' && !freshStudy();
   if (!cacheInfo.hidden) tokenChart(reports, mode, label);
   batchInfo.hidden = variant.value !== 'batch';
-  commonInfo.hidden = variant.value !== 'common';
+  commonInfo.hidden = !['common', 'checks'].includes(variant.value);
+  document.getElementById('try-checks').hidden = variant.value !== 'checks';
   if (!commonInfo.hidden) commonSummary(reports);
   briefPanel.hidden = variant.value !== 'brief';
   solo.hidden = briefPanel.hidden || agent !== 'codex';
@@ -647,9 +681,12 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (variant.value === 'batch') {
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
-  } else if (variant.value === 'common') {
+  } else if (variant.value === 'checks' && reports.code.interruption) {
+    decision.textContent = name + ' · Inconclusive. A client failure left total cost unknown. Keep the original instructions.';
+  } else if (variant.value === 'common' || variant.value === 'checks') {
+    const study = variant.value === 'checks' ? checksReport : commonReport;
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed both pricing and accuracy checks. ' +
-      (commonReport.qualifies[agent] ? 'Repeat independently before rollout.' :
+      (study.qualifies[agent] ? 'Repeat independently before rollout.' :
         'The role applies to every request, so all four must pass. Keep the original instructions.');
   } else if (variant.value === 'brief') {
     decision.textContent = name + ' · ' + (agent === 'codex' ?
@@ -673,6 +710,12 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    checks: (reports.code?.interruption ? 'The first baseline stopped at task 12. Only rounds ' +
+      checksReport.rounds[agent].join(' and ') + ' are compared. ' : 'Each task ran three times per setup. ') +
+      'The experiment used a shorter role every time and added a reminder on 6 of 24 tasks. ' +
+      (agent === 'codex' ? 'Codex also reused a path with an empty home for each call. ' : '') +
+      'These results measure the combined changes. ' +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
     common: 'A single short role replaced the standard role in every local read-only session, including warmups. ' +
       'The relay preserved the full user request, project instructions, system reminders and tools. ' +
       (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
@@ -736,6 +779,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof prefixReport === 'undefined' || typeof recheckReport === 'undefined' ||
     typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
     typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
+    typeof checksReport === 'undefined' || typeof checkRules !== 'function' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="results.js" defer></script>
   <script src="view.js" defer></script>
+  <script src="checks.js" defer></script>
 </head>
 <body>
 <header>
@@ -32,6 +33,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="checks">Automatic task checks</option>
         <option value="common">One shared role</option>
         <option value="brief">Shorter agent instructions</option>
         <option value="recheck">Extraction · repeat study</option>
@@ -65,6 +67,38 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="try-checks" hidden aria-labelledby="checks-title">
+    <div class="heading">
+      <h2 id="checks-title">Which check would this request get?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/checks">Read the study ↗</a>
+    </div>
+    <p id="checks-help">Choose an example or edit the request. Your text stays in this tab and is never saved. This preview leaves Codex and Claude Code unchanged.</p>
+    <div class="samples" role="group" aria-label="Request examples and controls">
+      <button type="button" id="checks-code">Fix a function</button>
+      <button type="button" id="checks-classification">Choose a label</button>
+      <button type="button" id="checks-writing">Write an email</button>
+      <button type="button" id="checks-extraction">Extract JSON</button>
+      <button type="button" id="checks-ambiguous">Needs an earlier log</button>
+      <button type="button" id="checks-clear">Clear request</button>
+    </div>
+    <div class="pair">
+      <label>Request
+        <textarea id="checks-request" rows="7" aria-describedby="checks-help" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </label>
+      <div>
+        <div role="status" aria-atomic="true">
+          <p id="checks-match"></p>
+          <p id="checks-hint"></p>
+          <p id="checks-note"></p>
+        </div>
+        <p>The experiment uses the same short rule on every request, even when there’s no extra check.</p>
+        <details>
+          <summary><span>Read the shared rule</span></summary>
+          <p id="checks-base"></p>
+        </details>
+      </div>
+    </div>
+  </section>
   <section id="common-info" hidden aria-labelledby="common-title">
     <div class="heading">
       <h2 id="common-title">What changed across all 72 attempts?</h2>
@@ -73,7 +107,7 @@
     <div class="common-summary">
       <div>
         <p id="common-outcome"></p>
-        <p>Each setup used the same 24 requests three times. The table excludes warmups. The cost per success below includes one warmup per 200 tasks and all failed attempts.</p>
+        <p id="comparison-scope"></p>
         <details>
           <summary><span>Read the shared role</span></summary>
           <p id="common-role"></p>
