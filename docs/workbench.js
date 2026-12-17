@@ -1,6 +1,6 @@
 'use strict';
 
-function setupFor(mode, version) {
+function setupFor(mode, version, step = 'preview') {
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid release');
   const descriptions = {
     project: ['AGENTS.md, CLAUDE.md and GEMINI.md', 'agent-instructions.zip'],
@@ -11,13 +11,26 @@ function setupFor(mode, version) {
     'local-codex': ['codex', 'agent-instructions.zip'],
     'local-claude': ['claude', 'agent-instructions.zip'],
   };
-  if (!Object.hasOwn(descriptions, mode)) throw new Error('Unknown mode');
-  const [files, asset] = descriptions[mode];
   const repo = 'DattaDhebe/agent-prompt-engineer';
   const base = 'npx --ignore-scripts github:' + repo + '#v' + version;
-  // The v0.5.0 launcher ships from the Git tag. Instruction downloads
+  if (mode === 'merge') {
+    const choices = {
+      preview: ['--merge --dry-run', 'Preview only. Review your existing instructions and the shared rule below for conflicts.'],
+      apply: ['--merge', 'This appends marked guidance and creates missing guides. Close other editors first. Check setup, then start a fresh session.'],
+      check: ['--check', 'Inspect the project files without editing them. Start a fresh session to load the instructions.'],
+      restore: ['--undo-merge --dry-run', 'Preview only. Use the same installer version. Changes to any of the three guides block automatic undo.'],
+      undo: ['--undo-merge', 'This restores original files and removes guides created by the merge. Use the same version and keep other editors closed.'],
+    };
+    if (!Object.hasOwn(choices, step)) throw new Error('Unknown merge step');
+    const [flags, advice] = choices[step];
+    return { command: base + ' --target . ' + flags, advice, merge: true,
+      url: 'https://github.com/' + repo + '#existing-project-instructions' };
+  }
+  if (!Object.hasOwn(descriptions, mode)) throw new Error('Unknown mode');
+  const [files, asset] = descriptions[mode];
+  // The launcher ships from the Git tag. Instruction downloads
   // are unchanged from the last release containing the ZIP assets.
-  const downloads = version === '0.5.0' ? '0.4.1' : version;
+  const downloads = ['0.5.0', '0.6.0'].includes(version) ? '0.4.1' : version;
   const url = 'https://github.com/' + repo + '/releases/download/v' + downloads + '/' + asset;
   if (mode.startsWith('local-')) {
     return { command: base + ' ask ' + files, asset, url, local: true,

@@ -29,14 +29,22 @@ window.addEventListener('hashchange', navigate);
 el('openSetup').onclick = () => el('setup').showModal();
 el('closeSetup').onclick = () => el('setup').close();
 el('setup').onclose = () => {
+  if (el('installMode').value === 'merge') el('installMode').onchange();
   if (location.hash === '#setup') location.replace('#editor');
 };
-el('installMode').onchange = () => {
-  const item = setupFor(el('installMode').value, installVersion);
+function showSetup() {
+  const item = setupFor(el('installMode').value, installVersion, el('mergeAction').value);
+  el('mergeOptions').hidden = !item.merge;
   text('installCommand', item.command);
   text('setupAdvice', item.advice);
-  text('manualDownload', item.local ? 'Project rules ZIP' : item.asset.endsWith('.zip') ? 'Download ZIP' : 'Download AGENTS.md');
+  text('manualDownload', item.merge ? 'Merge guide' : item.local ? 'Project rules ZIP' :
+    item.asset.endsWith('.zip') ? 'Download ZIP' : 'Download AGENTS.md');
   el('manualDownload').href = item.url;
+}
+el('mergeAction').onchange = showSetup;
+el('installMode').onchange = () => {
+  el('mergeAction').value = 'preview';
+  showSetup();
 };
 el('installMode').onchange();
 el('copyCommand').onclick = () => copyFrom('installCommand');

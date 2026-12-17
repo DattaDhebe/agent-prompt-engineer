@@ -29,6 +29,18 @@ try {
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });
   assert.match(run('ask', '--help'), /ask codex\|claude/);
   assert.deepEqual(await readdir(cwd), []);
+  const existing = await mkdtemp(join(dir, 'existing project-'));
+  const guide = join(existing, 'AGENTS.md');
+  const before = Buffer.from('Project rules\r\nKeep user-visible names intact.');
+  await writeFile(guide, before);
+  run('--target', existing, '--merge', '--dry-run');
+  assert.deepEqual(await readFile(guide), before);
+  run('--target', existing, '--merge');
+  run('--target', existing, '--check');
+  assert.ok((await readFile(guide)).subarray(0, before.length).equals(before));
+  run('--target', existing, '--undo-merge');
+  assert.deepEqual(await readdir(existing), ['AGENTS.md']);
+  assert.deepEqual(await readFile(guide), before);
   run('--target', '.');
   run('--target', '.', '--check');
   const { automaticPolicy, deliver } = await import(pathToFileURL(join(root, 'ask.mjs')));

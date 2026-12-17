@@ -194,14 +194,25 @@
   <h3><label for="installMode">Set up another project</label></h3>
   <select id="installMode">
     <option value="project">Automatic · All three agents</option>
+    <option value="merge">Existing rules · Merge or undo</option>
     <option value="agents">Automatic · AGENTS.md only</option>
     <option value="copilot">Automatic · GitHub Copilot</option>
     <option value="skill">On demand · Codex skill</option>
     <option value="claude">On demand · Claude Code skill</option>
-      <option value="local-codex">Local Ollama · Ask Codex</option>
-      <option value="local-claude">Local Ollama · Ask Claude Code</option>
+    <option value="local-codex">Local Ollama · Ask Codex</option>
+    <option value="local-claude">Local Ollama · Ask Claude Code</option>
   </select>
-  <p class="hint">Run from the project root with Node.js 22 or 24 and Git. Existing files are never replaced.</p>
+  <div id="mergeOptions" hidden>
+    <h3><label for="mergeAction">Choose a step</label></h3>
+    <select id="mergeAction">
+      <option value="preview">Preview changes</option>
+      <option value="apply">Add guidance</option>
+      <option value="check">Check setup</option>
+      <option value="restore">Preview undo</option>
+      <option value="undo">Undo the merge</option>
+    </select>
+  </div>
+  <p class="hint">Run from the project root with Node.js 22 or 24 and Git. The default install stops on conflicts.</p>
   <code id="installCommand" tabindex="0"></code>
   <div class="row installActions">
     <button class="btn primary" id="copyCommand"><svg><use href="#copy"/></svg>Copy command</button>

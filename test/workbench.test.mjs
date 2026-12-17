@@ -32,6 +32,24 @@ test('setup uses the current Git tag and published instruction assets for the ch
   assert.throws(() => context.setupFor('project', '1.2.3 --other'));
 });
 
+test('existing project setup starts in preview and only offers known merge actions', () => {
+  const version = JSON.parse(read('package.json')).version;
+  const base = context.setupFor('project', version).command;
+  assert.equal(context.setupFor('merge', version).command, base + ' --merge --dry-run');
+  const html = read('docs/index.html');
+  for (const [step, flags] of Object.entries({
+    preview: '--merge --dry-run', apply: '--merge', check: '--check',
+    restore: '--undo-merge --dry-run', undo: '--undo-merge',
+  })) {
+    const setup = context.setupFor('merge', version, step);
+    assert.equal(setup.command, base + ' ' + flags);
+    assert.equal(setup.url, 'https://github.com/DattaDhebe/agent-prompt-engineer#existing-project-instructions');
+    assert.ok(html.includes('value="' + step + '"'));
+  }
+  assert.throws(() => context.setupFor('merge', version, 'undo --target elsewhere'));
+  assert.throws(() => context.setupFor('merge', version, 'constructor'));
+});
+
 test('calculator presets match local model records including validation and generation', () => {
   for (const preset of presets()) {
     assert.equal(context.demoLink('savings', preset.run),

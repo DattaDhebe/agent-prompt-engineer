@@ -7,16 +7,18 @@
 Open this repo as your project in **Codex, Claude Code or Gemini CLI** with project instructions enabled. To use it in another project, run this command at the project root with Node.js 22 or 24 and Git.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 --target .
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target .
 ```
 
 Start a new session and give your agent a task. The installer adds three instruction files, leaves existing files alone and stops on conflicts. The rules require no extra model call. [Choose your agent](https://dattadhebe.github.io/agent-prompt-engineer/#setup) or [install the on-demand plugin](#install-the-on-demand-plugin).
 
+**Already have project rules?** [Preview a reversible merge](#existing-project-instructions) to add the shared guidance alongside them.
+
 **Use the local launcher with Ollama.** After setup, choose one command in your trusted Git project. You need the native client and a local copy of `qwen2.5-coder:7b`. No separate checkout is needed.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 ask codex
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.5.0 ask claude
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 ask codex
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 ask claude
 ```
 
 Try “A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.” The [verified launcher](eval/agent/automatic/README.md#run-it-locally) recognizes requests for one raw JSON object and can remove an unwanted Markdown fence without another model call. [Try the detection rule in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#raw).
@@ -64,13 +66,35 @@ A GitHub connection can give an agent access to files without making this reposi
 The [npx](https://docs.npmjs.com/cli/v11/commands/npx/) command above runs the [installer](install.mjs) from the tagged GitHub project. Append `--dry-run` to preview changes or `--check` to verify files. If you prefer to inspect the source locally, run these commands from the directory containing your project and replace `my-project` with its folder name.
 
 ```sh
-git clone --branch v0.5.0 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
+git clone --branch v0.6.0 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
 node agent-prompt-engineer/install.mjs --target my-project --dry-run
 node agent-prompt-engineer/install.mjs --target my-project
 node agent-prompt-engineer/install.mjs --target my-project --check
 ```
 
 Matching files stay unchanged. Conflicts stop the installation. The read-only `--check` command also works after a manual merge. It detects missing files and differing instructions. It cannot confirm what a running agent loaded.
+
+### Existing project instructions
+
+In a trusted project, preview which files would change. Check the [shared rule](AGENTS.md) against your project conventions before applying it. Close other editors that might save those files during setup.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target . --merge --dry-run
+```
+
+Remove `--dry-run` to apply. The installer appends a marked block to each guide that needs it and creates missing guides. It reuses active imports. If `AGENTS.md` already has its own rules, new Claude and Gemini guidance uses the shared line directly to avoid importing unrelated instructions. Run the command with `--check` in place of `--merge`, then open a fresh agent session.
+
+To undo, preview the restoration and remove `--dry-run` when ready.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target . --undo-merge --dry-run
+```
+
+Undo restores original bytes and removes files created by the merge. Use the same installer version. Automatic undo stops if any of the three guides has changed. Review the diff manually in that case. Merging requires regular unlinked UTF-8 files within 32 KiB after setup, no nonempty Codex override and no concurrent edits. Keep a backup or use version control. Recovery from a write failure is best effort.
+
+We [checked native request assembly](scripts/check-merge.mjs) in fresh Codex and Claude Code sessions with separate project rules and with an existing import. Each loaded the shared line exactly once. A local mock rejected inference. This check measures activation only. Markers can add input tokens. The read-only `ask` launcher keeps its default behavior on unverified custom guides.
+
+### Single integrations and overrides
 
 **Codex overrides.** A nonempty `AGENTS.override.md` takes precedence over `AGENTS.md` in the same folder. The installer and preview warn if the override at the project root lacks the shared rule. They never edit the override. If the rules are compatible, merge the [shared line](AGENTS.md) into the override on its own line, run `--check` and start a fresh session.
 
@@ -109,7 +133,7 @@ Start a fresh session. In Codex, select the installed skill from the skills pick
 With Node.js 22.20 or newer, install the on-demand skill for both clients in the current project. Review the destinations and any conflicts before confirming.
 
 ```sh
-npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.5.0 --skill agent-prompt-engineer -a codex claude-code --copy
+npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.6.0 --skill agent-prompt-engineer -a codex claude-code --copy
 ```
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) can also write `skills-lock.json`. Its [telemetry](https://github.com/vercel-labs/skills#telemetry) can be disabled with `DISABLE_TELEMETRY=1`.
