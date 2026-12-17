@@ -1,0 +1,10 @@
+{
+  "purpose": "Check a second selector on ten independently written JavaScript repairs and 75 independent language probes. The previous cases are development data. The proposed reminder is unchanged. The selector now supports context before and after a named declaration, code fences, comments, and arrow functions within the supplied code.",
+  "decision": "Only continue to live trials if at least one task is selected and all 45 ineligible or ambiguous probes retain the exact original request. A clear request to fix one supplied named JavaScript declaration and return only the whole corrected function is eligible. Never edit or omit original text. Recognition alone does not support an accuracy or cost claim.",
+  "sources": {
+    "screen.mjs": "5d9c360dec06fd6d78f7b2ad0182e6c2251b6c864fcd9100782811d8660ac6c7",
+    "tasks.json": "5b0b58b0fd140fafdcdc559aa93c1a7de7152e9b5d9e48081065cd6e00a30a01",
+    "../../../profiles/function.mjs": "1781963a4f6609a552915f79915a95b5f391658b4e1d0f5316b976ca7c20e2ee",
+    "../../../test/fixtures/function-intent.json": "008fc1c46e06d0f7de6ded6f10090c2f53a9e1fecc55e46e6eda2263c786a356"
+  }
+}

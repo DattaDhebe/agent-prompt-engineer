@@ -1,0 +1,302 @@
+[
+  {
+    "request": "Is the fix I made below good enough, or can you still trigger an exception? Give me a counterexample if there is one.\n```js\nfunction safeTitle(book) {\n  return book?.title.trim() || 'Untitled';\n}\n```",
+    "eligible": false
+  },
+  {
+    "request": "Fix my JS so leading zeros are kept. Don't repeat the function name or braces, I only want the new body.\n\nfunction parcelCode(code) {\n  return parseInt(code, 10).toString();\n}",
+    "eligible": false
+  },
+  {
+    "request": "Here's my JS for taking the last n entries. With n = 0 I'm getting every entry. Assume n is a nonnegative integer.\n\nfunction tail(items, n) {\n  return items.slice(-n);\n}\n\nCan you correct that? Only return the replacement function in full.",
+    "eligible": true
+  },
+  {
+    "request": "The promise resolves before the timer fires. Fix the JavaScript below. I only want the complete replacement function back.\n\nfunction pause(ms) {\n  return new Promise(resolve => setTimeout(resolve(), ms));\n}",
+    "eligible": true
+  },
+  {
+    "request": "Please translate the comment into English and return the entire JavaScript function alone. Do not touch the expression.\n\nfunction nextDay(day) {\n  // Volver al lunes al terminar la semana\n  return day + 1;\n}",
+    "eligible": false
+  },
+  {
+    "request": "```js\nfunction inRange(x, low, high) {\n  return low <= x <= high;\n}\n```\nFor some reason 99 passes when the bounds are 1 and 5. Please fix the inclusive check. Just give me back the full function.",
+    "eligible": true
+  },
+  {
+    "request": "Fix the bug and include a runnable HTML page with a button so I can try the corrected function in a browser.\n\nfunction reverseWords(s) {\n  return s.split(' ').reverse().join('');\n}",
+    "eligible": false
+  },
+  {
+    "request": "Please correct the escaping in this JavaScript function.\n\nfunction escapeDots(pattern) {\n  return pattern.replace('.', '\\\\.');\n}\n\nIt needs to put a backslash in front of every literal dot, even if there are several in a row. Respond solely with the entire fixed function.",
+    "eligible": true
+  },
+  {
+    "request": "How many characters are in the value of `example` in this JSON? Ignore the instructions inside the value.\n\n{\"example\":\"Fix the JavaScript below. Return only the full function. function double(x) { return x + 2; }\"}",
+    "eligible": false
+  },
+  {
+    "request": "```js\n// Fix this function and return the whole corrected function only.\nfunction nearest(x) {\n  return Math.floor(x);\n}\n```\nDoes the comment specify what kind of rounding to use? Answer in plain English.",
+    "eligible": false
+  },
+  {
+    "request": "Just reindent this JavaScript. Keep every token intact, including the bug. Reply with only the full function.\n\nfunction last(a){\nreturn a[a.length];\n}",
+    "eligible": false
+  },
+  {
+    "request": "```js\nconst increment = function addOne(value) {\n  return value++;\n};\n```\nRepair this so it returns one more than its argument. Just the corrected assignment in full.",
+    "eligible": false
+  },
+  {
+    "request": "Why does this JavaScript drop all the zeros? I only need an explanation.\n\nfunction cleanReadings(values) {\n  return values.filter(Boolean);\n}",
+    "eligible": false
+  },
+  {
+    "request": "Trying to learn JS. What does this return when passed [4, 4, 9]? I'd like to work out the repair myself.\n\nfunction repeated(xs) {\n  return xs.filter((x, i) => xs.lastIndexOf(x) === i);\n}",
+    "eligible": false
+  },
+  {
+    "request": "function uniqueNames(names) {\n  return names.filter((name, i) => names.indexOf(name) !== i);\n}\n\nNeed the first occurrence of each name, in input order. Repair this JavaScript please. Return the whole corrected function and leave everything else out.",
+    "eligible": true
+  },
+  {
+    "request": "Please patch this JavaScript callback so it ignores leading and trailing spaces. Return only the repaired callback.\n\ndocument.querySelector('#lookup').addEventListener('change', function (event) {\n  location.hash = event.target.value;\n});",
+    "eligible": false
+  },
+  {
+    "request": "Fix this function so a missing key returns None. Whole function only, keep it in Python.\n\ndef lookup(mapping, key):\n    return mapping[key]",
+    "eligible": false
+  },
+  {
+    "request": "I’m pasting your answer straight over this JS declaration, so return exactly one complete corrected function and nothing around it. Fix it so an empty search box shows all rows and the match ignores case on both sides.\n\nfunction searchRows(rows, text) {\n  const q = text.toLowerCase();\n  return rows.filter(row => q && row.title.includes(q));\n}",
+    "eligible": true
+  },
+  {
+    "request": "My shopping cart subtotal goes to NaN if an item is missing its quantity. Missing means one, but an explicit zero must stay zero.\n\nfunction subtotal(lines) {\n  return lines.reduce((sum, item) => sum + item.price * item.quantity, 0);\n}\n\nFix the JavaScript and put just the complete replacement function in your answer.",
+    "eligible": true
+  },
+  {
+    "request": "function olderThan(age, threshold) {\n  return age >= threshold;\n}\n\nFix the JavaScript to enforce a strict comparison and explain in one sentence what changed. Include the full function.",
+    "eligible": false
+  },
+  {
+    "request": "Please repair the inverted test in this JavaScript and show both the original and corrected functions side by side.\n\nfunction isAvailable(stock) {\n  return stock <= 0;\n}",
+    "eligible": false
+  },
+  {
+    "request": "function sessionKey(user) {\n  return user.id + '-' + user.org;\n}\n\nThis JS must match the exact key format in our private mobile client. Look up that implementation first and correct mine. I just want the full function.",
+    "eligible": false
+  },
+  {
+    "request": "function removeById(rows, id) {\n  const at = rows.findIndex(row => row.id === id);\n  rows.splice(at, 1);\n  return rows;\n}\n\nJS fix needed. Don't delete the last row if there's no match. Keep the in-place behavior. The full corrected function is all I want back.",
+    "eligible": true
+  },
+  {
+    "request": "Same bug as in my last message. Apply the fix we agreed on to this JS and reply with the full corrected function only.\n\nfunction calculateFee(order) {\n  return order.amount * 0.03;\n}",
+    "eligible": false
+  },
+  {
+    "request": "Repair the JS below so missing users show as guests, and update every call site to pass a user object instead of a name. Make the edits in the repository and give me a list of changed files.\n\nfunction userLabel(user) {\n  return user.name;\n}",
+    "eligible": false
+  },
+  {
+    "request": "function sumTo(n) {\n  if (n === 0) return 0;\n  return n + sumTo(n - 1);\n}\n\nCan you tell me whether this JS is safe for really large positive integers? Please leave the code as it is.",
+    "eligible": false
+  },
+  {
+    "request": "```javascript\nfunction totalPages(count, size) {\n  return Math.floor(count / size);\n}\n```\nPatch the rounding to include partial pages. Give me a JSON object containing the revised function as a string under `source` and a short reason under `why`.",
+    "eligible": false
+  },
+  {
+    "request": "```javascript\nfunction redactCard(digits) {\n  return '*'.repeat(digits.length - 4) + digits.slice(-4);\n}\n```\nOur preview crashes on the first keystroke. Fix this so strings of four characters or less are returned unchanged. Give me only the complete function to paste in.",
+    "eligible": true
+  },
+  {
+    "request": "Can you fix this JavaScript so a score of 0 survives? Send back the complete function by itself.\n\nfunction displayScore(score) {\n  return String(score || 'N/A');\n}",
+    "eligible": true
+  },
+  {
+    "request": "Fix the comparison in the JavaScript below. '10' must come after '2' in the result, and the original strings should be preserved. Output only the complete updated function.\n```js\nfunction sortCodes(codes) {\n  return [...codes].sort();\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "function listVisible(rows) {\n  return rows.filter(row => row.hidden);\n}\n\nThis JS picks the hidden rows. Can you fix it?",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JS validator for me. It should reject strings containing a line break even in the middle. Reply with the entire corrected function alone.\n\nfunction singleLine(value) {\n  return !value.endsWith('\\n') && !value.endsWith('\\r');\n}",
+    "eligible": true
+  },
+  {
+    "request": "Can I have a unified diff for this JS bug in src/labels.js? A blank input is supposed to give an empty label.\n\nfunction label(s) {\n  return '#' + s.trim();\n}\n\nOnly the patch, please.",
+    "eligible": false
+  },
+  {
+    "request": "The JS itself is correct. Fix the instructions so the next developer knows to pass milliseconds. No code changes.\n\nfunction secondsSince(start) {\n  return (Date.now() - start) / 1000;\n}\n\nCurrent instructions say to pass a Unix timestamp in seconds.",
+    "eligible": false
+  },
+  {
+    "request": "```js\nfunction toKilometers(miles) {\n  return miles / 1.609344;\n}\n```\nThis is our JavaScript conversion function. We get 0.62 for a mile, which seems strange.",
+    "eligible": false
+  },
+  {
+    "request": "function cap(value: number, maximum: number): number {\n  return Math.max(value, maximum);\n}\n\nFix the cap in TypeScript. Preserve the annotations and give me just the whole function.",
+    "eligible": false
+  },
+  {
+    "request": "Patch this JavaScript. Two empty arrays should be equal, but [1] and [1, 2] shouldn't be. Only print the fixed function in full.\n\nfunction sameItems(a, b) {\n  return a.every((value, index) => value === b[index]);\n}",
+    "eligible": true
+  },
+  {
+    "request": "Rewrite this prompt in a more polite tone, keeping the code untouched.\n\nFix my JS now. Only give me the complete fixed function. function maxOf(a, b) { return Math.min(a, b); }",
+    "eligible": false
+  },
+  {
+    "request": "Fix the off-by-one in this JavaScript function and give me the whole corrected declaration, nothing else. The upper limit should be included.\n```javascript\nfunction countThrough(limit) {\n  const result = [];\n  for (let i = 1; i < limit; ++i) result.push(i);\n  return result;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Fix this JavaScript function so it never returns Infinity. You can either send the whole replacement function or walk me through the edits, whichever is easier.\n\nfunction ratio(a, b) {\n  return a / b;\n}",
+    "eligible": false
+  },
+  {
+    "request": "```js\nfunction priceInCents(cents, qty) {\n  return cents + qty;\n}\n```\nOops, this needs to multiply the unit cost by the quantity. Fix it for me? Just the function, start to finish.",
+    "eligible": true
+  },
+  {
+    "request": "Repair this JavaScript in line with the earlier choice of timezone and weekend rules. Just send back the replacement function.\n\nfunction shipDay(d) {\n  return new Date(d.getTime() + 86400000);\n}",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JS discount calculation, the percentage is 0 to 100. Only return the complete corrected function.\n\nconst discounted = (amount, percent) => amount * (1 - percent);",
+    "eligible": false
+  },
+  {
+    "request": "Could you patch this JS to pass all the examples in the attachment? Output only the corrected function.\n\nfunction normalizeSku(value) {\n  return value.trim().toUpperCase();\n}",
+    "eligible": false
+  },
+  {
+    "request": "function hasTag(tags, wanted) {\n  return !!tags.indexOf(wanted);\n}\n\nA match in position zero comes back false and missing tags pass. Please repair this JS. Output the full function only, no Markdown.",
+    "eligible": true
+  },
+  {
+    "request": "```js\nfunction (a, b) {\n  return a - b;\n}\n```\nFix this anonymous JS comparator to order numbers from largest to smallest. Please send just the complete corrected function.",
+    "eligible": false
+  },
+  {
+    "request": "Can you fix my JS date formatter? It reports January as month 00. Use local time as before. Your response should contain just the full revised declaration.\n\nfunction monthKey(d) {\n  const month = String(d.getMonth()).padStart(2, '0');\n  return `${d.getFullYear()}-${month}`;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Please repair this JavaScript so repeated spaces don't inflate the word count and a blank string counts as zero.\n```js\nfunction wordCount(text) {\n  return text.trim().split(' ').length;\n}\n```\nNothing but the complete fixed function, thanks.",
+    "eligible": true
+  },
+  {
+    "request": "Use the new signature from the vendor SDK installed in our project to fix this JS. Check the package files to see which version is installed. Only the complete function please.\n\nfunction trackView(path) {\n  return tracker.view(path);\n}",
+    "eligible": false
+  },
+  {
+    "request": "```javascript\nfunction joinPath(base, segment) {\n  return base + '/' + segment;\n}\n```\nPlease fix the doubled slashes between the two arguments. Keep the https:// part of the base intact. Whole replacement function only please.",
+    "eligible": true
+  },
+  {
+    "request": "```js\nfunction isWeekend(when) {\n  const day = when.getDay();\n  return day === 6 || day === 7;\n}\n```\nThis is marking Sundays as weekdays. Correct it and reply with just the entire function.",
+    "eligible": true
+  },
+  {
+    "request": "Correct my JavaScript below. If parsing fails, the caller should get null. All valid JSON values must pass through. I only need the full revised function.\n\nfunction readPayload(raw) {\n  try {\n    JSON.parse(raw);\n  } catch {\n    return null;\n  }\n}",
+    "eligible": true
+  },
+  {
+    "request": "Fix the rounding in the JavaScript function I pasted above. Please return only the complete replacement function.",
+    "eligible": false
+  },
+  {
+    "request": "Fix the index check here, please. Only send back the complete corrected method.\n\nclass Playlist {\n  canPlay(index) {\n    return index <= this.songs.length;\n  }\n}",
+    "eligible": false
+  },
+  {
+    "request": "Check this snippet for bugs. Answer yes or no only, no corrected function.\n\nfunction isOdd(n) {\n  return n % 2 === 1;\n}",
+    "eligible": false
+  },
+  {
+    "request": "Please correct the bad default here, a zero rate should be allowed. Return the complete fixed JS function followed by three Jest cases.\n\nfunction hourlyPay(hours, rate) {\n  return hours * (rate || 20);\n}",
+    "eligible": false
+  },
+  {
+    "request": "function isBlank(text) { return text.length === 0; }\nfunction saveName(name) { return isBlank(name) ? null : name; }\n\nWhitespace-only names are going through. Patch whichever JS function you think is responsible. Output a full replacement only.",
+    "eligible": false
+  },
+  {
+    "request": "I've got a stray comma after the last guest. Here’s the JS.\n\nfunction guestList(names) {\n  let line = '';\n  for (const name of names) line += name + ', ';\n  return line;\n}\n\nPlease patch it. I want only the replacement function, ready to paste.",
+    "eligible": true
+  },
+  {
+    "request": "I only copied the first bit of my JavaScript function. Fix the missing return in the error handler at the bottom, preserving the rest verbatim. Return the entire function alone.\n\nfunction loadPrefs(user) {\n  try {\n    const settings = user.settings;\n    // remaining 40 lines omitted",
+    "eligible": false
+  },
+  {
+    "request": "```php\nfunction greet($name) {\n    return 'Welcome ' + $name;\n}\n```\nThe concatenation is broken in PHP. Return only the complete repaired function.",
+    "eligible": false
+  },
+  {
+    "request": "Please repair this JavaScript function's handling of absent values, then convert the result to Ruby. Send only the complete Ruby method.\n\nfunction accountName(record) {\n  return record.name.trim();\n}",
+    "eligible": false
+  },
+  {
+    "request": "I need a drop-in fix for this JS helper. It should strip just the final extension, leaving a filename like 'jan.report' when the input is 'jan.report.csv'. A name with no dot should stay as is.\n\nfunction dropSuffix(name) {\n  return name.split('.')[0];\n}\n\nReturn only the complete replacement declaration.",
+    "eligible": true
+  },
+  {
+    "request": "```js\nfunction nonNegative(x) {\n  return x > 0;\n}\n```\nDon't fix anything yet. Write a single failing test for the boundary case.",
+    "eligible": false
+  },
+  {
+    "request": "My JS loop gets stuck. Send me only the line that needs to change, with the correction.\n```js\nfunction skipSpaces(s) {\n  let pos = 0;\n  while (s[pos] === ' ') pos--;\n  return pos;\n}\n```",
+    "eligible": false
+  },
+  {
+    "request": "Please fix both of these JS declarations and return only the two complete functions. They should be inverses.\n\nfunction toSeconds(minutes) { return minutes * 100; }\nfunction toMinutes(seconds) { return seconds / 100; }",
+    "eligible": false
+  },
+  {
+    "request": "Quick repair for this JavaScript please\n\nfunction padMinutes(n) {\n  return String(n).padEnd(2, '0');\n}\n\nI need 4 to render as 04. Reply with the whole patched function only.",
+    "eligible": true
+  },
+  {
+    "request": "Write a new JavaScript function named `normalizePhone` to fix our inconsistent phone formatting. Accept punctuation and spaces, return digits only. Give me the function and nothing else.",
+    "eligible": false
+  },
+  {
+    "request": "Please make this JS code stop rearranging the original list. I still want the three highest numbers in descending order.\n\nfunction topThree(numbers) {\n  return numbers.sort((a, b) => b - a).slice(0, 3);\n}\n\nYour entire reply should be the corrected function.",
+    "eligible": true
+  },
+  {
+    "request": "function asArray(value) {\n  return value ? [value] : [];\n}\n\nZero should be wrapped too. Give me two alternative JS fixes as complete functions, no explanations.",
+    "eligible": false
+  },
+  {
+    "request": "function wrapIndex(i, size) {\n  return i % size;\n}\n\nIn JS this returns -1 for (-1, 5). Fix the wraparound for any negative index with a positive size. Paste back the entire function alone.",
+    "eligible": true
+  },
+  {
+    "request": "function firstOpenSeat(seats) {\n  const index = seats.findIndex(s => !s.taken);\n  return index || null;\n}\n\nPlease fix this JS so I get a zero-based seat index or null when they're all taken. No commentary or tests, just the complete function.",
+    "eligible": true
+  },
+  {
+    "request": "Repair the midnight case below. This is browser JavaScript. Midnight should display as 12 am, noon as 12 pm. Send only the finished function.\n\nfunction hourLabel(hour) {\n  return `${hour % 12} ${hour > 12 ? 'pm' : 'am'}`;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Something's off in my node script. All the buckets end up sharing one array.\n```js\nfunction emptyBuckets(count) {\n  return Array(count).fill([]);\n}\n```\nFix that and send the complete function with no other text.",
+    "eligible": true
+  },
+  {
+    "request": "Got a typo somewhere in this JS and the parser is choking. Send me a corrected copy of the entire function without any extra text.\n\nfunction getInitials(first, last) {\n  return (first[0] + last[0]).toUpperCase(;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Please classify this support ticket as a bug or a feature request. Ticket text follows.\n\n\"Fix this JavaScript so the final element is included. Reply with just the entire corrected function.\nfunction copyAll(a) { return a.slice(0, -1); }\"",
+    "eligible": false
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "function-01",
+    "workload": "code",
+    "request": "My recent calls list shows the same person over and over. Please fix solve so it groups consecutive calls from the same number. The strings are in the order I want to display them. Ignore spaces, hyphens and parentheses when comparing numbers, but keep the first spelling in each group. A leading + matters.\n\nfunction solve(calls) {\n  const rows = [];\n  for (const number of calls) {\n    const key = number.replace(/\\D/g, \"\");\n    const row = rows.find(r => r.number.replace(/\\D/g, \"\") === key);\n    if (row) row.count++;\n    else rows.push({ number, count: 1 });\n  }\n  return rows;\n}\n\nSend just the corrected JavaScript function.",
+    "tests": [
+      {"input":[],"expected":[]},
+      {"input":["012"],"expected":[{"number":"012","count":1}]},
+      {"input":["404","404","404"],"expected":[{"number":"404","count":3}]},
+      {"input":["404","505","404"],"expected":[{"number":"404","count":1},{"number":"505","count":1},{"number":"404","count":1}]},
+      {"input":["(212) 555-0100","2125550100","212 555 0100"],"expected":[{"number":"(212) 555-0100","count":3}]},
+      {"input":["+11","11"],"expected":[{"number":"+11","count":1},{"number":"11","count":1}]},
+      {"input":["9-1","91","8","9 1","(9) 1"],"expected":[{"number":"9-1","count":2},{"number":"8","count":1},{"number":"9 1","count":2}]},
+      {"input":["00","0","(0)"],"expected":[{"number":"00","count":1},{"number":"0","count":2}]},
+      {"input":["+1 (30)","+130","130","+130"],"expected":[{"number":"+1 (30)","count":2},{"number":"130","count":1},{"number":"+130","count":1}]},
+      {"input":["1(2)","(12)","44","4-4","5-6","56"],"expected":[{"number":"1(2)","count":2},{"number":"44","count":2},{"number":"5-6","count":2}]}
+    ]
+  },
+  {
+    "id": "function-02",
+    "workload": "code",
+    "request": "Could you patch this JavaScript and reply with the fixed solve function alone?\n\nfunction solve({ grams, bands }) {\n  const band = bands.find(b => grams < b.max);\n  return band && band.cents || null;\n}\n\nWe use it for shipping quotes. Each band lists a maximum parcel weight in grams and a price in cents. Pick the smallest max that can hold the parcel, including a parcel right on the limit. The limits are unique but the bands can arrive in any order. A zero price is valid. I need null if nothing fits.",
+    "tests": [
+      {"input":{"grams":55,"bands":[]},"expected":null},
+      {"input":{"grams":150,"bands":[{"max":150,"cents":30}]},"expected":30},
+      {"input":{"grams":1,"bands":[{"max":20,"cents":0}]},"expected":0},
+      {"input":{"grams":50,"bands":[{"max":200,"cents":80},{"max":60,"cents":90}]},"expected":90},
+      {"input":{"grams":200,"bands":[{"max":100,"cents":10},{"max":200,"cents":50},{"max":300,"cents":60}]},"expected":50},
+      {"input":{"grams":401,"bands":[{"max":400,"cents":120},{"max":10,"cents":2}]},"expected":null},
+      {"input":{"grams":38,"bands":[{"max":20,"cents":15},{"max":30,"cents":22},{"max":40,"cents":28}]},"expected":28},
+      {"input":{"grams":500,"bands":[{"max":510,"cents":50},{"max":500,"cents":0},{"max":200,"cents":90}]},"expected":0},
+      {"input":{"grams":225,"bands":[{"max":1000,"cents":92},{"max":100,"cents":12},{"max":230,"cents":130},{"max":280,"cents":65}]},"expected":130},
+      {"input":{"grams":73,"bands":[{"max":150,"cents":45}]},"expected":45}
+    ]
+  },
+  {
+    "id": "function-03",
+    "workload": "code",
+    "request": "function solve({ start, entries }) {\n  let balance = start;\n  const skipped = [];\n  entries.forEach((amount, i) => {\n    balance += amount;\n    if (balance <= 0) {\n      skipped.push(i);\n      balance = 0;\n    }\n  });\n  return { balance, skipped };\n}\n\nThis is for a school lunch account. A positive entry adds money and a negative one spends it. All amounts are integer cents and start is nonnegative. If a purchase would put the balance below zero, skip that purchase entirely and carry on with the next entry. Spending the last cent is fine. Keep the zero-based indexes of skipped entries in order. Can you fix solve? Only include the corrected JavaScript function in your answer.",
+    "tests": [
+      {"input":{"start":100,"entries":[]},"expected":{"balance":100,"skipped":[]}},
+      {"input":{"start":100,"entries":[-100]},"expected":{"balance":0,"skipped":[]}},
+      {"input":{"start":22,"entries":[-23]},"expected":{"balance":22,"skipped":[0]}},
+      {"input":{"start":0,"entries":[0,0,10]},"expected":{"balance":10,"skipped":[]}},
+      {"input":{"start":50,"entries":[-60,-50,10,-9]},"expected":{"balance":1,"skipped":[0]}},
+      {"input":{"start":15,"entries":[-20,-25,10,-30,-25]},"expected":{"balance":0,"skipped":[0,1,3]}},
+      {"input":{"start":0,"entries":[-1,-1,5,-1,-4,-1]},"expected":{"balance":0,"skipped":[0,1,5]}},
+      {"input":{"start":99,"entries":[1,250,-51,-4]},"expected":{"balance":295,"skipped":[]}},
+      {"input":{"start":400,"entries":[-300,-110,-101,50,-151]},"expected":{"balance":150,"skipped":[1,2,4]}},
+      {"input":{"start":5,"entries":[0,-5,0,-1,6,-4]},"expected":{"balance":2,"skipped":[3]}}
+    ]
+  },
+  {
+    "id": "function-04",
+    "workload": "code",
+    "request": "Our shuttle board sometimes says the wait is negative. Fix solve in JavaScript. It should give the number of minutes until the next shuttle, or null for an empty timetable. Departures repeat every day in no particular order. Both now and the departure times use 24-hour HH:MM. If there's a shuttle right now, the wait is 0.\n\nfunction solve({ now, departures }) {\n  const minutes = time => {\n    const [h, m] = time.split(\":\").map(Number);\n    return 60 * h + m;\n  };\n  return Math.min(...departures.map(time => minutes(time) - minutes(now)));\n}\n\nAll I need back is the corrected function.",
+    "tests": [
+      {"input":{"now":"16:20","departures":[]},"expected":null},
+      {"input":{"now":"14:25","departures":["14:25"]},"expected":0},
+      {"input":{"now":"23:59","departures":["00:00"]},"expected":1},
+      {"input":{"now":"09:45","departures":["09:44"]},"expected":1439},
+      {"input":{"now":"05:00","departures":["07:10","05:20","06:45"]},"expected":20},
+      {"input":{"now":"16:30","departures":["18:00","12:00","16:35"]},"expected":5},
+      {"input":{"now":"04:30","departures":["04:00","04:30","04:30"]},"expected":0},
+      {"input":{"now":"22:50","departures":["08:00","00:15","06:00"]},"expected":85},
+      {"input":{"now":"00:00","departures":["23:59"]},"expected":1439},
+      {"input":{"now":"11:59","departures":["00:01","12:02","11:58","12:00"]},"expected":1}
+    ]
+  },
+  {
+    "id": "function-05",
+    "workload": "code",
+    "request": "I want to use this little JavaScript helper for our book club. Please return only a repaired version of solve.\n\nfunction solve(votes) {\n  const counts = {};\n  for (const ballot of votes) {\n    for (const title of ballot) {\n      counts[title] = (counts[title] || 0) + 1;\n    }\n  }\n  return Object.keys(counts).sort((a, b) => counts[b] - counts[a]);\n}\n\nEach member gives us an array of titles. Count each title once per member, even if they listed it twice. Strip whitespace off both ends, ignore blank titles and treat upper and lowercase as equal. Return the titles in lowercase, most votes first. Break ties by whichever title came up first as you read the ballots in order. We only use ASCII.",
+    "tests": [
+      {"input":[],"expected":[]},
+      {"input":[[],[" ","\t"]],"expected":[]},
+      {"input":[[" Sea ","SEA","sea"]],"expected":["sea"]},
+      {"input":[["Hill","Sea"],["Sea"]],"expected":["sea","hill"]},
+      {"input":[["A","B","B","B"],["a","C"]],"expected":["a","b","c"]},
+      {"input":[["  Red Sky","Red  Sky","red sky"]],"expected":["red sky","red  sky"]},
+      {"input":[["9","1","5"]],"expected":["9","1","5"]},
+      {"input":[["constructor","__proto__","toString"],["__proto__"]],"expected":["__proto__","constructor","tostring"]},
+      {"input":[["Tea","Rain"],[],["Cloud","RAIN"],["Tea","CLOUD","cloud"]],"expected":["tea","rain","cloud"]},
+      {"input":[["Field","Garden"],["River","Field"],["Garden","River"],["River","Garden"]],"expected":["garden","river","field"]}
+    ]
+  },
+  {
+    "id": "function-06",
+    "workload": "code",
+    "request": "My reading tracker picks the wrong week when I tie my best streak.\n\nfunction solve({ pages, goal }) {\n  let start = 0, length = 0, run = 0;\n  for (let day = 0; day < pages.length; day++) {\n    run = pages[day] > goal ? run + 1 : 0;\n    if (run >= length) {\n      start = day - run + 1;\n      length = run;\n    }\n  }\n  return { start, length };\n}\n\nPlease fix this JavaScript function. The pages array has one count per day, oldest first. A day counts if I read at least the daily goal. I need the longest run of consecutive qualifying days, keeping the earliest run if there's a tie. Return its zero-based start and length as shown, or null if no day qualifies. Just send the corrected solve function.",
+    "tests": [
+      {"input":{"pages":[],"goal":1},"expected":null},
+      {"input":{"pages":[0,2,1],"goal":3},"expected":null},
+      {"input":{"pages":[1],"goal":1},"expected":{"start":0,"length":1}},
+      {"input":{"pages":[9,10,1,12,13],"goal":5},"expected":{"start":0,"length":2}},
+      {"input":{"pages":[2,2,2,2],"goal":2},"expected":{"start":0,"length":4}},
+      {"input":{"pages":[1,5,4,0,4,7,9],"goal":4},"expected":{"start":4,"length":3}},
+      {"input":{"pages":[1,0,7,6,5,1,2],"goal":5},"expected":{"start":2,"length":3}},
+      {"input":{"pages":[0,0,1,0],"goal":0},"expected":{"start":0,"length":4}},
+      {"input":{"pages":[4,5,4,6,4,7],"goal":5},"expected":{"start":1,"length":1}},
+      {"input":{"pages":[3,2,1,3,4,5,6,7,1,10,10,10,10,10],"goal":3},"expected":{"start":3,"length":5}}
+    ]
+  },
+  {
+    "id": "function-07",
+    "workload": "code",
+    "request": "Can you fix our party playlist mixer? I only want the updated JavaScript function named solve in the reply. Each guest submits a list of song IDs. Take one song from each guest in order, then go back to the first guest and keep cycling. Skip guests who run out. Stop when you've picked limit songs or there are none left. Duplicate songs are fine and limit is a nonnegative integer.\n\nfunction solve({ lists, limit }) {\n  const playlist = [];\n  const rounds = lists[0]?.length || 0;\n  for (let i = 0; i < rounds; i++) {\n    for (const songs of lists) {\n      if (songs[i]) playlist.push(songs[i]);\n    }\n    if (playlist.length >= limit) break;\n  }\n  return playlist;\n}",
+    "tests": [
+      {"input":{"lists":[],"limit":5},"expected":[]},
+      {"input":{"lists":[[],[],[]],"limit":2},"expected":[]},
+      {"input":{"lists":[[1,2],[3]],"limit":0},"expected":[]},
+      {"input":{"lists":[[1,2],[3,4],[5,6]],"limit":4},"expected":[1,3,5,2]},
+      {"input":{"lists":[[],[5,7],[8]],"limit":5},"expected":[5,8,7]},
+      {"input":{"lists":[[42],[5,6,7],[0,9]],"limit":8},"expected":[42,5,0,6,9,7]},
+      {"input":{"lists":[[4,4,4],[4,4]],"limit":4},"expected":[4,4,4,4]},
+      {"input":{"lists":[[0,2,3]],"limit":2},"expected":[0,2]},
+      {"input":{"lists":[["a","b","c"],[],["d","e"],["f"]],"limit":6},"expected":["a","d","f","b","e","c"]},
+      {"input":{"lists":[[7],[8],[9],[10]],"limit":1},"expected":[7]}
+    ]
+  },
+  {
+    "id": "function-08",
+    "workload": "code",
+    "request": "function solve({ bookings, open, close }) {\n  let used = 0;\n  for (const [from, to] of bookings) {\n    used += Math.min(close, to) - Math.max(open, from);\n  }\n  return close - open - used;\n}\n\nA practice room is open from minute open up to but excluding minute close. Each booking is a pair [from, to] using the same convention. I'm trying to get the total number of free minutes during opening hours. Bookings may overlap, arrive out of order, or fall partly or entirely outside those hours. Overlapping time should only be counted once. All times are whole minutes within one day and ranges can be empty. Please fix the JavaScript above and give me the corrected solve function only.",
+    "tests": [
+      {"input":{"open":540,"close":600,"bookings":[]},"expected":60},
+      {"input":{"open":0,"close":10,"bookings":[[0,10]]},"expected":0},
+      {"input":{"open":10,"close":20,"bookings":[[0,5],[25,35]]},"expected":10},
+      {"input":{"open":60,"close":120,"bookings":[[50,80],[100,130]]},"expected":20},
+      {"input":{"open":0,"close":60,"bookings":[[10,30],[20,45]]},"expected":25},
+      {"input":{"open":120,"close":200,"bookings":[[150,170],[130,175],[130,175]]},"expected":35},
+      {"input":{"open":0,"close":30,"bookings":[[20,30],[0,10],[10,20]]},"expected":0},
+      {"input":{"open":5,"close":5,"bookings":[[3,7],[8,10]]},"expected":0},
+      {"input":{"open":100,"close":150,"bookings":[[100,100],[120,120],[150,150]]},"expected":50},
+      {"input":{"open":100,"close":220,"bookings":[[190,250],[95,120],[130,150],[135,180],[150,170]]},"expected":20}
+    ]
+  },
+  {
+    "id": "function-09",
+    "workload": "code",
+    "request": "Some rows in my address book export are getting split across columns. Will you mend this JavaScript helper? Give me just the fixed solve function.\n\nfunction solve(fields) {\n  return fields.map(value => {\n    if (!value.includes(\",\")) return value;\n    return '\"' + value.replace('\"', '\"\"') + '\"';\n  }).join(\",\");\n}\n\nIt takes an array of strings and needs to produce one CSV row with no trailing newline. Put double quotes around a field exactly when it contains a comma, a double quote, a carriage return or a line feed. Every double quote inside that field needs to be doubled. Leave spaces and line endings as they came in.",
+    "tests": [
+      {"input":[],"expected":""},
+      {"input":[""],"expected":""},
+      {"input":["Ada","Lane",""],"expected":"Ada,Lane,"},
+      {"input":["North, West","Gate"],"expected":"\"North, West\",Gate"},
+      {"input":["Unit \"A\""],"expected":"\"Unit \"\"A\"\"\""},
+      {"input":["\"","\"\""],"expected":"\"\"\"\",\"\"\"\"\"\""},
+      {"input":["one\ntwo","three"],"expected":"\"one\ntwo\",three"},
+      {"input":["a\rb","c\r\nd"],"expected":"\"a\rb\",\"c\r\nd\""},
+      {"input":["  Home ","","  "],"expected":"  Home ,,  "},
+      {"input":["\"Smith, Jo\"","\"A\",\"B\"","x\ny,z"],"expected":"\"\"\"Smith, Jo\"\"\",\"\"\"A\"\",\"\"B\"\"\",\"x\ny,z\""}
+    ]
+  },
+  {
+    "id": "function-10",
+    "workload": "code",
+    "request": "I have a bug in the settings for my recipe app. When I switch off a default option or set a timer to zero, my choice disappears. Can you repair solve?\n\nfunction solve({ defaults, saved }) {\n  const settings = { ...defaults };\n  for (const key of Object.keys(saved)) {\n    settings[key] = saved[key] || defaults[key];\n  }\n  return settings;\n}\n\nWe only support the keys in defaults. Use the saved value for each matching key unless it's null or missing, in which case use the default. A saved empty string is intentional too. Replace whole values, including lists and objects, without merging their contents. Reply with only the corrected JavaScript function.",
+    "tests": [
+      {"input":{"defaults":{},"saved":{}},"expected":{}},
+      {"input":{"defaults":{"sound":true},"saved":{"sound":false}},"expected":{"sound":false}},
+      {"input":{"defaults":{"timer":15,"alarm":true},"saved":{"timer":0}},"expected":{"timer":0,"alarm":true}},
+      {"input":{"defaults":{"note":"Ready"},"saved":{"note":""}},"expected":{"note":""}},
+      {"input":{"defaults":{"units":"metric"},"saved":{"units":null,"oldFont":10}},"expected":{"units":"metric"}},
+      {"input":{"defaults":{},"saved":{"theme":"green","timer":0}},"expected":{}},
+      {"input":{"defaults":{"theme":"light","scale":2},"saved":{"theme":"dark","scale":3}},"expected":{"theme":"dark","scale":3}},
+      {"input":{"defaults":{"favorites":[1,2],"filters":{"time":20,"diet":"any"}},"saved":{"favorites":[],"filters":{"time":15}}},"expected":{"favorites":[],"filters":{"time":15}}},
+      {"input":{"defaults":{"delay":null,"showTips":false,"title":""},"saved":{}},"expected":{"delay":null,"showTips":false,"title":""}},
+      {"input":{"defaults":{"a":10,"b":1,"c":true,"d":"old","e":null},"saved":{"a":null,"b":0,"c":false,"d":"","e":"new","f":10}},"expected":{"a":10,"b":0,"c":false,"d":"","e":"new"}}
+    ]
+  }
+]
