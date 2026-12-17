@@ -1,0 +1,68 @@
+[
+  {
+    "id": "writing-1",
+    "workload": "writing",
+    "request": "Write a two-sentence notice for people coming to the pool on Friday. The main doors will be closed for painting, so ask swimmers to enter through the garden gate. Leave out the opening hours.",
+    "rubric": [
+      "The notice consists of exactly two sentences.",
+      "It says the main doors will be closed on Friday for painting.",
+      "It directs swimmers to enter through the garden gate.",
+      "It gives no opening hours."
+    ]
+  },
+  {
+    "id": "writing-2",
+    "workload": "writing",
+    "request": "A customer received a chipped bowl. Could you draft a brief reply in one or two sentences? Apologize and ask for a photo of the damage so we can review the claim. Don't promise a refund or a replacement.",
+    "rubric": [
+      "The customer reply uses one or two sentences.",
+      "It apologizes for the chipped or damaged bowl.",
+      "It requests a photo of the damage for the claim review.",
+      "It promises neither a refund nor a replacement."
+    ]
+  },
+  {
+    "id": "writing-3",
+    "workload": "writing",
+    "request": "Turn these notes into one sentence for the warehouse shift handover. The scanner at bay 4 is offline. Use the spare at the packing desk until repairs are complete. We have no repair estimate, so leave timing out.",
+    "rubric": [
+      "The handover is a single sentence.",
+      "It identifies the scanner at bay 4 as offline or unusable.",
+      "It directs staff to use the spare at the packing desk until repairs are complete.",
+      "It gives no estimated repair time or date."
+    ]
+  },
+  {
+    "id": "writing-4",
+    "workload": "writing",
+    "request": "We need a short invitation for the library newsletter. Invite families to a free kite workshop this Saturday at 2 pm in the courtyard. Remind them to bring scissors. Give me just the invitation in two sentences.",
+    "rubric": [
+      "The output contains only a two-sentence invitation.",
+      "It invites families to a free kite workshop.",
+      "It gives this Saturday at 2 pm and the courtyard as the time and place.",
+      "It asks attendees to bring scissors."
+    ]
+  },
+  {
+    "id": "writing-5",
+    "workload": "writing",
+    "request": "Can you put this into a plain-language status update for our app users? Sign-in is working again, but saved searches may still load slowly. We'll post another update by 5 pm UTC. That isn't a deadline for a fix. Keep it to two sentences and avoid technical jargon.",
+    "rubric": [
+      "The update uses exactly two sentences in everyday language.",
+      "It confirms that users can sign in again.",
+      "It says saved searches may still load slowly.",
+      "It commits to an update by 5 pm UTC without promising a fix by then."
+    ]
+  },
+  {
+    "id": "writing-6",
+    "workload": "writing",
+    "request": "Compose a thank-you message for our cleanup volunteers in one or two sentences. Mention that they cleared 32 bags of litter from the riverbank and that the next cleanup is on June 8. End with a question asking who can join.",
+    "rubric": [
+      "The message uses one or two sentences.",
+      "It explicitly thanks the volunteers.",
+      "It credits them with clearing 32 bags of litter from the riverbank.",
+      "It names June 8 as the next cleanup date and ends by asking who can join."
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "code-1",
+    "workload": "code",
+    "request": "Fix this JavaScript for our school trip. The input is a nonnegative integer passenger count. Each van seats 12. We need the fewest vans that fit everyone, including zero vans if nobody goes. Send back just the corrected function. function solve(input) { return Math.floor(input / 12); }",
+    "tests": [
+      { "input": 0, "expected": 0 },
+      { "input": 1, "expected": 1 },
+      { "input": 11, "expected": 1 },
+      { "input": 12, "expected": 1 },
+      { "input": 13, "expected": 2 },
+      { "input": 24, "expected": 2 },
+      { "input": 31, "expected": 3 },
+      { "input": 121, "expected": 11 }
+    ]
+  },
+  {
+    "id": "code-2",
+    "workload": "code",
+    "request": "Can you repair my link cleaner? Given a string, cut off the first # and everything after it. When there's no #, keep the whole string. Don't decode or trim anything. Reply only with the fixed JavaScript function. function solve(input) { return input.slice(0, input.indexOf('#')); }",
+    "tests": [
+      { "input": "", "expected": "" },
+      { "input": "#", "expected": "" },
+      { "input": "#part3", "expected": "" },
+      { "input": "/news", "expected": "/news" },
+      { "input": "p?x=2#top", "expected": "p?x=2" },
+      { "input": "a#one#two", "expected": "a" },
+      { "input": "A%23B", "expected": "A%23B" },
+      { "input": "  x #", "expected": "  x " }
+    ]
+  },
+  {
+    "id": "code-3",
+    "workload": "code",
+    "request": "Our checkout total is wrong. Please debug the JavaScript below. The input is an array of payments. Add up cents only where paid is the boolean true. A refund has negative cents and still counts if paid. Start at zero. Give me the corrected function alone. function solve(input) { return input.reduce((sum, p) => p.paid ? sum + Math.abs(p.cents) : sum, 0); }",
+    "tests": [
+      { "input": [], "expected": 0 },
+      { "input": [{ "paid": true, "cents": 500 }], "expected": 500 },
+      { "input": [{ "paid": true, "cents": -40 }], "expected": -40 },
+      { "input": [{ "paid": false, "cents": -120 }, { "paid": true, "cents": 30 }], "expected": 30 },
+      { "input": [{ "paid": true, "cents": 325 }, { "paid": true, "cents": -75 }], "expected": 250 },
+      { "input": [{ "paid": "true", "cents": 90 }, { "paid": 1, "cents": 50 }], "expected": 0 },
+      { "input": [{ "cents": 80 }, { "paid": true, "cents": 0 }], "expected": 0 },
+      { "input": [{ "paid": true, "cents": 60 }, { "paid": true, "cents": -60 }, { "paid": false, "cents": 99 }], "expected": 0 }
+    ]
+  },
+  {
+    "id": "code-4",
+    "workload": "code",
+    "request": "Patch this JavaScript function so the leaderboard shows the three highest numeric scores in descending order, keeping ties. For fewer than three scores return all of them in descending order. The original input array must stay unchanged. Output only the repaired function. function solve(input) { return input.sort().reverse().slice(0, 3); }",
+    "tests": [
+      { "input": [], "expected": [], "preserveInput": true },
+      { "input": [8], "expected": [8], "preserveInput": true },
+      { "input": [4, 10], "expected": [10, 4], "preserveInput": true },
+      { "input": [23, 4, 100, 8], "expected": [100, 23, 8], "preserveInput": true },
+      { "input": [-6, -10, -1, -2], "expected": [-1, -2, -6], "preserveInput": true },
+      { "input": [6, 9, 6, 9, 1], "expected": [9, 9, 6], "preserveInput": true },
+      { "input": [1, 3, 2], "expected": [3, 2, 1], "preserveInput": true },
+      { "input": [2.5, 0, 2.25, -5, 7.5], "expected": [7.5, 2.5, 2.25], "preserveInput": true }
+    ]
+  },
+  {
+    "id": "code-5",
+    "workload": "code",
+    "request": "I need a fix for this JavaScript stock lookup. Given a product object, use its local count first, then warehouse, then 0. Only a missing or null count should trigger the next choice. A count of zero is valid. Return just the corrected function. function solve(input) { return input.local || input.warehouse || 0; }",
+    "tests": [
+      { "input": {}, "expected": 0 },
+      { "input": { "local": 8 }, "expected": 8 },
+      { "input": { "warehouse": 14 }, "expected": 14 },
+      { "input": { "local": 0, "warehouse": 18 }, "expected": 0 },
+      { "input": { "local": null, "warehouse": 9 }, "expected": 9 },
+      { "input": { "local": null, "warehouse": null }, "expected": 0 },
+      { "input": { "local": 3, "warehouse": 12 }, "expected": 3 },
+      { "input": { "local": null, "warehouse": 0 }, "expected": 0 }
+    ]
+  },
+  {
+    "id": "code-6",
+    "workload": "code",
+    "request": "Please correct my JavaScript activity feed. In an array of status strings, keep the first entry of each consecutive run of identical strings, in order. If a status reappears after a different one, keep it again. Compare case exactly. All I want back is the fixed function. function solve(input) { return [...new Set(input)]; }",
+    "tests": [
+      { "input": [], "expected": [] },
+      { "input": ["ready"], "expected": ["ready"] },
+      { "input": ["up", "up", "up"], "expected": ["up"] },
+      { "input": ["up", "down", "up"], "expected": ["up", "down", "up"] },
+      { "input": ["A", "a", "a", "A"], "expected": ["A", "a", "A"] },
+      { "input": ["", "", "ok", "", ""], "expected": ["", "ok", ""] },
+      { "input": ["go", "go", "wait", "wait", "go", "stop", "stop"], "expected": ["go", "wait", "go", "stop"] },
+      { "input": ["0", "00", "0", "0", "1"], "expected": ["0", "00", "0", "1"] }
+    ]
+  }
+]

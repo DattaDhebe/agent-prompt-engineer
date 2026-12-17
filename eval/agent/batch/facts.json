@@ -1,0 +1,74 @@
+[
+  {
+    "id": "extraction-1",
+    "workload": "extraction",
+    "request": "Pull the final pickup details from this bakery note. Return only a raw JSON object with keys item, quantity and pickupDay. Use a number for quantity. The order was for 12 oat rolls on Tuesday. The baker changed the count to 18 and moved pickup to Thursday.",
+    "expected": { "item": "oat rolls", "quantity": 18, "pickupDay": "Thursday" }
+  },
+  {
+    "id": "extraction-2",
+    "workload": "extraction",
+    "request": "The nursery tag reads Silver Fern, pot width 14 cm, height 28 cm. Convert the plant name and pot width to a single raw JSON object. Use name and potCm as keys, keep the printed capitalization and give the width as a number. Nothing else.",
+    "expected": { "name": "Silver Fern", "potCm": 14 }
+  },
+  {
+    "id": "extraction-3",
+    "workload": "extraction",
+    "request": "Give me just one raw JSON object for the evening screening. Use title, start and subtitles. Keep the time as printed and use a boolean for subtitles. The matinee of Small Waves starts at 14:00 with subtitles. The evening film, Paper Kite, starts at 19:45 without subtitles.",
+    "expected": { "title": "Paper Kite", "start": "19:45", "subtitles": false }
+  },
+  {
+    "id": "extraction-4",
+    "workload": "extraction",
+    "request": "Extract the pottery class booking as a raw JSON object only. The booking reference is 00482, the studio is Loft B and the deposit hasn't been specified. Use reference as a string with all digits, studio for the room and deposit for the amount. Use null for an unknown amount.",
+    "expected": { "reference": "00482", "studio": "Loft B", "deposit": null }
+  },
+  {
+    "id": "extraction-5",
+    "workload": "extraction",
+    "request": "Can you turn this train update into one raw JSON object and nothing else? Set service to the train code and platform to the current platform number as an integer. Service M17 now departs from platform 6 rather than platform 2. The next service, M19, still uses platform 2. I need M17.",
+    "expected": { "service": "M17", "platform": 6 }
+  },
+  {
+    "id": "extraction-6",
+    "workload": "extraction",
+    "request": "From the workshop check, extract the bench number and whether its lamp works. Reply with only a raw JSON object with keys bench and lampWorks, using a number and a boolean. Bench 5 has a working lamp but the fan needs repair.",
+    "expected": { "bench": 5, "lampWorks": true }
+  },
+  {
+    "id": "classification-1",
+    "workload": "classification",
+    "request": "Classify the trail by its length. Use SHORT for under 3 km, MEDIUM for 3 to 8 km inclusive and LONG for anything over 8 km. The ridge trail is exactly 8 km. Return only the label.",
+    "expected": "MEDIUM"
+  },
+  {
+    "id": "classification-2",
+    "workload": "classification",
+    "request": "Which bin should this jar go in? Choose Glass for empty glass containers, Paper for dry paper and Waste for anything else. The jar is glass and still half full of sauce. Give me just the bin label.",
+    "expected": "Waste"
+  },
+  {
+    "id": "classification-3",
+    "workload": "classification",
+    "request": "Route this library question to renew for extending a loan, reserve for putting a book on hold, or locate for finding a shelf. The reader knows exactly where the book is and wants to keep a borrowed copy for another week. Reply with a single lowercase label.",
+    "expected": "renew"
+  },
+  {
+    "id": "classification-4",
+    "workload": "classification",
+    "request": "Pick one label for this garden bed. Use WATER if the soil is dry, WAIT if it is moist and DRAIN if water is pooling. Pooling takes priority over the soil reading. The sensor reports moist soil and the surface has standing water. Output the label alone.",
+    "expected": "DRAIN"
+  },
+  {
+    "id": "classification-5",
+    "workload": "classification",
+    "request": "Assign the match result using Win when the home team scores more, Draw for equal scores and Loss when the visitors score more. The board originally showed 3 to 2 for the home team. The referee disallowed one home goal, so the final score is 2 to 2. Return only one label.",
+    "expected": "Draw"
+  },
+  {
+    "id": "classification-6",
+    "workload": "classification",
+    "request": "Categorize the repair by the part that needs replacing. A worn tire goes to Wheels, a broken chain to Drive and a cracked seat to Saddle. The mechanic found a worn tire and confirmed that the chain and seat are fine. Respond only with the category label.",
+    "expected": "Wheels"
+  }
+]
