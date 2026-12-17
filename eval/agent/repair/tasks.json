@@ -1,0 +1,163 @@
+[
+  {
+    "id": "repair-01",
+    "workload": "code",
+    "request": "My grocery list is getting repeat entries when two people type the same thing with different capitalization. Given an array of strings, trim whitespace from both ends of each entry, skip blanks and keep only the first occurrence of each item, ignoring case. Keep that first spelling and the order in which the items appeared. Spaces inside a name matter. All names are ASCII.\n\n```javascript\nfunction solve(items) {\n  const unique = new Set(items.map(item => item.trim()));\n  return Array.from(unique).filter(Boolean);\n}\n```\n\nCan you fix this? Please reply with just the corrected JavaScript function solve, without imports.",
+    "tests": [
+      {"input":[],"expected":[]},
+      {"input":["Milk","eggs"," milk  ","Bread","EGGS"],"expected":["Milk","eggs","Bread"]},
+      {"input":["","   ","\t"],"expected":[]},
+      {"input":[" kale ","Kale","KALE","kale"],"expected":["kale"]},
+      {"input":["Black tea","black  tea"," black tea "],"expected":["Black tea","black  tea"]},
+      {"input":["  Zest","apples ","Beans","zEST "],"expected":["Zest","apples","Beans"]},
+      {"input":["\tTomatoes\n","\nTOMATOES","Soup"],"expected":["Tomatoes","Soup"]},
+      {"input":["2% Milk","2% milk","2%","0"],"expected":["2% Milk","2%","0"]}
+    ]
+  },
+  {
+    "id": "repair-02",
+    "workload": "code",
+    "request": "I'm showing a small tile pattern after someone turns the board a quarter turn clockwise. This code gives the wrong orientation. The input is a rectangular array of rows, read from top to bottom and left to right. Each tile is a number. Return the rotated rows, so the original left column becomes the top row in reverse order. An empty board is [] and every other board has at least one column.\n\n```javascript\nfunction solve(board) {\n  if (!board.length) return [];\n  return board[0].map((_, column) => board.map(row => row[column]));\n}\n```\n\nSend back only the fixed function solve in JavaScript. It should work without any imports.",
+    "tests": [
+      {"input":[],"expected":[]},
+      {"input":[[9]],"expected":[[9]]},
+      {"input":[[1,2],[3,4]],"expected":[[3,1],[4,2]]},
+      {"input":[[1,2,3],[4,5,6]],"expected":[[4,1],[5,2],[6,3]]},
+      {"input":[[2,5],[4,9],[6,8]],"expected":[[6,4,2],[8,9,5]]},
+      {"input":[[0,2,4]],"expected":[[0],[2],[4]]},
+      {"input":[[1],[-2],[0],[7]],"expected":[[7,0,-2,1]]},
+      {"input":[[1,2,3],[4,0,6],[7,8,9]],"expected":[[7,4,1],[8,0,2],[9,6,3]]}
+    ]
+  },
+  {
+    "id": "repair-03",
+    "workload": "code",
+    "request": "The phone number cleanup in my contact importer is letting bad entries through. Here's the JavaScript I have.\n\n```javascript\nfunction solve(text) {\n  const digits = text.replace(/\\D/g, '').slice(-10);\n  if (digits.length !== 10) return null;\n  return '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);\n}\n```\n\nTrim the input string first. Ignore ordinary spaces, dots, hyphens and parentheses anywhere. A single plus sign is allowed only as the very first character of the trimmed string and only with the country code. Accept ten digits alone or eleven digits starting with 1. Drop that extra 1 and format the ten digits as (123) 456-7890. Reject everything else, including letters, by returning null. No other checks on the digits are needed. Return only a corrected function solve with no imports.",
+    "tests": [
+      {"input":"2125550100","expected":"(212) 555-0100"},
+      {"input":"  +1 (212) 555-0101  ","expected":"(212) 555-0101"},
+      {"input":"1.000.001.0056","expected":"(000) 001-0056"},
+      {"input":"(123) 456-7890","expected":"(123) 456-7890"},
+      {"input":"2-212-555-0102","expected":null},
+      {"input":"555-0191","expected":null},
+      {"input":"2125550103x","expected":null},
+      {"input":" +212 555 0104 ","expected":null},
+      {"input":"1+2125550105","expected":null},
+      {"input":"0012125550106","expected":null}
+    ]
+  },
+  {
+    "id": "repair-04",
+    "workload": "code",
+    "request": "Can you repair this function for my walking log? I pass in {steps, goal}, where steps contains one nonnegative step count per day or null if I forgot to wear my watch. The goal is a nonnegative integer. I want the longest run of consecutive days when I met or beat the goal. Missing days always break a run, even for a goal of zero. Give me the first and last day of the run as a pair of one-based day numbers, both inclusive. If runs tie, use the earliest. Return [] if I never hit the goal.\n\n```javascript\nfunction solve({steps, goal}) {\n  let best = [];\n  let start = 0;\n  for (let i = 0; i < steps.length; i++) {\n    if (steps[i] < goal) {\n      start = i + 1;\n    } else if (!best.length || i - start >= best[1] - best[0]) {\n      best = [start + 1, i + 1];\n    }\n  }\n  return best;\n}\n```\n\nAll I need in your reply is the corrected JavaScript function solve. Don't import anything.",
+    "tests": [
+      {"input":{"steps":[],"goal":1000},"expected":[]},
+      {"input":{"steps":[250,0,null],"goal":300},"expected":[]},
+      {"input":{"steps":[5000,5500,9000],"goal":5000},"expected":[1,3]},
+      {"input":{"steps":[3000,3000,0,7000,4000],"goal":3000},"expected":[1,2]},
+      {"input":{"steps":[1,2,null,3,3,4],"goal":2},"expected":[4,6]},
+      {"input":{"steps":[null,0,1,null,0],"goal":0},"expected":[2,3]},
+      {"input":{"steps":[null,null],"goal":0},"expected":[]},
+      {"input":{"steps":[20,90,5,100,99],"goal":100},"expected":[4,4]},
+      {"input":{"steps":[4,4,2,4,4,4,0],"goal":4},"expected":[4,6]}
+    ]
+  },
+  {
+    "id": "repair-05",
+    "workload": "code",
+    "request": "My playlist editor moves a selection to the wrong spot. The argument has a tracks array of unique song IDs, a selected array of IDs in click order and a before value. Each ID is a string. Take the selected songs out of the playlist and insert them as a group immediately before the song named by before. Preserve their original playlist order and the order of the remaining songs. Ignore unknown or repeated selections. If before is null or missing from the playlist, move the group to the end. Dropping on a selected song should leave the whole playlist unchanged.\n\n```javascript\nfunction solve({tracks, selected, before}) {\n  if (selected.includes(before)) return tracks;\n  const position = tracks.indexOf(before);\n  const rest = tracks.filter(id => !selected.includes(id));\n  rest.splice(position < 0 ? rest.length : position, 0, ...selected);\n  return rest;\n}\n```\n\nPlease give me just the repaired JavaScript function solve, with no imports. It should return the resulting array of song IDs.",
+    "tests": [
+      {"input":{"tracks":["A","B","C","D"],"selected":["A"],"before":"C"},"expected":["B","A","C","D"]},
+      {"input":{"tracks":["A","B","C","D"],"selected":["D","C"],"before":"A"},"expected":["C","D","A","B"]},
+      {"input":{"tracks":["A","B","C"],"selected":["C","A"],"before":"C"},"expected":["A","B","C"]},
+      {"input":{"tracks":["A","B","C"],"selected":["B","x","B"],"before":null},"expected":["A","C","B"]},
+      {"input":{"tracks":["A","B","C"],"selected":["B"],"before":"Z"},"expected":["A","C","B"]},
+      {"input":{"tracks":["A","B","C"],"selected":["A","X"],"before":"X"},"expected":["B","C","A"]},
+      {"input":{"tracks":["A","B"],"selected":[],"before":"A"},"expected":["A","B"]},
+      {"input":{"tracks":[],"selected":["x"],"before":null},"expected":[]},
+      {"input":{"tracks":["a","A","b","c","d"],"selected":["d","a"],"before":"b"},"expected":["A","a","d","b","c"]}
+    ]
+  },
+  {
+    "id": "repair-06",
+    "workload": "code",
+    "request": "A dashboard for our tool shed gets battery readings from several devices. Some readings arrive late. Can you fix my low battery list?\n\n```javascript\nfunction solve({readings, limit}) {\n  const low = new Set();\n  for (const reading of readings) {\n    if (reading.percent <= limit) low.add(reading.id);\n  }\n  return Array.from(low);\n}\n```\n\nEach reading has a lowercase device id, an integer time and an integer percent from 0 to 100. For each device use just the reading with the greatest time, taking the last one in the array if that time occurs more than once. Return the IDs with a current percentage strictly below limit, ordered by percentage from lowest to highest. Break ties alphabetically by ID. The reply should contain only the corrected JavaScript function solve and use no imports.",
+    "tests": [
+      {"input":{"readings":[],"limit":20},"expected":[]},
+      {"input":{"readings":[{"id":"saw","time":1,"percent":20}],"limit":20},"expected":[]},
+      {"input":{"readings":[{"id":"lamp","time":4,"percent":0}],"limit":1},"expected":["lamp"]},
+      {"input":{"readings":[{"id":"fan","time":7,"percent":60},{"id":"fan","time":3,"percent":10}],"limit":25},"expected":[]},
+      {"input":{"readings":[{"id":"torch","time":1,"percent":5},{"id":"torch","time":1,"percent":80}],"limit":10},"expected":[]},
+      {"input":{"readings":[{"id":"saw","time":3,"percent":55},{"id":"saw","time":3,"percent":8},{"id":"fan","time":2,"percent":6}],"limit":15},"expected":["fan","saw"]},
+      {"input":{"readings":[{"id":"lamp","time":1,"percent":5},{"id":"drill","time":6,"percent":5},{"id":"torch","time":2,"percent":1}],"limit":10},"expected":["torch","drill","lamp"]},
+      {"input":{"readings":[{"id":"fan","time":1,"percent":0},{"id":"lamp","time":2,"percent":8},{"id":"fan","time":3,"percent":9},{"id":"fan","time":2,"percent":55}],"limit":10},"expected":["lamp","fan"]},
+      {"input":{"readings":[{"id":"drill","time":0,"percent":0}],"limit":0},"expected":[]}
+    ]
+  },
+  {
+    "id": "repair-07",
+    "workload": "code",
+    "request": "I use this helper to make a parts list for our craft club. It only works when the kit has one layer.\n\n```javascript\nfunction solve(kit) {\n  const counts = {};\n  for (const piece of kit.parts) {\n    counts[piece.name] = piece.qty * kit.qty;\n  }\n  return counts;\n}\n```\n\nA kit is an object with a name, a positive integer qty and possibly a parts array of objects in the same format. If parts is present, it lists the contents of one copy of that kit. Only count individual supplies, which have no parts property. An empty parts array means the kit contains nothing. Multiply quantities all the way down, including the top level, and add together supplies with the same case-sensitive name. The top level can itself be a single supply. Return an object mapping supply names to total quantities. Please reply with the fixed JavaScript function solve alone, using no imports.",
+    "tests": [
+      {"input":{"name":"twine","qty":4},"expected":{"twine":4}},
+      {"input":{"name":"bag","qty":8,"parts":[]},"expected":{}},
+      {"input":{"name":"badge","qty":3,"parts":[{"name":"pin","qty":1},{"name":"bead","qty":5}]},"expected":{"pin":3,"bead":15}},
+      {"input":{"name":"set","qty":2,"parts":[{"name":"blue","qty":2},{"name":"blue","qty":3},{"name":"Blue","qty":1}]},"expected":{"blue":10,"Blue":2}},
+      {"input":{"name":"pack","qty":4,"parts":[{"name":"pair","qty":2,"parts":[{"name":"hook","qty":2}]},{"name":"hook","qty":1}]},"expected":{"hook":20}},
+      {"input":{"name":"box","qty":1,"parts":[{"name":"mini","qty":3,"parts":[]},{"name":"tape","qty":2}]},"expected":{"tape":2}},
+      {"input":{"name":"class","qty":2,"parts":[{"name":"bag","qty":3,"parts":[{"name":"card","qty":4,"parts":[{"name":"star","qty":5},{"name":"gem","qty":2}]}]}]},"expected":{"star":120,"gem":48}},
+      {"input":{"name":"pins","qty":2,"parts":[{"name":"red","qty":2,"parts":[{"name":"clip","qty":1}]},{"name":"gold","qty":3,"parts":[{"name":"clip","qty":2},{"name":"foil","qty":1}]}]},"expected":{"clip":16,"foil":6}}
+    ]
+  },
+  {
+    "id": "repair-08",
+    "workload": "code",
+    "request": "Our rehearsal room booking page sometimes shows a gap while someone is still using the room. Can you correct the availability calculation below? The input gives the opening and closing times as open and close and an unsorted list of busy periods called bookings. All times are integer minutes from the start of the same day. Each pair [start, end] includes the start and excludes the end. Every start is before its end, and open is before close.\n\n```javascript\nfunction solve({open, close, bookings}) {\n  let cursor = open;\n  const free = [];\n  for (const [start, end] of bookings.slice().sort((a, b) => a[0] - b[0])) {\n    if (start > cursor) free.push([cursor, start]);\n    cursor = end;\n  }\n  if (cursor < close) free.push([cursor, close]);\n  return free;\n}\n```\n\nReturn all the uninterrupted free periods inside opening hours, earliest first, using the same pair format. Ignore time outside those hours. Bookings can overlap or touch. Leave out gaps of zero length. Reply with only the revised JavaScript function solve, no imports.",
+    "tests": [
+      {"input":{"open":540,"close":1020,"bookings":[]},"expected":[[540,1020]]},
+      {"input":{"open":60,"close":120,"bookings":[[75,90]]},"expected":[[60,75],[90,120]]},
+      {"input":{"open":10,"close":90,"bookings":[[30,35],[20,70]]},"expected":[[10,20],[70,90]]},
+      {"input":{"open":30,"close":100,"bookings":[[5,20],[110,140]]},"expected":[[30,100]]},
+      {"input":{"open":60,"close":180,"bookings":[[140,210],[40,80]]},"expected":[[80,140]]},
+      {"input":{"open":10,"close":50,"bookings":[[0,60]]},"expected":[]},
+      {"input":{"open":0,"close":90,"bookings":[[60,90],[10,30],[30,60]]},"expected":[[0,10]]},
+      {"input":{"open":100,"close":300,"bookings":[[200,220],[100,110],[150,190],[180,195],[200,220]]},"expected":[[110,150],[195,200],[220,300]]},
+      {"input":{"open":30,"close":100,"bookings":[[20,30],[100,150]]},"expected":[[30,100]]},
+      {"input":{"open":10,"close":50,"bookings":[[10,25],[25,50]]},"expected":[]}
+    ]
+  },
+  {
+    "id": "repair-09",
+    "workload": "code",
+    "request": "I have one line from a CSV export and need the field values as an array of strings. The quick fix below is losing information.\n\n```javascript\nfunction solve(line) {\n  return line.split(',').map(field => field.replace(/^\"|\"$/g, ''));\n}\n```\n\nPlease handle commas between fields, including leading, trailing and consecutive commas that produce empty fields. A field can be enclosed in double quotes. Inside it, commas are literal and a doubled double quote represents one double quote. The line is always valid, contains no line breaks and never has quotes in unquoted fields. Keep all spaces, and treat the empty line as one empty field. Give me just the corrected JavaScript function solve with no imports.",
+    "tests": [
+      {"input":"","expected":[""]},
+      {"input":"one,two,three","expected":["one","two","three"]},
+      {"input":",red,,blue,","expected":["","red","","blue",""]},
+      {"input":"\"Olsen, Sam\",42","expected":["Olsen, Sam","42"]},
+      {"input":"\"He said \"\"hi\"\"\",yes","expected":["He said \"hi\"","yes"]},
+      {"input":"\"\",\"\",","expected":["","",""]},
+      {"input":"  art ,\"  paper  \", pen ","expected":["  art ","  paper  "," pen "]},
+      {"input":"\"\"\"\"","expected":["\""]},
+      {"input":"\"one,two\",\"three,\"\"four\"\"\",,end","expected":["one,two","three,\"four\"","","end"]},
+      {"input":"\",\",\",\",\",\"","expected":[",",",",","]}
+    ]
+  },
+  {
+    "id": "repair-10",
+    "workload": "code",
+    "request": "I'm trying to show how many buses a visitor needs to take between two stops. Right now my trip planner only spots a direct ride.\n\n```javascript\nfunction solve({routes, from, to}) {\n  for (const route of routes) {\n    if (route.includes(from) && route.includes(to)) return 1;\n  }\n  return -1;\n}\n```\n\nEach route is an array of stop names and runs in both directions. Boarding one bus lets you reach any other stop on that route for one ride. You can switch buses only at a stop the two routes share. Return the fewest rides needed between the stops named by `from` and `to`, or -1 if the trip is impossible. If the start and destination are the same, return 0 even when the stop is absent from all routes. Treat the names as case-sensitive strings. Send only the repaired JavaScript function solve, without imports.",
+    "tests": [
+      {"input":{"routes":[],"from":"Park","to":"Park"},"expected":0},
+      {"input":{"routes":[],"from":"Park","to":"Quay"},"expected":-1},
+      {"input":{"routes":[["Hill","Market","Quay","Lake"]],"from":"Lake","to":"Hill"},"expected":1},
+      {"input":{"routes":[["Hall","Oak"],["Oak","Mill"]],"from":"Hall","to":"Mill"},"expected":2},
+      {"input":{"routes":[["A","B"],["C","D"],["B","C"]],"from":"D","to":"A"},"expected":3},
+      {"input":{"routes":[["Farm","Port"],["Mill","Gate"]],"from":"Farm","to":"Gate"},"expected":-1},
+      {"input":{"routes":[["A","B"],["B","C"],["C","D"],["A","E"],["E","D"]],"from":"A","to":"D"},"expected":2},
+      {"input":{"routes":[["A","B"],["B","C"],["C","A"],["D"]],"from":"A","to":"D"},"expected":-1},
+      {"input":{"routes":[["Hill","West"],["west","Dock"]],"from":"Hill","to":"Dock"},"expected":-1},
+      {"input":{"routes":[["A","B"],["B","C"],["A","C"]],"from":"A","to":"C"},"expected":1}
+    ]
+  }
+]

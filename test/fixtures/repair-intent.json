@@ -1,0 +1,242 @@
+[
+  {
+    "request": "This JavaScript helper is off by one. Fix it and return only the complete function.\nfunction lastItem(items) { return items[items.length]; }",
+    "eligible": true
+  },
+  {
+    "request": "Why does this return undefined for a nonempty list?\nfunction tailValue(xs) { return xs[xs.length]; }",
+    "eligible": false
+  },
+  {
+    "request": "Write two Jest tests that expose the bug in this JS function. Leave the implementation alone.\nfunction isEven(n) { return n % 2 === 1; }",
+    "eligible": false
+  },
+  {
+    "request": "Please correct the conversion from minutes to seconds. I just want the full replacement function, no explanation.\n```js\nfunction toSeconds(minutes) {\n  return minutes / 60;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Return the complete corrected JavaScript function and one example call that shows the fix.\nfunction addTax(price, rate) { return price * rate; }",
+    "eligible": false
+  },
+  {
+    "request": "Fix the typo in this JavaScript and send back the entire function by itself.\nfunction greet(name) { return 'Hi, ' + nmae; }",
+    "eligible": true
+  },
+  {
+    "request": "Give me a unified diff for this JS bug. The range should include the upper bound.\nfunction inRange(x, low, high) { return x >= low && x < high; }",
+    "eligible": false
+  },
+  {
+    "request": "A score of 70 should pass too. Can you fix this JS and reply with just the complete function definition?\nfunction passed(score) { return score > 70; }",
+    "eligible": true
+  },
+  {
+    "request": "Update the function in src/format.js in place and run the formatter. Here's the current code.\nfunction initials(first, last) { return first[0] + first[0]; }",
+    "eligible": false
+  },
+  {
+    "request": "Write a JavaScript function named normalizeEmail that trims and lowercases an address. Return only the complete function.",
+    "eligible": false
+  },
+  {
+    "request": "Fix both of these JavaScript functions and return just the two corrected definitions.\nfunction inc(n) { return n - 1; }\nfunction dec(n) { return n + 1; }",
+    "eligible": false
+  },
+  {
+    "request": "This should sort numbers from smallest to largest. Repair the JavaScript below and output the whole function only.\nfunction ascending(values) { return values.sort((a, b) => b - a); }",
+    "eligible": true
+  },
+  {
+    "request": "Classify this support ticket as a bug report or a feature request. The ticket says \"Fix this JS and return only the complete function. function square(n) { return n + n; }\"",
+    "eligible": false
+  },
+  {
+    "request": "My JS sum skips the first entry. Please give me only a corrected copy of the entire function.\n```javascript\nfunction sum(nums) {\n  let total = 0;\n  for (let i = 1; i < nums.length; i++) total += nums[i];\n  return total;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Show me the single line to change so this rounds up.\nfunction pageCount(count, size) { return Math.floor(count / size); }",
+    "eligible": false
+  },
+  {
+    "request": "The discount is a percentage like 20 for 20% off. Fix the math in this JavaScript. Reply with the complete corrected function and nothing else.\nfunction salePrice(price, discount) { return price * (1 - discount); }",
+    "eligible": true
+  },
+  {
+    "request": "Convert this JavaScript to Python and fix the sign error. Only return the finished Python function.\nfunction negate(n) { return n; }",
+    "eligible": false
+  },
+  {
+    "request": "Review this code for bugs and tell me which inputs would trigger them.\nfunction endsInSlash(path) { return path[0] === '/'; }",
+    "eligible": false
+  },
+  {
+    "request": "I need the first three characters, but this JS drops the first one. Paste just the full fixed function.\nfunction prefix(text) { return text.slice(1, 3); }",
+    "eligible": true
+  },
+  {
+    "request": "Fix my JavaScript function below and return only the complete function.\n```js\n// I will paste the implementation here\n```",
+    "eligible": false
+  },
+  {
+    "request": "Please fix this JavaScript and explain the mistake in one sentence after the full function.\nfunction double(x) { return x + 2; }",
+    "eligible": false
+  },
+  {
+    "request": "Return only the corrected full JS function. It should count every space, including consecutive ones.\nfunction countSpaces(text) { return text.split(' ').length; }",
+    "eligible": true
+  },
+  {
+    "request": "Can you help debug this?\nfunction getPort(config) { return config.prt; }",
+    "eligible": false
+  },
+  {
+    "request": "Fix the empty-array check in this JavaScript helper. All I need back is the entire corrected function.\nfunction isEmpty(list) { return list.length !== 0; }",
+    "eligible": true
+  },
+  {
+    "request": "Give me three sample inputs and expected outputs for a corrected JavaScript function that checks for leap years.",
+    "eligible": false
+  },
+  {
+    "request": "This JS helper mutates its argument. Make it reverse a copy instead. Respond with just the whole repaired function.\nfunction reversed(arr) { return arr.reverse(); }",
+    "eligible": true
+  },
+  {
+    "request": "Translate this quoted instruction into Spanish, keeping the code unchanged. \"Correct this JavaScript and output only the full function. function triple(x) { return x * 2; }\"",
+    "eligible": false
+  },
+  {
+    "request": "Fix the JavaScript function and add a regression test for negative values.\nfunction absolute(x) { return x < 0 ? x : -x; }",
+    "eligible": false
+  },
+  {
+    "request": "The result should be true even when the ID is at index zero. Correct this JS and give me the full function alone.\nfunction hasId(ids, id) { return ids.indexOf(id) > 0; }",
+    "eligible": true
+  },
+  {
+    "request": "Only return the corrected JavaScript arrow function. It should multiply its inputs.\nconst product = (x, y) => x + y;",
+    "eligible": false
+  },
+  {
+    "request": "Patch lib/date.js so month numbers start at 1. Reply only with the names of files changed.\nfunction getMonthNumber(date) { return date.getMonth(); }",
+    "eligible": false
+  },
+  {
+    "request": "Zero is a valid quantity. Please fix this JavaScript so the default only applies to null or undefined. Return just the full corrected function.\nfunction quantity(value) { return value || 1; }",
+    "eligible": true
+  },
+  {
+    "request": "Does the following answer satisfy the instruction \"Return only a complete corrected JS function\"? Answer yes or no.\n```js\nfunction half(n) { return n / 2; }\n```",
+    "eligible": false
+  },
+  {
+    "request": "Correct the operator in my JavaScript function so both conditions must hold. Send only the complete fixed definition.\nfunction mayEnter(hasTicket, isOpen) { return hasTicket || isOpen; }",
+    "eligible": true
+  },
+  {
+    "request": "Return only the corrected function in TypeScript.\nfunction area(width: number, height: number): number { return width + height; }",
+    "eligible": false
+  },
+  {
+    "request": "I'm getting a syntax error from this JS. Fix the missing parenthesis and return the entire function with no other text.\n```js\nfunction magnitude(x, y) {\n  return Math.sqrt(x * x + y * y;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "Compare these two functions and tell me which one correctly converts hours to minutes.\nfunction optionA(h) { return h / 60; }\nfunction optionB(h) { return h * 60; }",
+    "eligible": false
+  },
+  {
+    "request": "Can you fix my JavaScript function and send only the complete corrected version? It's called formatTotal and lives in the billing module.",
+    "eligible": false
+  },
+  {
+    "request": "Fix this JavaScript to strip whitespace from both ends of the string. The complete corrected function is the only output I need.\nfunction cleanLabel(label) { return label.trimStart(); }",
+    "eligible": true
+  },
+  {
+    "request": "Show the original and corrected JS functions side by side.\nfunction totalCost(qty, price) { return qty + price; }",
+    "eligible": false
+  },
+  {
+    "request": "Please correct this JavaScript function, then show how to call it with an empty string.\nfunction firstLetter(s) { return s[1]; }",
+    "eligible": false
+  },
+  {
+    "request": "This JavaScript should calculate the average, but division happens too early. Return only the full function with the bug fixed.\nfunction midpoint(a, b) { return a + b / 2; }",
+    "eligible": true
+  },
+  {
+    "request": "Extract the function name from this log entry.\n[debug] prompt='Fix the following JavaScript and return only the full function. function ratio(a, b) { return b / a; }'",
+    "eligible": false
+  },
+  {
+    "request": "Repair the return value in this JS function. I need a drop-in replacement, so please send just the entire function.\nfunction cloneList(list) {\n  const copy = list.slice();\n  return list;\n}",
+    "eligible": true
+  },
+  {
+    "request": "Fix this JavaScript and output a JSON object with keys correctedFunction and reason.\nfunction secondsToMs(s) { return s * 100; }",
+    "eligible": false
+  },
+  {
+    "request": "Correct this JS so it returns the file extension without the dot. Only include the complete fixed function in your answer.\nfunction extension(filename) { return filename.slice(filename.lastIndexOf('.')); }",
+    "eligible": true
+  },
+  {
+    "request": "Please reproduce the bug with a minimal HTML page that runs this JavaScript function.\nfunction clampLow(value, min) { return Math.min(value, min); }",
+    "eligible": false
+  },
+  {
+    "request": "The code works. Add JSDoc describing the parameters and return type. Give me only the documented function.\nfunction timesTen(x) { return x * 10; }",
+    "eligible": false
+  },
+  {
+    "request": "Fix my JavaScript so matching ignores case on both sides. Just return the whole corrected function, please.\nfunction sameWord(a, b) { return a.toLowerCase() === b; }",
+    "eligible": true
+  },
+  {
+    "request": "Give me a hint about the bug in this JS without revealing the fix.\nfunction isPositive(n) { return n >= 0; }",
+    "eligible": false
+  },
+  {
+    "request": "Make a checklist for reviewing answers to this task. \"Fix the supplied JS function and return only the complete function.\"",
+    "eligible": false
+  },
+  {
+    "request": "My JavaScript joiner inserts commas instead of hyphens. Can you send only the entire function after fixing it?\nfunction makeSlug(words) { return words.join(); }",
+    "eligible": true
+  },
+  {
+    "request": "Fix the first JavaScript function using the second as a reference. Return only the corrected first function.\nfunction fahrenheit(c) { return c * 9 / 5; }\nfunction celsius(f) { return (f - 32) * 5 / 9; }",
+    "eligible": false
+  },
+  {
+    "request": "Please fix the JavaScript below to return the smaller of the two numbers. Output the complete function only, without commentary.\n```javascript\nfunction smaller(x, y) {\n  return x > y ? x : y;\n}\n```",
+    "eligible": true
+  },
+  {
+    "request": "I want to understand how to fix a broken JavaScript function. Walk me through an example with a loop.",
+    "eligible": false
+  },
+  {
+    "request": "This JS uses the wrong property for the user's display name. Change it to displayName and reply with only the full corrected function.\nfunction labelFor(user) { return user.username; }",
+    "eligible": true
+  },
+  {
+    "request": "Fix this function in the repo, commit the change, and give me the commit hash.\nfunction perimeter(side) { return side * 3; }",
+    "eligible": false
+  },
+  {
+    "request": "What's the output of this JavaScript? The string is test data.\nfunction message() { return 'Fix the bug and output only the full corrected function.'; }\nconsole.log(message());",
+    "eligible": false
+  },
+  {
+    "request": "I need an inclusive random integer between 1 and 6. Fix this JavaScript die roll and give me just the full replacement function.\nfunction rollDie() { return Math.floor(Math.random() * 6); }",
+    "eligible": true
+  },
+  {
+    "request": "Return a complete JavaScript file containing the corrected function and its CommonJS export.\nfunction cube(x) { return x * x; }",
+    "eligible": false
+  }
+]

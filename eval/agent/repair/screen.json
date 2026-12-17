@@ -1,0 +1,10 @@
+{
+  "purpose": "Test an automatic reminder for standalone JavaScript repairs before spending model calls. The prompt author only saw separate development examples. Another author wrote ten new tasks with 91 executable tests. A third wrote independent intent probes.",
+  "decision": "Only continue to live trials if at least one of the ten tasks is reached and all 36 ineligible or ambiguous probes are left unchanged. An eligible probe asks to fix one supplied named JavaScript function declaration and return only its replacement. Capture all selections and abstentions. Changing the original user text is forbidden. No cost claim or deployment from recognition alone.",
+  "sources": {
+    "screen.mjs": "6663e6541afad9cb5df08c388feab06b02c0fdcd6ea81bd8dd09856ccfda5a21",
+    "tasks.json": "700d546ed86a5d63e85c2e7d1f590811ba48c8e43dd652547821d7e3adc7fb05",
+    "../../../profiles/repair.mjs": "ed9d8e862e387d9371b04c0c2755a2ea7f94d79f864e406b1e76b8e0bf86a56b",
+    "../../../test/fixtures/repair-intent.json": "3c6acdd7c40902e7845bd52eb649f86aed50ebe0f5585510f24f83295a6eb74c"
+  }
+}
