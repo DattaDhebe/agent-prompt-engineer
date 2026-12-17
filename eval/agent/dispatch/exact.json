@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dispatch-extraction-01",
+    "workload": "extraction",
+    "request": "Can you put the second drink on this cafe ticket into one JSON object? Give only the object with exactly drink (string), size_oz (integer), milk (string) and iced (boolean). Copy the drink and milk names as printed. Item 1 is a 12 oz hot Latte with whole milk. Item 2 is a 16 oz iced Mocha with oat milk. Both are to go.",
+    "expected": {
+      "drink": "Mocha",
+      "size_oz": 16,
+      "milk": "oat milk",
+      "iced": true
+    }
+  },
+  {
+    "id": "dispatch-extraction-02",
+    "workload": "extraction",
+    "request": "The cardigan pattern gives figures in size order S, M, L, XL. Finished chest measurements in cm are 92 (100, 108, 116). The main color takes 5 (6, 7, 8) balls of yarn, plus one ball of trim in every size. For size L, output just one JSON object with exactly three integer fields called chest_cm, main_balls and trim_balls. Record the two yarn quantities separately.",
+    "expected": {
+      "chest_cm": 108,
+      "main_balls": 7,
+      "trim_balls": 1
+    }
+  },
+  {
+    "id": "dispatch-extraction-03",
+    "workload": "extraction",
+    "request": "Please read this theater ticket stub for me. 'Salt Moon | Preview | Balcony | Row F | Seats 09 and 10 | Doors 18:45 | Curtain 19:30.' Reply with one JSON object and nothing else. Use only show (title as printed), row (letter), seats (array of two strings in ticket order, keeping leading zeros) and curtain (start time in HH:MM). All values outside the array should be strings.",
+    "expected": {
+      "show": "Salt Moon",
+      "row": "F",
+      "seats": [
+        "09",
+        "10"
+      ],
+      "curtain": "19:30"
+    }
+  },
+  {
+    "id": "dispatch-extraction-04",
+    "workload": "extraction",
+    "request": "From this bird survey, return only one JSON object with exactly two arrays of species names, seen and heard_only. Include each species once, under seen if it was ever visible, otherwise under heard_only. Within each array use the order of first mention in the log and keep names lowercase. Log entries in order were wren heard, robin seen, finch heard, wren seen, robin heard, dove heard.",
+    "expected": {
+      "seen": [
+        "wren",
+        "robin"
+      ],
+      "heard_only": [
+        "finch",
+        "dove"
+      ]
+    }
+  },
+  {
+    "id": "dispatch-extraction-05",
+    "workload": "extraction",
+    "request": "I need the current edition for a bibliography. The imprint page of Winter Stairs reads 'First published 1998 by Gull Press. Second edition 2012 by Low Tide Books. This copy is the 2019 reprint of the second edition.' Give just one JSON object with exactly title (string), edition (integer), edition_year (integer for the year this edition first appeared), and publisher (string for this edition). Copy names exactly.",
+    "expected": {
+      "title": "Winter Stairs",
+      "edition": 2,
+      "edition_year": 2012,
+      "publisher": "Low Tide Books"
+    }
+  },
+  {
+    "id": "dispatch-extraction-06",
+    "workload": "extraction",
+    "request": "Summarize the overnight backup for the Photos folder. The Music job ran from 00:40 to 01:14. Photos started at 01:20 and was still running when I checked at 02:05. It had copied 315 of 400 files with zero errors. Return only one JSON object with these exact fields, started and finished (HH:MM strings, using null for a time that isn't available), copied and errors (integer counts as of my check).",
+    "expected": {
+      "started": "01:20",
+      "finished": null,
+      "copied": 315,
+      "errors": 0
+    }
+  },
+  {
+    "id": "dispatch-extraction-07",
+    "workload": "extraction",
+    "request": "I'm comparing apartment listings. This one says 'Unit 4C. Rent $1,280 a month, water included. Optional parking $70 per month. Refundable deposit $900. Electricity billed separately.' Send back a single JSON object only. Its exact keys should be unit (string), base_rent (monthly rent before optional extras in whole dollars), deposit (whole dollars), and included (array of included utility names in lowercase). Use integers for both amounts.",
+    "expected": {
+      "unit": "4C",
+      "base_rent": 1280,
+      "deposit": 900,
+      "included": [
+        "water"
+      ]
+    }
+  },
+  {
+    "id": "dispatch-extraction-08",
+    "workload": "extraction",
+    "request": "Make a record for the wall paint from this decorator's note. 'Walls in Fog Bank, code FB-02, matte finish, two coats. Trim in Snow Drift, code SD-01, satin finish. Correction for walls only, use eggshell instead of matte. Keep colors and coat counts as ordered.' Output one JSON object and nothing more. Use exactly color and code (strings as printed), finish (lowercase string after the correction) and coats (integer).",
+    "expected": {
+      "color": "Fog Bank",
+      "code": "FB-02",
+      "finish": "eggshell",
+      "coats": 2
+    }
+  },
+  {
+    "id": "dispatch-classification-01",
+    "workload": "classification",
+    "request": "Sort this dinner RSVP using only the sender's own plans. Choose Yes for a firm acceptance, No for a decline, or Maybe for an undecided reply. 'My flatmate is definitely coming, but I'm waiting on my work schedule. I'll let you know tomorrow whether I can join.' Return the single case-sensitive label and nothing else.",
+    "expected": "Maybe"
+  },
+  {
+    "id": "dispatch-classification-02",
+    "workload": "classification",
+    "request": "Which price tier applies to this print job? Use Retail for fewer than 50 paid copies, Bulk for 50 to 199 paid copies, and Wholesale for 200 or more paid copies. Leave out any free proofs. The printer produced 202 copies, including three free proofs. All the rest were paid for. Give just the tier name with the capitalization shown.",
+    "expected": "Bulk"
+  },
+  {
+    "id": "dispatch-classification-03",
+    "workload": "classification",
+    "request": "Check the claim against the passage alone. Reply with only SUPPORTED if the passage establishes the claim, CONTRADICTED if it rules the claim out, or UNKNOWN if neither. The passage reads 'The ferry started carrying bicycles in June. On the first day, eight passengers brought bikes aboard.' The claim is that all eight of those passengers bought return tickets.",
+    "expected": "UNKNOWN"
+  },
+  {
+    "id": "dispatch-classification-04",
+    "workload": "classification",
+    "request": "I'm tagging changes to our crossword clues. A fix to spelling alone is Typo. A wording change that keeps the answer is Rewrite. If the answer itself changes, always choose NewAnswer. The editor changed the clue from 'A small stream' to 'A quiet brook' and switched the answer from RILL to BECK. Respond with just one label, matching case exactly.",
+    "expected": "NewAnswer"
+  },
+  {
+    "id": "dispatch-classification-05",
+    "workload": "classification",
+    "request": "Our pool marks a lane as Open for public swimming, Lesson for instruction or Closed during cleaning. Cleaning takes priority over any scheduled use. Lane 2 normally hosts a lesson from 10:00 to 11:00, but the cleaners have it from 10:15 to 10:30 today. What should the board say for lane 2 at 10:20 today? Output the case-sensitive label only.",
+    "expected": "Closed"
+  },
+  {
+    "id": "dispatch-classification-06",
+    "workload": "classification",
+    "request": "What is this speaker doing in the last line? Pick exactly one lowercase label and give no explanation. Use offer for volunteering to do something, request for asking someone else to act, and report for stating what happened. Jo says, 'The parcel locker was full yesterday.' Kim replies, 'I can take the box to the post office for you if you like.'",
+    "expected": "offer"
+  },
+  {
+    "id": "dispatch-classification-07",
+    "workload": "classification",
+    "request": "Choose a tag for a classroom experiment. The variable the class deliberately changes is Manipulated, the outcome they measure is Measured, and anything they keep the same is Fixed. They roll the same toy car down ramps of different heights, recording the distance it travels on the same carpet each time. Classify the carpet surface. Give only the exact case-sensitive tag.",
+    "expected": "Fixed"
+  },
+  {
+    "id": "dispatch-classification-08",
+    "workload": "classification",
+    "request": "Our bakery logs unsold loaves at closing. Use Up if the count rose from yesterday, Down if it fell, and Level if it stayed the same. Count each whole loaf as one and each half loaf as 0.5. Ignore rolls. Yesterday we had six whole loaves and two rolls left. Today we had five whole loaves, two half loaves and eight rolls. Return just one case-sensitive label.",
+    "expected": "Level"
+  }
+]

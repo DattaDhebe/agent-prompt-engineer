@@ -1,0 +1,90 @@
+[
+  {
+    "id": "dispatch-writing-01",
+    "workload": "writing",
+    "request": "Write a tiny mystery in exactly four lines of dialogue, under 60 words total. Alternate between Kit and Lou, starting with Kit, and put each name at the start of their line. Kit should open by asking who wound the clock. Lou should mention that the house has been empty for years. End with Lou pointing out fresh footprints in the dust. Leave the mystery unsolved.",
+    "rubric": [
+      "Gives only four lines of dialogue under 60 words total, with the speaker names at the start in the order Kit, Lou, Kit, Lou.",
+      "Kit opens by asking who wound the clock.",
+      "Lou says the house has been empty for years.",
+      "Lou's final line draws attention to fresh footprints in the dust and the mystery remains unsolved."
+    ]
+  },
+  {
+    "id": "dispatch-writing-02",
+    "workload": "writing",
+    "request": "We added a feature to our notes app. Write a plain-language release note of 40 to 65 words for existing users, in one paragraph. Lead with the news that users can pin up to three notes to the top of their list. Explain how to do it by pressing and holding a note and choosing Pin. Reassure readers that unpinning a note keeps its contents intact.",
+    "rubric": [
+      "Provides a single paragraph of 40 to 65 words in plain language for app users.",
+      "Leads with the ability to pin up to three notes to the top of the list.",
+      "Explains that users press and hold a note and then choose Pin.",
+      "Makes clear that unpinning preserves the note's contents."
+    ]
+  },
+  {
+    "id": "dispatch-writing-03",
+    "workload": "writing",
+    "request": "Draft a 75 to 100 word proposal to our apartment committee using two paragraphs. In the first, describe how umbrellas left in the lobby drip onto the tiles and propose trying a borrowed umbrella stand for two weeks. In the second, offer to empty its drip tray each evening and suggest counting wet patches each morning to judge the trial. End with a direct request for approval.",
+    "rubric": [
+      "Writes a proposal to the apartment committee in two paragraphs totaling 75 to 100 words.",
+      "The first paragraph connects dripping umbrellas to wet lobby tiles and proposes a two-week trial of a borrowed stand.",
+      "The second paragraph offers to empty the drip tray each evening and suggests counting wet patches each morning to evaluate the trial.",
+      "Ends with a direct request for approval."
+    ]
+  },
+  {
+    "id": "dispatch-writing-04",
+    "workload": "writing",
+    "request": "Turn my kitchen notes into just three numbered steps for making a peach cooler, 55 words maximum. Give the quantities in the steps. First mash half a ripe peach in a glass with a teaspoon of honey. Next add four ice cubes. Finally pour in 150 ml of sparkling water and stir gently. Use only the ingredients listed.",
+    "rubric": [
+      "Gives only three numbered steps totaling at most 55 words, with no extra ingredients.",
+      "Step one directs the reader to mash half a ripe peach with one teaspoon of honey in a glass.",
+      "Step two adds four ice cubes.",
+      "Step three pours in 150 ml of sparkling water and calls for gentle stirring."
+    ]
+  },
+  {
+    "id": "dispatch-writing-05",
+    "workload": "writing",
+    "request": "I need a brief outgoing voicemail greeting for Moss Street Tailors. Keep it courteous and under 50 words. Open with the shop name. Say we're closed on Mondays and open Tuesday through Sunday from ten in the morning until six in the evening. Ask callers to leave a name and phone number. Don't promise when we'll call back.",
+    "rubric": [
+      "Uses a courteous voicemail greeting of fewer than 50 words that opens with Moss Street Tailors.",
+      "States that the shop closes on Mondays and opens Tuesday through Sunday from 10 a.m. to 6 p.m.",
+      "Asks callers to leave both a name and a phone number.",
+      "Makes no promise about when the shop will call back."
+    ]
+  },
+  {
+    "id": "dispatch-writing-06",
+    "workload": "writing",
+    "request": "Write a lively 60 to 80 word radio ad for the Night Kitchen food market. Give me the spoken words only. Start with a question about the smell of bread baking. Work in the stalls selling hot soup and the jazz trio playing by the fountain. Close by inviting listeners to Dock Square this Friday from 6 to 9 p.m.",
+    "rubric": [
+      "Provides only the spoken words of a lively 60 to 80 word radio ad naming the Night Kitchen food market.",
+      "Opens with a question about the smell of baking bread.",
+      "Mentions both the hot soup stalls and the jazz trio playing by the fountain.",
+      "Ends with an invitation to Dock Square this Friday from 6 to 9 p.m."
+    ]
+  },
+  {
+    "id": "dispatch-writing-07",
+    "workload": "writing",
+    "request": "Give me the text for an error dialog in our photo editor. Use three lines, with at most 30 words overall. Line one is a short title saying the export failed. Line two should explain that the device is out of storage and the original photo is safe. Line three should tell the user to free up space and try again.",
+    "rubric": [
+      "Provides three lines of dialog text totaling at most 30 words.",
+      "The first line is a short title indicating that the export failed.",
+      "The second line explains that the device has run out of storage and reassures the user that the original photo is safe.",
+      "The third line tells the user to free up space and try again."
+    ]
+  },
+  {
+    "id": "dispatch-writing-08",
+    "workload": "writing",
+    "request": "Write an encouraging 65 to 90 word comment addressed directly to a student about this story opening, 'The wind rattled the letterbox. I was scared.' Quote the first sentence exactly and explain how the sound creates tension. Suggest replacing the second sentence with a physical action that shows fear. End with one question about what the narrator might do next. Leave the actual rewrite to the student.",
+    "rubric": [
+      "Addresses the student directly in an encouraging comment of 65 to 90 words.",
+      "Quotes 'The wind rattled the letterbox.' exactly and explains how the sound builds tension.",
+      "Suggests replacing the second sentence with a physical action conveying fear without writing the replacement sentence.",
+      "Ends with one question about what the narrator might do next."
+    ]
+  }
+]

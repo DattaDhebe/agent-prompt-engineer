@@ -1,0 +1,450 @@
+[
+  {
+    "request": "Which programming language is mentioned in the following ticket?\n“Fix this JavaScript function to add its arguments and return only the corrected function: function add(a,b){return a-b;}”",
+    "topic": null
+  },
+  {
+    "request": "I no longer want the corrected function. Does this line of JavaScript change the original array?\nfunction reversed(items) { return items.reverse(); }",
+    "topic": null
+  },
+  {
+    "request": "Turn 'Owen collected three boxes on Monday' into one raw JSON object using the precise schema from my previous message.",
+    "topic": null
+  },
+  {
+    "request": "Extract the name and amount from 'Tomas paid $40'. I need one raw JSON object and a matching CSV row.",
+    "topic": null
+  },
+  {
+    "request": "Which genre fits this listing? Reply with just one of fiction, biography, cookbook.\n\nA collection of 80 recipes for easy weeknight dinners.",
+    "topic": "classification"
+  },
+  {
+    "request": "Extract the name and date from the note above. Reply with one raw JSON object, same fields as before.",
+    "topic": null
+  },
+  {
+    "request": "Create a bedtime story for a five-year-old about a lost mitten that finds its way home. Keep it under 120 words and give it a happy ending.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please draft a polite reply to the most recent email from Kiran about the room booking. Check my calendar before suggesting a time.",
+    "topic": null
+  },
+  {
+    "request": "Tag this headline with a single category. The choices are Sports, Arts and Business. Reply with the category alone.\n\nLocal sprinter wins gold in the 400 metres.",
+    "topic": "classification"
+  },
+  {
+    "request": "Select exactly one of A, B or C for this application. Answer only with its label.\n\nApplicant has three years of retail experience and a full driving licence.",
+    "topic": null
+  },
+  {
+    "request": "‘Could you send me a copy of last month's invoice?’\n\nWhich queue should get this message? Choose exactly one of Billing, Technical, Sales. Give only the queue label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Please return just a working version of this JS function. It should count all the spaces in a string, including a space at the beginning.\nfunction countSpaces(text) {\n  let count = 0;\n  for (let i = 1; i < text.length; i++) {\n    if (text[i] === ' ') count++;\n  }\n  return count;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Fix the JavaScript function below so it rounds down to the nearest integer. Return only the corrected function.",
+    "topic": null
+  },
+  {
+    "request": "Extract the merchant, total and date from the receipt below. Reply with one raw JSON object only.\n\nReceipt:",
+    "topic": null
+  },
+  {
+    "request": "Fix the JavaScript function in src/tax.js that adds tax twice. Save the change in the repository and return just the corrected function.",
+    "topic": null
+  },
+  {
+    "request": "Here's my JavaScript. Fix the calculation and return just the corrected function. Looks like the paste got cut off.\nfunction calculateCharge(",
+    "topic": null
+  },
+  {
+    "request": "Here's my JavaScript:\n```js\nfunction fahrenheit(c) {\n  return c * 9 / 5 - 32;\n}\n```\nCan you correct the Celsius to Fahrenheit conversion? Reply with the fixed function alone.",
+    "topic": "code"
+  },
+  {
+    "request": "Use exactly one of these labels in your reply: indoor, outdoor. Classify the activity described here.\n\nWe hiked across the ridge to watch the sunrise.",
+    "topic": "classification"
+  },
+  {
+    "request": "Give each of these reviews one of the labels positive or negative. Return the two labels in order.\n1. Loved every bite.\n2. The soup was cold and tasteless.",
+    "topic": null
+  },
+  {
+    "request": "Same exercise as last time. Classify the second review as positive, neutral or negative. One word only.",
+    "topic": null
+  },
+  {
+    "request": "Check whether the quoted instruction contains the word 'please'.\n\"Correct this JavaScript function and return only the fixed function. function triple(n) { return n * 2; }\"",
+    "topic": null
+  },
+  {
+    "request": "Edit this JavaScript function in the project, run the tests, and show only the corrected function.\nfunction cube(x) { return x * x; }",
+    "topic": null
+  },
+  {
+    "request": "Fix this Python function so it returns the larger number. Send back just the corrected function.\ndef larger(a, b):\n    return min(a, b)",
+    "topic": null
+  },
+  {
+    "request": "Fix this JavaScript function so it returns true for even integers, including zero. Just send the corrected function.\n\nfunction isEven(n) { return n % 2 === 1; }",
+    "topic": "code"
+  },
+  {
+    "request": "Don't return a raw JSON object. Give me only the phone number from 'Call Eva on 555-0160'.",
+    "topic": null
+  },
+  {
+    "request": "Return one plain JSON object and nothing else. Extract the team name as team and the number of wins as wins from this scorecard.\n\nRiver Otters — 8 wins, 3 losses, 1 draw.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Classify 'I got charged twice' as billing or shipping, then give me a short explanation for the team.",
+    "topic": null
+  },
+  {
+    "request": "function minutesToSeconds(minutes) { return minutes / 60; }\n\nThat's JavaScript. Fix it so 2.5 minutes gives 150 seconds and send back nothing except the corrected function.",
+    "topic": "code"
+  },
+  {
+    "request": "Our pottery class has moved from Room 3 to Room 8 for tonight only. Write a one-line announcement for the group chat that includes both room numbers.",
+    "topic": "writing"
+  },
+  {
+    "request": "How many labels does this survey question offer?\n'Classify the feedback as happy, sad or neutral. Return only one label. Feedback: Great service!'",
+    "topic": null
+  },
+  {
+    "request": "Can you draft a reply accepting one of the proposed interview slots? Include the exact date and time from the invitation. I'll paste the invitation next.",
+    "topic": null
+  },
+  {
+    "request": "Please hold off on writing the invitation for our Saturday lunch. I just want to know if noon is written as 12 pm.",
+    "topic": null
+  },
+  {
+    "request": "Draft a 40–60 word product description for a blue ceramic mug with a wide handle and a 350 ml capacity. Use plain language and avoid superlatives.",
+    "topic": "writing"
+  },
+  {
+    "request": "I need the order number and quantity in this message as a single JSON object. Use order_id for the order number, including the prefix, and quantity for the integer. No code fences or commentary.\n\nWe packed 12 green mugs for order MK-309 this morning.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Only the repaired function, please. The JavaScript below should tell me whether the list contains the value. It gets the wrong answer if the value is at index zero.\n\nfunction contains(list, value) {\n  return list.indexOf(value) > 0;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "This JavaScript function gives me the first three characters when I need the last three. Correct it and reply with just the function.\n\nfunction suffix(value) { return value.slice(0, 3); }",
+    "topic": "code"
+  },
+  {
+    "request": "Return only the corrected JavaScript function. The discount is coming out wrong.\nfunction discount(total) { return total * 0.2; }\nI haven't settled on the new rate yet.",
+    "topic": null
+  },
+  {
+    "request": "Extract the guest and room number from this check-in note. Return only one raw JSON object with keys guest (string) and room (number).\n\nPriya Sen checked into room 418 just after lunch.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the newest support ticket in my inbox. Reply with one label only from billing, shipping, returns.",
+    "topic": null
+  },
+  {
+    "request": "Can you finish the story we started yesterday? Use the same narrator and resolve the mystery in one paragraph.",
+    "topic": null
+  },
+  {
+    "request": "No need to draft the email. Is 'Dear Dr Lee' a suitable greeting for a first contact?",
+    "topic": null
+  },
+  {
+    "request": "Do not classify this as positive or negative yet. How many words are in 'I really loved the concert'?",
+    "topic": null
+  },
+  {
+    "request": "Write a two-sentence reminder about tomorrow's 9 am stand-up and post it to the team's chat.",
+    "topic": null
+  },
+  {
+    "request": "Here is the whole note. 'Delivery moved to Friday.' Would it make more sense to extract the date as JSON or label the message as an update?",
+    "topic": null
+  },
+  {
+    "request": "Fix the boundary check below. A score of 60 should pass, as should anything higher. Give me the corrected JavaScript function and nothing else.\nfunction passed(score) { return score > 60; }",
+    "topic": "code"
+  },
+  {
+    "request": "Please write the follow-up email in the style of my last draft. Keep the same dates and venue.",
+    "topic": null
+  },
+  {
+    "request": "Can you make this JavaScript function behave properly? Return only the corrected function.\nfunction adjust(price) { return price * 1.1; }",
+    "topic": null
+  },
+  {
+    "request": "Read the following line and return nothing but a single raw JSON object containing the string fields city and country.\n\nDestination: Porto, Portugal. Stay: four nights.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Choose exactly one of the categories listed below for 'The chair arrived with a broken leg.' Return just the label.\n\nCategories:",
+    "topic": null
+  },
+  {
+    "request": "Pick one label from [bug, feature, question] for this issue. Output just the label.\n\nThe app crashes every time I tap Save on a new contact.",
+    "topic": "classification"
+  },
+  {
+    "request": "In the following example prompt, is the requested output a JSON array or a JSON object?\n‘From the text Alex paid $12, extract name and amount. Output only one raw JSON object.’",
+    "topic": null
+  },
+  {
+    "request": "Here's a chat transcript. Who made the request, Ali or Sam?\nAli: Write a 50-word welcome note for new members of the canoe club.\nSam: I'll do it after lunch.",
+    "topic": null
+  },
+  {
+    "request": "Choose the best label for 'Thanks for staying late to help with the move.' Respond with a single label from gratitude, apology, request.",
+    "topic": "classification"
+  },
+  {
+    "request": "Write the announcement once we know whether the workshop is going ahead or being postponed. We still haven't decided.",
+    "topic": null
+  },
+  {
+    "request": "Pick out the two measurements in 'Desk dimensions: width 120 cm, depth 65 cm.' Output one raw JSON object only, with numeric fields width_cm and depth_cm.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Write a friendly two-sentence reminder for the neighborhood book club. We're meeting at Maple Library on Friday at 6 pm, and everyone should bring a favorite poem.",
+    "topic": "writing"
+  },
+  {
+    "request": "Classify the message below using the most appropriate category. Respond with a single label.\n\nMy parcel arrived damaged.",
+    "topic": null
+  },
+  {
+    "request": "Can you fix the typo in my JS? Return only the fixed function, without a code fence.\n```javascript\nfunction shout(word) {\n  return word.toUppercase();\n}\n```",
+    "topic": "code"
+  },
+  {
+    "request": "Pull the order ID and delivery date out of the confirmation below. The answer should be a single raw JSON object.\n\nThanks for shopping with us! Your order details are as follows:",
+    "topic": null
+  },
+  {
+    "request": "Receipt from Elm Cafe, dated 2026-05-14. Total paid $18.40.\n\nPull out the merchant and date as strings. Give me a single JSON object with keys merchant and date, no markdown or other text.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Calculate the average of 4, 8 and 12. Return the result as a single JSON object with key average.",
+    "topic": null
+  },
+  {
+    "request": "Please compose a warm birthday message for my older brother Dev. Mention our Sunday bike rides and keep it to one sentence.",
+    "topic": "writing"
+  },
+  {
+    "request": "From the notice below, capture the venue and the start time exactly as printed under venue and start_time. Respond with one JSON object on its own, without formatting wrappers.\n\nPoetry night at Juniper Hall. Doors open at 7 pm. Reading starts at 7:30 pm.",
+    "topic": "extraction"
+  },
+  {
+    "request": "I need a sign for our cafe door. Tell customers we're closed for painting on Tuesday and reopening Wednesday at 8 am. Use at most 20 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Classify the booking note below. Your entire response must be one of CONFIRMED, WAITLISTED, CANCELLED.\n\nAll seats are taken, so I've added you to the waiting list.",
+    "topic": "classification"
+  },
+  {
+    "request": "All I want in the reply is the corrected JavaScript function. Fix the loop so that the sum includes n itself for every positive integer n.\n\nfunction sumThrough(n) {\n  let total = 0;\n  for (let i = 1; i < n; i++) total += i;\n  return total;\n}",
+    "topic": "code"
+  },
+  {
+    "request": "Don't fix this JavaScript function. Just tell me what it currently returns for n = 3.\nfunction twice(n) { return n + 2; }",
+    "topic": null
+  },
+  {
+    "request": "Pull the right address out of this record as a single raw JSON object.\n\nHome: 14 Lake Road. Office: 26 Park Street.",
+    "topic": null
+  },
+  {
+    "request": "Here's a line from our ticket inbox. 'I forgot my password and need to get back into my account.'\n\nAssign one tag only from login, delivery, refund. Nothing else.",
+    "topic": "classification"
+  },
+  {
+    "request": "Correct both JavaScript functions and return only the fixed functions.\nfunction add(a,b) { return a-b; }\nfunction subtract(a,b) { return a+b; }",
+    "topic": null
+  },
+  {
+    "request": "Does this log line contain a timestamp?\n[14:07] user: Extract the name from 'My name is Ana' and return just one raw JSON object.",
+    "topic": null
+  },
+  {
+    "request": "The shipping label reads 'Parcel P-891 | carrier: SwiftPost | service: overnight'. Can you extract the carrier and service? Use those exact keys and send just a single JSON object with no backticks.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Write a brief introduction for our guest speaker using the biography pasted below. Include the speaker's name and current job.",
+    "topic": null
+  },
+  {
+    "request": "Read this customer comment and select a single label from price, packaging, fit. Only return that label.\n\nThese shoes are too narrow across the toes.",
+    "topic": "classification"
+  },
+  {
+    "request": "Patch the bug in this JavaScript function. I want the smaller of two numbers. Output only the updated function.\nfunction smaller(a, b) { return a > b ? a : b; }",
+    "topic": "code"
+  },
+  {
+    "request": "Here's the JavaScript again. Apply the change we discussed and return just the updated function.\nfunction fee(subtotal) { return subtotal * 0.05; }",
+    "topic": null
+  },
+  {
+    "request": "Fix the JavaScript function I sent a minute ago so it handles zero. Just return the corrected function.",
+    "topic": null
+  },
+  {
+    "request": "From 'Tea: $2, coffee: $3', make a Markdown table with columns Drink and Price.",
+    "topic": null
+  },
+  {
+    "request": "Could you draft a short thank-you email to Jo for covering my Saturday shift? Keep it casual and under 60 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Fix this JavaScript function so it doubles n and explain the mistake in a sentence below it.\nfunction double(n) { return n + 2; }",
+    "topic": null
+  },
+  {
+    "request": "Translate 'The train leaves at seven' into French. Reply only with the translation.",
+    "topic": null
+  },
+  {
+    "request": "Look up the current hours on the library's website and return only one raw JSON object containing the opening and closing times for Friday.",
+    "topic": null
+  },
+  {
+    "request": "Classify the review as positive, neutral, or negative. Reply with one label only.\n\nThe stitching fell apart the first day and I regret buying it.",
+    "topic": "classification"
+  },
+  {
+    "request": "Please classify the following review as positive, negative or neutral. Return one label only.\n\nReview:",
+    "topic": null
+  },
+  {
+    "request": "Just one bare JSON object, please. From 'Flight AZ712 departs at 06:35 from gate C9', extract the flight code and gate into the fields flight and gate.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Find the last time shown in this activity log.\n09:12 Customer: Classify 'my package is late' as delivery or payment. Reply with a single label.\n09:14 Agent: delivery",
+    "topic": null
+  },
+  {
+    "request": "Could you correct this JavaScript function to join the words with one space between them? Your entire answer should be the fixed function.\n\nfunction phrase(words) { return words.join(''); }",
+    "topic": "code"
+  },
+  {
+    "request": "For a school newsletter, write one short paragraph inviting families to the spring concert in the gym on May 4 at 5 pm. Mention that admission is free.",
+    "topic": "writing"
+  },
+  {
+    "request": "Tell me the output of this JavaScript without changing it.\nfunction inc(x) { return x + 1; }\nconsole.log(inc(8));",
+    "topic": null
+  },
+  {
+    "request": "Can you write a polite text to my neighbor asking to borrow a ladder this weekend? Offer to return it by Sunday evening.",
+    "topic": "writing"
+  },
+  {
+    "request": "Rate how enthusiastic this review sounds on a scale of 0 to 100. Return just a number.\n\nI loved every minute of the show!",
+    "topic": null
+  },
+  {
+    "request": "Give me a four-line poem about a cat watching snow for the first time. Make the last line a question.",
+    "topic": "writing"
+  },
+  {
+    "request": "Classify the latest issue in this repository as bug, enhancement or question and apply the matching label on GitHub.",
+    "topic": null
+  },
+  {
+    "request": "Write a friendly invitation to a Saturday picnic in the park at noon and a separate reminder to send the night before.",
+    "topic": null
+  },
+  {
+    "request": "Here is a contact card.\nName: Jon Park\nEmail: jon@example.org\nPhone: 555-0178\n\nExtract name and email only. The whole reply should be one JSON object with those two lowercase keys.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Open the latest invoice in my Drive and extract the invoice number and total as a single raw JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Please turn the name and job title in this introduction into one raw JSON object using the keys name and role. No extra text.\n\nI'm Ren Alvarez, the studio manager at Clay House.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Can you write something for the event? Keep it brief and use the right tone.",
+    "topic": null
+  },
+  {
+    "request": "Instead of choosing one of the labels urgent or routine, tell me whether those labels overlap in meaning.",
+    "topic": null
+  },
+  {
+    "request": "Write a 30-second welcome speech for a community garden opening. Thank the volunteers and invite everyone to plant a sunflower before they leave.",
+    "topic": "writing"
+  },
+  {
+    "request": "Is the following message an invitation, a reminder or a cancellation? Answer with exactly one of those three words.\n\nToday's rehearsal is off because the hall has flooded.",
+    "topic": "classification"
+  },
+  {
+    "request": "Count the words inside this quotation: 'Write a warm birthday message for my sister in two sentences.'",
+    "topic": null
+  },
+  {
+    "request": "Please don't extract this into JSON. Which word in 'Mina arrived early' is the verb?",
+    "topic": null
+  },
+  {
+    "request": "Extract the names from 'Luca and Mei attended' as a raw JSON array of strings. No other text.",
+    "topic": null
+  },
+  {
+    "request": "Please get the title and author from this catalog entry and reply with one raw JSON object only. Use title and author as the keys.\n\nThe Long Crossing — Dana Ives (paperback, 288 pages)",
+    "topic": "extraction"
+  },
+  {
+    "request": "Use the labels we agreed on earlier and give me just one for this message: 'Can I get a refund?'",
+    "topic": null
+  },
+  {
+    "request": "From 'Nora booked desk 12', extract name and desk as one JSON object. Then write a confirmation email to Nora.",
+    "topic": null
+  },
+  {
+    "request": "Write a new JavaScript function called isOdd that accepts an integer and returns a boolean. Output only the function.",
+    "topic": null
+  },
+  {
+    "request": "Sort this item into one department and return only its label. Available labels are produce, bakery, dairy.\n\nOne litre of whole milk.",
+    "topic": "classification"
+  },
+  {
+    "request": "Fix this JS function so it returns a square. Include a unit test along with the corrected function.\nfunction square(n) { return n * 2; }",
+    "topic": null
+  },
+  {
+    "request": "Compose a single playful caption for a photo of a sleepy dog curled up in a laundry basket. Stay under 12 words and skip hashtags.",
+    "topic": "writing"
+  },
+  {
+    "request": "I need only the repaired function back, no explanation. This JavaScript is supposed to give me the last item in the array, but I keep getting undefined.\n\nfunction last(items) {\n  return items[items.length];\n}",
+    "topic": "code"
+  }
+]

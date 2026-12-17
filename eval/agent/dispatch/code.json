@@ -1,0 +1,138 @@
+[
+  {
+    "id": "dispatch-code-01",
+    "workload": "code",
+    "request": "My JavaScript phone masker leaves too few digits visible when there are dashes. The input is a string. Replace every ASCII digit except the last four digits with '*', leaving all other characters in place. If there are four or fewer digits, keep the string as is. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  return input.slice(0, -4).replace(/[0-9]/g, '*') + input.slice(-4);\n}",
+    "tests": [
+      {"input":"9876543210","expected":"******3210"},
+      {"input":"+1 (415) 555-0123","expected":"+* (***) ***-0123"},
+      {"input":"123-45-67","expected":"***-45-67"},
+      {"input":"1 2 3 4","expected":"1 2 3 4"},
+      {"input":"(42)","expected":"(42)"},
+      {"input":"12 345","expected":"*2 345"},
+      {"input":"00000","expected":"*0000"},
+      {"input":"12345 ext","expected":"*2345 ext"},
+      {"input":"n/a","expected":"n/a"},
+      {"input":"","expected":""}
+    ]
+  },
+  {
+    "id": "dispatch-code-02",
+    "workload": "code",
+    "request": "Can you fix this JavaScript median calculation? The input is an array of numbers. Find the middle number in numeric order, averaging the two middle numbers for even lengths. Keep duplicates, leave the original array unchanged and return null for an empty array. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  input.sort();\n  return input[Math.floor(input.length / 2)];\n}",
+    "tests": [
+      {"input":[3,1,2],"expected":2,"preserveInput":true},
+      {"input":[1,2,10],"expected":2,"preserveInput":true},
+      {"input":[7,1,12,3],"expected":5,"preserveInput":true},
+      {"input":[4,5],"expected":4.5,"preserveInput":true},
+      {"input":[-1,-10,-2,-3],"expected":-2.5,"preserveInput":true},
+      {"input":[1,1,1,3,9],"expected":1,"preserveInput":true},
+      {"input":[-3.5,0,1.5,3],"expected":0.75,"preserveInput":true},
+      {"input":[-2,0,7],"expected":0,"preserveInput":true},
+      {"input":[0],"expected":0,"preserveInput":true},
+      {"input":[],"expected":null,"preserveInput":true}
+    ]
+  },
+  {
+    "id": "dispatch-code-03",
+    "workload": "code",
+    "request": "This JavaScript export gets spreadsheet columns wrong at Z. Convert a one-based column number to its uppercase label using A through Z for 1 through 26, then AA, AB and so on. For example, 52 is AZ, 53 is BA and 703 is AAA. The input is an integer from 1 to 16384. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  let label = '';\n  while (input > 0) {\n    label = String.fromCharCode(65 + input % 26) + label;\n    input = Math.floor(input / 26);\n  }\n  return label;\n}",
+    "tests": [
+      {"input":1,"expected":"A"},
+      {"input":2,"expected":"B"},
+      {"input":25,"expected":"Y"},
+      {"input":26,"expected":"Z"},
+      {"input":27,"expected":"AA"},
+      {"input":52,"expected":"AZ"},
+      {"input":53,"expected":"BA"},
+      {"input":702,"expected":"ZZ"},
+      {"input":703,"expected":"AAA"},
+      {"input":16384,"expected":"XFD"}
+    ]
+  },
+  {
+    "id": "dispatch-code-04",
+    "workload": "code",
+    "request": "Please repair my JavaScript log parser. It receives an array of lines. For each line, split on the first '=' only, trim both sides and return a [key, value] pair. Skip lines without '=' or with a blank key. Allow empty values and keep any additional '=' signs and internal spaces. I need the array of pairs in input order, including repeated keys. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  return input.map(line => line.split('=')).filter(parts => parts[1]);\n}",
+    "tests": [
+      {"input":["mode=dark"],"expected":[["mode","dark"]]},
+      {"input":["  name = Ada  Fox \t"],"expected":[["name","Ada  Fox"]]},
+      {"input":["api key= a=b== "],"expected":[["api key","a=b=="]]},
+      {"input":["empty=","msg=  "],"expected":[["empty",""],["msg",""]]},
+      {"input":["=bad","  =ignored","\t=x"],"expected":[]},
+      {"input":["title","","   "],"expected":[]},
+      {"input":["b=2","a=1","b=3","a=1"],"expected":[["b","2"],["a","1"],["b","3"],["a","1"]]},
+      {"input":["x==","yes=0"," = ","ok"],"expected":[["x","="],["yes","0"]]},
+      {"input":["a  b \t= c d","bad","n = = 9"],"expected":[["a  b","c d"],["n","= 9"]]},
+      {"input":[],"expected":[]}
+    ]
+  },
+  {
+    "id": "dispatch-code-05",
+    "workload": "code",
+    "request": "My JavaScript formula checker accepts '([)]'. Fix it so the result is true exactly when all round, square and curly brackets match and are properly nested. Ignore every other character in the input string. An empty string or text with no brackets is valid. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  let depth = 0;\n  for (const ch of input) {\n    if ('([{'.includes(ch)) depth++;\n    if (')]}'.includes(ch)) depth--;\n  }\n  return depth === 0;\n}",
+    "tests": [
+      {"input":"","expected":true},
+      {"input":"sum x + 4","expected":true},
+      {"input":"()[]{}","expected":true},
+      {"input":"{a + b[c * (d + e)]}","expected":true},
+      {"input":"((x) + (y))","expected":true},
+      {"input":"([)]","expected":false},
+      {"input":"a)(b","expected":false},
+      {"input":"(x]","expected":false},
+      {"input":"[{}]}","expected":false},
+      {"input":"{[x]","expected":false}
+    ]
+  },
+  {
+    "id": "dispatch-code-06",
+    "workload": "code",
+    "request": "I need the best stretch of days for a running report. In this JavaScript function, input.miles is an array of nonnegative integers and input.days is a positive integer. Return the zero-based start index of the consecutive block of exactly that many days with the greatest total miles. Use the earliest start on ties. Return -1 if there's no complete block. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  const { miles, days } = input;\n  let best = 0, start = 0;\n  for (let i = 0; i < miles.length - days; i++) {\n    const sum = miles.slice(i, i + days).reduce((a, b) => a + b, 0);\n    if (sum >= best) {\n      best = sum;\n      start = i;\n    }\n  }\n  return start;\n}",
+    "tests": [
+      {"input":{"miles":[2,1,6,5,2],"days":2},"expected":2},
+      {"input":{"miles":[1,4,5],"days":2},"expected":1},
+      {"input":{"miles":[9,3,1,2],"days":2},"expected":0},
+      {"input":{"miles":[3,1,3,1,2],"days":2},"expected":0},
+      {"input":{"miles":[1,5,0,5],"days":1},"expected":1},
+      {"input":{"miles":[0,0,0,0],"days":2},"expected":0},
+      {"input":{"miles":[3,4,7],"days":3},"expected":0},
+      {"input":{"miles":[2,6],"days":3},"expected":-1},
+      {"input":{"miles":[],"days":1},"expected":-1},
+      {"input":{"miles":[3,8,1,2,5,6],"days":3},"expected":3}
+    ]
+  },
+  {
+    "id": "dispatch-code-07",
+    "workload": "code",
+    "request": "Fix this JavaScript class roster. input.classes lists unique class codes. Each entry in input.signups is a [code, name] pair of strings. Return an array of {code, names} objects in classes order. Include classes with no signups, skip unknown codes and list each name once per class in signup order. Codes and names are case-sensitive. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  const rosters = new Map();\n  for (const [code, name] of input.signups) {\n    if (!rosters.has(code)) rosters.set(code, []);\n    rosters.get(code).push(name);\n  }\n  return Array.from(rosters, ([code, names]) => ({code, names}));\n}",
+    "tests": [
+      {"input":{"classes":[],"signups":[]},"expected":[]},
+      {"input":{"classes":[],"signups":[["art","Ami"]]},"expected":[]},
+      {"input":{"classes":["A","B"],"signups":[]},"expected":[{"code":"A","names":[]},{"code":"B","names":[]}]},
+      {"input":{"classes":["B","A"],"signups":[["A","Ann"],["B","Zac"]]},"expected":[{"code":"B","names":["Zac"]},{"code":"A","names":["Ann"]}]},
+      {"input":{"classes":["P"],"signups":[["P","Ken"],["P","Ken"]]},"expected":[{"code":"P","names":["Ken"]}]},
+      {"input":{"classes":["M"],"signups":[["M","Zoe"],["M","Ada"],["M","Zoe"],["M","Bo"]]},"expected":[{"code":"M","names":["Zoe","Ada","Bo"]}]},
+      {"input":{"classes":["Sci"],"signups":[["sci","Bo"],["Sci","Li"],["Sci","li"]]},"expected":[{"code":"Sci","names":["Li","li"]}]},
+      {"input":{"classes":["A","B"],"signups":[["B","Flo"],["A","Flo"],["B","Cal"],["A","Flo"]]},"expected":[{"code":"A","names":["Flo"]},{"code":"B","names":["Flo","Cal"]}]},
+      {"input":{"classes":["Y","Z"],"signups":[["X","Kim"],["Z","Em"]]},"expected":[{"code":"Y","names":[]},{"code":"Z","names":["Em"]}]},
+      {"input":{"classes":["10","2"],"signups":[["10","Sal"],["1","A"],["2","Bea"]]},"expected":[{"code":"10","names":["Sal"]},{"code":"2","names":["Bea"]}]}
+    ]
+  },
+  {
+    "id": "dispatch-code-08",
+    "workload": "code",
+    "request": "Our JavaScript editor loses text on redo. Start with an empty string and process the input array in order. Each command is either {add: text} with a nonempty string to append, 'undo' to remove the last active addition, or 'redo' to restore the most recently undone addition. Support multiple undos and redos. Ignore unavailable actions. A new addition clears all pending redos. Return the final string. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  const parts = [];\n  for (const cmd of input) {\n    if (cmd === 'undo') parts.pop();\n    else if (cmd !== 'redo') parts.push(cmd.add);\n  }\n  return parts.join('');\n}",
+    "tests": [
+      {"input":[],"expected":""},
+      {"input":["undo","redo"],"expected":""},
+      {"input":[{"add":"Go"},{"add":" fast"}],"expected":"Go fast"},
+      {"input":[{"add":"one"},{"add":"two"},"undo"],"expected":"one"},
+      {"input":[{"add":"ABC"},"undo","undo","redo","redo"],"expected":"ABC"},
+      {"input":[{"add":"A"},{"add":"B"},{"add":"C"},"undo","undo","redo"],"expected":"AB"},
+      {"input":[{"add":"A"},{"add":"B"},"undo","undo","redo","redo"],"expected":"AB"},
+      {"input":[{"add":"A"},{"add":"B"},{"add":"C"},"undo","undo",{"add":"D"},"redo","redo"],"expected":"AD"},
+      {"input":[{"add":"a"},"undo","redo","undo"],"expected":""},
+      {"input":[{"add":"undo"},{"add":"!"},"undo","redo",{"add":" "},"redo"],"expected":"undo! "}
+    ]
+  }
+]

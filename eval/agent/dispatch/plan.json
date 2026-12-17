@@ -1,0 +1,31 @@
+{
+  "question": "Can both native agents recognize a single routine task locally and lower the cost per correct answer, including abstentions, without reducing first-pass accuracy?",
+  "selection": "A first rule was developed on 393 language examples. It misselected one classification and one extraction on the next 112. Keep all 505 as development cases for a revised selector. Use an independently authored 128-request screen once. Disable a family if either panel has any wrong selection or no true matches for it. Do not inspect scores or model tasks to choose a rule. Keep every task, including the unchanged ones. Never infer intent from the task ID or grades.",
+  "intervention": "Match the previous 4B study's pinned native clients, project guide, default reasoning, tool definitions, one local inference and automatic JSON formatting on both sides. The small arm keeps the standard role. In the compact arm, only when a single task is selected, use the earlier common role with a fixed task-specific reminder after the reusable context. On selected Codex turns keep the path to a fresh empty client home stable within the block. This measures both changes together. Other requests and both warmups use the standard role and fresh path. Do not reuse replies or include user text in system instructions. Reject project or packet drift. No tools, paid APIs, retries or fallback calls.",
+  "design": "32 independently authored self-contained tasks, eight per workload. Use the same temporary project and rotated task order in each pair. Alternate setup and agent order across three repeats. Each block starts with an empty cache, a new local server with one slot, 12288 context, ten minute keepalive, a metered warmup and 32 individual requests. Six blocks per client, 384 attempted tasks and 12 warmups. Keep the relay and client deadlines of 300 and 330 seconds and the original per-turn checks. Retain all interruptions. Any unknown usage disqualifies the affected comparisons.",
+  "grading": "Require all executable checks on a single JavaScript function, an exact JSON object or exact case-sensitive label, or all four writing criteria by majority of three independent blinded AI reviewers per distinct response to the same writing request. No task edits, answer edits, tuning or case exclusions. Publish only synthetic tasks, sanitized grades, votes, usage and configuration identifiers. Record both raw and delivered grades.",
+  "decision": "Use discounted cache reads and full-price input as in the previous study. Include one warmup at 200 future requests, mean setup for the pooled calculation and each block's actual setup for its repeat. Charge all usage including failures. Zero successes leave cost per success undefined. Per workload require at least one activation, no incorrect selection on the held-out suite, at least 30 percent estimated savings per success, and first-pass accuracy holding or improving overall and in each repeat across all requests and separately among selected requests. Require both prices and no inconclusive comparison. All four workloads must qualify together for a client. Keep the normal launcher unchanged on any failure. An independent repetition is needed before enabling the combination.",
+  "sources": {
+    "code.json": "507433d71481f7bee55a525b5c0c009a20cf47b6d104746dba522a07e4868f28",
+    "exact.json": "87d7d6f9d9ba3bb720515b09d24e063f462778c8a36c3cdd0c04ec130bfc5575",
+    "writing.json": "ef10e2a2989296d8d35ae7644ab35c5a45d80a7a971bc16f84c4ee56c0d7055f",
+    "client.mjs": "9ed8fe480cf1c4f64eb6049064bf26cd375f209a14bd7a38a572d0ee3715ec81",
+    "run.mjs": "372a5d8fca03ec7831aa1a4de58a1db9d6041fb5e9b8acfbe9d74141ad4d9c86",
+    "report.mjs": "4f3126d94b68544eb8d0c850c2a83630f9fad8c8433db792fd38e484877ece06",
+    "screen.mjs": "662325a4e636303b3549d62ffb4a738360c0ad1857a22b9b76af0a492796ebd3",
+    "../route/plan.json": "35b55118af268e48797b050c3ee347805ce409950847fc8415300f261a0a3ea6",
+    "../route/run.mjs": "57314cea9f7e336307aebc12f893a39c1b1ff7bbfa2a1a50aac9b9b3294e9c46",
+    "../route/report.mjs": "442dc7934d1fdcf4a361e45e6f9b38a278da5b58f71036909b2836cb3e736969",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../route/client.mjs": "e3465a7c187b70dc66ef85e027dde33e954dfe73ad4e65e929f2a2160ddd9869",
+    "../confirm/plan.json": "d216b7699eda5304076e5d7d0047519f6f8266ecb7bddbb4c57fc338bf714cb4",
+    "../confirm/results.json": "feffeaa578429cd2f1ea3a84b7de1f6df1e9a5ad294a4f96686eaffaff7a3906",
+    "../confirm/code.json": "21bad79a989ad68739a8b835f497d1589ab5b176c9db5cb21443b2072fa04548",
+    "../confirm/exact.json": "78c0456f730f21fdccd49c86d1eaaf63f7b07abfc6307d2db762c4ce4025c8d7",
+    "../confirm/writing.json": "b0c151cb211fd40a94000d88d12c7a0ec175aa3c7260081cec7d47ba2c98e415",
+    "../../../profiles/dispatch.mjs": "fdd8316d0904666800becdcc0858ead97952a01b123f9e7f49864439dae42d8d",
+    "../../../profiles/dispatch-role.mjs": "a724abc3c702ad31a355249228af3f4d7ebc176f1c7edc0da8112aee1517223e",
+    "../../../test/fixtures/dispatch-intent.json": "d87b3ae6fce2aad7635829b5289962ab24618d519de394e969cfb002cd386d1f",
+    "../../../test/fixtures/dispatch-holdout.json": "0b75f769c7ba83cea68a7c23c079cc35a8b9c83411441acb0249b74ce0d0ef43"
+  }
+}
