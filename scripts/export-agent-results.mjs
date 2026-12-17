@@ -23,6 +23,7 @@ import { published as verifiedBatch } from '../eval/agent/batch/report.mjs';
 import { published as verifiedRecords } from '../eval/agent/records/evidence.mjs';
 import { published as verifiedPrefix } from '../eval/agent/prefix/report.mjs';
 import { published as verifiedRecheck } from '../eval/agent/recheck/run.mjs';
+import { breakdown as verifiedBrief } from '../eval/agent/brief/breakdown.mjs';
 import { protocol as pastedProtocol, audit as pastedAudit } from '../eval/agent/pasted/run.mjs';
 import { pastedValue } from '../profiles/pasted.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
@@ -132,7 +133,7 @@ export async function verifiedMixed() {
   return verifyMixed(await mixedProtocol(), JSON.parse(await readText(source('mixed/results.json'))));
 }
 
-export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix, verifiedRecheck };
+export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix, verifiedRecheck, verifiedBrief };
 
 // The formatter can only change extraction. Share the remaining verified
 // cards between all three views instead of shipping two more copies.
@@ -192,6 +193,15 @@ export async function browserDetector() {
   return 'const detector = (() => {\n' + body + '\nreturn { rawJSON, automaticJSON };\n})();\n';
 }
 
+export async function browserRoles() {
+  const module = async name => (await readText(new URL('../profiles/' + name + '.mjs', import.meta.url)))
+    .replaceAll('export function ', 'function ').trim();
+  const core = await module('brief');
+  const guard = (await module('standalone')).replace("import { briefTopic } from './brief.mjs';", '').trim();
+  return 'const briefRules = (() => {\n' + core + '\n' + guard +
+    '\nreturn { briefRole, standaloneTopic };\n})();\n';
+}
+
 export async function agentScript() {
   const records = JSON.parse(await readText(source('results.json')));
   const candidate = JSON.parse(await readText(source('selective-results.json')));
@@ -209,6 +219,7 @@ export async function agentScript() {
     jsonObject.toString().replaceAll('\r\n', '\n') + '\n' +
     await browserDetector() +
     await browserLookups() +
+    await browserRoles() +
     atReadRate.toString().replaceAll('\r\n', '\n') + '\n' +
     accuracyBudget.toString().replaceAll('\r\n', '\n') + '\n' +
     'const agentReport = ' + JSON.stringify(await verifiedResults(records)) + ';\n' +
@@ -221,6 +232,7 @@ export async function agentScript() {
     'const cacheReport = ' + JSON.stringify(await verifiedCache()) + ';\n' +
     await prefixScript() +
     'const recheckReport = ' + JSON.stringify(await verifiedRecheck()) + ';\n' +
+    'const briefReport = ' + JSON.stringify(await verifiedBrief()) + ';\n' +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
     'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
     'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n' +

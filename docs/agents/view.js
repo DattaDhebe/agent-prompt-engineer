@@ -22,6 +22,8 @@ const copy = document.getElementById('copy');
 const cacheInfo = document.getElementById('cache-info');
 const prefixMode = document.getElementById('prefix-mode');
 const batchInfo = document.getElementById('batch-info');
+const briefPanel = document.getElementById('try-brief');
+const briefRequest = document.getElementById('brief-request');
 const lookupPanel = document.getElementById('try-lookup');
 const lookupRequest = document.getElementById('lookup-request');
 const lookupAnswer = document.getElementById('lookup-answer');
@@ -31,6 +33,52 @@ const lookupMode = document.getElementById('lookup-mode');
 const readPrice = document.getElementById('read-price');
 const number = n => n.toLocaleString('en-US');
 const freshStudy = () => ['prefix', 'recheck'].includes(variant.value);
+
+function previewBrief() {
+  const id = briefRules.standaloneTopic(briefRequest.value);
+  const audit = briefReport.intent[id];
+  document.getElementById('brief-match').textContent = id ? 'Proposed role · ' + workloads[id] : 'Keep the original instructions';
+  document.getElementById('brief-role').textContent = briefRules.briefRole(id) ?? '';
+  document.getElementById('brief-instructions').hidden = !id;
+  document.getElementById('brief-detail').textContent = !id ?
+    'The experiment keeps the standard client when it cannot identify a single independent task.' :
+    audit.falseSelections ? 'This role failed a language check. It selected a request before the receipt was supplied. Keep the original instructions.' :
+    'The selector recognized ' + audit.recognized + ' of ' + audit.eligible + ' clear requests in a separate test. ' +
+      'The cards above show how often the agent completed the task correctly.';
+}
+
+function briefUsage(panel, id, report, agent) {
+  const { baseline, optimized, activated, gained, lost } = report;
+  const usage = document.createElement('dl');
+  usage.className = 'brief-usage';
+  const entry = (name, text) => {
+    const group = document.createElement('div');
+    const key = document.createElement('dt');
+    const value = document.createElement('dd');
+    key.textContent = name;
+    value.textContent = text;
+    group.append(key, value);
+    usage.append(group);
+  };
+  const total = run => run.input + run.cacheRead + run.cacheWrite + run.output;
+  entry('Shorter role used', activated + '/' + optimized.attempts);
+  entry('Trial tokens', number(total(baseline)) + ' → ' + number(total(optimized)));
+  entry('Passes gained / lost', gained + ' / ' + lost);
+  const note = document.createElement('p');
+  note.className = 'guide-note';
+  const audit = briefReport.intent[id];
+  note.textContent = 'Language check · ' + audit.recognized + '/' + audit.eligible +
+    ' recognized, ' + audit.falseSelections + (audit.falseSelections === 1 ? ' false selection.' : ' false selections.');
+  const details = panel.querySelector('details');
+  details.before(usage, note);
+  const { selected, unchanged } = briefReport.byRole[agent][id];
+  const pair = r => r.before + ' → ' + r.after + ' out of ' + r.attempts;
+  const split = document.createElement('p');
+  split.className = 'guide-note';
+  split.textContent = 'Passes on selected requests · ' + pair(selected) +
+    '. Passes on unchanged requests · ' + pair(unchanged) + '. Sampling can change either result.';
+  details.append(split);
+}
 
 function replication(agent, mode) {
   const box = document.getElementById('replication').content.firstElementChild.cloneNode(true);
@@ -284,7 +332,9 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (report.resolved !== undefined) {
+  if (variant.value === 'brief') {
+    briefUsage(panel, id, report, agent);
+  } else if (report.resolved !== undefined) {
     const note = document.createElement('p');
     note.className = 'guide-note';
     note.textContent = 'Local answers · ' + report.resolved + '/' + report.optimized.attempts +
@@ -416,6 +466,7 @@ function render() {
     mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
     prefix: [prefixReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
     recheck: [recheckReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
+    brief: [briefReport.results, 'Shorter role'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
@@ -429,6 +480,8 @@ function render() {
   cacheInfo.hidden = variant.value !== 'reuse' && !freshStudy();
   if (!cacheInfo.hidden) tokenChart(reports, mode, label);
   batchInfo.hidden = variant.value !== 'batch';
+  briefPanel.hidden = variant.value !== 'brief';
+  if (!briefPanel.hidden) previewBrief();
   if (!batchInfo.hidden) batchTotals(reports);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
   if (variant.value === 'recheck') cards.push(replication(agent, mode));
@@ -485,6 +538,9 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (variant.value === 'batch') {
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
+  } else if (variant.value === 'brief') {
+    decision.textContent = name + ' · ' + count + ' of 4 workloads passed both price checks, accuracy and role selection. ' +
+      'The experimental roles stay off in the regular launcher.';
   } else if (variant.value === 'decision') {
     decision.textContent = name + ' · ' + (count ? 'Repeat the study before enabling this example.' :
       'Keep the original request. The example missed the deployment criteria.');
@@ -503,6 +559,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    brief: 'The selector chose a shorter role on ' + Object.values(briefReport.intent).reduce((n, r) => n + r.selected, 0) +
+      ' of 32 tasks. Each task ran three times per setup. The request and project rules stayed intact. ' +
+      (agent === 'claude' ? 'The custom role also omitted a Git status reminder. ' : '') +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
     records: 'The measured rule requires a request for a single plain value. It forwards all other requests to the same local model. ' +
       'Each of the 18 lookup questions ran three times.',
     batch: 'In one trusted submission, the agent grouped up to three adjacent requests of the same type. ' +
@@ -557,6 +617,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
     typeof prefixReport === 'undefined' || typeof recheckReport === 'undefined' ||
+    typeof briefReport === 'undefined' || typeof briefRules === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
@@ -570,6 +631,18 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   }
   openView();
   prefixMode.addEventListener('change', render);
+  briefRequest.addEventListener('input', previewBrief);
+  for (const [id, text] of [
+    ['brief-code', briefRequest.defaultValue],
+    ['brief-label', 'Classify the request as billing, technical or sales. Give one label only. I need to correct a duplicate charge.'],
+    ['brief-previous', 'Write a short email to the team with the date and location from our previous message.'],
+    ['brief-missing', "Extract the fields into one JSON object for me. I'll send the receipt in a minute."],
+  ]) {
+    document.getElementById(id).addEventListener('click', () => {
+      briefRequest.value = text;
+      previewBrief();
+    });
+  }
   readPrice.addEventListener('input', simulate);
   window.addEventListener('hashchange', openView);
   variant.addEventListener('change', () => {
