@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://dattadhebe.github.io/agent-prompt-engineer/agents/">
   <link rel="stylesheet" href="style.css">
   <script src="results.js" defer></script>
+  <script src="route.js" defer></script>
   <script src="view.js" defer></script>
   <script src="checks.js" defer></script>
   <script src="work.js" defer></script>
@@ -34,6 +35,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="route">Model and prompt costs</option>
         <option value="checks">Automatic task checks</option>
         <option value="work">Project commands and retries</option>
         <option value="common">One shared role</option>
@@ -69,6 +71,31 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="route-info" hidden aria-labelledby="route-title">
+    <div class="heading">
+      <h2 id="route-title">Which change are you testing?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/route">Read the study ↗</a>
+    </div>
+    <div class="route-grid">
+      <div>
+        <label for="route-mode" class="sr-only">Model comparison</label>
+        <select id="route-mode">
+          <option value="results">Same 4B model · shorter role</option>
+          <option value="switchModel">Switch models · 7B to 4B</option>
+        </select>
+        <p id="route-description"></p>
+      </div>
+      <div id="route-rates" hidden>
+        <label for="route-price">4B token prices relative to 7B <output id="route-value" for="route-price">100%</output></label>
+        <input id="route-price" type="range" min="1" max="200" step="1" value="100" aria-describedby="route-help">
+        <p id="route-help">At 100% both models use equal rates. The slider scales every 4B token rate, including the warmup. This is a price estimate for the selected cache setting.</p>
+      </div>
+      <div id="route-role">
+        <h3>Shorter role used in the test</h3>
+        <p id="route-text"></p>
+      </div>
+    </div>
+  </section>
   <section id="try-work" hidden aria-labelledby="work-title">
     <div class="heading">
       <h2 id="work-title">When would the agent get a hint?</h2>

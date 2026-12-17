@@ -421,7 +421,9 @@ function newRow(body, label) {
 }
 
 function card(id, agent, mode, dataset, label) {
-  const report = dataset[mode][agent][id];
+  const switchModel = variant.value === 'route' && routeView.switching();
+  const recorded = dataset[mode][agent][id];
+  const report = switchModel ? routeView.scaled(recorded) : recorded;
   const other = dataset[Object.keys(dataset).find(k => k !== mode)][agent][id];
   const eligible = [report, other].every(r => r.meetsTarget === true && !r.inconclusive);
   const panel = document.getElementById('workload').content.firstElementChild.cloneNode(true);
@@ -431,7 +433,7 @@ function card(id, agent, mode, dataset, label) {
   panel.setAttribute('aria-labelledby', id);
   const badge = panel.querySelector('.badge');
   const conditional = !cacheInfo.hidden && !eligible && report.meetsTarget && !report.inconclusive;
-  const diagnostic = freshStudy() && prefixMode.value !== 'both';
+  const diagnostic = switchModel || freshStudy() && prefixMode.value !== 'both';
   const missedRepeat = eligible && (
     variant.value === 'prefix' && id === 'extraction' &&
       !Object.values(recheckReport.both).every(view => view[agent].extraction.meetsTarget) ||
@@ -461,12 +463,14 @@ function card(id, agent, mode, dataset, label) {
   }
   const details = panel.querySelector('details');
   details.open = grid.querySelector('#' + id)?.closest('article').querySelector('details').open ?? false;
-  const message = eligible ? 'Both pricing options meet the target.' :
+  const message = switchModel ? '' : eligible ? 'Both pricing options meet the target.' :
     report.meetsTarget ? 'The other pricing option misses the target. ' + other.reasons.join(' ') : report.reasons.join(' ');
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'work') {
+  if (variant.value === 'route') {
+    routeView.annotate(panel, report, details);
+  } else if (variant.value === 'work') {
     const note = document.createElement('p');
     note.className = 'guide-note';
     const r = report.selectedPasses;
@@ -615,6 +619,7 @@ function render() {
     brief: [briefReport.results, 'Shorter role'],
     common: [commonReport.results, 'Shared role'],
     checks: [checksReport.results, 'Task checks'],
+    route: routeView.dataset(),
     work: [workReport, 'With memory'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
@@ -631,6 +636,7 @@ function render() {
   batchInfo.hidden = variant.value !== 'batch';
   commonInfo.hidden = !['common', 'checks'].includes(variant.value);
   document.getElementById('try-checks').hidden = variant.value !== 'checks';
+  routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
   if (!commonInfo.hidden) commonSummary(reports);
   briefPanel.hidden = variant.value !== 'brief';
@@ -691,6 +697,16 @@ function render() {
       'Total cost is inconclusive after an interrupted run. These figures show the completed blocks only.' : count ?
       'The lookup passed both pricing checks and preserved first-attempt accuracy.' :
       'Keep the original procedure. This comparison did not pass all checks.');
+  } else if (variant.value === 'route') {
+    if (routeView.switching()) {
+      const trials = Object.values(reports).map(routeView.scaled);
+      const hit = key => trials.filter(r => r[key]).length;
+      decision.textContent = name + ' · Model switch only. At the selected prices, ' + hit('clears30') +
+        ' of 4 workloads clear 30% savings and ' + hit('clears50') + ' clear 50% without an accuracy drop in any repeat.';
+    } else {
+      decision.textContent = name + ' · ' + count + ' of 4 workloads passed at both cache prices. ' +
+        'All four must pass before using a shorter role for every task.';
+    }
   } else if (variant.value === 'work') {
     decision.textContent = name + ' · Keep the standard setup. The selector missed too many command questions in an independent test.';
   } else if (variant.value === 'batch') {
@@ -724,6 +740,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    route: 'Six tasks per workload, three repeats and one attempt per task. Prices include failures and one warmup per 200 requests. ' +
+      (routeView.switching() ? 'Switching models cannot establish savings from a prompt change.' :
+        'These results are experimental. The launcher is unchanged.'),
     work: 'Each setup answered 12 questions three times in a read-only npm project. The model received a verified command on three questions. ' +
       'The separate retry test used scripted calls and has no cost estimate. ' +
       (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'All input uses the same price.'),
@@ -797,6 +816,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof briefReport === 'undefined' || typeof briefRules === 'undefined' || typeof soloReport === 'undefined' ||
     typeof commonReport === 'undefined' || typeof reprice !== 'function' ||
     typeof checksReport === 'undefined' || typeof checkRules !== 'function' ||
+    typeof routeReport === 'undefined' || typeof routeView === 'undefined' || typeof switchPrice !== 'function' ||
     typeof workReport === 'undefined' || typeof workRules === 'undefined' || typeof workScreens === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
@@ -810,6 +830,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     render();
   }
   openView();
+  routeView.listen(render);
   prefixMode.addEventListener('change', render);
   briefRequest.addEventListener('input', previewBrief);
   for (const [id, text] of [

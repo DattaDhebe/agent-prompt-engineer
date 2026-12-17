@@ -1,8 +1,12 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 2,675 recorded single-turn replies, plus one attempted request with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 3,107 recorded single-turn replies, plus one attempted request with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
+
+## Same-model savings and a separate model switch
+
+[Compare 432 local attempts](route/README.md) or [try the price slider](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route). On Qwen3 4B Instruct, Claude Code passed 36/72 attempts with both the standard and shorter role. Estimated cost per success fell by 41.8% to 54.2% across all four workloads at discounted cache prices. Only 3/18 repairs passed. Codex passed 26 → 31 of 72 attempts overall, but its writing score declined and no repairs passed. The launcher stays unchanged.
 
 ## Project commands and repeated failures
 
@@ -204,7 +208,7 @@ Run `node eval/agent/loops.mjs --compare` to test alternating failures on 13 add
 
 The [routing calculator](routing.mjs) estimates how cheap a secondary model would need to be to meet the 30% target. Give `routing(plan, rows)` measured pairs from **one agent and workload**. Use the [score format](score.mjs) with `secondary` in place of `optimized` in setup costs and trial arms. Include the cost of failed calls and fallback attempts. The [synthetic tests](../../test/agent-routing.test.mjs) show how to represent repeated trials.
 
-It holds setup and non-token charges fixed and scales the secondary model's four token rates together. A maximum multiplier of 0.5 means the secondary rates must be at most half the baseline rates. The calculator checks each repeat as well as the combined result. A first-attempt regression rules out the affected comparison at any price. Zero passes leave the comparison undefined. No second model has been tested in the live agent runs.
+It holds setup and non-token charges fixed and scales the secondary model's four token rates together. A maximum multiplier of 0.5 means the secondary rates must be at most half the baseline rates. The calculator checks each repeat as well as the combined result. A first-attempt regression rules out the affected comparison at any price. Zero passes leave the comparison undefined. The [two-model study](route/README.md) uses a separate calculation because the measured warmup is also billed entirely in tokens. It scales that cost with the model’s other token charges.
 
 ## How other optimizers measure gains
 

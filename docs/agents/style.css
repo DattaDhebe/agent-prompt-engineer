@@ -79,7 +79,18 @@ aside p{margin:8px 0}
 #try-brief summary{justify-content:start;padding:2px 0}
 #try-checks .samples [aria-current=true]{background:#f0edfe;border-color:var(--purple)}
 #try-checks{margin-bottom:18px}
-#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#route-info{font-size:14px}
+.route-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.route-grid>div{min-width:0}
+.route-grid p{margin-top:9px;color:var(--muted)}
+#route-role,#route-rates{padding:14px;background:#f8f9fc;border-radius:10px}
+#route-info :is(h3,label){margin:0;font-size:14px;font-weight:600}
+#route-info output{float:right;color:var(--purple);font-variant-numeric:tabular-nums}
+#route-price{width:100%;margin:8px 0 0;accent-color:var(--purple);cursor:pointer}
+#route-price:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+#route-text{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:790px){.route-grid{grid-template-columns:1fr;gap:12px}}
+#route-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
 #try-work .pair>div{background:#f8f9fc;border-radius:12px;padding:clamp(12px,1.6vw,18px);font-weight:400}
 #try-work :is(h3,label){color:var(--ink);font-weight:600}
 #try-work h3{margin:0 0 14px;font-size:16px}
