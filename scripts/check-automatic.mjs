@@ -12,6 +12,7 @@ const raw = 'A shop sold 8 pears.\nReturn only a JSON object with keys item and 
 const cases = [
   ['automatic', raw],
   ['markdown', 'A shop sold 8 pears. Return a JSON object with keys item and count in a Markdown code block.'],
+  ['lookup', 'For sku R18, return only the bin.\n[{"sku":"R81","bin":"002"},{"sku":"R18","bin":"007"}]'],
   ['full', raw],
 ];
 for (const agent of ['codex', 'claude']) {
@@ -32,7 +33,7 @@ for (const agent of ['codex', 'claude']) {
       const changed = /^Removed one JSON fence/m.test(run.stderr);
       const exact = matches(run.stdout, { item: 'pears', count: 8 });
       console.log(agent, mode, { activated, changed }, ...(mode === 'automatic' ? [{ exact }] : []));
-      if (activated !== (mode === 'automatic') || !/^Tokens · fresh/m.test(run.stderr) ||
+      if (activated !== (mode === 'automatic') || !/^Tokens · fresh [1-9]\d* · cached \d+ · cache writes \d+ · output [1-9]\d*$/m.test(run.stderr) ||
           (mode !== 'automatic' && !/^Kept the original context and reply/m.test(run.stderr))) {
         throw new Error('Unexpected activation or missing usage.');
       }

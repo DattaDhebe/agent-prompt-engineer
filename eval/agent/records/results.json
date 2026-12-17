@@ -1,0 +1,1975 @@
+{
+  "planSha256": "0ce2fab10528a1acb2282fed6288f5866c8965b9f97307737f11dded55309d88",
+  "agents": {
+    "codex": {
+      "toolsHash": "a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af",
+      "baseline": {
+        "setup": {
+          "input": 5229,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 2,
+          "extraCost": 0
+        },
+        "calls": [
+          {
+            "id": "record-01",
+            "repeat": 1,
+            "input": 1672,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 182,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-02",
+            "repeat": 1,
+            "input": 1746,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 1,
+            "input": 1720,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 1,
+            "input": 1865,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-05",
+            "repeat": 1,
+            "input": 1735,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 19,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-06",
+            "repeat": 1,
+            "input": 1870,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 488,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 1,
+            "input": 1889,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 1,
+            "input": 1697,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 216,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 1,
+            "input": 1751,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 169,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 1,
+            "input": 1827,
+            "cacheRead": 3666,
+            "cacheWrite": 0,
+            "output": 19,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 1,
+            "input": 1682,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 1,
+            "input": 1982,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 143,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 1,
+            "input": 1696,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 286,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-14",
+            "repeat": 1,
+            "input": 1772,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 192,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-15",
+            "repeat": 1,
+            "input": 1710,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 1,
+            "input": 1787,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-17",
+            "repeat": 1,
+            "input": 1865,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 1,
+            "input": 1753,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 19,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-02",
+            "repeat": 2,
+            "input": 1746,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 62,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 2,
+            "input": 1720,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 2,
+            "input": 1863,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-05",
+            "repeat": 2,
+            "input": 1734,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 95,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-06",
+            "repeat": 2,
+            "input": 1868,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 228,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 2,
+            "input": 1889,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 2,
+            "input": 1698,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 44,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 2,
+            "input": 1752,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 232,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 2,
+            "input": 1827,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 21,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 2,
+            "input": 1682,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-12",
+            "repeat": 2,
+            "input": 1982,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 141,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 2,
+            "input": 1696,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 122,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-14",
+            "repeat": 2,
+            "input": 1772,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 2,
+            "input": 1710,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 2,
+            "input": 1787,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 102,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-17",
+            "repeat": 2,
+            "input": 1865,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 2,
+            "input": 1754,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 20,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-01",
+            "repeat": 2,
+            "input": 1669,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 143,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 3,
+            "input": 1721,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 16,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 3,
+            "input": 1864,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 108,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-05",
+            "repeat": 3,
+            "input": 1736,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 468,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-06",
+            "repeat": 3,
+            "input": 1870,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 81,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 3,
+            "input": 1888,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 21,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-08",
+            "repeat": 3,
+            "input": 1698,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 194,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 3,
+            "input": 1751,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 3,
+            "input": 1827,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 115,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 3,
+            "input": 1682,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 13,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-12",
+            "repeat": 3,
+            "input": 1982,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 109,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 3,
+            "input": 1695,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 123,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-14",
+            "repeat": 3,
+            "input": 1772,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 3,
+            "input": 1711,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 3,
+            "input": 1788,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 71,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-17",
+            "repeat": 3,
+            "input": 1864,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 3,
+            "input": 1753,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 363,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-01",
+            "repeat": 3,
+            "input": 1671,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 76,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-02",
+            "repeat": 3,
+            "input": 1747,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": false
+          }
+        ]
+      },
+      "optimized": {
+        "setup": {
+          "input": 5237,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 2,
+          "extraCost": 0
+        },
+        "calls": [
+          {
+            "id": "record-03",
+            "repeat": 1,
+            "input": 1728,
+            "cacheRead": 3666,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 1,
+            "input": 1869,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-06",
+            "repeat": 1,
+            "input": 1876,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 11,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 1,
+            "input": 1894,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 1,
+            "input": 1703,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 185,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 1,
+            "input": 1756,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 177,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 1,
+            "input": 1834,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 247,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 1,
+            "input": 1688,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 16,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-12",
+            "repeat": 1,
+            "input": 1988,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 15,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 1,
+            "input": 1701,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 15,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-15",
+            "repeat": 1,
+            "input": 1716,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 1,
+            "input": 1796,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 31,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-17",
+            "repeat": 1,
+            "input": 1871,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 1,
+            "input": 1760,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 83,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 2,
+            "input": 1728,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 2,
+            "input": 1869,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-06",
+            "repeat": 2,
+            "input": 1874,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 66,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 2,
+            "input": 1895,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 2,
+            "input": 1703,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 139,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 2,
+            "input": 1758,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 2,
+            "input": 1834,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 25,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 2,
+            "input": 1688,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-12",
+            "repeat": 2,
+            "input": 1988,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 10,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 2,
+            "input": 1701,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 2,
+            "input": 1715,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 2,
+            "input": 1795,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-17",
+            "repeat": 2,
+            "input": 1872,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 2,
+            "input": 1758,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 154,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 3,
+            "input": 1728,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 16,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 3,
+            "input": 1871,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-06",
+            "repeat": 3,
+            "input": 1875,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 79,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 3,
+            "input": 1893,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 13,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-08",
+            "repeat": 3,
+            "input": 1704,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 186,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 3,
+            "input": 1757,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 201,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 3,
+            "input": 1834,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 102,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 3,
+            "input": 1687,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 25,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-12",
+            "repeat": 3,
+            "input": 1989,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 116,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 3,
+            "input": 1701,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 107,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-15",
+            "repeat": 3,
+            "input": 1717,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 3,
+            "input": 1793,
+            "cacheRead": 3666,
+            "cacheWrite": 0,
+            "output": 17,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-17",
+            "repeat": 3,
+            "input": 1872,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 3,
+            "input": 1760,
+            "cacheRead": 3665,
+            "cacheWrite": 0,
+            "output": 372,
+            "extraCost": 0,
+            "pass": false
+          }
+        ]
+      }
+    },
+    "claude": {
+      "toolsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "baseline": {
+        "setup": {
+          "input": 1577,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 2,
+          "extraCost": 0
+        },
+        "calls": [
+          {
+            "id": "record-01",
+            "repeat": 1,
+            "input": 1660,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-02",
+            "repeat": 1,
+            "input": 1735,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-03",
+            "repeat": 1,
+            "input": 1710,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 1,
+            "input": 1855,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-05",
+            "repeat": 1,
+            "input": 1724,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-06",
+            "repeat": 1,
+            "input": 1859,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 11,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 1,
+            "input": 1877,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 1,
+            "input": 1688,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-09",
+            "repeat": 1,
+            "input": 1740,
+            "cacheRead": 23,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-10",
+            "repeat": 1,
+            "input": 1818,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 8,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 1,
+            "input": 1671,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 1,
+            "input": 1972,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 1,
+            "input": 1686,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-14",
+            "repeat": 1,
+            "input": 1763,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 1,
+            "input": 1699,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 1,
+            "input": 1778,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-17",
+            "repeat": 1,
+            "input": 1855,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 1,
+            "input": 1742,
+            "cacheRead": 23,
+            "cacheWrite": 0,
+            "output": 7,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-02",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1755,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-03",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1730,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1875,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-05",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1745,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-06",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1879,
+            "cacheWrite": 0,
+            "output": 23,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1897,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1708,
+            "cacheWrite": 0,
+            "output": 19,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1762,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-10",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1839,
+            "cacheWrite": 0,
+            "output": 21,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1691,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1992,
+            "cacheWrite": 0,
+            "output": 16,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1706,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-14",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1784,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1720,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1799,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-17",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1876,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1764,
+            "cacheWrite": 0,
+            "output": 16,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-01",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1680,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-03",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1730,
+            "cacheWrite": 0,
+            "output": 15,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1875,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-05",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1745,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-06",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1879,
+            "cacheWrite": 0,
+            "output": 18,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1897,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1708,
+            "cacheWrite": 0,
+            "output": 19,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1762,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-10",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1839,
+            "cacheWrite": 0,
+            "output": 7,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1691,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1992,
+            "cacheWrite": 0,
+            "output": 10,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1706,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-14",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1784,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1720,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1799,
+            "cacheWrite": 0,
+            "output": 18,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-17",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1876,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1764,
+            "cacheWrite": 0,
+            "output": 7,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-01",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1680,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-02",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1755,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          }
+        ]
+      },
+      "optimized": {
+        "setup": {
+          "input": 1583,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 2,
+          "extraCost": 0
+        },
+        "calls": [
+          {
+            "id": "record-03",
+            "repeat": 1,
+            "input": 1716,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 1,
+            "input": 1861,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-06",
+            "repeat": 1,
+            "input": 1865,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 28,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 1,
+            "input": 1883,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 1,
+            "input": 1694,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 19,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 1,
+            "input": 1746,
+            "cacheRead": 23,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-10",
+            "repeat": 1,
+            "input": 1824,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 41,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 1,
+            "input": 1677,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 1,
+            "input": 1978,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 15,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 1,
+            "input": 1692,
+            "cacheRead": 21,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-15",
+            "repeat": 1,
+            "input": 1705,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 1,
+            "input": 1784,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 10,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-17",
+            "repeat": 1,
+            "input": 1861,
+            "cacheRead": 22,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 1,
+            "input": 1748,
+            "cacheRead": 23,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1736,
+            "cacheWrite": 0,
+            "output": 8,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1881,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-06",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1885,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-07",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1903,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1714,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1768,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-10",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1845,
+            "cacheWrite": 0,
+            "output": 8,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1697,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1998,
+            "cacheWrite": 0,
+            "output": 13,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1712,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1726,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1805,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-17",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1882,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 2,
+            "input": 1,
+            "cacheRead": 1770,
+            "cacheWrite": 0,
+            "output": 7,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-03",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1736,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-04",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1881,
+            "cacheWrite": 0,
+            "output": 6,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-06",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1885,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-07",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1903,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-08",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1714,
+            "cacheWrite": 0,
+            "output": 9,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-09",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1768,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-10",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1845,
+            "cacheWrite": 0,
+            "output": 8,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-11",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1697,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-12",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1998,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": false
+          },
+          {
+            "id": "record-13",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1712,
+            "cacheWrite": 0,
+            "output": 4,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-15",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1726,
+            "cacheWrite": 0,
+            "output": 2,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-16",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1805,
+            "cacheWrite": 0,
+            "output": 5,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-17",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1882,
+            "cacheWrite": 0,
+            "output": 3,
+            "extraCost": 0,
+            "pass": true
+          },
+          {
+            "id": "record-18",
+            "repeat": 3,
+            "input": 1,
+            "cacheRead": 1770,
+            "cacheWrite": 0,
+            "output": 15,
+            "extraCost": 0,
+            "pass": false
+          }
+        ]
+      }
+    }
+  }
+}

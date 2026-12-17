@@ -32,6 +32,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="records">Pasted data lookup</option>
         <option value="batch">Grouped requests</option>
         <option value="decision">Classification example</option>
         <option value="reuse">Cache reuse</option>
@@ -66,6 +67,42 @@
     </div>
     <dl id="batch-totals"></dl>
     <p id="batch-summary"></p>
+  </section>
+  <section id="try-lookup" hidden aria-labelledby="lookup-title">
+    <div class="heading">
+      <h2 id="lookup-title">Can this request skip the model?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/records">Read the study ↗</a>
+    </div>
+    <p>Try the selected rule on one question and a JSON array. This preview stays in the tab. It never calls an agent or checks your project settings.</p>
+    <label class="lookup-mode">Preview rule
+      <select id="lookup-mode">
+        <option value="guarded">With conversion check</option>
+        <option value="records">Original rule · diagnostic</option>
+      </select>
+    </label>
+    <p id="lookup-screen" hidden></p>
+    <div class="samples">
+      <button id="lookup-exact" type="button">Exact match</button>
+      <button id="lookup-convert" type="button">Convert a date</button>
+      <button id="lookup-duplicate" type="button">Duplicate ID</button>
+      <button id="lookup-extra" type="button">Extra instructions</button>
+    </div>
+    <div class="lookup-pair">
+      <label>Request and records
+        <textarea id="lookup-request" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false">For sku R18, return only the bin.
+[{"sku":"R81","bin":"002"},{"sku":"R18","bin":"007"}]</textarea>
+      </label>
+      <div class="lookup-preview">
+        <label>Local answer
+          <textarea id="lookup-answer" rows="2" spellcheck="false" readonly></textarea>
+        </label>
+        <p id="lookup-state" role="status"></p>
+      </div>
+    </div>
+    <div class="tools">
+      <button id="lookup-clear" type="button">Clear</button>
+      <button id="lookup-copy" type="button" disabled>Copy answer</button>
+    </div>
   </section>
   <div id="workloads"></div>
   <section id="cache-info" hidden aria-labelledby="cache-title">
@@ -117,7 +154,7 @@
   </section>
   <section class="notes" aria-labelledby="method">
     <h2 id="method">How to read the results</h2>
-    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every task was repeated three times.</p>
+    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Pasted data lookup has 18 tasks. Each local answer used zero model tokens. Every other request went to the same client unchanged. The broader preview has no cost comparison. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every measured task was repeated three times.</p>
     <p>Grouped requests allows one individual retry per task if a shared response cannot be split safely. We charge both the original call and the retries. First passes exclude retries. Cost per success uses the final pass count. Other experiments used one attempt per task.</p>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
@@ -128,6 +165,17 @@
     <p>Illustrative rates per million tokens are $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes. Uncached pricing treats all input as fresh.</p>
   </section>
 </main>
+<template id="lookup-details">
+  <aside aria-labelledby="lookup-stats">
+    <h2 id="lookup-stats">Measured rule usage</h2>
+    <table>
+      <thead><tr><th scope="col">Trial usage</th><th scope="col">Original</th><th scope="col">Lookup</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="lookup-cost"></p>
+    <p class="lookup-intent"></p>
+  </aside>
+</template>
 <template id="accuracy">
   <aside aria-labelledby="accuracy-title">
     <h2 id="accuracy-title">How many misses need a fix?</h2>

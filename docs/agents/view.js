@@ -21,6 +21,12 @@ const statusText = document.getElementById('filter-status');
 const copy = document.getElementById('copy');
 const cacheInfo = document.getElementById('cache-info');
 const batchInfo = document.getElementById('batch-info');
+const lookupPanel = document.getElementById('try-lookup');
+const lookupRequest = document.getElementById('lookup-request');
+const lookupAnswer = document.getElementById('lookup-answer');
+const lookupState = document.getElementById('lookup-state');
+const lookupCopy = document.getElementById('lookup-copy');
+const lookupMode = document.getElementById('lookup-mode');
 const readPrice = document.getElementById('read-price');
 const number = n => n.toLocaleString('en-US');
 
@@ -101,6 +107,56 @@ function dollars(value) {
   return '$' + (value > 0 && value < 0.000001 ? value.toPrecision(6) : value.toFixed(6));
 }
 
+function previewLookup() {
+  if (lookupPanel.hidden) return;
+  const text = lookupRequest.value;
+  const result = lookupRules[lookupMode.value](text);
+  const screen = document.getElementById('lookup-screen');
+  const guard = recordReport.guard;
+  screen.hidden = false;
+  screen.textContent = 'On ' + guard.total + ' extra requests that needed more than a lookup, the original rule selected ' +
+    guard.original + ' incorrectly. With the check it selected ' + guard.guarded +
+    '. Switching rules keeps the recorded comparison below unchanged.';
+  const unsafe = result !== null && lookupRules.guarded(text) === null;
+  lookupAnswer.value = result ?? '';
+  lookupCopy.disabled = result === null || unsafe;
+  lookupState.textContent = !text.trim() ? 'Waiting for a request.' : result === null ?
+    'Defer to the agent. The rule left this request unchanged.' : unsafe ?
+    'The original rule copied a value. The conversion check would defer this request to the agent.' :
+    'Answered locally with zero model tokens. Check the value against the records.';
+}
+
+function lookupDetails(report, audit) {
+  const box = document.getElementById('lookup-details').content.firstElementChild.cloneNode(true);
+  const body = box.querySelector('tbody');
+  const { baseline, optimized } = report;
+  for (const [label, format] of [
+    ['Model calls', run => run.attempts - (run === optimized ? report.resolved : 0)],
+    ['Fresh input', run => number(run.input)],
+    ['Cached input', run => number(run.cacheRead)],
+    ['Output', run => number(run.output)],
+    ['Est. cost', run => dollars(run.variableCost)],
+  ]) {
+    const row = newRow(body, label);
+    for (const run of [baseline, optimized]) row.insertCell().textContent = format(run);
+  }
+  box.querySelector('.lookup-cost').textContent = 'Trial cost excludes warmup. The cost per success includes one warmup per 200 requests.' +
+    (report.interruption ? ' The table shows completed runs. A separate interrupted run used at least ' +
+      dollars(report.interruption.amount) + ' including warmup. One call has unknown usage.' : '');
+  box.querySelector('.lookup-intent').textContent = 'On a separate language test, the rule correctly answered ' +
+    audit.answered + '/' + audit.eligible + ' eligible questions. Wrong answers · ' + audit.wrong +
+    '. False selections · ' + audit.falseSelections + '/' + audit.unrelated + '.';
+  const next = document.createElement('p');
+  const link = document.createElement('a');
+  link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/pasted';
+  link.textContent = 'Separate offline test ↗';
+  next.append(link, ' · A broader rule answered ' + pastedScreen.correct + '/' + pastedScreen.total +
+    ' new tasks and ' + pastedScreen.intent.answered + '/' + pastedScreen.intent.eligible +
+    ' language examples correctly. No cost comparison was run for it.');
+  box.append(next);
+  return box;
+}
+
 function batchTotals(reports) {
   const rows = Object.values(reports);
   const sum = fn => rows.reduce((total, row) => total + fn(row), 0);
@@ -175,6 +231,7 @@ function card(id, agent, mode, dataset, label) {
     row.insertCell().textContent = dollars(run.costPerSuccess);
   }
   panel.querySelector('.delta').textContent = 'Cost · ' + change(report.savings);
+  if (report.interruption) panel.querySelector('.delta').textContent = 'Inconclusive';
   const undefinedRepeat = report.byRepeat.some(run => run.savings === null);
   if (undefinedRepeat && Number.isFinite(report.savings)) {
     panel.querySelector('.delta').textContent = 'Inconclusive';
@@ -186,7 +243,15 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'batch') {
+  if (report.resolved !== undefined) {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    note.textContent = 'Local answers · ' + report.resolved + '/' + report.optimized.attempts +
+      '. Local errors · ' + report.localErrors + '. The lookup recovered ' + report.localGains +
+      ' missed answers. On unchanged requests the agent gained ' + report.otherGains + ' passes and lost ' +
+      report.otherLosses + '.';
+    details.before(note);
+  } else if (variant.value === 'batch') {
     const note = document.createElement('p');
     note.className = 'guide-note';
     const audit = batchReport.intent[id];
@@ -292,6 +357,7 @@ function render() {
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
+    records: [recordReport.results, 'Lookup'],
   }[variant.value];
   const scoped = variant.value === 'context';
   cache.parentElement.hidden = scoped;
@@ -303,6 +369,12 @@ function render() {
   batchInfo.hidden = variant.value !== 'batch';
   if (!batchInfo.hidden) batchTotals(reports);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
+  const lookup = variant.value === 'records';
+  lookupPanel.hidden = !lookup;
+  if (lookup) {
+    cards.push(lookupDetails(reports.extraction, recordReport.intent));
+    previewLookup();
+  }
   if (variant.value === 'decision') cards.push(scenario(reports.classification));
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
@@ -343,6 +415,11 @@ function render() {
     grid.append(note);
     decision.textContent = name + ' · ' + (count ? 'Raw JSON delivery meets both pricing tests.' :
       'The raw JSON comparison does not establish a consistent 30% saving.');
+  } else if (lookup) {
+    decision.textContent = name + ' · ' + (reports.extraction.interruption ?
+      'Total cost is inconclusive after an interrupted run. These figures show the completed blocks only.' : count ?
+      'The lookup passed both pricing checks and preserved first-attempt accuracy.' :
+      'Keep the original procedure. This comparison did not pass all checks.');
   } else if (variant.value === 'batch') {
     decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
   } else if (variant.value === 'decision') {
@@ -359,6 +436,8 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    records: 'The measured rule requires a request for a single plain value. It forwards all other requests to the same local model. ' +
+      'Each of the 18 lookup questions ran three times.',
     batch: 'In one trusted submission, the agent grouped up to three adjacent requests of the same type. ' +
       'Each submission contained six independent tasks. A false selection on a separate 72-request test disqualifies that workload. ' +
       'These results do not apply to single requests.',
@@ -401,7 +480,8 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
-    typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined') {
+    typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
+    typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   function openView() {
@@ -419,6 +499,22 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     }
   });
   preview();
+  lookupRequest.addEventListener('input', previewLookup);
+  lookupMode.addEventListener('change', previewLookup);
+  const example = lookupRequest.defaultValue;
+  for (const [id, text] of [
+    ['lookup-exact', example],
+    ['lookup-convert', 'For id R9, return only the ship_date as a weekday.\n' +
+      '[{"id":"R8","ship_date":"2025-04-01"},{"id":"R9","ship_date":"2025-04-02"}]'],
+    ['lookup-duplicate', example.replace('R81', 'R18')],
+    ['lookup-extra', example.replace('only the bin.', 'the bin and explain why.')],
+    ['lookup-clear', ''],
+  ]) {
+    document.getElementById(id).addEventListener('click', () => {
+      lookupRequest.value = text;
+      previewLookup();
+    });
+  }
   reply.addEventListener('input', preview);
   promptBox.addEventListener('input', preview);
   for (const [id, text] of [
@@ -437,17 +533,19 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     preview();
     reply.focus();
   });
-  copy.addEventListener('click', async () => {
-    const text = delivered.value;
-    try {
-      await navigator.clipboard.writeText(text);
-      if (text === delivered.value) statusText.textContent = 'Copied.';
-    } catch {
-      if (text !== delivered.value) return;
-      delivered.select();
-      statusText.textContent = 'Use your device’s copy command.';
-    }
-  });
+  for (const [button, field, status] of [[copy, delivered, statusText], [lookupCopy, lookupAnswer, lookupState]]) {
+    button.addEventListener('click', async () => {
+      const text = field.value;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (text === field.value) status.textContent = 'Copied.';
+      } catch {
+        if (text !== field.value) return;
+        field.select();
+        status.textContent = 'Use your device’s copy command.';
+      }
+    });
+  }
   controls.hidden = false;
   controls.addEventListener('change', render);
 }

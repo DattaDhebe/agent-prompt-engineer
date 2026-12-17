@@ -1,12 +1,16 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,140 single-turn attempts and a separate 288 task evaluations comparing individual and grouped requests. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,140 single-turn attempts, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+
+## Single-value lookups
+
+The [record lookup study](records/README.md) cut model calls from 54 to 42 per client in the completed blocks. Claude Code passed 32 → 34 tasks overall but fell from 12 → 10 in one repeat. An earlier Codex call failed with unknown usage. Automatic lookup stays disabled. [Try the conversion check](https://dattadhebe.github.io/agent-prompt-engineer/agents/#records) and see how a request for a weekday differs from a request for a date.
+
+Coverage varied sharply with wording. The first [table rule](table/README.md) answered 1/12 new tasks, the [second rule](lookup/README.md) deferred all 16 and a separate [broader rule](pasted/README.md) answered 4/20. These offline screens used different questions. They have no measured cost comparisons.
 
 ## Grouped requests
 
 The [grouping experiment](batch/README.md) used 236 measured calls, including two retries. Codex went from 72 to 45 calls and Claude Code from 72 to 47. Both clients lost a first-pass code repair. Codex classification cleared the cost and accuracy thresholds, but the detector selected a request that depended on previous context. All grouping stays disabled. [Explore the results by workload](https://dattadhebe.github.io/agent-prompt-engineer/agents/#batch).
-
-The [single-value lookup experiment](table/README.md) stopped at the offline check. It correctly answered one of 12 questions and deferred the rest. No cost reduction has been established for it.
 
 ## Automatic JSON delivery
 

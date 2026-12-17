@@ -42,8 +42,16 @@ article{background:white;border:1px solid var(--line);border-radius:16px;padding
 aside{padding:18px 22px;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:14px}
 aside h2,.gain{color:var(--ink)}
 aside p{margin:8px 0}
-#try-json{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;font-size:14px}
-#try-json p{color:var(--muted);margin:6px 0 12px}
+#try-json,#try-lookup{margin-top:18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;font-size:14px}
+#try-json p,#try-lookup p{color:var(--muted);margin:6px 0 12px}
+#try-lookup{margin:0 0 18px}
+.lookup-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
+#lookup-screen{border-left:3px solid var(--purple);padding:6px 12px}
+.lookup-pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.lookup-pair label{font-weight:600}
+#lookup-answer{color:var(--purple);font-weight:600}
+.lookup-cost{color:var(--ink)}
+@media(max-width:650px){.lookup-pair{grid-template-columns:1fr;gap:12px}}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-weight:600}
 textarea{display:block;resize:vertical;width:100%;margin-top:6px;border:1px solid #cdd1e1;border-radius:8px;padding:10px;color:var(--ink);font:14px/1.5 Consolas,monospace}
 textarea[readonly]{background:#f8f9fc}
@@ -54,7 +62,7 @@ textarea[readonly]{background:#f8f9fc}
 .samples button:hover{background:#f0edfe}
 #filter-status{margin-right:auto;color:var(--muted)}
 button{font:inherit;font-weight:600;color:var(--purple);background:white;padding:7px 14px;border-radius:8px;border:1px solid #d7dae6;cursor:pointer}
-#copy{background:var(--purple);color:white;border-color:var(--purple)}
+#copy,#lookup-copy{background:var(--purple);color:white;border-color:var(--purple)}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible,textarea:focus-visible{outline:3px solid #8c77ea;outline-offset:2px}
 .heading{margin-bottom:9px;gap:8px}
@@ -131,7 +139,7 @@ code{overflow-wrap:anywhere}
   fieldset span{padding:9px 6px}
   .cache{justify-content:space-between}
   article{padding:16px 14px 0}
-  aside,#try-json,#cache-info,#batch-info{padding:16px 14px}
+  aside,#try-json,#try-lookup,#cache-info,#batch-info{padding:16px 14px}
   h2{font-size:17px}
   th,td{padding:7px 2px}
   table{font-size:14px}
