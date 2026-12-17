@@ -20,6 +20,7 @@ const delivered = document.getElementById('delivered');
 const statusText = document.getElementById('filter-status');
 const copy = document.getElementById('copy');
 const cacheInfo = document.getElementById('cache-info');
+const prefixMode = document.getElementById('prefix-mode');
 const batchInfo = document.getElementById('batch-info');
 const lookupPanel = document.getElementById('try-lookup');
 const lookupRequest = document.getElementById('lookup-request');
@@ -32,26 +33,38 @@ const number = n => n.toLocaleString('en-US');
 
 function simulate() {
   const agent = controls.querySelector('input:checked').value;
+  const prefix = variant.value === 'prefix';
+  const dataset = prefix ? prefixReport[prefixMode.value] : cacheReport;
   const body = document.getElementById('price-rows');
   body.replaceChildren();
   document.getElementById('price-value').value = readPrice.value + '%';
-  for (const [id, report] of Object.entries(cacheReport.observed[agent])) {
+  for (const [id, report] of Object.entries(dataset.observed[agent])) {
     const r = atReadRate(report, readPrice.valueAsNumber / 100);
     const row = newRow(body, workloads[id]);
     row.insertCell().textContent = dollars(r.original);
-    row.insertCell().textContent = dollars(r.stable);
-    row.insertCell().textContent = r.meets ? 'Pass' : r.undefinedRun ? 'Inconclusive' :
-      r.lostAccuracy ? 'Accuracy fell' : !r.moreReads ? 'No extra hits' : 'Below target';
+    const stable = row.insertCell();
+    stable.textContent = dollars(r.stable);
+    stable.dataset.label = document.getElementById('price-optimized').textContent;
+    row.insertCell().textContent = r.undefinedRun ? 'Inconclusive' : r.lostAccuracy ? 'Accuracy fell' :
+      prefix && !report.cacheImproved ? 'Cache test failed' : r.meets ? 'Pass' :
+        !r.moreReads ? 'No extra hits' : 'Below target';
   }
 }
 
-function tokenChart(reports, mode) {
+function tokenChart(reports, mode, label) {
+  const prefix = variant.value === 'prefix';
+  prefixMode.parentElement.hidden = !prefix;
+  document.getElementById('prefix-help').hidden = !prefix;
+  document.getElementById('prefix-protocol').hidden = !prefix;
+  document.getElementById('reuse-help').hidden = prefix;
+  document.getElementById('cache-protocol').hidden = prefix;
+  document.getElementById('price-optimized').textContent = label;
   simulate();
   const rows = Object.values(reports);
   const bars = document.getElementById('token-bars');
   bars.replaceChildren();
   const amounts = [];
-  for (const [id, name] of [['baseline', 'Original'], ['optimized', 'Stable path']]) {
+  for (const [id, name] of [['baseline', 'Original'], ['optimized', label]]) {
     const sum = key => rows.reduce((total, row) => total + row[id][key], 0);
     const fresh = sum('input') + sum('cacheWrite');
     const cached = sum('cacheRead');
@@ -214,7 +227,7 @@ function card(id, agent, mode, dataset, label) {
   title.textContent = workloads[id];
   panel.setAttribute('aria-labelledby', id);
   const badge = panel.querySelector('.badge');
-  const conditional = variant.value === 'reuse' && !eligible && report.meetsTarget && !report.inconclusive;
+  const conditional = !cacheInfo.hidden && !eligible && report.meetsTarget && !report.inconclusive;
   badge.textContent = eligible ? 'Meets target' : conditional ? 'At this rate only' : 'Keep original';
   badge.classList.toggle('conditional', conditional);
   badge.classList.toggle('eligible', eligible);
@@ -263,12 +276,25 @@ function card(id, agent, mode, dataset, label) {
       ' eligible requests and made ' + audit.falseSelections +
       (audit.falseSelections === 1 ? ' false selection.' : ' false selections.');
     details.before(note);
-  } else if (variant.value === 'reuse') {
+  } else if (!cacheInfo.hidden) {
     const note = document.createElement('p');
     note.className = 'guide-note';
     const share = r => (100 * r.cacheRead / (r.input + r.cacheWrite + r.cacheRead)).toFixed(1) + '%';
     note.textContent = 'Share of input served from cache · ' + share(report.baseline) + ' → ' + share(report.optimized);
-    details.before(note);
+    if (variant.value === 'prefix') {
+      const prices = report.prices;
+      note.textContent += '. Passes gained ' + report.gained + ', lost ' + report.lost + '.';
+      const range = document.createElement('p');
+      range.className = 'price-range';
+      range.textContent = prices?.min === 0 && prices.max === 100 ? 'Passes at all tested prices. Needs replication.' :
+        prices ? 'Meets the target with cached input at ' +
+        (prices.min === prices.max ? prices.max + '%' : prices.min + '–' + prices.max + '%') +
+        ' of the fresh rate.' : 'No tested cache price passes every check.';
+      if (report.savings === null && !report.baseline.success && !report.optimized.success) {
+        panel.querySelector('.reason').textContent = 'Neither setup produced a correct answer. Cost per success is undefined.';
+      }
+      details.before(note, range);
+    } else details.before(note);
   } else if (variant.value === 'decision') {
     const note = document.createElement('p');
     note.className = 'guide-note';
@@ -354,6 +380,7 @@ function render() {
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
     context: [contextReport, 'Scoped'],
     mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
+    prefix: [prefixReport[prefixMode.value], agent === 'codex' ? 'Stable path' : 'Stable prefix'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
     batch: [batchReport.results, 'Grouped'],
@@ -364,8 +391,8 @@ function render() {
   setup.parentElement.hidden = !scoped;
   const mode = scoped ? setup.value : cache.value;
   const reports = dataset[mode][agent];
-  cacheInfo.hidden = variant.value !== 'reuse';
-  if (!cacheInfo.hidden) tokenChart(reports, mode);
+  cacheInfo.hidden = !['reuse', 'prefix'].includes(variant.value);
+  if (!cacheInfo.hidden) tokenChart(reports, mode, label);
   batchInfo.hidden = variant.value !== 'batch';
   if (!batchInfo.hidden) batchTotals(reports);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
@@ -425,7 +452,7 @@ function render() {
   } else if (variant.value === 'decision') {
     decision.textContent = name + ' · ' + (count ? 'Repeat the study before enabling this example.' :
       'Keep the original request. The example missed the deployment criteria.');
-  } else if (variant.value === 'reuse') {
+  } else if (!cacheInfo.hidden) {
     const passing = Object.values(reports).filter(r => r.meetsTarget && !r.inconclusive).length;
     decision.textContent = name + ' · ' + passing + ' of 4 workloads meet the target ' +
       (mode === 'observed' ? 'at the assumed cache discount.' : 'when all input is charged at the fresh rate.') +
@@ -451,6 +478,11 @@ function render() {
       ' eligible requests and selected ' + falseSelections + '/' + unrelated + ' other requests.',
     reuse: 'Only the temporary folder path is reused. No files or answers carry over. The two runs have separate cold starts and the same task order. ' +
       (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'This reprices the same calls. It does not simulate an empty cache.'),
+    prefix: (agent === 'codex' ? 'Codex keeps the temporary folder path stable.' :
+      'Claude Code uses its built-in option to omit the header containing a request fingerprint.') +
+      ' Every request starts in an empty client home. Each of three repeats starts a fresh local server per setup for one warmup and 20 distinct requests. ' +
+      prefixMode.selectedOptions[0].textContent + '. ' +
+      (mode === 'observed' ? 'Cached input costs 10% of fresh input in this estimate.' : 'This reprices the same calls.'),
     mixed: 'The agent handled 20 different tasks three times each. We checked whether it could remove formatting without a template or an extra model call. Both deliveries used the same tokens.',
     automatic: 'The detector left every reply unchanged. It is disabled. This view uses the same requests and answers as the project JSON pipeline.',
     contract: 'The receiving program always expects one raw object. Both versions use the same model calls with the project rules installed. ' +
@@ -479,6 +511,7 @@ function render() {
 if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
+    typeof prefixReport === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
     typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined' ||
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
@@ -491,6 +524,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     render();
   }
   openView();
+  prefixMode.addEventListener('change', render);
   readPrice.addEventListener('input', simulate);
   window.addEventListener('hashchange', openView);
   variant.addEventListener('change', () => {

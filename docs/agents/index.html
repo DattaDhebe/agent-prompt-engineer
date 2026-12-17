@@ -32,6 +32,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="prefix">Fresh cache per repeat</option>
         <option value="records">Pasted data lookup</option>
         <option value="batch">Grouped requests</option>
         <option value="decision">Classification example</option>
@@ -106,8 +107,18 @@
   </section>
   <div id="workloads"></div>
   <section id="cache-info" hidden aria-labelledby="cache-title">
-    <h2 id="cache-title">Where the tokens went</h2>
-    <p>Both setups start each task in an empty home. The second keeps the folder name stable so the model can reuse more of the opening instructions.</p>
+    <div class="heading">
+      <h2 id="cache-title">Where the tokens went</h2>
+      <label class="cache" hidden>Score replies
+        <select id="prefix-mode" aria-describedby="prefix-help">
+          <option value="both">Automatic JSON on both</option>
+          <option value="raw">Unchanged on both</option>
+          <option value="combined">Automatic JSON on stable only</option>
+        </select>
+      </label>
+    </div>
+    <p id="prefix-help" hidden>Automatic JSON can remove a Markdown fence from a requested JSON object. The three views score the same replies. Each card checks all 101 whole percentages on the slider. A loss of accuracy in even one repeat rules out a pass.</p>
+    <p id="reuse-help">Both setups start each task in an empty home. The second keeps the folder name stable so the model can reuse more of the opening instructions.</p>
     <div id="token-bars"></div>
     <p id="cache-totals"></p>
     <div class="what-if">
@@ -117,11 +128,12 @@
       <p id="price-help">This estimate uses the recorded answers and 200 future requests per workload. The original comparisons above stay fixed.</p>
       <table>
         <caption>Estimated cost per correct task at this price</caption>
-        <thead><tr><th scope="col">Workload</th><th scope="col">Original</th><th scope="col">Stable path</th><th scope="col">30% test</th></tr></thead>
+        <thead><tr><th scope="col">Workload</th><th scope="col">Original</th><th scope="col" id="price-optimized">Stable path</th><th scope="col">30% test</th></tr></thead>
         <tbody id="price-rows"></tbody>
       </table>
     </div>
-    <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/cache">Check the cache protocol ↗</a>
+    <a id="cache-protocol" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/cache">Check the cache protocol ↗</a>
+    <a id="prefix-protocol" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/prefix" hidden>Read the fresh cache study ↗</a>
   </section>
   <section id="try-json" hidden aria-labelledby="try-title">
     <h2 id="try-title">Try the JSON filter</h2>
@@ -157,6 +169,7 @@
     <p>Both clients used local <code>qwen2.5-coder:7b</code>. Pasted data lookup has 18 tasks. Each local answer used zero model tokens. Every other request went to the same client unchanged. The broader preview has no cost comparison. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every measured task was repeated three times.</p>
     <p>Grouped requests allows one individual retry per task if a shared response cannot be split safely. We charge both the original call and the retries. First passes exclude retries. Cost per success uses the final pass count. Other experiments used one attempt per task.</p>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
+    <p>Fresh cache per repeat uses five new tasks per workload and preserves project and developer instructions. Each repeat starts with an empty cache. A pass also requires more cache reads and fewer fresh input tokens overall and in every repeat. The results apply only to this local test.</p>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
     <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/delivery">Read the project study ↗</a></p>
     <p>Earlier Codex runs used a local model template that omitted developer messages. Automatic JSON, the two project JSON views, Mixed requests, Classification example and Cache reuse preserve those instructions. Compare results only within an experiment. All four checks and One relevant check share a baseline. The first Claude Code baseline block had fewer cache hits.</p>

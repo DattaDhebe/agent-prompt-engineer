@@ -90,6 +90,7 @@ summary:hover span{text-decoration:underline}
 .delta{font-weight:600}
 .reason{background:#f6f5ff;border-radius:8px;padding:9px 12px;font-size:14px}
 .guide-note{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 12px}
+.price-range{font-size:14px;line-height:1.5;margin:-3px 0 12px;font-weight:600}
 .repeats{margin:12px 0 14px;font-size:14px}
 .repeats small{display:block;font-size:13px;color:var(--muted)}
 .notes{max-width:85ch;margin:32px 0 50px;font-size:14px;color:var(--muted)}
@@ -97,6 +98,7 @@ summary:hover span{text-decoration:underline}
 .notes p{margin-top:10px}
 #cache-info{border:1px solid var(--line);border-radius:16px;margin-top:18px;padding:18px 22px;background:#fff;color:var(--muted);font-size:14px}
 #cache-info :is(h2,h3){color:var(--ink)}
+#cache-info .cache{max-width:100%}
 #cache-info p{margin:7px 0}
 #token-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:20px;margin:17px 0 12px}
 #token-bars h3{font-weight:600;margin:0;font-size:15px}
@@ -152,7 +154,7 @@ code{overflow-wrap:anywhere}
   .what-if tbody tr td:last-child{grid-column:2;grid-row:1;text-align:right;color:var(--muted)}
   .what-if tbody tr td:nth-child(3){text-align:right}
   .what-if tbody tr td:nth-child(2):before{content:"Original";display:block;color:var(--muted)}
-  .what-if tbody tr td:nth-child(3):before{content:"Stable path";display:block;color:var(--muted)}
+  .what-if tbody tr td:nth-child(3):before{content:attr(data-label);display:block;color:var(--muted)}
   meter{display:none}
   .repeats,.repeats small,thead th{font-size:12px}
   .cache select{flex:auto}

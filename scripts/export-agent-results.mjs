@@ -21,6 +21,7 @@ import { accuracyBudget, verifiedDecision } from '../eval/agent/decision/impact.
 import { published as verifiedAutomatic } from '../eval/agent/automatic/run.mjs';
 import { published as verifiedBatch } from '../eval/agent/batch/report.mjs';
 import { published as verifiedRecords } from '../eval/agent/records/evidence.mjs';
+import { published as verifiedPrefix } from '../eval/agent/prefix/report.mjs';
 import { protocol as pastedProtocol, audit as pastedAudit } from '../eval/agent/pasted/run.mjs';
 import { pastedValue } from '../profiles/pasted.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
@@ -130,7 +131,34 @@ export async function verifiedMixed() {
   return verifyMixed(await mixedProtocol(), JSON.parse(await readText(source('mixed/results.json'))));
 }
 
-export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords };
+export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix };
+
+// The formatter can only change extraction. Share the remaining verified
+// cards between all three views instead of shipping two more copies.
+export async function prefixScript() {
+  const reports = await verifiedPrefix();
+  const changes = {};
+  for (const view of ['raw', 'combined']) {
+    changes[view] = {};
+    for (const [mode, agents] of Object.entries(reports[view])) {
+      changes[view][mode] = {};
+      for (const [agent, group] of Object.entries(agents)) {
+        const { extraction, ...other } = group;
+        if (!isDeepStrictEqual({ ...other, extraction }, { ...reports.both[mode][agent], extraction })) {
+          throw new Error('Unexpected formatter effect.');
+        }
+        changes[view][mode][agent] = extraction;
+      }
+    }
+  }
+  return 'const prefixReport = (() => {\n' +
+    '  const both = ' + JSON.stringify(reports.both) + ';\n' +
+    '  const variants = ' + JSON.stringify(changes) + ';\n' +
+    '  for (const report of Object.values(variants)) {\n' +
+    '    for (const [mode, groups] of Object.entries(report)) {\n' +
+    '      for (const [agent, extraction] of Object.entries(groups)) groups[agent] = { ...both[mode][agent], extraction };\n' +
+    '    }\n  }\n  return { both, ...variants };\n})();\n';
+}
 
 // This screen has no model comparison. Only expose counts, never a price
 // derived from character length or an invented outcome for the other turns.
@@ -190,6 +218,7 @@ export async function agentScript() {
     'const projectReport = ' + JSON.stringify(await verifiedDelivery()) + ';\n' +
     'const mixedReport = ' + JSON.stringify(await verifiedMixed()) + ';\n' +
     'const cacheReport = ' + JSON.stringify(await verifiedCache()) + ';\n' +
+    await prefixScript() +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
     'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
     'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n' +

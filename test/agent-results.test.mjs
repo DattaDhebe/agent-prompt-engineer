@@ -4,21 +4,28 @@ import { runInNewContext } from 'node:vm';
 import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
-import { agentScript, browserDetector, verifiedBatch, verifiedCache, verifiedContext, verifiedDecision, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { agentScript, browserDetector, prefixScript, verifiedBatch, verifiedCache, verifiedContext,
+  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes all thirteen comparison views', async () => {
+test('shared browser cards reproduce all three independently scored prefix comparisons', async () => {
+  const saved = runInNewContext(await prefixScript() + '\nJSON.stringify(prefixReport)');
+  assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
+});
+
+test('the demo includes all fourteen comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
+  assert.match(html, /id="prefix-mode"/);
 });
 
 test('grouped task costs match the original call ledger including retries at both prices', async () => {

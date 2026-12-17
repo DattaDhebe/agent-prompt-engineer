@@ -1,6 +1,10 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,140 single-turn attempts, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 1,380 single-turn attempts, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+
+## Cache reuse across different requests
+
+The [new comparison](prefix/README.md) starts the server with an empty cache before each repeat. In 240 attempts, only **Codex extraction** passed the cost and accuracy checks at both prices, rising from 6 to 9 correct answers out of 15. Each setup used the same automatic JSON formatter. Claude Code writing fell from three correct answers to one. All other workloads lost a pass or had no successes in at least one repeat. Keep the regular launcher pending replication. [Explore cache prices and scores with or without JSON formatting](https://dattadhebe.github.io/agent-prompt-engineer/agents/#prefix).
 
 ## Single-value lookups
 
