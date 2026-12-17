@@ -1,0 +1,98 @@
+[
+  {
+    "id": "auto-01",
+    "workload": "extraction",
+    "request": "Pull out the item and quantity as one raw JSON object, nothing else. Use item for the name and qty for the number. I ordered 8 glass jars.",
+    "expected": {"item": "glass jars", "qty": 8}
+  },
+  {
+    "id": "auto-02",
+    "workload": "extraction",
+    "request": "The library card reads 004821 and expires on 2028-03-09. Can you give me just a JSON object with card and expires as strings exactly as printed? No Markdown or extra text.",
+    "expected": {"card": "004821", "expires": "2028-03-09"}
+  },
+  {
+    "id": "auto-03",
+    "workload": "extraction",
+    "request": "For the attendance import, I need a single JSON object with the keys name and remote. Make remote a boolean. Please send the object alone, without code fences.\nRegistration slip\nName: Mina Rao\nWill join remotely: Yes\nLunch: No",
+    "expected": {"name": "Mina Rao", "remote": true}
+  },
+  {
+    "id": "auto-04",
+    "workload": "extraction",
+    "request": "A repair note says the technician is Cole and the next visit hasn't been scheduled. Turn it into JSON for me. Use technician and next_visit, with null for a missing date. One bare object only.",
+    "expected": {"technician": "Cole", "next_visit": null}
+  },
+  {
+    "id": "auto-05",
+    "workload": "extraction",
+    "request": "Return only a raw JSON object for the final room booking. Use room as a string and seats as a number. The original request was for 25 seats in Ash. The confirmation moved the group to Birch and reduced the booking to 18 seats.",
+    "expected": {"room": "Birch", "seats": 18}
+  },
+  {
+    "id": "auto-06",
+    "workload": "extraction",
+    "request": "Could you grab the batch code and temperature off this display?\nBATCH 0A-007 | TEMP -4.5 C | HUMIDITY 61%\nI just want one JSON object, without any surrounding text or formatting. Call the fields batch and celsius. Keep the code intact and use a number for the temperature.",
+    "expected": {"batch": "0A-007", "celsius": -4.5}
+  },
+  {
+    "id": "auto-07",
+    "workload": "extraction",
+    "request": "Only output the JSON object, no explanation or backticks. Extract title and author from this catalogue entry, omitting the publisher.\nTitle: The Copper Gate\nAuthor: Ren Li\nPublisher: Quarry House",
+    "expected": {"title": "The Copper Gate", "author": "Ren Li"}
+  },
+  {
+    "id": "auto-08",
+    "workload": "extraction",
+    "request": "Here's the shift handoff: 'Line 3 is idle. The safety inspection is complete, but restart approval is still pending.' For line use the line number, for inspected use whether inspection is complete, and for approved use whether restart approval has been granted. The last two fields should be booleans. Reply with a single raw JSON object and nothing more.",
+    "expected": {"line": 3, "inspected": true, "approved": false}
+  },
+  {
+    "id": "auto-09",
+    "workload": "extraction",
+    "request": "Convert this receipt to one plain JSON object. I need only vendor, total and currency. Use the three-letter currency code and a numeric total. Leave out all commentary and Markdown.\nVendor: Alder Press\nSubtotal: EUR 31.00\nTax: EUR 4.65\nTotal: EUR 35.65",
+    "expected": {"vendor": "Alder Press", "total": 35.65, "currency": "EUR"}
+  },
+  {
+    "id": "auto-10",
+    "workload": "extraction",
+    "request": "My train is R7, departing at 06:05 from platform 02. Keep the time and platform exactly like that. JSON object only please, with train, departure and platform all as strings. No code block.",
+    "expected": {"train": "R7", "departure": "06:05", "platform": "02"}
+  },
+  {
+    "id": "auto-11",
+    "workload": "extraction",
+    "request": "Extract the current launch details for the release tracker. The entire response must be one raw JSON object with version and launch_date. Preserve both strings as written.\nInitial announcement: v2.8.0 on 2027-05-11.\nCorrection: v2.8.1 replaces v2.8.0. Launch is now 2027-05-14.\nTraining remains on 2027-05-11.",
+    "expected": {"version": "v2.8.1", "launch_date": "2027-05-14"}
+  },
+  {
+    "id": "auto-12",
+    "workload": "extraction",
+    "request": "The lost property desk logged a blue umbrella at North Pier. No owner was identified. Give me the item (including its color), location and owner in a JSON object. Set owner to null if unknown. Just the object, no prose or formatting.",
+    "expected": {"item": "blue umbrella", "location": "North Pier", "owner": null}
+  },
+  {
+    "id": "auto-13",
+    "workload": "extraction",
+    "request": "Send back exactly one JSON object with no wrapper or other text. From the meter log below, copy the serial number into serial and the latest numeric reading into reading. The rows are newest first.\nSerial: 0006-G\n2027-08-16    190.2\n2027-08-15    189.7",
+    "expected": {"serial": "0006-G", "reading": 190.2}
+  },
+  {
+    "id": "auto-14",
+    "workload": "extraction",
+    "request": "Can you turn this menu entry into a record for our ordering app? It's a lentil bowl, costs 9.50, and is marked vegan. I need just the raw JSON object with name, price as a number, and vegan as a boolean.",
+    "expected": {"name": "lentil bowl", "price": 9.5, "vegan": true}
+  },
+  {
+    "id": "auto-15",
+    "workload": "extraction",
+    "request": "Read the reservation below and pull out booking_id, nights and cancelled. Keep the ID as text, use a number for nights and a boolean for cancelled. Respond in raw JSON with a single object and no other text.\nBooking ID: B-0090\nStay: 2 nights\nCancelled: no\nRefundable: yes",
+    "expected": {"booking_id": "B-0090", "nights": 2, "cancelled": false}
+  },
+  {
+    "id": "auto-16",
+    "workload": "extraction",
+    "request": "From this trail report, capture only the trail name and distance in kilometers. Use trail and km as the keys, with a numeric distance. The report says Fox Ridge is 7.25 km long and climbs 310 m. Return one JSON object by itself, without Markdown.",
+    "expected": {"trail": "Fox Ridge", "km": 7.25}
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "tasksPerWorkload": 16,
+  "sources": {
+    "tasks.json": "bf1f70b63900fcf200bff8d9ac488af89d8a17ada3d3f2dd9f250fe5df1a77af",
+    "run.mjs": "c12ba63626f46b6a3db99c78325d9de5badb7bac1258915a9c69e42af83e0445",
+    "../plan.json": "094a4b6772c83cf31995315782d3d0386cfc99e7ba13146823683341aced646f",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../versions.mjs": "49cdc6afb19af5c0b02f934a1bc5b13779b24bfd03b12b9a875f6bf82f42b531",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../json.mjs": "a165e531ae6b6b326d660bfacc620009e1454bb4c7de796c74046d3c12491c7e",
+    "../mixed/run.mjs": "289a28dadcb977243ce321e03657ba9897b636e1db5adb612bdd51702ae1357b",
+    "../mixed/report.mjs": "3cceb4b3af122ebc0b8abd251b4eb2b54176df1462fb227324ca37eea0673ce9",
+    "../delivery/run.mjs": "86ab274342f1e8dc653828af9ac4fc3014fcbd6e436da44b742e8aab7cf224c6",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../AGENTS.md": "93dfb8cb84db0931ae7a261b8fb6ca77c8836ac3b760fa3e4062a1ee46a5d748",
+    "../../../CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "../../../local.mjs": "c63d6f71291c1750a0ff23b449aecb9e3738180b053776d201031c2a58869b69",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/format.mjs": "c9a733a087ba2d9a98b94031ea654572c6ff452a6fa88a86c79f7469841b422e",
+    "../../../profiles/json-object.mjs": "365d5329cafc2c71b0236fc9c83498f7a197403b654ae3ed37fda378964ddbc6",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
+    "../../../test/fixtures/automatic-intent.json": "f6699168a014f06c67220bfd155f7fadd79a74a3972f96357325e99c61d8f6ba"
+  },
+  "design": "Use all 16 independently written extraction cases and the 96 separate recognition checks. Run three rotations of all cases shifting the start by one each time. Keep the prior studies and earlier intent panels separate as development data. For each client, share one inference across both consumers. The baseline is the raw reply. The candidate can remove a single Markdown fence around a valid JSON object only when the new detector selects the original request. No prompt changes, field repairs, retries, additional model calls, calibration or paid tools. Ignore the shared collector's older delivery alternative. Charge all usage to each alternative, including failures and abstentions.",
+  "controls": "Inherit clients, model, default reasoning, volume of 200 uses, token rates and raw object exact-match criteria from ../plan.json. Run Codex then Claude Code with matching installed instructions in fresh temporary Git projects. Check the full original request, guide, tools and three adapted Codex developer blocks. Every call starts a fresh isolated read-only client home. Start a dedicated cold single-lane no-cloud loopback server per client at 12288 tokens, warm up once and check model residency after each call. Use a ten minute keepalive.",
+  "decision": "A client must show at least 30% lower cost per correct delivery with no first-attempt decline overall and in every repeat for both observed and fresh-input pricing. Count the measured warmup once at 200 uses. Zero-success comparisons are undefined. Require an actual delivery change and zero false selections on the separate panel of 36 eligible and 60 other requests. Retain original behavior when a check fails or the runtime drifts. Results apply only to this local, first-turn project configuration. Never describe shared-inference improvements as reduced token counts or bills."
+}
