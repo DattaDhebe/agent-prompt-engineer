@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="results.js" defer></script>
   <script src="route.js" defer></script>
+  <script src="revision.js" defer></script>
   <script src="view.js" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
@@ -36,6 +37,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="revision">Learn from past results</option>
         <option value="dispatch">Choose by task</option>
         <option value="route">Model and prompt costs</option>
         <option value="checks">Automatic task checks</option>
@@ -73,6 +75,51 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="revision-info" hidden aria-labelledby="revision-title">
+    <div class="heading">
+      <h2 id="revision-title">Did the feedback help?</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/revision">Read the study ↗</a>
+    </div>
+    <div class="route-grid">
+      <div>
+        <label class="sr-only" for="revision-mode">Compare instructions</label>
+        <select id="revision-mode">
+          <option value="results">Standard → Revised</option>
+          <option value="prior">Standard → Short</option>
+          <option value="change">Short → Revised</option>
+        </select>
+        <p id="revision-description"></p>
+        <table id="revision-summary">
+          <caption>Results across all four workloads</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Passed</th><th scope="col">Tokens</th><th scope="col">Cost per pass</th></tr></thead>
+          <tbody id="revision-totals"></tbody>
+        </table>
+        <p>Tokens exclude warmups. Cost includes setup. Every workload has to pass separately.</p>
+      </div>
+      <div id="revision-reminder">
+        <h3>What the revision added</h3>
+        <p id="revision-status"></p>
+        <p id="revision-addition"></p>
+        <details>
+          <summary><span>Read the shared short role</span></summary>
+          <p id="revision-base"></p>
+        </details>
+      </div>
+    </div>
+    <details id="revision-preview">
+      <summary><span>Try the rule with your own scores</span></summary>
+      <p>Enter first-pass counts from two matched runs on the same tasks. A score of zero or a drop with shorter instructions adds a reminder. This local preview leaves the recorded results below unchanged.</p>
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Attempts each</th><th scope="col">Standard</th><th scope="col">Short</th></tr></thead>
+        <tbody id="revision-counts"></tbody>
+      </table>
+      <div class="heading">
+        <strong id="revision-label">Suggested additions</strong>
+        <button type="button" id="revision-reset">Restore study scores</button>
+      </div>
+      <p id="revision-output" aria-live="polite" aria-labelledby="revision-label"></p>
+    </details>
+  </section>
   <section id="route-info" hidden aria-labelledby="route-title">
     <div class="heading">
       <h2 id="route-title">Which change are you testing?</h2>

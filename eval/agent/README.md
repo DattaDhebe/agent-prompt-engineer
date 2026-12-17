@@ -1,8 +1,19 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 3,645 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 4,221 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
+
+## Learning from previous attempts
+
+[Compare the standard, short and revised roles](https://dattadhebe.github.io/agent-prompt-engineer/agents/#revision) or [reproduce the 576-attempt study](revision/README.md). All setups used the same local Qwen3 4B Instruct model. The revision rule selected fixed reminders from earlier code and writing scores. It needed no model call and received no user text.
+
+| Client | Standard → short → revised passes / 96 | Why the revised setup stays off |
+| --- | --- | --- |
+| Codex | 24 → 45 → 46 | Writing fell from 9 to 8 passes versus standard. Zero standard repair passes made savings undefined. |
+| Claude Code | 41 → 56 → 51 | Repair accuracy fell in round two. The revision also lost two extractions and three writing passes against the short role. |
+
+Against standard instructions, both clients cleared the 30% cost and first-pass checks on extraction and classification in every round at both prices. Claude Code also cleared them on writing. A role used across all four workloads has to pass all four.
 
 ## Choosing shorter instructions by task
 

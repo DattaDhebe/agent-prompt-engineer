@@ -83,14 +83,32 @@ aside p{margin:8px 0}
 .route-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
 .route-grid>div{min-width:0}
 .route-grid p{margin-top:9px;color:var(--muted)}
-#route-role,#route-rates{padding:14px;background:#f8f9fc;border-radius:10px}
-#route-info :is(h3,label){margin:0;font-size:14px;font-weight:600}
+#route-role,#route-rates,#revision-reminder{padding:14px;background:#f8f9fc;border-radius:10px}
+:is(#route-info,#revision-info) :is(h3,label){margin:0;font-size:14px;font-weight:600}
+#revision-preview{margin-top:16px;color:var(--muted)}
+#revision-preview table{font-size:14px;max-width:610px;margin:12px 0}
+#revision-preview input{font:inherit;padding:6px;color:var(--ink);border:1px solid #cdd1e1;border-radius:6px;width:100%;max-width:116px;text-align:right}
+#revision-preview input:focus-visible{outline:3px solid #8c77ea;outline-offset:2px}
+#revision-preview .heading{justify-content:start}
+#revision-preview strong,#revision-output,#revision-addition{color:var(--ink)}
+#revision-info summary{justify-content:start;padding-bottom:4px}
+#revision-output{margin-top:12px;padding:4px 12px;border-left:3px solid var(--purple)}
+#revision-mode{width:100%}
+#revision-summary{font-size:14px;font-variant-numeric:tabular-nums;margin-top:8px}
+#revision-summary caption{font-size:14px;margin-top:4px;font-weight:600;color:var(--ink)}
+@media(max-width:470px){
+  #revision-summary,#revision-summary th{font-size:12px}
+  #revision-preview table{table-layout:fixed}
+  #revision-preview thead th{font-size:12px}
+  #revision-preview :is(td,th){padding:5px 2px}
+  #revision-preview input{font-size:16px;padding:4px}
+}
 #route-info output{float:right;color:var(--purple);font-variant-numeric:tabular-nums}
 #route-price{width:100%;margin:8px 0 0;accent-color:var(--purple);cursor:pointer}
 #route-price:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 #route-text{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:790px){.route-grid{grid-template-columns:1fr;gap:12px}}
-#route-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#route-info,#revision-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
 #try-work .pair>div{background:#f8f9fc;border-radius:12px;padding:clamp(12px,1.6vw,18px);font-weight:400}
 #try-work :is(h3,label){color:var(--ink);font-weight:600}
 #try-work h3{margin:0 0 14px;font-size:16px}

@@ -30,6 +30,7 @@ import { commonRole } from '../eval/agent/common/role.mjs';
 import { published as verifiedChecks } from '../eval/agent/checks/interrupted.mjs';
 import { browserChecks } from './export-check-preview.mjs';
 import { published as verifiedDispatch } from '../eval/agent/dispatch/interrupted.mjs';
+import { published as verifiedRevision } from '../eval/agent/revision/report.mjs';
 import { published as verifiedConfirm } from '../eval/agent/confirm/report.mjs';
 import { published as verifiedRoute } from '../eval/agent/route/report.mjs';
 import { switchPrice } from '../eval/agent/route/scenario.mjs';
@@ -147,7 +148,13 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision };
+
+export async function browserRevision() {
+  const body = (await readText(new URL('../profiles/revision.mjs', import.meta.url)))
+    .replace('export function revision', 'function revision').trim();
+  return 'const revisionRule = (() => {\n' + body + '\nreturn revision;\n})();\n';
+}
 
 export async function browserDispatch() {
   const script = await Promise.all(['dispatch', 'dispatch-role'].map(async id =>
@@ -265,6 +272,8 @@ export async function agentScript() {
     await browserChecks() +
     await browserWork() +
     await browserDispatch() +
+    await browserRevision() +
+    'const revisionReport = ' + JSON.stringify(await verifiedRevision()) + ';\n' +
     switchPrice.toString().replaceAll('\r\n', '\n') + '\n' +
     'const confirmReport = ' + JSON.stringify(await verifiedConfirm()) + ';\n' +
     'const routeReport = ' + JSON.stringify(await verifiedRoute()) + ';\n' +

@@ -30,7 +30,7 @@ We left the fitted weights unchanged, added [checks for external context, multip
 | Classification | 7 | 2 | One request needed an escalation matrix and the other unpublished rules. |
 | Writing | 11 | 2 | A private complaint was absent. A different request asked for a paragraph and a separate list of endings. |
 
-All six mistakes came from controls. With no eligible family left, the two planned setups would have been identical. The [preflight check](run.mjs) stops the collector before it starts either agent. **Zero agent calls ran in this study.** The planned [repairs](code.json), [exact-answer requests](exact.json) and [writing cases](writing.json) have no model grades. There is no cost comparison or accuracy claim for this classifier. The regular launcher is unchanged.
+All six mistakes came from controls. With no eligible family left, the two planned setups would have been identical. The [preflight check](run.mjs) stops the collector before it starts either agent. **Zero agent calls ran in this study.** The planned [repairs](code.json), [exact-answer requests](exact.json) and [writing cases](writing.json) were left ungraded in this study. A [separate fixed-role comparison](../revision/README.md) subsequently used those cases without this classifier. There is no cost comparison or accuracy claim for this classifier. The regular launcher is unchanged.
 
 ## Reproduce offline
 
