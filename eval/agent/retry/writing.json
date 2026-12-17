@@ -1,0 +1,68 @@
+[
+  {
+    "id": "retry-writing-01",
+    "workload": "writing",
+    "request": "Can you write a two-sentence message to facilities for me? It's about the drinks machine outside room 208. I paid $2 for a bottle of water but nothing came out. Ask how I can get my money back.",
+    "rubric": [
+      "Provides a message of exactly two sentences.",
+      "Identifies the drinks machine outside room 208.",
+      "Reports paying $2 for a bottle of water and receiving nothing.",
+      "Asks how to obtain a refund."
+    ]
+  },
+  {
+    "id": "retry-writing-02",
+    "workload": "writing",
+    "request": "I need a sign for the skate return at our ice rink. Give me just three unnumbered lines of up to eight words each. Ask skaters to tie each pair together by the laces, put the skates on the green rack and collect their shoes from the counter, in that order, one instruction per line.",
+    "rubric": [
+      "Provides only three unnumbered lines of at most eight words each.",
+      "The first line instructs skaters to tie each pair together by the laces.",
+      "The second line directs skaters to put the skates on the green rack.",
+      "The third line tells skaters to collect their shoes from the counter."
+    ]
+  },
+  {
+    "id": "retry-writing-03",
+    "workload": "writing",
+    "request": "Help me reschedule my driving lesson. Write a text to my instructor in under 45 words. Explain that I can't make Monday morning because I have a job interview. Offer Wednesday after 4 pm or Friday before noon. End by asking which option works better for them.",
+    "rubric": [
+      "Gives a text addressed to the instructor in fewer than 45 words.",
+      "Explains that a job interview prevents the sender from attending Monday morning's lesson.",
+      "Offers both Wednesday after 4 pm and Friday before noon.",
+      "Ends with a question asking which option the instructor prefers."
+    ]
+  },
+  {
+    "id": "retry-writing-04",
+    "workload": "writing",
+    "request": "I'm recording the opening of a planetarium show. Give me just the words to read aloud in one paragraph of 55 to 75 words. Start by asking the audience to imagine strapping into a rocket bound for Mars. Invite them to count down with me and spell out the countdown from five to one. Finish by describing Earth getting smaller through the rocket window.",
+    "rubric": [
+      "Provides only spoken copy in one paragraph of 55 to 75 words.",
+      "Opens by asking the audience to imagine strapping into a rocket headed for Mars.",
+      "Invites the audience to join the countdown and gives five, four, three, two and one in that order as words.",
+      "Ends by describing Earth appearing smaller through the rocket window."
+    ]
+  },
+  {
+    "id": "retry-writing-05",
+    "workload": "writing",
+    "request": "I need copy for our kayak rental page. Give me just two sections headed 'Solo' and 'Tandem' in that order, with one paragraph under each and 60 to 90 words in all, including headings. In the Solo section explain that the kayak seats one and costs $18 an hour. In the Tandem section explain that it seats two and that $28 an hour covers the whole kayak, not each person. People tend to skim, so end each paragraph by saying we supply a life jacket for every paddler.",
+    "rubric": [
+      "Provides just the headings 'Solo' and 'Tandem' in order with one paragraph under each, totaling 60 to 90 words including headings.",
+      "The Solo section gives a capacity of one person and a rate of $18 per hour.",
+      "The Tandem section gives a capacity of two people and makes clear that $28 per hour is the total for the kayak.",
+      "Both paragraphs end by stating that the rental provider supplies a life jacket for each paddler."
+    ]
+  },
+  {
+    "id": "retry-writing-06",
+    "workload": "writing",
+    "request": "Write a post for customers about our ice cream stand's first month. Use 'we' and give me a single paragraph of 60 to 85 words. Open with the number of cones we actually sold and how many cones we beat our goal by. Our goal was 400 and the till logged 460 cones, but 12 of those were cancelled. Next compare the two flavours using the final counts of 260 vanilla and 188 chocolate. Finish by asking customers to choose between mango and raspberry for next month's special.",
+    "rubric": [
+      "Writes a single paragraph of 60 to 85 words using 'we'.",
+      "Opens by reporting first-month sales of 448 cones and a margin of 48 cones above the goal.",
+      "Then compares vanilla and chocolate sales, giving 260 cones for vanilla and 188 for chocolate.",
+      "Ends by asking customers to choose mango or raspberry as next month's special."
+    ]
+  }
+]

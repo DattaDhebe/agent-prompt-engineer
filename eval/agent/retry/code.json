@@ -1,0 +1,116 @@
+[
+  {
+    "id": "retry-code-01",
+    "workload": "code",
+    "request": "A tap on the seam between two buttons can trigger both. Please fix this JavaScript hit test. The button starts at (left, top) and extends width pixels to the right and height pixels down. Include the left and top edges and exclude the right and bottom edges. All values are integers and the dimensions can be zero but never negative. Return true if the tap (x, y) is inside, otherwise false. Send just the fixed function. function solve({left, top, width, height, x, y}) { return x >= left && x <= left + width && y >= top && y <= top + height; }",
+    "tests": [
+      {"input":{"left":0,"top":0,"width":1,"height":1,"x":0,"y":0},"expected":true},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":6,"y":12},"expected":true},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":7,"y":8},"expected":false},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":4,"y":13},"expected":false},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":2,"y":12},"expected":false},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":4,"y":4},"expected":false},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":3,"y":9},"expected":true},
+      {"input":{"left":3,"top":5,"width":4,"height":8,"x":5,"y":5},"expected":true},
+      {"input":{"left":-6,"top":-4,"width":10,"height":7,"x":-2,"y":0},"expected":true},
+      {"input":{"left":-6,"top":-4,"width":10,"height":7,"x":4,"y":3},"expected":false},
+      {"input":{"left":1,"top":2,"width":0,"height":4,"x":1,"y":3},"expected":false},
+      {"input":{"left":1,"top":2,"width":4,"height":0,"x":2,"y":2},"expected":false}
+    ]
+  },
+  {
+    "id": "retry-code-02",
+    "workload": "code",
+    "request": "My knitting pattern search skips a match at the end of a row. Can you fix the JavaScript? Both row and motif are strings of uppercase letters A to Z. Return the number of times motif appears in row, counting overlapping matches. For example, AAA appears twice in AAAA. An empty motif always gives 0. Reply with only the repaired function. function solve({row, motif}) { let hits = 0; for (let i = 0; i < row.length - motif.length; i++) { if (row.startsWith(motif, i)) hits++; } return hits; }",
+    "tests": [
+      {"input":{"row":"","motif":""},"expected":0},
+      {"input":{"row":"KPK","motif":""},"expected":0},
+      {"input":{"row":"","motif":"K"},"expected":0},
+      {"input":{"row":"KP","motif":"KPK"},"expected":0},
+      {"input":{"row":"K","motif":"K"},"expected":1},
+      {"input":{"row":"KPKP","motif":"KPKP"},"expected":1},
+      {"input":{"row":"KPKP","motif":"PKP"},"expected":1},
+      {"input":{"row":"AAAA","motif":"AAA"},"expected":2},
+      {"input":{"row":"KPKPKPK","motif":"KPK"},"expected":3},
+      {"input":{"row":"KPKKKP","motif":"K"},"expected":4},
+      {"input":{"row":"KPSSKP","motif":"KP"},"expected":2},
+      {"input":{"row":"PPKKP","motif":"PKP"},"expected":0}
+    ]
+  },
+  {
+    "id": "retry-code-03",
+    "workload": "code",
+    "request": "Our survey dashboard counts skipped questions as no votes. Fix this JavaScript so it returns the percentage of yes votes among people who answered. The input array uses true for yes, false for no and null for skipped. Round to the nearest whole percent, rounding halves up. Return a number from 0 to 100, or null when nobody answered. Please give me only the corrected function. function solve(input) { const yes = input.filter(Boolean).length; return Math.floor(yes * 100 / input.length) || 0; }",
+    "tests": [
+      {"input":[],"expected":null},
+      {"input":[null,null],"expected":null},
+      {"input":[true],"expected":100},
+      {"input":[false],"expected":0},
+      {"input":[null,true,null],"expected":100},
+      {"input":[null,false,false,null],"expected":0},
+      {"input":[false,true,null,null],"expected":50},
+      {"input":[true,true,false],"expected":67},
+      {"input":[false,null,true,false],"expected":33},
+      {"input":[true,false,false,false,false,false,false,false],"expected":13},
+      {"input":[true,true,false,true,null,false,true,false,true],"expected":63},
+      {"input":[false,true,false,null,false,false,false],"expected":17}
+    ]
+  },
+  {
+    "id": "retry-code-04",
+    "workload": "code",
+    "request": "My command palette misses partial matches. Can you repair this JavaScript? Given an array of ASCII command names, return the longest prefix shared by every name. Ignore letter case when comparing, but copy the exact spelling from the first name. Spaces and punctuation count. Return an empty string if the list is empty or there's no shared prefix. Leave the array as it was. Reply with just the fixed function. function solve(names) { const first = names.shift() || ''; return names.every(name => name.startsWith(first)) ? first : ''; }",
+    "tests": [
+      {"input":[],"expected":"","preserveInput":true},
+      {"input":["Clone"],"expected":"Clone","preserveInput":true},
+      {"input":["Save","Save As","Save All"],"expected":"Save","preserveInput":true},
+      {"input":["Export ZIP","export PDF","EXPORT SVG"],"expected":"Export ","preserveInput":true},
+      {"input":["UNdo","UnDo","undo"],"expected":"UNdo","preserveInput":true},
+      {"input":["FiNd Next","Find","FIND ALL"],"expected":"FiNd","preserveInput":true},
+      {"input":["push","pull","Paste"],"expected":"p","preserveInput":true},
+      {"input":["sort","resort"],"expected":"","preserveInput":true},
+      {"input":["git:add","git:apply","git:amend"],"expected":"git:a","preserveInput":true},
+      {"input":["a.b","A-b"],"expected":"a","preserveInput":true},
+      {"input":[" Go"," go!"],"expected":" Go","preserveInput":true},
+      {"input":["Build","","build"],"expected":"","preserveInput":true}
+    ]
+  },
+  {
+    "id": "retry-code-05",
+    "workload": "code",
+    "request": "The bulbs in my JavaScript marquee preview change in the wrong order. Please fix it. The row array lists bulbs from left to right, with 1 for on and 0 for off. At each tick every bulb switches to 1 if exactly one of its two immediate neighbors was on before that tick, and to 0 otherwise. Missing neighbors are always off. Return the row after ticks updates, leaving the input unchanged. The row can be empty and ticks is an integer from 0 to 100. Send only the repaired function. function solve({row, ticks}) { while (ticks-- > 0) { for (let i = 0; i < row.length; i++) row[i] = row[i - 1] ^ row[i + 1]; } return row; }",
+    "tests": [
+      {"input":{"row":[],"ticks":3},"expected":[],"preserveInput":true},
+      {"input":{"row":[1,0,0,1],"ticks":0},"expected":[1,0,0,1],"preserveInput":true},
+      {"input":{"row":[1],"ticks":1},"expected":[0],"preserveInput":true},
+      {"input":{"row":[1,0],"ticks":1},"expected":[0,1],"preserveInput":true},
+      {"input":{"row":[0,1],"ticks":2},"expected":[0,1],"preserveInput":true},
+      {"input":{"row":[0,0,0],"ticks":7},"expected":[0,0,0],"preserveInput":true},
+      {"input":{"row":[1,1,1],"ticks":1},"expected":[1,0,1],"preserveInput":true},
+      {"input":{"row":[1,0,1,1,1],"ticks":1},"expected":[0,0,1,0,1],"preserveInput":true},
+      {"input":{"row":[0,1,0,0,1,0],"ticks":2},"expected":[0,0,1,1,0,0],"preserveInput":true},
+      {"input":{"row":[1,1,0,0,0,1,0],"ticks":3},"expected":[0,0,0,1,0,0,0],"preserveInput":true},
+      {"input":{"row":[1,1,0,1],"ticks":12},"expected":[1,1,0,1],"preserveInput":true},
+      {"input":{"row":[0,1,1,1,1,0],"ticks":100},"expected":[1,1,1,1,1,1],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "retry-code-06",
+    "workload": "code",
+    "request": "Our bowling scoreboard misses bonus points. Can you fix this JavaScript? rolls is a flat array of pin counts in order for one valid, complete ten-frame game, including extra rolls. In frames 1 through 9, a first roll of 10 ends the frame and scores 10 plus the next two rolls. Otherwise take two rolls and score their sum, adding the next roll as a bonus if the sum is 10. Rolls used for bonuses still count in their own frames. Frame 10 scores the sum of all remaining rolls. Return the total as a number. Give me just the corrected function. function solve(rolls) { return rolls.reduce((score, pins) => score + pins, 0); }",
+    "tests": [
+      {"input":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"expected":0},
+      {"input":[9,0,9,0,9,0,9,0,9,0,9,0,9,0,9,0,9,0,9,0],"expected":90},
+      {"input":[10,10,10,10,10,10,10,10,10,10,10,10],"expected":300},
+      {"input":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"expected":150},
+      {"input":[10,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"expected":24},
+      {"input":[0,10,4,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"expected":23},
+      {"input":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,4,6],"expected":20},
+      {"input":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,6,10],"expected":20},
+      {"input":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,2],"expected":52},
+      {"input":[10,10,4,6,3,5,7,2,10,8,2,0,9,6,4,10,0,4],"expected":147},
+      {"input":[1,4,4,5,6,4,5,5,10,0,1,7,3,6,4,10,2,8,6],"expected":133},
+      {"input":[10,7,3,9,0,10,0,8,8,2,0,6,10,10,10,8,1],"expected":167}
+    ]
+  }
+]

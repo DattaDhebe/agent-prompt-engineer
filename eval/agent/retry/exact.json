@@ -1,0 +1,103 @@
+[
+  {
+    "id": "retry-extraction-01",
+    "workload": "extraction",
+    "request": "Save my usual haircut for the barber. I get a number 3 on the sides, a number 5 on top and a square neckline. Just give me one JSON object with sides and top as integers and neckline as a lowercase string. No extra fields.",
+    "expected": {
+      "sides": 3,
+      "top": 5,
+      "neckline": "square"
+    }
+  },
+  {
+    "id": "retry-extraction-02",
+    "workload": "extraction",
+    "request": "I'm cataloging a vinyl single. The sleeve reads 'Side A / Home by Noon / 3:08 | Side B / Wait, Who's There? / 2:04'. Can you pull out side B for me? Reply only with a JSON object containing exactly title and duration, both strings. Copy the song title with all its punctuation and leave the time in m:ss format.",
+    "expected": {
+      "title": "Wait, Who's There?",
+      "duration": "2:04"
+    }
+  },
+  {
+    "id": "retry-extraction-03",
+    "workload": "extraction",
+    "request": "A used phone ad says '128 GB, 92% battery health, charger included.' The seller followed up with 'Sorry, I checked again. Storage is 256 GB and the charger goes with my other phone. Battery health is correct.' Neither message mentions a warranty. Return a single JSON object only, using the corrected details. I need exactly storage_gb and battery_percent as whole numbers, plus charger_included and under_warranty as booleans or null if unknown.",
+    "expected": {
+      "storage_gb": 256,
+      "battery_percent": 92,
+      "charger_included": false,
+      "under_warranty": null
+    }
+  },
+  {
+    "id": "retry-extraction-04",
+    "workload": "extraction",
+    "request": "What's my milk order for this week? I usually have two bottles delivered on Monday, Wednesday and Friday. This week only, skip Wednesday and add one extra bottle to Friday's delivery. Monday stays the same. Give me just one JSON object with keys mon, wed and fri. Each value should be the number of bottles due that day, including zero for a skipped day.",
+    "expected": {
+      "mon": 2,
+      "wed": 0,
+      "fri": 3
+    }
+  },
+  {
+    "id": "retry-extraction-05",
+    "workload": "extraction",
+    "request": "Which raffle tickets still have prizes waiting at the desk? We drew 081, 006, 214, 039 and 107 in that order. Ticket 214 was void, so we drew 052 in its place at the end. The holders of 006 and 107 collected their prizes. Everyone else with a valid win has yet to collect. Return only a JSON object with a single key unclaimed. Use an array of three-digit strings in the order the tickets were actually drawn.",
+    "expected": {
+      "unclaimed": [
+        "081",
+        "039",
+        "052"
+      ]
+    }
+  },
+  {
+    "id": "retry-extraction-06",
+    "workload": "extraction",
+    "request": "Pull the basketball stats for number 12 on the Owls. The columns are team / jersey / player / points / rebounds / assists. The rows read 'Foxes / 12 / Dani Lane / 18 / 7 / 3 | Owls / 21 / Lou Park / 12 / 2 / 5 | Owls / 12 / Ari Cole / 16 / 9 / 4'. Send only one JSON object with exactly player (full name as printed) and stats (array of integers in points, assists, rebounds order).",
+    "expected": {
+      "player": "Ari Cole",
+      "stats": [
+        16,
+        4,
+        9
+      ]
+    }
+  },
+  {
+    "id": "retry-classification-01",
+    "workload": "classification",
+    "request": "My boarding pass says 18D. On this plane A and F are window seats, B and E are middle seats, and C and D are aisle seats in every row. What kind of seat did I get? Reply with only window, middle or aisle.",
+    "expected": "aisle"
+  },
+  {
+    "id": "retry-classification-02",
+    "workload": "classification",
+    "request": "Pick a menu tag for a pie filled with mushrooms and onions. The pastry contains butter and the top is brushed with egg. It contains no meat or fish. Our tags are Vegan for all plant ingredients, Vegetarian for dishes with dairy or egg but no meat or fish, and Mixed for anything containing meat or fish. Give the tag alone, exactly as written.",
+    "expected": "Vegetarian"
+  },
+  {
+    "id": "retry-classification-03",
+    "workload": "classification",
+    "request": "Which sync status should my notes app show? Choose Upload if only the phone copy changed since the last sync, Download if only the laptop copy changed, Conflict if both changed and Current if neither changed. Both copies were identical at the last sync at 09:00 today. I edited the phone copy at 09:20 and the laptop copy at 10:15. No sync has run since 09:00. Answer with the exact status and nothing else.",
+    "expected": "Conflict"
+  },
+  {
+    "id": "retry-classification-04",
+    "workload": "classification",
+    "request": "Please check a bus transfer for my trip planner. My first bus arrives at 23:47 and the next leaves at 00:12 the following morning, both in local time at the same station. The planner marks a gap under 10 minutes as Short, 10 up to but excluding 25 minutes as Tight and 25 minutes or longer as Comfortable. Output just the matching label with its original capitalization.",
+    "expected": "Comfortable"
+  },
+  {
+    "id": "retry-classification-05",
+    "workload": "classification",
+    "request": "We need one flag for the kite festival scoreboard. Use RED if the strongest gust exceeds 40 km/h. Otherwise use YELLOW if the average wind is at least 20 km/h and GREEN if it's lower. Today's average was 22 km/h, the strongest gust was 40 km/h and yesterday's gusts reached 46 km/h. Which flag goes up for today? Only give the uppercase color.",
+    "expected": "YELLOW"
+  },
+  {
+    "id": "retry-classification-06",
+    "workload": "classification",
+    "request": "I'm tagging movie reviews. A review that reveals the ending gets Spoiler, even if it also gives an opinion. A review that describes the setup without revealing the ending gets Premise. Use Opinion when there's no plot information. The review reads 'Two strangers wake up on a train with the same suitcase. I loved the soundtrack and refuse to say how it ends.' Return only the single tag as spelled above.",
+    "expected": "Premise"
+  }
+]
