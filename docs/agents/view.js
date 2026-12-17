@@ -20,6 +20,7 @@ const delivered = document.getElementById('delivered');
 const statusText = document.getElementById('filter-status');
 const copy = document.getElementById('copy');
 const cacheInfo = document.getElementById('cache-info');
+const batchInfo = document.getElementById('batch-info');
 const readPrice = document.getElementById('read-price');
 const number = n => n.toLocaleString('en-US');
 
@@ -100,6 +101,36 @@ function dollars(value) {
   return '$' + (value > 0 && value < 0.000001 ? value.toPrecision(6) : value.toFixed(6));
 }
 
+function batchTotals(reports) {
+  const rows = Object.values(reports);
+  const sum = fn => rows.reduce((total, row) => total + fn(row), 0);
+  const list = document.getElementById('batch-totals');
+  list.replaceChildren();
+  const attempts = sum(r => r.baseline.attempts);
+  const tokens = key => sum(r => r[key].input + r[key].cacheRead + r[key].cacheWrite + r[key].output);
+  for (const [label, format] of [
+    ['Model calls', key => number(key === 'baseline' ? attempts : sum(r => r.calls))],
+    ['Total tokens', key => number(tokens(key))],
+    ['First passes', key => sum(r => r[key].first) + '/' + attempts],
+    ['Estimated trial cost', key => dollars(sum(r => r[key].variableCost))],
+  ]) {
+    const item = document.createElement('div');
+    const term = document.createElement('dt');
+    const value = document.createElement('dd');
+    const grouped = document.createElement('b');
+    term.textContent = label;
+    grouped.textContent = format('optimized');
+    value.append(format('baseline') + ' → ', grouped);
+    item.append(term, value);
+    list.append(item);
+  }
+  document.getElementById('batch-summary').textContent = 'Total token use was ' +
+    change(1 - tokens('optimized') / tokens('baseline')) + '. Individual retries in the grouped run · ' +
+    sum(r => r.fallback) + '. Final passes · ' + sum(r => r.baseline.success) + ' → ' +
+    sum(r => r.optimized.success) + ' out of ' + attempts + '. These totals exclude warmup. ' +
+    'The cost per success below includes one warmup spread over 200 tasks.';
+}
+
 function change(savings) {
   if (!Number.isFinite(savings)) return 'Undefined';
   if (!savings) return 'Unchanged';
@@ -155,7 +186,19 @@ function card(id, agent, mode, dataset, label) {
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
-  if (variant.value === 'reuse') {
+  if (variant.value === 'batch') {
+    const note = document.createElement('p');
+    note.className = 'guide-note';
+    const audit = batchReport.intent[id];
+    note.textContent = 'Grouped ' + report.grouped + '/' + report.optimized.attempts +
+      ' tasks. Model calls ' + report.baseline.attempts + ' → ' + report.calls +
+      '. Individual retries · ' + report.fallback + '. Final passes ' +
+      report.baseline.success + ' → ' + report.optimized.success +
+      '. The detector recognized ' + audit.selected + '/' + audit.eligible +
+      ' eligible requests and made ' + audit.falseSelections +
+      (audit.falseSelections === 1 ? ' false selection.' : ' false selections.');
+    details.before(note);
+  } else if (variant.value === 'reuse') {
     const note = document.createElement('p');
     note.className = 'guide-note';
     const share = r => (100 * r.cacheRead / (r.input + r.cacheWrite + r.cacheRead)).toFixed(1) + '%';
@@ -198,7 +241,13 @@ function card(id, agent, mode, dataset, label) {
     for (const run of [trial.baseline, trial.optimized]) {
       const cost = document.createElement('small');
       cost.textContent = dollars(run.costPerSuccess);
-      row.insertCell().append(run.first + '/' + run.attempts, cost);
+      const cell = row.insertCell();
+      cell.append(run.first + '/' + run.attempts, cost);
+      if (variant.value === 'batch' && run.first !== run.success) {
+        const final = document.createElement('small');
+        final.textContent = run.success + '/' + run.attempts + ' final';
+        cell.append(final);
+      }
     }
     row.insertCell().textContent = change(trial.savings);
   }
@@ -242,6 +291,7 @@ function render() {
     mixed: [mixedReport.results, 'Formatted'], reuse: [cacheReport, 'Stable path'],
     decision: [decisionReport.results, 'Example'],
     raw: [autoReport.results, 'Auto'],
+    batch: [batchReport.results, 'Grouped'],
   }[variant.value];
   const scoped = variant.value === 'context';
   cache.parentElement.hidden = scoped;
@@ -250,6 +300,8 @@ function render() {
   const reports = dataset[mode][agent];
   cacheInfo.hidden = variant.value !== 'reuse';
   if (!cacheInfo.hidden) tokenChart(reports, mode);
+  batchInfo.hidden = variant.value !== 'batch';
+  if (!batchInfo.hidden) batchTotals(reports);
   const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
   if (variant.value === 'decision') cards.push(scenario(reports.classification));
   grid.replaceChildren(...cards);
@@ -291,6 +343,8 @@ function render() {
     grid.append(note);
     decision.textContent = name + ' · ' + (count ? 'Raw JSON delivery meets both pricing tests.' :
       'The raw JSON comparison does not establish a consistent 30% saving.');
+  } else if (variant.value === 'batch') {
+    decision.textContent = name + ' · ' + count + ' of 4 workloads passed the cost, accuracy and language checks.';
   } else if (variant.value === 'decision') {
     decision.textContent = name + ' · ' + (count ? 'Repeat the study before enabling this example.' :
       'Keep the original request. The example missed the deployment criteria.');
@@ -305,6 +359,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    batch: 'In one trusted submission, the agent grouped up to three adjacent requests of the same type. ' +
+      'Each submission contained six independent tasks. A false selection on a separate 72-request test disqualifies that workload. ' +
+      'These results do not apply to single requests.',
     raw: raw ? 'The detector recognized ' + reports.extraction.selected / reports.extraction.repeats +
       ' of 16 requests. Of ' + reports.extraction.unwrapped + ' unwrapped replies, ' +
       reports.extraction.stillWrong + ' still failed the exact answer check. ' +
@@ -344,7 +401,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof directReport === 'undefined' || typeof jsonReport === 'undefined' || typeof contextReport === 'undefined' ||
     typeof projectReport === 'undefined' || typeof mixedReport === 'undefined' || typeof cacheReport === 'undefined' ||
     typeof atReadRate !== 'function' || typeof decisionReport === 'undefined' || typeof accuracyBudget !== 'function' ||
-    typeof detector === 'undefined' || typeof autoReport === 'undefined') {
+    typeof detector === 'undefined' || typeof autoReport === 'undefined' || typeof batchReport === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   function openView() {

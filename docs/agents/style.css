@@ -31,6 +31,12 @@ select{padding:10px 12px;max-width:100%}
 input:focus-visible+span,:is(a,select,summary):focus-visible{outline:3px solid #8c77ea;outline-offset:3px}
 #decision,#methodNote{margin:15px 0;font-size:14px;color:var(--muted)}
 #methodNote{padding:12px;background:#f0edfe;border-radius:8px;color:var(--ink)}
+#batch-info{margin:0 0 18px;padding:18px 22px;background:white;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:14px}
+#batch-info h2{color:var(--ink)}
+#batch-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:14px;margin:16px 0}
+#batch-totals dt{font-size:13px}
+#batch-totals dd{margin:2px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+#batch-totals b{font-weight:600;color:var(--purple)}
 #workloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 article{background:white;border:1px solid var(--line);border-radius:16px;padding:19px 23px 0;box-shadow:0 4px 14px #28215406}
 aside{padding:18px 22px;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:14px}
@@ -125,7 +131,7 @@ code{overflow-wrap:anywhere}
   fieldset span{padding:9px 6px}
   .cache{justify-content:space-between}
   article{padding:16px 14px 0}
-  aside,#try-json,#cache-info{padding:16px 14px}
+  aside,#try-json,#cache-info,#batch-info{padding:16px 14px}
   h2{font-size:17px}
   th,td{padding:7px 2px}
   table{font-size:14px}

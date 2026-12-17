@@ -4,21 +4,56 @@ import { runInNewContext } from 'node:vm';
 import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
-import { agentScript, browserDetector, verifiedCache, verifiedContext, verifiedDecision, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
+import { agentScript, browserDetector, verifiedBatch, verifiedCache, verifiedContext, verifiedDecision, verifiedMixed, verifiedResults } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes all eleven comparison views', async () => {
+test('the demo includes all twelve comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
+});
+
+test('grouped task costs match the original call ledger including retries at both prices', async () => {
+  const { intent, results } = await verifiedBatch();
+  const { agents } = JSON.parse(await read('eval/agent/batch/results.json'));
+  assert.deepEqual(Object.values(intent).map(r => r.falseSelections), [0, 3, 1, 3]);
+  for (const [agent, runs] of Object.entries(agents)) {
+    for (const view of Object.values(results)) {
+      for (const [name, r] of Object.entries(view[agent])) {
+        if (intent[name].falseSelections) assert.equal(r.meetsTarget, false);
+        for (const arm of ['baseline', 'optimized']) {
+          const groups = runs[arm].groups.filter(g => g.ids[0].startsWith(name + '-'));
+          const calls = groups.flatMap(g => g.calls);
+          const grades = groups.flatMap(g => g.grades);
+          assert.equal(grades.length, 18);
+          assert.equal(r[arm].attempts, grades.length);
+          if (arm === 'optimized') {
+            assert.equal(r.calls, calls.length);
+            assert.equal(r.fallback, calls.length - groups.length);
+            assert.equal(r.grouped, groups.filter(g => g.ids.length > 1).flatMap(g => g.ids).length);
+          }
+          for (const key of ['first', 'success']) {
+            assert.equal(r[arm][key], grades.filter(g => g[key]).length);
+          }
+          const cost = call => Object.entries(r.rates).reduce((sum, [key, rate]) => sum + call[key] * rate, 0) / 1e6 + call.extraCost;
+          const total = calls.reduce((sum, call) => sum + cost(call), 0);
+          assert.ok(Math.abs(total - r[arm].variableCost) < 1e-12);
+          if (r[arm].success) {
+            const each = (total + cost(runs[arm].setup) * grades.length / 200) / r[arm].success;
+            assert.ok(Math.abs(each - r[arm].costPerSuccess) < 1e-12);
+          } else assert.equal(r[arm].costPerSuccess, null);
+        }
+      }
+    }
+  }
 });
 
 test('the browser and local launcher use the same automatic delivery rule on all 112 requests', async () => {

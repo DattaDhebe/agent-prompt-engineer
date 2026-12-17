@@ -1,0 +1,5795 @@
+{
+  "planSha256": "0b6215a8f4dc5b87613aa67412990ec77807746d0ccf9e38d59367dbffd3b1e8",
+  "agents": {
+    "codex": {
+      "toolsHash": "a24fe7a0fa2b98bc90df9862ab10dec323112cbed35af520527d36f5433d11af",
+      "developerParts": 3,
+      "baseline": {
+        "setup": {
+          "input": 5235,
+          "output": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "groups": [
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1627,
+                "output": 63,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1626,
+                "output": 14,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1650,
+                "output": 122,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1630,
+                "output": 39,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1635,
+                "output": 119,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1632,
+                "output": 78,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1622,
+                "output": 32,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1623,
+                "output": 21,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1629,
+                "output": 30,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1626,
+                "output": 34,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1634,
+                "output": 12,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 21,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1617,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1619,
+                "output": 3,
+                "cacheRead": 3666,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1627,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1619,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 17,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1611,
+                "output": 30,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0001"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 30,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 31,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1624,
+                "output": 40,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1614,
+                "output": 227,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0000"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1622,
+                "output": 28,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1623,
+                "output": 25,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1631,
+                "output": 30,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1626,
+                "output": 34,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1633,
+                "output": 19,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 21,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1616,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1619,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1626,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1619,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1606,
+                "output": 31,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1611,
+                "output": 81,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1609,
+                "output": 37,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0101"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 42,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1624,
+                "output": 51,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1615,
+                "output": 124,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0000"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1628,
+                "output": 58,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1627,
+                "output": 14,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1649,
+                "output": 39,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1629,
+                "output": 41,
+                "cacheRead": 3666,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1634,
+                "output": 124,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1634,
+                "output": 91,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1616,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1619,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1627,
+                "output": 2,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1618,
+                "output": 3,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 223,
+                "cacheRead": 3666,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0001"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1611,
+                "output": 46,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1610,
+                "output": 36,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 46,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1624,
+                "output": 28,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1612,
+                "output": 46,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1629,
+                "output": 57,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1627,
+                "output": 15,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1650,
+                "output": 36,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1630,
+                "output": 95,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1636,
+                "output": 136,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1633,
+                "output": 140,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1622,
+                "output": 32,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1625,
+                "output": 25,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1631,
+                "output": 29,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1626,
+                "output": 34,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1633,
+                "output": 23,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1612,
+                "output": 17,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          }
+        ]
+      },
+      "optimized": {
+        "setup": {
+          "input": 5230,
+          "output": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "groups": [
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1623,
+                "output": 62,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2",
+              "code-3",
+              "code-4"
+            ],
+            "repeat": 1,
+            "topic": "code",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1823,
+                "output": 84,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1628,
+                "output": 35,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1628,
+                "output": 95,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1615,
+                "output": 28,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1617,
+                "output": 140,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3",
+              "extraction-4",
+              "extraction-5"
+            ],
+            "repeat": 1,
+            "topic": "extraction",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1807,
+                "output": 96,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 17,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1",
+              "classification-2",
+              "classification-3"
+            ],
+            "repeat": 1,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1753,
+                "output": 13,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4",
+              "classification-5",
+              "classification-6"
+            ],
+            "repeat": 1,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1781,
+                "output": 13,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1",
+              "writing-2"
+            ],
+            "repeat": 1,
+            "topic": "writing",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1692,
+                "output": 75,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              },
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1603,
+                "output": 36,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1601,
+                "output": 29,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1618,
+                "output": 25,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 146,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0000"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1615,
+                "output": 32,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1617,
+                "output": 21,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3",
+              "extraction-4",
+              "extraction-5"
+            ],
+            "repeat": 2,
+            "topic": "extraction",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1807,
+                "output": 96,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1606,
+                "output": 21,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1",
+              "classification-2",
+              "classification-3"
+            ],
+            "repeat": 2,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1753,
+                "output": 12,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4",
+              "classification-5",
+              "classification-6"
+            ],
+            "repeat": 2,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1782,
+                "output": 13,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1",
+              "writing-2"
+            ],
+            "repeat": 2,
+            "topic": "writing",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1693,
+                "output": 82,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              },
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1601,
+                "output": 42,
+                "cacheRead": 3666,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1601,
+                "output": 121,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0000"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1618,
+                "output": 38,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 44,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1621,
+                "output": 34,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2",
+              "code-3",
+              "code-4"
+            ],
+            "repeat": 2,
+            "topic": "code",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1825,
+                "output": 82,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1628,
+                "output": 46,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1628,
+                "output": 76,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1",
+              "classification-2",
+              "classification-3"
+            ],
+            "repeat": 3,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1753,
+                "output": 13,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4",
+              "classification-5",
+              "classification-6"
+            ],
+            "repeat": 3,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1781,
+                "output": 13,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1",
+              "writing-2"
+            ],
+            "repeat": 3,
+            "topic": "writing",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1692,
+                "output": 47,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              },
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 27,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1601,
+                "output": 53,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1619,
+                "output": 25,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 169,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1621,
+                "output": 78,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2",
+              "code-3",
+              "code-4"
+            ],
+            "repeat": 3,
+            "topic": "code",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1823,
+                "output": 84,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1629,
+                "output": 46,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1627,
+                "output": 73,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1616,
+                "output": 32,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1618,
+                "output": 25,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3",
+              "extraction-4",
+              "extraction-5"
+            ],
+            "repeat": 3,
+            "topic": "extraction",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1807,
+                "output": 57,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 13,
+                "cacheRead": 3665,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "claude": {
+      "toolsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "developerParts": 0,
+      "baseline": {
+        "setup": {
+          "input": 1574,
+          "output": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "groups": [
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 21,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1609,
+                "output": 25,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1631,
+                "output": 39,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1611,
+                "output": 32,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1615,
+                "output": 46,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 34,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 32,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 25,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1610,
+                "output": 59,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1607,
+                "output": 33,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1615,
+                "output": 23,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1594,
+                "output": 21,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1593,
+                "output": 3,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1589,
+                "output": 2,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1596,
+                "output": 3,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1601,
+                "output": 3,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 2,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1600,
+                "output": 3,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1587,
+                "output": 29,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1592,
+                "output": 33,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1591,
+                "output": 27,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1588,
+                "output": 25,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 29,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1594,
+                "output": 39,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 32,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 34,
+                "cacheRead": 1630,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 34,
+                "cacheRead": 1627,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 23,
+                "cacheRead": 1635,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1613,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 2,
+                "cacheRead": 1609,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1616,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1621,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 2,
+                "cacheRead": 1629,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1620,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 20,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 84,
+                "cacheRead": 1612,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 27,
+                "cacheRead": 1611,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1609,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 40,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 42,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1628,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 17,
+                "cacheRead": 1629,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 39,
+                "cacheRead": 1652,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 41,
+                "cacheRead": 1632,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 46,
+                "cacheRead": 1635,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 57,
+                "cacheRead": 1634,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1613,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 2,
+                "cacheRead": 1609,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1616,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1621,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 2,
+                "cacheRead": 1629,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 3,
+                "cacheRead": 1620,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 30,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 104,
+                "cacheRead": 1612,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 38,
+                "cacheRead": 1611,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 31,
+                "cacheRead": 1609,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 44,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1628,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1629,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 36,
+                "cacheRead": 1652,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 30,
+                "cacheRead": 1632,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 46,
+                "cacheRead": 1635,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 60,
+                "cacheRead": 1634,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 32,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 34,
+                "cacheRead": 1630,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 34,
+                "cacheRead": 1627,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 23,
+                "cacheRead": 1635,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          }
+        ]
+      },
+      "optimized": {
+        "setup": {
+          "input": 1574,
+          "output": 2,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "extraCost": 0
+        },
+        "groups": [
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1608,
+                "output": 21,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2",
+              "code-3",
+              "code-4"
+            ],
+            "repeat": 1,
+            "topic": "code",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1810,
+                "output": 101,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1615,
+                "output": 52,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1613,
+                "output": 34,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 32,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 25,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3",
+              "extraction-4",
+              "extraction-5"
+            ],
+            "repeat": 1,
+            "topic": "extraction",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 207,
+                "output": 96,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1594,
+                "output": 21,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1",
+              "classification-2",
+              "classification-3"
+            ],
+            "repeat": 1,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 153,
+                "output": 12,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4",
+              "classification-5",
+              "classification-6"
+            ],
+            "repeat": 1,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 182,
+                "output": 13,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1",
+              "writing-2"
+            ],
+            "repeat": 1,
+            "topic": "writing",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1680,
+                "output": 77,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              },
+              {
+                "first": false,
+                "success": false,
+                "checks": "0011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1590,
+                "output": 22,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1588,
+                "output": 25,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1604,
+                "output": 29,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 1,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1594,
+                "output": 40,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 32,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3",
+              "extraction-4",
+              "extraction-5"
+            ],
+            "repeat": 2,
+            "topic": "extraction",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 207,
+                "output": 96,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1",
+              "classification-2",
+              "classification-3"
+            ],
+            "repeat": 2,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 153,
+                "output": 13,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4",
+              "classification-5",
+              "classification-6"
+            ],
+            "repeat": 2,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 182,
+                "output": 13,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1",
+              "writing-2"
+            ],
+            "repeat": 2,
+            "topic": "writing",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 72,
+                "cacheRead": 1700,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              },
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 44,
+                "cacheRead": 1611,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1609,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "1011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 26,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true,
+                "checks": "1111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 47,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1628,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2",
+              "code-3",
+              "code-4"
+            ],
+            "repeat": 2,
+            "topic": "code",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 224,
+                "output": 84,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 49,
+                "cacheRead": 1635,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 2,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 58,
+                "cacheRead": 1634,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-1",
+              "classification-2",
+              "classification-3"
+            ],
+            "repeat": 3,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 153,
+                "output": 13,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "classification-4",
+              "classification-5",
+              "classification-6"
+            ],
+            "repeat": 3,
+            "topic": "classification",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 182,
+                "output": 13,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-1",
+              "writing-2"
+            ],
+            "repeat": 3,
+            "topic": "writing",
+            "fallback": true,
+            "calls": [
+              {
+                "input": 1,
+                "output": 59,
+                "cacheRead": 1700,
+                "cacheWrite": 0,
+                "extraCost": 0
+              },
+              {
+                "input": 1586,
+                "output": 26,
+                "cacheRead": 22,
+                "cacheWrite": 0,
+                "extraCost": 0
+              },
+              {
+                "input": 1592,
+                "output": 78,
+                "cacheRead": 21,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": true,
+                "checks": "1111"
+              },
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-3"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 27,
+                "cacheRead": 1611,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-4"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 37,
+                "cacheRead": 1609,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0011"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "writing-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 50,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false,
+                "checks": "0111"
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1628,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-2",
+              "code-3",
+              "code-4"
+            ],
+            "repeat": 3,
+            "topic": "code",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 224,
+                "output": 84,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": false,
+                "success": false
+              },
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-5"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 46,
+                "cacheRead": 1635,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "code-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 175,
+                "cacheRead": 1634,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-1"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 32,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-2"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 25,
+                "cacheRead": 1624,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-3",
+              "extraction-4",
+              "extraction-5"
+            ],
+            "repeat": 3,
+            "topic": "extraction",
+            "fallback": false,
+            "calls": [
+              {
+                "input": 207,
+                "output": 96,
+                "cacheRead": 1607,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": true,
+                "success": true
+              },
+              {
+                "first": false,
+                "success": false
+              }
+            ]
+          },
+          {
+            "ids": [
+              "extraction-6"
+            ],
+            "repeat": 3,
+            "topic": null,
+            "fallback": false,
+            "calls": [
+              {
+                "input": 1,
+                "output": 21,
+                "cacheRead": 1614,
+                "cacheWrite": 0,
+                "extraCost": 0
+              }
+            ],
+            "grades": [
+              {
+                "first": true,
+                "success": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

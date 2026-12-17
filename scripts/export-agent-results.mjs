@@ -19,6 +19,7 @@ import { published as verifiedCache } from '../eval/agent/cache/report.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 import { accuracyBudget, verifiedDecision } from '../eval/agent/decision/impact.mjs';
 import { published as verifiedAutomatic } from '../eval/agent/automatic/run.mjs';
+import { published as verifiedBatch } from '../eval/agent/batch/report.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
 
 const source = file => new URL('../eval/agent/' + file, import.meta.url);
@@ -126,7 +127,7 @@ export async function verifiedMixed() {
   return verifyMixed(await mixedProtocol(), JSON.parse(await readText(source('mixed/results.json'))));
 }
 
-export { verifiedCache, verifiedDecision, verifiedAutomatic };
+export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch };
 
 // Inline the exact detector from the pinned study, scoped so its constants
 // cannot collide with another demo. The browser already has jsonObject().
@@ -164,7 +165,8 @@ export async function agentScript() {
     'const mixedReport = ' + JSON.stringify(await verifiedMixed()) + ';\n' +
     'const cacheReport = ' + JSON.stringify(await verifiedCache()) + ';\n' +
     'const decisionReport = ' + JSON.stringify(await verifiedDecision()) + ';\n' +
-    'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n';
+    'const autoReport = ' + JSON.stringify(await verifiedAutomatic()) + ';\n' +
+    'const batchReport = ' + JSON.stringify(await verifiedBatch()) + ';\n';
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -32,6 +32,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="batch">Grouped requests</option>
         <option value="decision">Classification example</option>
         <option value="reuse">Cache reuse</option>
         <option value="mixed">Mixed requests</option>
@@ -59,6 +60,13 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="batch-info" hidden aria-labelledby="batch-title">
+    <div class="heading"><h2 id="batch-title">Individual → grouped</h2>
+      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/batch">Read the study ↗</a>
+    </div>
+    <dl id="batch-totals"></dl>
+    <p id="batch-summary"></p>
+  </section>
   <div id="workloads"></div>
   <section id="cache-info" hidden aria-labelledby="cache-title">
     <h2 id="cache-title">Where the tokens went</h2>
@@ -109,7 +117,8 @@
   </section>
   <section class="notes" aria-labelledby="method">
     <h2 id="method">How to read the results</h2>
-    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every task was repeated three times. No failed answer was retried, so eventual and first-attempt pass counts agree.</p>
+    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every task was repeated three times.</p>
+    <p>Grouped requests allows one individual retry per task if a shared response cannot be split safely. We charge both the original call and the retries. First passes exclude retries. Cost per success uses the final pass count. Other experiments used one attempt per task.</p>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
     <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/delivery">Read the project study ↗</a></p>

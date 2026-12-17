@@ -123,7 +123,9 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
-**What happens inside a real agent?** [Compare 1,140 completed local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and the estimated cost of each correct answer, including failures. The general 30% target remains open. [See the method and failures](eval/agent/README.md).
+**What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
+
+**Can one call handle several requests?** In [288 task evaluations](eval/agent/batch/README.md), grouping short requests cut total trial tokens by **36.8% for Codex** and **32.1% for Claude Code**. Both clients got fewer code repairs right on the first try. A separate language test found seven requests the detector incorrectly marked as safe to group. Grouping stays disabled. [Compare calls, retries and accuracy](https://dattadhebe.github.io/agent-prompt-engineer/agents/#batch).
 
 **Does your task need raw JSON?** On 16 new requests repeated three times, [automatic delivery](eval/agent/automatic/README.md) increased first-pass results from **20 to 37 of 48** for Codex and **4 to 34 of 48** for Claude Code. Estimated cost per correct delivery fell 45.9% and 88.2% respectively. The same model replies went to both consumers. The improvement came entirely from formatting, with identical total spend and token use.
 
