@@ -6,18 +6,20 @@ import { agentScript, verifiedResults } from '../scripts/export-agent-results.mj
 const read = name => readText(new URL('../' + name, import.meta.url));
 const records = JSON.parse(await read('eval/agent/results.json'));
 
-test('the demo includes the two verified experiments', async () => {
+test('the demo includes the four verified experiments', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
-  assert.match(await read('docs/agents/index.html'), /value="selective"/);
+  const html = await read('docs/agents/index.html');
+  for (const variant of ['routine', 'selective', 'direct', 'json']) assert.ok(html.includes('value="' + variant + '"'));
 });
 
-for (const sample of [records, JSON.parse(await read('eval/agent/selective-results.json'))]) {
+const replication = JSON.parse(await read('eval/agent/replication-results.json'));
+for (const sample of [records, JSON.parse(await read('eval/agent/selective-results.json')), replication]) {
 test(sample.optimizer.profile + ' uses the frozen CLI trials and every warmup exactly once', async () => {
   const results = await verifiedResults(sample);
   for (const [agent, groups] of Object.entries(results.observed)) {
-    assert.equal(sample.agents[agent].activations, sample.optimizer.profile === 'routine' ? 36 : 24);
-    assert.deepEqual(sample.agents[agent].arms.baseline, records.agents[agent].arms.baseline);
+    assert.equal(sample.agents[agent].activations, sample.optimizer.profile === 'selective' ? 24 : 36);
+    if (sample !== replication) assert.deepEqual(sample.agents[agent].arms.baseline, records.agents[agent].arms.baseline);
     for (const [task, report] of Object.entries(groups)) {
       for (const arm of ['baseline', 'optimized']) {
         assert.equal(report[arm].attempts, 9);
@@ -35,6 +37,32 @@ test(sample.optimizer.profile + ' uses the frozen CLI trials and every warmup ex
   }
 });
 }
+
+test('JSON delivery keeps identical inference, warmup and cache charges for each consumer', async () => {
+  const saved = JSON.parse(await read('eval/agent/json-results.json'));
+  const results = await verifiedResults(saved);
+  for (const mode of Object.values(results)) {
+    for (const { extraction: report } of Object.values(mode)) {
+      assert.equal(report.baseline.attempts, 30);
+      for (const { baseline, optimized } of [report, ...report.byRepeat]) {
+        for (const key of ['input', 'cacheRead', 'cacheWrite', 'output', 'extraCost', 'projectedCost', 'setup']) {
+          assert.equal(baseline[key], optimized[key]);
+        }
+        assert.ok(optimized.first >= baseline.first);
+      }
+    }
+  }
+  for (const fields of [{ delivered: 'text' }, { answer: 'private' }, { unwrapped: false, first: false, delivered: true },
+    { first: true, success: true, unwrapped: true }]) {
+    const bad = structuredClone(saved);
+    Object.assign(bad.agents.codex.series.trials[0], fields);
+    await assert.rejects(verifiedResults(bad));
+  }
+  const bad = structuredClone(replication);
+  const row = bad.agents.codex.arms.baseline.trials.find(t => 'fenceOnly' in t);
+  Object.assign(row, { first: true, success: true, fenceOnly: true });
+  await assert.rejects(verifiedResults(bad), /diagnostic/);
+});
 
 test('the public exporter rejects altered identities, leaked answers and unmatched conditions', async () => {
   for (const alter of [

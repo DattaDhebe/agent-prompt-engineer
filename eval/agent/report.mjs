@@ -8,6 +8,7 @@ import { gradeCode } from './code-grade.mjs';
 import { score } from './score.mjs';
 import { routine } from './routine.mjs';
 import { selective } from './selective.mjs';
+import { direct } from './direct.mjs';
 
 const units = ['input', 'output', 'cacheRead', 'cacheWrite'];
 const usage = row => Object.fromEntries([...units, 'extraCost'].map(k => [k, row[k]]));
@@ -16,11 +17,13 @@ const json = value => JSON.stringify(value, null, 2) + '\n';
 
 export async function readRun(frozen, agent, arm, stage = 'paired') {
   const routed = stage === 'selective' && arm === 'optimized';
-  const text = await readFile(join(local, agent + '-' + (routed ? stage : arm) + '.jsonl'), 'utf8');
+  const replication = stage === 'replication';
+  const prefix = replication || stage === 'json' ? stage + '-' : '';
+  const text = await readFile(join(local, prefix + agent + '-' + (routed ? stage : arm) + '.jsonl'), 'utf8');
   const [header, ...rows] = text.trimEnd().split('\n').map(line => JSON.parse(line));
   const runtime = await readText(new URL('runtime.mjs', import.meta.url));
-  const profile = routed ? await selective() : await routine();
-  const identity = arm === 'baseline' ? null : profile.identity;
+  const profile = arm === 'baseline' ? null : replication ? await direct() : routed ? await selective() : await routine();
+  const identity = profile?.identity ?? null;
   if (header.agent !== agent || header.arm !== arm || header.cliVersion !== frozen.plan.agents[agent] ||
       !isDeepStrictEqual(identity, header.optimizer) ||
       header.planSha256 !== frozen.planSha256 || header.runtimeSha256 !== sha256(runtime) ||
@@ -65,13 +68,20 @@ export async function assess(item, answer, reviews) {
   return { success: matches(answer, item.expected) };
 }
 
+// A diagnostic only. The raw answer still has to pass the original grader.
+export function fenceOnly(answer, expected) {
+  const outer = /^```(?:json)?[ \t]*\r?\n([\s\S]+?)\r?\n```$/i.exec(answer.trim());
+  return Boolean(outer && matches(outer[1], expected));
+}
+
 // Publish only structured measurements of the synthetic suite. Never forward a
 // raw CLI event, path, request, generated answer or review comment.
-export async function measure(items, run, reviews) {
+export async function measure(items, run, reviews, diagnostics = false) {
   const trials = [];
   for (const row of run.trials) {
     const item = items.find(t => t.id === row.id);
     const result = await assess(item, row.answer, reviews);
+    if (diagnostics && item.workload === 'extraction') result.fenceOnly = fenceOnly(row.answer, item.expected);
     const route = row.route === undefined ? {} : { route: row.route };
     trials.push({ id: row.id, repeat: row.repeat, ...route, ...usage(row), first: result.success, ...result });
   }
@@ -107,10 +117,11 @@ export function compareWorkloads({ plan, items }, arms, cold = false) {
 
 async function main() {
   const [action, stage] = process.argv.slice(2);
-  if (!['blind', 'score'].includes(action) || !['baseline', 'paired', 'selective'].includes(stage)) {
-    throw new Error('Use node eval/agent/report.mjs blind|score baseline|paired|selective');
+  if (!['blind', 'score'].includes(action) || !['baseline', 'paired', 'selective', 'replication'].includes(stage)) {
+    throw new Error('Use node eval/agent/report.mjs blind|score baseline|paired|selective|replication');
   }
-  const frozen = await protocol();
+  const replication = stage === 'replication';
+  const frozen = await protocol(replication ? 'replication' : 'original');
   const arms = stage === 'baseline' ? ['baseline'] : ['baseline', 'optimized'];
   const runs = [];
   for (const agent of Object.keys(frozen.plan.agents)) {
@@ -119,7 +130,7 @@ async function main() {
   const form = join(local, stage + '-review.local.json');
   if (action === 'blind') {
     const forms = blind(frozen.items, runs);
-    if (stage !== 'baseline') {
+    if (stage === 'paired' || stage === 'selective') {
       const prior = stage === 'paired' ? 'baseline' : 'paired';
       const graded = JSON.parse(await readText(join(local, prior + '-review.local.json')));
       for (const item of forms) item.checks = graded.find(x => x.key === item.key)?.checks ?? '';
@@ -137,7 +148,7 @@ async function main() {
   for (const { header, toolsHash, ...run } of runs) {
     const record = records.agents[header.agent] ??= { toolsHash, arms: {} };
     if (toolsHash !== record.toolsHash) throw new Error('Different tool definitions across arms.');
-    record.arms[header.arm] = await measure(frozen.items, run, reviews);
+    record.arms[header.arm] = await measure(frozen.items, run, reviews, replication);
     if (header.arm === 'optimized') record.activations = run.trials.filter(r => r.calls[0].marker).length;
   }
   for (const [agent, record] of Object.entries(records.agents)) {

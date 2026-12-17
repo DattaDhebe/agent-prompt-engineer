@@ -121,7 +121,9 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
-**What happens inside a real agent?** [Compare 216 local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). We tried loading all four checks and selecting one relevant check. Neither experiment consistently saved 30% per successful task while preserving accuracy. We kept the default setup unchanged. [See the method and failures](eval/agent/README.md).
+**What happens inside a real agent?** [Compare 420 local Codex and Claude Code attempts](https://dattadhebe.github.io/agent-prompt-engineer/agents/). Three instruction experiments missed the 30% cost-per-success target across repeated trials. We kept the defaults unchanged. [See the method and failures](eval/agent/README.md).
+
+**Does your code expect one raw JSON object?** An [optional output filter](eval/agent/README.md#raw-json-delivery) removed a single Markdown fence when the contents parsed as an object. Claude Code delivered 29/30 exact answers, up from 3/30. Codex delivered 26/30, up from 22/30. Estimated cost per correct delivery fell 89.7% and 15.4% respectively. Both used the same local model, `qwen2.5-coder:7b`. **Total token use and spending stayed the same.** This result applies only to those extraction tests.
 
 **Without a model** — [Open the browser editor](https://dattadhebe.github.io/agent-prompt-engineer/) or [download the offline HTML](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
 

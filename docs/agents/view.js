@@ -10,6 +10,20 @@ const grid = document.getElementById('workloads');
 const cache = document.getElementById('cache');
 const variant = document.getElementById('variant');
 const methodNote = document.getElementById('methodNote');
+const demo = document.getElementById('try-json');
+const reply = document.getElementById('reply');
+const delivered = document.getElementById('delivered');
+const statusText = document.getElementById('filter-status');
+const copy = document.getElementById('copy');
+
+function preview() {
+  const input = reply.value;
+  const result = jsonObject(input);
+  delivered.value = result;
+  copy.disabled = !result;
+  statusText.textContent = !input ? 'Waiting for a reply.' : result === input ?
+    'Unchanged. No single fenced JSON object found.' : 'Removed one Markdown fence.';
+}
 
 function dollars(value) {
   if (!Number.isFinite(value)) return 'Undefined';
@@ -79,25 +93,66 @@ function card(id, agent, mode, dataset, label) {
 
 function render() {
   const agent = controls.querySelector('input:checked').value;
-  const selected = variant.value === 'selective';
-  const dataset = selected ? selectiveReport : agentReport;
-  const label = selected ? 'Selective' : 'Routine';
-  const cards = Object.keys(workloads).map(id => card(id, agent, cache.value, dataset, label));
+  const [dataset, label] = {
+    routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
+    direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
+  }[variant.value];
+  const reports = dataset[cache.value][agent];
+  const cards = Object.keys(reports).map(id => card(id, agent, cache.value, dataset, label));
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = agent === 'codex' ? 'Codex' : 'Claude Code';
-  decision.textContent = name + ' · ' + count + ' of ' + cards.length +
-    ' workloads meet the target under both cache pricing options. The goal is 30% lower cost with no loss in accuracy.';
-  methodNote.hidden = !selected;
-  methodNote.textContent = selected ? 'The selector recognized 8 of 12 tasks. It left four unchanged. ' +
-    (agent === 'codex' ? 'The test runner prepared the selected instruction in a temporary AGENTS.md before launch. The Codex hook did not activate in an untrusted test project.' :
-      'Claude Code ran a local hook automatically on each request.') : '';
+  demo.hidden = variant.value !== 'json';
+  const { baseline, optimized } = reports.extraction;
+  if (variant.value === 'json') {
+    const note = document.getElementById('delivery').content.firstElementChild.cloneNode(true);
+    const gained = optimized.first - baseline.first;
+    note.querySelector('.gain').textContent = gained + ' more replies passed out of ' + baseline.attempts +
+      '. Both versions used the same ' + (baseline.input + baseline.output + baseline.cacheRead + baseline.cacheWrite)
+        .toLocaleString('en-US') + ' trial tokens. No extra calls were made.';
+    grid.append(note);
+    decision.textContent = name + ' · ' + (count ? 'Raw JSON delivery meets both pricing tests.' :
+      'The raw JSON comparison does not establish a consistent 30% saving.');
+  } else {
+    decision.textContent = name + ' · ' + count + ' of ' + cards.length +
+      ' workloads meet the target under both cache pricing options. The goal is 30% lower cost with no loss in accuracy.';
+  }
+  const notes = {
+    json: 'Ten new extraction requests. We graded each original answer twice, before and after a local formatting step. The model and its prompt stayed the same.',
+    direct: 'Twelve new requests. A one-line instruction asked for direct answers. In extraction, ' +
+      baseline.fenceOnly + ' original and ' + optimized.fenceOnly +
+      ' direct answers failed only because of Markdown fences. All counted as failures.',
+    selective: 'The selector recognized 8 of 12 tasks. It left four unchanged. ' +
+      (agent === 'codex' ? 'The test runner prepared the selected instruction in a temporary AGENTS.md before launch. The Codex hook did not activate in an untrusted test project.' :
+        'Claude Code ran a local hook automatically on each request.'),
+  };
+  methodNote.textContent = notes[variant.value] ?? '';
+  methodNote.hidden = !methodNote.textContent;
 }
 
-if (typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined') {
+if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || typeof selectiveReport === 'undefined' ||
+    typeof directReport === 'undefined' || typeof jsonReport === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   render();
+  preview();
+  reply.addEventListener('input', preview);
+  document.getElementById('clear').addEventListener('click', () => {
+    reply.value = '';
+    preview();
+    reply.focus();
+  });
+  copy.addEventListener('click', async () => {
+    const text = delivered.value;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === delivered.value) statusText.textContent = 'Copied.';
+    } catch {
+      if (text !== delivered.value) return;
+      delivered.select();
+      statusText.textContent = 'Use your device’s copy command.';
+    }
+  });
   controls.hidden = false;
   controls.addEventListener('change', render);
 }

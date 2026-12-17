@@ -1,10 +1,58 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) or inspect the [per-attempt counts and grades](results.json). These figures describe two local command-line clients running the same Ollama model. They cannot predict the bill or accuracy of a hosted Codex or Claude model.
+[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 420 single-turn attempts. We used Codex CLI and Claude Code with the same local Ollama model. These measurements cannot predict the bill or accuracy of a hosted model.
+
+The only result to clear the 30% threshold was **Claude Code delivering raw JSON through a local filter**. All three prompt experiments fell short of consistent savings. The project installer remains unchanged.
+
+## Raw JSON delivery
+
+A parser that expects one JSON object may reject a correct answer wrapped in Markdown. We [froze the filter and ten new requests](https://github.com/DattaDhebe/agent-prompt-engineer/commit/38b8ee8cc900c318b9b256b6554835da6b63c38c) before testing. Each agent made 30 attempts. Each response went to two consumers, one reading the original and one applying the [filter](../../profiles/json-object.mjs). Both had to deliver the exact object on the first try. The filter had no access to expected values.
+
+| Client | Raw → filtered passes by repeat | Total | Estimated cost per correct delivery | Reduction |
+| --- | --- | ---: | ---: | ---: |
+| Claude Code | 1 → 10, 1 → 10, 1 → 9 | 3 → 29 | $0.010892 → $0.001127 | 89.7% |
+| Codex | 6 → 9, 7 → 8, 9 → 9 | 22 → 26 | $0.000733 → $0.000620 | 15.4% |
+
+**No tokens were saved.** The same 47,098 Claude Code trial tokens and 23,556 Codex trial tokens count in full in both alternatives. Each also includes its agent's warmup once per 200 projected uses. More deliveries passed at the same estimated total spend. The reduction was 90%, 90% and 88.9% for Claude Code across repeats. Codex saved 33.3%, 12.5% and 0%, so keep its original behavior. Repricing all input as uncached gives the same percentages. [Inspect all 60 measured attempts](json-results.json).
+
+One of 27 unwrapped Claude Code replies and two of six unwrapped Codex replies still failed the exact-answer test. No raw pass became a failure. This test measures formatting for ten distinct tasks. The model's ability to extract facts did not change.
+
+### Use in an existing JSON pipeline
+
+[Try the filter in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#try-json) with an example or your own reply. It runs locally. Browser text boxes normalize line endings.
+
+From a checkout with Node.js 22 or 24, pipe the **answer text** through the filter before your existing parser. For example, in a shell with a configured [Claude Code print command](https://code.claude.com/docs/en/cli-reference), add the pipe once to a script that receives a task in `$request`.
+
+```sh
+claude -p --output-format text "$request" | node profiles/json-object.mjs
+```
+
+The agent uses your configured provider and may incur charges. To try only the filter offline, run `node profiles/json-object.mjs < reply.txt` in a POSIX shell. In JavaScript, import `jsonObject` and call it on the final text, such as the `result` field from a successful Claude Code JSON envelope. Check the agent's exit status and validate the resulting fields as usual.
+
+Use this step only where one raw object is required. It reads one complete UTF-8 reply, preserves the exact contents of a single plain or JSON fence around a parseable object, and passes other input through. It never sends or stores text. Remove the pipe to disable it. Interactive sessions and project instructions stay unchanged.
+
+## Direct answers
+
+After seeing simulated tool calls and unwanted formatting in the first experiment, we [froze a one-line instruction and twelve fresh requests](https://github.com/DattaDhebe/agent-prompt-engineer/commit/bcf6ebc7a0c976759e7b3031c249c5dacc526f3d). Both agents loaded the instruction automatically in all 72 treatment trials. The same observer verified each original request, the tool definitions and one inference per attempt. A blinded reviewer scored the 30 distinct writing responses together.
+
+| Agent | Workload | Original → direct passes out of 9 | Estimated cost per success |
+| --- | --- | ---: | ---: |
+| Codex | Code fixes | 3 → 4 | $0.001768 → $0.001218 |
+| Codex | Extraction | 6 → 5 | $0.000708 → $0.000948 |
+| Codex | Classification | 3 → 3 | $0.001085 → $0.001113 |
+| Codex | Writing | 1 → 5 | $0.008138 → $0.000935 |
+| Claude Code | Code fixes | 5 → 5 | $0.002053 → $0.001773 |
+| Claude Code | Extraction | 0 → 0 | undefined → undefined |
+| Claude Code | Classification | 3 → 3 | $0.002558 → $0.002075 |
+| Claude Code | Writing | 4 → 4 | $0.002340 → $0.001992 |
+
+Codex passed 13/36 originally and 17/36 with the instruction. Code fixes looked 31.1% cheaper overall, but cost rose 31.7% in the first repeat and estimated savings fell to 28.5% with uncached pricing. Writing had no baseline passes in two repeats. Extraction accuracy fell. Claude Code passed 12/36 in each setup. All three of its measurable cost improvements reversed with uncached pricing. **Keep the original behavior.**
+
+The [predeclared diagnostic](replication-plan.json) found exact objects inside forbidden Markdown fences in eight original and four direct Claude Code replies, and two original and one direct Codex reply. They remain failures in the [144 prompt trials](replication-results.json). This finding motivated the separate JSON experiment above.
 
 ## All four checks
 
-The profile loaded in all 72 experimental trials. **Keep the original behavior on this configuration.** None of the eight comparisons met the target. Codex passed 10/36 without the profile and 8/36 with it. Claude Code passed 11/36 without it and 10/36 with it.
+The profile loaded in all 72 experimental trials. **Keep the original behavior on this configuration.** None of the eight [recorded comparisons](results.json) met the target. Codex passed 10/36 without the profile and 8/36 with it. Claude Code passed 11/36 without it and 10/36 with it.
 
 | Agent | Workload | Original → routine passes | Estimated cost per success, original → routine |
 | --- | --- | ---: | ---: |
@@ -47,13 +95,31 @@ We also tested two optional behaviors on synthetic sequences. Both remain off in
 - **Remembering project commands.** Run `node eval/agent/learn.mjs`. An in-memory learner required two distinct successful sessions for the same project fingerprint. Out of 15 requests it offered four useful hints, skipped ten and gave one stale hint after an environment change. A failed outcome cleared that hint. The hints added 149 characters.
 - **Repeated failures.** Run `node eval/agent/loops.mjs`. One advisory was allowed per turn after three identical failures with no progress. It caught two of three stalls and one stall after a state change. It missed an alternating cycle and warned on one of four productive retries. It never stops a turn.
 
+Run `node eval/agent/loops.mjs --compare` to test alternating failures on 13 additional synthetic sequences. Watching for two failures alternating twice raised detection from 1/5 to 4/5 stalls, but also raised false alarms from 1/8 to 2/8 productive or uncertain sequences. Both rules missed a three-operation cycle. Leave alternating detection off by default.
+
+## Pricing a second model
+
+The [routing calculator](routing.mjs) estimates how cheap a secondary model would need to be to meet the 30% target. Give `routing(plan, rows)` measured pairs from **one agent and workload**. Use the [score format](score.mjs) with `secondary` in place of `optimized` in setup costs and trial arms. Include the cost of failed calls and fallback attempts. The [synthetic tests](../../test/agent-routing.test.mjs) show how to represent repeated trials.
+
+It holds setup and non-token charges fixed and scales the secondary model's four token rates together. A maximum multiplier of 0.5 means the secondary rates must be at most half the baseline rates. The calculator checks each repeat as well as the combined result. A first-attempt regression rules out the affected comparison at any price. Zero passes leave the comparison undefined. No second model has been tested in the live agent runs.
+
+## How other optimizers measure gains
+
+These results come from different models and workloads. Each answers a different cost question.
+
+| Approach | Reported result | What to check locally |
+| --- | --- | --- |
+| [GEPA's lower-cost prompt search](https://gepa.dev/blog/2026/09/29/optimize-cheap-deploy-strong/) | In one HotpotQA comparison, testing candidate prompts on a cheaper model cut optimization cost from $102 to $7. Accuracy after deployment went from 50.4% to 59.4%. | Count tuning once and retest on the deployment model. The dollar comparison covers prompt search. |
+| [Anthropic's dynamic web filtering](https://claude.com/resources/articles/improved-web-search-with-dynamic-filtering) | Across two search benchmarks and two models, input token use fell 24% on average. Sonnet 4.6 improved from 33.3% to 46.6% on BrowseComp. Price-weighted usage rose for Opus 4.6. | Include output and tool costs. A smaller input can still cost more. |
+| [LLMLingua-2, Table 3](https://aclanthology.org/2024.findings-acl.57.pdf#page=7) | On GSM8K, exact match was 78.85% at 2,366 tokens, 79.08% at 457 and 77.79% at 178. | Check each compression level on unseen examples. The shortest setting lost accuracy. |
+
 ## Learning from a rejected rewrite
 
 In a separate direct Ollama test, a failed answer repeated a label requested inside a ticket. The [feedback experiment](feedback.mjs) detected the match and added a fixed reminder to classify the underlying issue. It kept all previous fixed requirements and copied no customer text into the prompt. Run `node eval/agent/feedback.mjs --uses 200` with the recorded model to repeat the 30 calls.
 
 The [recorded result](feedback-results.json) was a rejection. Both prompts passed 5/6 development checks. On nine separate tickets the original passed 9/9 and the revised candidate passed 7/9. Token use fell from 1,218 to 876. With a projected 200 future requests, estimated cost per correct answer **rose 18.8%** from $0.000141 to $0.000168. The revised path paid 5,077 setup tokens including the original experiment and both test rounds. The nine tickets had been used in earlier work, so this test is exploratory. These are direct model calls outside both agents.
 
-## Experiment
+## Original experiment
 
 The [protocol](plan.json) and [12 synthetic tasks](heldout.json) were [committed before collection](https://github.com/DattaDhebe/agent-prompt-engineer/commit/ac2fe4fead7c76d614c3cd153feae8fad766c680). The prompts, acceptance criteria, trial count and volume were fixed before seeing answers. The profile was written without access to the held-out questions or answers. Use separate development examples for future revisions.
 
@@ -66,7 +132,7 @@ Each arm ran 12 tasks three times in a rotating order. Every attempt used a new 
 
 ## Reading the cost estimate
 
-First-attempt accuracy is the number of passing first attempts divided by all attempts. Each workload has three distinct tasks and three repeats, so a single changed answer moves its reported accuracy by 11.1 percentage points. In this experiment eventual and first-attempt accuracy are identical.
+First-attempt accuracy is the number of passing first attempts divided by all attempts. Each prompt experiment has three distinct tasks per workload and three repeats, so a single changed answer moves its reported accuracy by 11.1 percentage points. The separate delivery test has ten tasks and three repeats. Eventual and first-attempt accuracy are identical because there were no retries.
 
 We priced one million input, output, cached read and cache write tokens at $1, $4, $0.10 and $1.25 respectively. These are illustrative rates. Ollama issued no invoice. Each 200-request workload projection includes one warmup at its observed cost, plus the average cost of every attempted task multiplied by 200. Divide by the projected number of successes. Failed trials still cost tokens. Zero successes leave the cost per success undefined. The installer makes no model calls. Local hardware, evaluation, software development and human review costs are excluded.
 
@@ -77,6 +143,24 @@ The same warmup policy did not produce equal cache hits. The first baseline Clau
 Run `node --test` from the repository root with Node.js 22 or 24 to check the frozen inputs, cost calculations and generated demo offline. The public records omit raw answers and transcripts. The offline tests can verify arithmetic and consistency but cannot independently regrade the original private working files.
 
 For fresh results, use a clean checkout, Git, both native CLIs and the exact installed model and versions in the protocol. Set `APE_CLAUDE_BIN` to a native executable if Claude Code is outside PATH. Only the live runs contact local Ollama on port 11434. Each client uses its own isolated temporary directories. The following commands create local checkpoints under `.agent-local/trials/`. Resume interrupted collection with the same command. Keep that folder private.
+
+### Raw JSON delivery and direct answers
+
+The [JSON delivery plan](json-plan.json) and [direct answer plan](replication-plan.json) inherit the original settings. They use independent requests and separate checkpoints. You can run either without collecting the original suite.
+
+```sh
+node eval/agent/json.mjs collect
+node eval/agent/json.mjs score
+```
+
+```sh
+node eval/agent/direct.mjs
+node eval/agent/report.mjs blind replication
+```
+
+Have a reviewer fill only the `checks` fields in `replication-review.local.json` with four binary digits in rubric order, 1 for pass and 0 for fail. Keep them blind to client, cost, arm and repeat. Run `node eval/agent/report.mjs score replication`. The two experiments write structured results to `json-measurements.local.json` and `replication-measurements.local.json`.
+
+### Original and selective instructions
 
 ```sh
 node eval/agent/collect.mjs codex

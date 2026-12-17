@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assess, blind, compareWorkloads, measure } from '../eval/agent/report.mjs';
+import { delivery, deliveryPair } from '../eval/agent/json.mjs';
 
 const item = { id: 'a', workload: 'writing', request: 'Write a note.', rubric: ['a', 'b', 'c', 'd'] };
 const answer = 'sample response';
@@ -57,4 +58,19 @@ test('agent evaluation uses strict JSON, literal labels and executable repair te
   assert.equal((await assess(classification, 'Ready')).success, false);
   assert.equal((await assess(code, 'function solve(n) { return n+1 }')).success, true);
   assert.equal((await assess(code, 'function solve(n) { return 3 }')).success, false);
+});
+
+test('fenced objects stay failures in prompt tests and only count in a separate delivery comparison', async () => {
+  const items = [{ id: 'a', workload: 'extraction', expected: { count: 2 } }];
+  const answers = ['```json\n{"count":2}\n```', '```json\n{"count":1}\n```', '{"count":2}', 'answer: {"count":2}'];
+  const data = { ...run, trials: answers.map((answer, i) => ({ ...row, answer, repeat: i + 1 })) };
+  const strict = await measure(items, data, [], true);
+  assert.deepEqual(strict.trials.map(r => r.fenceOnly), [true, false, false, false]);
+  assert.deepEqual(strict.trials.map(r => r.success), [false, false, true, false]);
+  const delivered = await delivery(items, data);
+  assert.deepEqual(delivered.trials.map(r => r.unwrapped), [true, true, false, false]);
+  const pair = deliveryPair(delivered);
+  assert.deepEqual(pair.baseline, await measure(items, data, []));
+  assert.deepEqual(pair.optimized.trials.map(r => r.first), [true, false, true, false]);
+  assert.doesNotMatch(JSON.stringify(delivered), /answer|count|calls/);
 });

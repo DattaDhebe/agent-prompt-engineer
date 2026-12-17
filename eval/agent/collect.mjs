@@ -8,10 +8,31 @@ import { executable, localModel, session } from './runtime.mjs';
 
 const path = name => new URL(name, import.meta.url);
 export const local = fileURLToPath(path('../../.agent-local/trials/'));
-export async function protocol() {
-  const text = await readText(path('plan.json'));
+export async function protocol(suite = 'original') {
+  const inputs = { original: 'heldout.json', replication: 'replication.json', json: 'json-requests.json' };
+  if (!Object.hasOwn(inputs, suite)) throw new Error('Unknown suite.');
+  let text = await readText(path('plan.json'));
   const plan = JSON.parse(text);
-  const raw = await readText(path('heldout.json'));
+  if (suite !== 'original') {
+    const baseHash = sha256(text);
+    text = await readText(path(suite + '-plan.json'));
+    const extension = JSON.parse(text);
+    if (extension.basePlanSha256 !== baseHash ||
+        extension.runtimeSha256 !== sha256(await readText(path('runtime.mjs')))) {
+      throw new Error('Experiment controls changed.');
+    }
+    plan.suiteSha256 = extension.suiteSha256;
+    if (suite === 'replication') plan.profile = extension.profile;
+    if (suite === 'json') {
+      if (extension.filterSha256 !== sha256(await readText(path('../../profiles/json-object.mjs')))) {
+        throw new Error('JSON filter changed.');
+      }
+      plan.filterSha256 = extension.filterSha256;
+      plan.workloads = extension.workloads;
+      plan.tasksPerWorkload = extension.tasksPerWorkload;
+    }
+  }
+  const raw = await readText(path(inputs[suite]));
   if (sha256(raw) !== plan.suiteSha256) throw new Error('Held-out tasks changed.');
   const items = JSON.parse(raw);
   const groups = plan.workloads.map(w => items.filter(item => item.workload === w));
@@ -65,10 +86,16 @@ export function parseTurn(agent, stdout) {
 }
 
 export async function collect(agent, arm = 'baseline', options = {}) {
-  const { plan, schedule, planSha256 } = await protocol();
+  const { plan, schedule, planSha256 } = await protocol(options.suite);
   if (!Object.hasOwn(plan.agents, agent)) throw new Error('Choose codex or claude.');
   if (arm !== 'baseline' && arm !== 'optimized') throw new Error('Unknown arm.');
   const adaptive = options.variant === 'selective';
+  if (options.suite === 'json' && (arm !== 'baseline' || Object.keys(options).length !== 1)) {
+    throw new Error('The JSON filter comparison uses only the original response.');
+  }
+  if (options.suite === 'replication' && (adaptive || (arm === 'optimized' && options.marker !== plan.profile))) {
+    throw new Error('Unexpected replication profile.');
+  }
   const profile = adaptive ? options.forRequest : options.prepare && options.marker;
   if ((arm === 'optimized') !== Boolean(profile)) throw new Error('Invalid setup.');
   const cliVersion = execFileSync(executable(agent), ['--version'], { encoding: 'utf8' }).trim();
@@ -77,7 +104,8 @@ export async function collect(agent, arm = 'baseline', options = {}) {
   const runtimeSha256 = sha256(await readText(path('runtime.mjs')));
   const header = { agent, arm, cliVersion, planSha256, runtimeSha256, optimizer: options.identity ?? null };
   await mkdir(local, { recursive: true });
-  const file = join(local, agent + '-' + (adaptive ? 'selective' : arm) + '.jsonl');
+  const prefix = options.suite && options.suite !== 'original' ? options.suite + '-' : '';
+  const file = join(local, prefix + agent + '-' + (adaptive ? 'selective' : arm) + '.jsonl');
   try {
     await writeFile(file, JSON.stringify(header) + '\n', { flag: 'wx' });
   } catch (error) {

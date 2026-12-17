@@ -4,7 +4,10 @@ import { pathToFileURL } from 'node:url';
 import { protocol } from '../eval/agent/collect.mjs';
 import { routine } from '../eval/agent/routine.mjs';
 import { selective } from '../eval/agent/selective.mjs';
+import { direct } from '../eval/agent/direct.mjs';
+import { deliveryPair } from '../eval/agent/json.mjs';
 import { select } from '../profiles/select.mjs';
+import { jsonObject } from '../profiles/json-object.mjs';
 import { compareWorkloads } from '../eval/agent/report.mjs';
 import { readText, sha256 } from '../eval/run.mjs';
 
@@ -17,26 +20,32 @@ function exact(object, keys) {
 
 // Check the public, numeric records before emitting the same scorecards the CLI uses.
 export async function verifiedResults(records) {
-  const frozen = await protocol();
+  const replication = records.optimizer?.profile === 'direct';
+  const delivery = records.optimizer?.profile === 'json';
+  const frozen = await protocol(delivery ? 'json' : replication ? 'replication' : 'original');
   const { plan, schedule } = frozen;
   const routed = records.optimizer?.profile === 'selective';
-  const profile = routed ? await selective() : await routine();
+  const identity = delivery ? { profile: 'json', filter: plan.filterSha256 } :
+    (replication ? await direct() : routed ? await selective() : await routine()).identity;
   exact(records, ['planSha256', 'runtimeSha256', 'optimizer', 'agents']);
   if (records.planSha256 !== frozen.planSha256 ||
       records.runtimeSha256 !== sha256(await readText(source('runtime.mjs'))) ||
-      !isDeepStrictEqual(records.optimizer, profile.identity)) throw new Error('Benchmark sources changed.');
+      !isDeepStrictEqual(records.optimizer, identity)) throw new Error('Benchmark sources changed.');
   const agents = Object.keys(plan.agents);
   exact(records.agents, agents);
   const results = { observed: {}, cold: {} };
   for (const agent of agents) {
     const record = records.agents[agent];
-    exact(record, ['toolsHash', 'activations', 'arms']);
+    exact(record, delivery ? ['toolsHash', 'series'] : ['toolsHash', 'activations', 'arms']);
     const expected = routed ? schedule.slice(1).filter(item => select(item.request)).length : schedule.length - 1;
-    if (!/^[a-f0-9]{64}$/.test(record.toolsHash) || record.activations !== expected) {
+    if (typeof record.toolsHash !== 'string' || !/^[a-f0-9]{64}$/.test(record.toolsHash) ||
+        (!delivery && record.activations !== expected)) {
       throw new Error('Missing activation or tool evidence.');
     }
-    exact(record.arms, ['baseline', 'optimized']);
-    for (const [arm, series] of Object.entries(record.arms)) {
+    if (delivery) exact(record.series, ['setup', 'trials']);
+    const arms = delivery ? deliveryPair(record.series) : record.arms;
+    exact(arms, ['baseline', 'optimized']);
+    for (const [arm, series] of Object.entries(arms)) {
       exact(series, ['setup', 'trials']);
       const { setup, trials } = series;
       exact(setup, usageKeys);
@@ -44,10 +53,15 @@ export async function verifiedResults(records) {
       if (trials.length !== schedule.length - 1) throw new Error('Incomplete trial series.');
       for (const [index, row] of trials.entries()) {
         const { id, repeat } = schedule[index + 1];
-        const writing = frozen.items.find(item => item.id === id).workload === 'writing';
+        const { workload } = frozen.items.find(item => item.id === id);
+        const diagnostic = replication && workload === 'extraction';
+        if (diagnostic && (typeof row.fenceOnly !== 'boolean' || (row.fenceOnly && row.success))) {
+          throw new Error('Invalid JSON failure diagnostic.');
+        }
         const usesRoute = routed && arm === 'optimized';
         if (usesRoute && row.route !== select(schedule[index + 1].request)) throw new Error('Invalid route.');
-        exact(row, ['id', 'repeat', 'first', 'success', ...usageKeys, ...(writing ? ['checks'] : []),
+        exact(row, ['id', 'repeat', 'first', 'success', ...usageKeys,
+          ...(workload === 'writing' ? ['checks'] : []), ...(diagnostic ? ['fenceOnly'] : []),
           ...(usesRoute ? ['route'] : [])]);
         if (row.id !== id || row.repeat !== repeat || row.output <= 0 || row.input + row.cacheRead === 0 ||
             row.success !== row.first) {
@@ -55,8 +69,14 @@ export async function verifiedResults(records) {
         }
       }
     }
-    results.observed[agent] = compareWorkloads(frozen, record.arms);
-    results.cold[agent] = compareWorkloads(frozen, record.arms, true);
+    results.observed[agent] = compareWorkloads(frozen, arms);
+    results.cold[agent] = compareWorkloads(frozen, arms, true);
+    if (replication) {
+      for (const [arm, series] of Object.entries(record.arms)) {
+        const count = series.trials.filter(row => row.fenceOnly).length;
+        for (const mode of ['observed', 'cold']) results[mode][agent].extraction[arm].fenceOnly = count;
+      }
+    }
   }
   return results;
 }
@@ -64,7 +84,10 @@ export async function verifiedResults(records) {
 export async function agentScript() {
   const records = JSON.parse(await readText(source('results.json')));
   const candidate = JSON.parse(await readText(source('selective-results.json')));
-  if (records.optimizer.profile !== 'routine' || candidate.optimizer.profile !== 'selective') {
+  const replication = JSON.parse(await readText(source('replication-results.json')));
+  const delivery = JSON.parse(await readText(source('json-results.json')));
+  if (records.optimizer.profile !== 'routine' || candidate.optimizer.profile !== 'selective' ||
+      replication.optimizer.profile !== 'direct' || delivery.optimizer.profile !== 'json') {
     throw new Error('Unexpected experiment.');
   }
   for (const [agent, r] of Object.entries(records.agents)) {
@@ -72,8 +95,11 @@ export async function agentScript() {
       !isDeepStrictEqual(candidate.agents[agent].arms.baseline, r.arms.baseline)) throw new Error('Mismatched baseline.');
   }
   return '// Generated by scripts/export-agent-results.mjs\n' +
+    jsonObject.toString().replaceAll('\r\n', '\n') + '\n' +
     'const agentReport = ' + JSON.stringify(await verifiedResults(records)) + ';\n' +
-    'const selectiveReport = ' + JSON.stringify(await verifiedResults(candidate)) + ';\n';
+    'const selectiveReport = ' + JSON.stringify(await verifiedResults(candidate)) + ';\n' +
+    'const directReport = ' + JSON.stringify(await verifiedResults(replication)) + ';\n' +
+    'const jsonReport = ' + JSON.stringify(await verifiedResults(delivery)) + ';\n';
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

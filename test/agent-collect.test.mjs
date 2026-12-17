@@ -61,6 +61,32 @@ test('one warmup precedes all repeat rotations and only requests go on the sched
   }
 });
 
+test('fresh experiments share the controls and never reuse a held-out request', async () => {
+  const base = await protocol();
+  const seen = new Set(base.items.map(item => item.request.trim()));
+  for (const suite of ['replication', 'json']) {
+    const { items, plan, schedule, planSha256 } = await protocol(suite);
+    const manifest = await fixture(suite + '-plan');
+    assert.equal(planSha256, manifest.hash);
+    assert.equal(manifest.data.basePlanSha256, base.planSha256);
+    for (const key of ['runtime', 'agents', 'rates', 'repeats', 'uses', 'target', 'scoring', 'conditions']) {
+      assert.deepEqual(plan[key], base.plan[key]);
+    }
+    assert.equal(schedule.length, 1 + 3 * (suite === 'json' ? 10 : 12));
+    for (const item of items) {
+      const request = item.request.trim();
+      assert.ok(request && !seen.has(request));
+      seen.add(request);
+      assert.deepEqual(schedule.filter(t => t.id === item.id).map(t => t.repeat), [1, 2, 3]);
+      if (item.workload === 'extraction') assert.equal(Object.getPrototypeOf(item.expected), Object.prototype);
+      if (item.workload === 'classification') assert.ok(item.expected.trim());
+      if (item.workload === 'code') assert.ok(item.tests.length >= 5);
+      if (item.workload === 'writing') assert.equal(item.rubric.length, 4);
+    }
+  }
+  await assert.rejects(protocol('other'), /Unknown suite/);
+});
+
 const message = text => ({ type: 'item.completed', item: { type: 'agent_message', text } });
 const completed = counts => ({ type: 'turn.completed', usage: {
   input_tokens: 30, cached_input_tokens: 10, output_tokens: 8, ...counts,
