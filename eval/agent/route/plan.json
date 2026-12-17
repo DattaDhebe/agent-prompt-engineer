@@ -1,0 +1,35 @@
+{
+  "question": "Can the compact role save at least 30% per correct task with a second local model? Separately, at what relative token rates could switching models meet the same thresholds with stock instructions?",
+  "secondary": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "scope": "Read-only experiments only. Original uses Qwen2.5 Coder 7B with the stock role. Small uses Qwen3 4B Instruct with the stock role. Compact uses that same 4B model with the previously frozen common role on every turn and a stable temporary path for empty Codex homes within each block. The latter is a combined intervention in Codex. Apply the current automatic JSON formatter to all three setups. Require exact client, model, role, project and tool signatures. Restrict role replacement to the pinned isolated test project. No answer reuse, tool execution, adaptive routing, retries or fallback. Preserve every interrupted block and disqualify comparisons with missing usage. No replacement attempts.",
+  "design": "Freeze 24 fresh independent tasks, six per workload. Rotate the order of the three setups and the order of the tasks over three repeats. Alternate which client goes first. Match requests and order within each repeat. Use native clients, default reasoning, the same temporary project and a fresh isolated home each turn. Restart local Ollama with empty cache, one slot, 12288 context and ten minute keepalive for every block. Uniform relay and CLI deadlines of 300 and 330 seconds. Count all 432 scheduled attempts and 18 cold warmups. Exclude preflight probes on an unrelated question. No paid APIs.",
+  "grading": "Require all executable checks on a single JavaScript function, an exact JSON object or exact case-sensitive label, or all four writing criteria by majority of three independent blinded AI reviewers per distinct response to the same writing request. No task edits, answer edits, tuning or case exclusions. Publish only synthetic tasks, sanitized grades, votes, usage and configuration identifiers. Record both raw and delivered grades.",
+  "decision": "Use two price views, the observed cache pricing and reads at full input price. In each client and workload, include all failed attempts, warmup once per 200 future requests using its measured setup per repeat and mean setup for pooled results, tool charges and cache reads and writes. Require 30 percent lower estimated cost per success, no first-attempt accuracy decline overall and in each repeat at both prices, and no inconclusive comparisons or unmetered calls. Zero successes leave cost per success undefined. Because this change affects all requests, all four workloads must qualify together in a client. Never activate a subset or enable this unreplicated study in the launcher.",
+  "diagnostic": "Only small versus compact can qualify. Report original versus small separately, holding published token rates equal as a reference. For 30% and 50% savings compute the largest common multiplier on all secondary token prices including warmup that clears the pooled and three individual comparisons in each price view. Suppress a threshold on any first-pass decline or zero successes. Treat this as a hypothetical price bound. Never infer a provider bill, local power cost or same-model saving from a model switch.",
+  "sources": {
+    "code.json": "800951c7b58340a3a449d40d89969399e254fc3d27356f785037c3bee539785a",
+    "exact.json": "88f9167398b4148abffc02c48e30ed08b5a2959f41b41451577ba90960709c6d",
+    "writing.json": "aba2f66d0884988757e9376fa5827aef901f04e79703465abe4e687a47c643e7",
+    "client.mjs": "e3465a7c187b70dc66ef85e027dde33e954dfe73ad4e65e929f2a2160ddd9869",
+    "native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "run.mjs": "57314cea9f7e336307aebc12f893a39c1b1ff7bbfa2a1a50aac9b9b3294e9c46",
+    "report.mjs": "442dc7934d1fdcf4a361e45e6f9b38a278da5b58f71036909b2836cb3e736969",
+    "limits.mjs": "a52b070da2457c786e04a5c927afb73f95c68e345950e8d7de0d72d143fc5acd",
+    "../checks/plan.json": "605ff3e28848cc9cffbf5634e9c2a35829db266b17647ca3db843341512dfcf6",
+    "../checks/run.mjs": "45c28308786924380d2f094dc600176d0a0fe243ef392fd594dbd700820d76f5",
+    "../common/client.mjs": "fc7aaab1a87cbbdb5b57c865cd0449f9d086ed1ca5c659c74719806d849c68cd",
+    "../common/role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../brief/report.mjs": "5a798b666d67ec1dc8633def164ad2ce2cd1bb9439ab13bcd6bb83470025422f",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../../../profiles/raw-json.mjs": "c1fc7560dd2be3ba0c3802375271ab131c3516cbed9eff692d6aabb1462c858a",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72",
+    "../../../profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4"
+  }
+}

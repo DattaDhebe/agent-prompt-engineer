@@ -1,0 +1,106 @@
+[
+  {
+    "id": "route-extraction-01",
+    "workload": "extraction",
+    "request": "I need to update the shuttle board. The 08:40 departure from Bay 3 has moved to Bay 6. It still leaves at 08:40 and goes straight to Cedar Wharf. The return trip uses Bay 2. For the outbound trip, give me only one JSON object with exactly these keys, destination (string), departure (string in HH:MM), and bay (integer).",
+    "expected": {
+      "destination": "Cedar Wharf",
+      "departure": "08:40",
+      "bay": 6
+    }
+  },
+  {
+    "id": "route-extraction-02",
+    "workload": "extraction",
+    "request": "Turn this packing note into a single JSON object and output nothing else. Use only order_id (string, keep any leading zeros), packed (integer), backordered (integer), and tracking (string or null if missing). Order 00472 is for 12 enamel mugs. Nine are packed and the remaining three are on backorder. The label will be issued tomorrow.",
+    "expected": {
+      "order_id": "00472",
+      "packed": 9,
+      "backordered": 3,
+      "tracking": null
+    }
+  },
+  {
+    "id": "route-extraction-03",
+    "workload": "extraction",
+    "request": "Which workshops are we running on Saturday? The printed schedule lists Bookbinding, Ink Mixing, and Paper Marbling, in that order. Ink Mixing has since moved to Sunday. We added Stamp Making as the last Saturday session. All Saturday workshops are free, but the Sunday session costs $8. Reply with a single JSON object only. Its two fields must be sessions (array of Saturday titles in running order, preserving capitalization) and free (boolean indicating whether every Saturday workshop is free).",
+    "expected": {
+      "sessions": [
+        "Bookbinding",
+        "Paper Marbling",
+        "Stamp Making"
+      ],
+      "free": true
+    }
+  },
+  {
+    "id": "route-extraction-04",
+    "workload": "extraction",
+    "request": "Please capture the latest room booking for the quarterly review. The draft held Alder for 16 people on 6 May 2027. The confirmed booking is for Birch on 7 May 2027 with a headcount of 14. The room seats 20. A projector was requested but is still awaiting approval. Return just one JSON object with exactly room (string), date (YYYY-MM-DD string), attendees (integer), and projector_confirmed (boolean).",
+    "expected": {
+      "room": "Birch",
+      "date": "2027-05-07",
+      "attendees": 14,
+      "projector_confirmed": false
+    }
+  },
+  {
+    "id": "route-extraction-05",
+    "workload": "extraction",
+    "request": "The shop receipt shows a subtotal of $46.50, a $5 coupon applied at checkout, and $3.32 in tax. The amount charged was $44.82. A $10 voucher printed below the total is for a future visit. Output only a single JSON object using exactly the keys subtotal, discount, tax, and charged. Each value must be an integer in cents. Record the applied discount as a positive amount.",
+    "expected": {
+      "subtotal": 4650,
+      "discount": 500,
+      "tax": 332,
+      "charged": 4482
+    }
+  },
+  {
+    "id": "route-extraction-06",
+    "workload": "extraction",
+    "request": "I am filling out a maintenance log for pump P-18. At 09:10 the technician flagged a rattle and a loose guard on P-18. At 09:25 a leak was found on P-19. By 10:00 the guard on P-18 was secure, but the rattle remained. There is no scheduled follow-up yet. Give me one JSON object and nothing else, with just asset (string), open_issues (array of lowercase issue names still open on P-18, without articles), and next_visit (YYYY-MM-DD string or null if unscheduled).",
+    "expected": {
+      "asset": "P-18",
+      "open_issues": [
+        "rattle"
+      ],
+      "next_visit": null
+    }
+  },
+  {
+    "id": "route-classification-01",
+    "workload": "classification",
+    "request": "Route this customer message to Billing, Delivery, or Returns. Choose the team responsible for the action requested. Reply with the exact case-sensitive label alone. “The parcel took two extra days, but everything arrived in good shape. Could you send me an itemized invoice for my records?”",
+    "expected": "Billing"
+  },
+  {
+    "id": "route-classification-02",
+    "workload": "classification",
+    "request": "For our library desk, return only one label exactly as written, Renew, Hold, or Transfer. Renew extends a current loan. Hold reserves a title for a future borrower. Transfer sends an available copy to a different branch for pickup and takes precedence over Hold when both apply. A reader wants us to set aside the available North Branch copy and send it to East Branch for collection.",
+    "expected": "Transfer"
+  },
+  {
+    "id": "route-classification-03",
+    "workload": "classification",
+    "request": "How should I mark this test run? Use PASS if every required check succeeded, FAIL if any required check failed, and INCOMPLETE if a required check was skipped and none failed. Optional checks do not affect the result. The required import and export checks passed. The optional speed check failed. The required restore check never ran. Output the uppercase label only.",
+    "expected": "INCOMPLETE"
+  },
+  {
+    "id": "route-classification-04",
+    "workload": "classification",
+    "request": "Pick the right shelf tag for a donated board game. Use ready for a complete, playable set, repair for a set we can fix with supplies on hand, and recycle for an unplayable set we cannot fix here. Cosmetic wear is fine. The box has scuffed corners, but all pieces are present and the game plays normally. Respond with just the lowercase tag.",
+    "expected": "ready"
+  },
+  {
+    "id": "route-classification-05",
+    "workload": "classification",
+    "request": "Choose one exact, case-sensitive status for the museum newsletter, Draft, Review, or Scheduled. A story is Draft until the text is complete, Review while it awaits sign-off or a confirmed send date, and Scheduled once both are in place. The editor signed off on the finished text yesterday. Friday is penciled in and the newsletter team still needs to confirm it. Give only the status.",
+    "expected": "Review"
+  },
+  {
+    "id": "route-classification-06",
+    "workload": "classification",
+    "request": "Sort this volunteer shift by its start time. Before 12:00 is Morning, 12:00 through 16:59 is Afternoon, and 17:00 onward is Evening. Use the revised start if there was a change. The setup crew was due at 16:30 and now starts at 17:00. Cleanup ends at 19:30. Return only the matching label with the capitalization shown.",
+    "expected": "Evening"
+  }
+]

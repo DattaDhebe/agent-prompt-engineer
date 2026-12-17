@@ -1,0 +1,68 @@
+[
+  {
+    "id": "route-writing-01",
+    "workload": "writing",
+    "request": "Draft a friendly 35–55 word group chat message for our walking club. Tell everyone that Saturday’s walk now starts at 9 a.m. at the canal bridge. Ask them to bring water and reply by Friday if they are coming. Leave out the old meeting point and any speculation about the weather.",
+    "rubric": [
+      "Provides a friendly group chat message of 35–55 words.",
+      "Gives the updated Saturday start time of 9 a.m. and the canal bridge meeting point.",
+      "Asks readers to bring water and reply by Friday if attending.",
+      "Omits the old meeting point and speculation about the weather."
+    ]
+  },
+  {
+    "id": "route-writing-02",
+    "workload": "writing",
+    "request": "Write the body of a courteous customer support email in 45–70 words. Apologize for the chipped bowl and confirm that a free replacement has shipped. Explain that the customer can keep the damaged bowl and that tracking will arrive by email tomorrow. Avoid promising a delivery date or offering a refund.",
+    "rubric": [
+      "Delivers a courteous email body of 45–70 words without a subject line.",
+      "Apologizes for the chipped bowl and confirms shipment of a free replacement.",
+      "Says the customer can keep the damaged bowl and will receive tracking by email tomorrow.",
+      "Makes no delivery date promise or refund offer."
+    ]
+  },
+  {
+    "id": "route-writing-03",
+    "workload": "writing",
+    "request": "Please write a calm, plain-language sign for a library entrance in 30 words or fewer. Say that the upstairs reading room is closed today for painting. Direct visitors to the quiet tables on the ground floor. Give no reopening time.",
+    "rubric": [
+      "Provides calm, plain-language sign copy of at most 30 words.",
+      "Says the upstairs reading room is closed today for painting.",
+      "Directs visitors to quiet tables on the ground floor.",
+      "Omits any reopening time."
+    ]
+  },
+  {
+    "id": "route-writing-04",
+    "workload": "writing",
+    "request": "I need a concise, matter-of-fact project update for the team channel. Use exactly three bullets and stay under 60 words total. In the first bullet, report that 18 of 20 product pages are live. In the second, say that the remaining two are waiting for image approval. In the third, ask the design team to review the images by noon Thursday without blaming anyone for the delay.",
+    "rubric": [
+      "Uses a matter-of-fact tone, exactly three bullets, and fewer than 60 words in total.",
+      "The first bullet states that 18 of 20 product pages are live.",
+      "The second bullet says two remaining pages await image approval.",
+      "The third bullet asks the design team to review the images by noon Thursday without assigning blame."
+    ]
+  },
+  {
+    "id": "route-writing-05",
+    "workload": "writing",
+    "request": "Write an inviting 40–60 word newsletter blurb for our neighborhood seed swap. Include the courtyard venue and the Sunday hours of 10 a.m. to noon. Make it clear that anyone can attend for free, even people without seeds to trade. End with a request to label any seeds people bring, and skip hashtags.",
+    "rubric": [
+      "Offers an inviting newsletter blurb of 40–60 words.",
+      "Names the courtyard and gives the Sunday hours of 10 a.m. to noon.",
+      "States that attendance is free and people without seeds are welcome.",
+      "Ends by asking contributors to label their seeds and uses no hashtags."
+    ]
+  },
+  {
+    "id": "route-writing-06",
+    "workload": "writing",
+    "request": "Can you draft a warm, professional note declining a panel invitation? Keep it to two sentences and no more than 45 words. In the first sentence, thank the organizers and decline the April panel because of a teaching commitment. In the second, welcome future invitations. Avoid suggesting dates or naming a substitute.",
+    "rubric": [
+      "Writes a warm, professional note of exactly two sentences and at most 45 words.",
+      "The first sentence thanks the organizers and declines the April panel because of a teaching commitment.",
+      "The second sentence welcomes future invitations.",
+      "Offers no dates or substitute speaker."
+    ]
+  }
+]

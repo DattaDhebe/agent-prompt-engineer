@@ -1,0 +1,109 @@
+[
+  {
+    "id": "route-code-01",
+    "workload": "code",
+    "request": "Fix this JavaScript display name formatter. Join the nonblank strings from first, middle and last, in that order, with one space between them. Trim each part and keep its internal spacing. Use 'Guest' if no parts qualify. Return only the corrected function.\n\nfunction solve(input) {\n  return [input.first, input.middle, input.last].filter(Boolean).join(' ').trim() || 'Guest';\n}",
+    "tests": [
+      {"input":{"first":"Alma","middle":"N.","last":"Reyes"},"expected":"Alma N. Reyes"},
+      {"input":{"first":"Chen","last":"Wu"},"expected":"Chen Wu"},
+      {"input":{"last":"  Ruiz  "},"expected":"Ruiz"},
+      {"input":{"middle":"   Li\t"},"expected":"Li"},
+      {"input":{"first":"  Kay ","middle":" J.  ","last":" Iyer "},"expected":"Kay J. Iyer"},
+      {"input":{"first":"Jo","middle":" \t ","last":"Bo"},"expected":"Jo Bo"},
+      {"input":{"first":" Jean  Paul ","middle":null,"last":" van  Dijk "},"expected":"Jean  Paul van  Dijk"},
+      {"input":{"first":17,"middle":"Luz","last":false},"expected":"Luz"},
+      {"input":{"first":true,"middle":["Ada"],"last":42},"expected":"Guest"},
+      {"input":{"first":"","middle":null,"last":"\n \t"},"expected":"Guest"},
+      {"input":{},"expected":"Guest"}
+    ]
+  },
+  {
+    "id": "route-code-02",
+    "workload": "code",
+    "request": "Fix this JavaScript cart subtotal. Return the total in cents for all lines except those marked removed. Each line has a nonnegative unit price in cents and a positive integer qty. The unit price is saleCents if supplied and non-null, otherwise cents. Return only the corrected function.\n\nfunction solve(input) {\n  return input.reduce((sum, line) => sum + (line.saleCents || line.cents) * line.qty, 0);\n}",
+    "tests": [
+      {"input":[{"cents":240,"qty":2},{"cents":75,"qty":3}],"expected":705},
+      {"input":[{"cents":199,"qty":4,"saleCents":149}],"expected":596},
+      {"input":[{"cents":1200,"qty":2,"saleCents":0}],"expected":0},
+      {"input":[{"cents":710,"qty":1,"saleCents":null}],"expected":710},
+      {"input":[{"cents":500,"qty":4,"removed":true}],"expected":0},
+      {"input":[{"cents":125,"qty":3,"removed":false},{"cents":100,"qty":2,"removed":true}],"expected":375},
+      {"input":[{"cents":800,"qty":2,"removed":true,"saleCents":500},{"cents":420,"qty":2,"saleCents":399}],"expected":798},
+      {"input":[{"cents":180,"qty":3,"saleCents":0},{"cents":80,"qty":1},{"cents":125,"qty":2,"saleCents":109}],"expected":298},
+      {"input":[{"cents":0,"qty":5},{"cents":1,"qty":11,"saleCents":null,"removed":false}],"expected":11},
+      {"input":[],"expected":0}
+    ]
+  },
+  {
+    "id": "route-code-03",
+    "workload": "code",
+    "request": "Fix this JavaScript parking meter. Return the number of billable blocks for one visit. Entry and exit are integer minutes after midnight from 0 to 1439. An earlier exit means the next day. Equal times mean zero duration. The first 10 minutes are free, then each started 15-minute block counts. Return only the corrected function.\n\nfunction solve(input) {\n  const minutes = input.exit - input.entry;\n  return Math.max(0, Math.floor((minutes - 10) / 15));\n}",
+    "tests": [
+      {"input":{"entry":600,"exit":655},"expected":3},
+      {"input":{"entry":500,"exit":532},"expected":2},
+      {"input":{"entry":450,"exit":450},"expected":0},
+      {"input":{"entry":0,"exit":9},"expected":0},
+      {"input":{"entry":100,"exit":110},"expected":0},
+      {"input":{"entry":100,"exit":111},"expected":1},
+      {"input":{"entry":100,"exit":125},"expected":1},
+      {"input":{"entry":100,"exit":126},"expected":2},
+      {"input":{"entry":1439,"exit":0},"expected":0},
+      {"input":{"entry":1430,"exit":1},"expected":1},
+      {"input":{"entry":1410,"exit":25},"expected":3},
+      {"input":{"entry":1,"exit":0},"expected":96}
+    ]
+  },
+  {
+    "id": "route-code-04",
+    "workload": "code",
+    "request": "Fix this JavaScript support queue. Return the IDs of open tickets in descending numeric priority, keeping the original order for ties. Return at most limit IDs. The limit is a nonnegative integer, or null or absent for no cap. Leave the input unchanged. Return only the corrected function.\n\nfunction solve(input) {\n  return input.tickets.sort((a, b) => b.priority - a.priority)\n    .slice(0, input.limit || input.tickets.length)\n    .filter(ticket => ticket.status === 'open')\n    .map(ticket => ticket.id);\n}",
+    "tests": [
+      {"input":{"tickets":[{"id":"T1","status":"open","priority":2},{"id":"T2","status":"open","priority":10},{"id":"T3","status":"open","priority":1}]},"expected":["T2","T1","T3"],"preserveInput":true},
+      {"input":{"tickets":[{"id":"A","status":"closed","priority":5},{"id":"B","status":"open","priority":3}],"limit":1},"expected":["B"],"preserveInput":true},
+      {"input":{"tickets":[{"id":"Y","status":"open","priority":9},{"id":"X","status":"pending","priority":8},{"id":"Z","status":"open","priority":4}],"limit":2},"expected":["Y","Z"],"preserveInput":true},
+      {"input":{"tickets":[{"id":"C","status":"open","priority":3},{"id":"A","status":"open","priority":3},{"id":"B","status":"open","priority":3}],"limit":2},"expected":["C","A"],"preserveInput":true},
+      {"input":{"tickets":[{"id":"Y","status":"open","priority":2},{"id":"Z","status":"open","priority":6},{"id":"B","status":"open","priority":2}],"limit":null},"expected":["Z","Y","B"],"preserveInput":true},
+      {"input":{"tickets":[{"id":"A","status":"open","priority":7}],"limit":0},"expected":[],"preserveInput":true},
+      {"input":{"tickets":[{"id":"A","status":"open","priority":0}],"limit":12},"expected":["A"],"preserveInput":true},
+      {"input":{"tickets":[{"id":"A","status":"closed","priority":5},{"id":"B","status":"pending","priority":7}]},"expected":[],"preserveInput":true},
+      {"input":{"tickets":[{"id":"B","status":"open","priority":-5},{"id":"C","status":"open","priority":0},{"id":"D","status":"open","priority":-1}],"limit":2},"expected":["C","D"],"preserveInput":true},
+      {"input":{"tickets":[],"limit":2},"expected":[],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "route-code-05",
+    "workload": "code",
+    "request": "Fix this JavaScript caption wrapper. Given a list of nonempty ASCII words and a positive integer width, return an array of lines. Keep the word order and fit as many whole words as possible on each line, separated by one space. A word longer than the width gets its own line. Never emit an empty line. Return only the corrected function.\n\nfunction solve(input) {\n  const lines = [];\n  let line = '';\n  for (const word of input.words) {\n    if (line.length + word.length >= input.width) {\n      lines.push(line);\n      line = '';\n    }\n    line = line ? line + ' ' + word : word;\n  }\n  lines.push(line);\n  return lines;\n}",
+    "tests": [
+      {"input":{"words":["Meet","me","at","noon"],"width":7},"expected":["Meet me","at noon"]},
+      {"input":{"words":["at","the","red","barn"],"width":8},"expected":["at the","red barn"]},
+      {"input":{"words":["one","two","three"],"width":20},"expected":["one two three"]},
+      {"input":{"words":["rain"],"width":4},"expected":["rain"]},
+      {"input":{"words":["sunlight","and","fog"],"width":3},"expected":["sunlight","and","fog"]},
+      {"input":{"words":["a","longword","b","c"],"width":4},"expected":["a","longword","b c"]},
+      {"input":{"words":["next","stop","downtown"],"width":5},"expected":["next","stop","downtown"]},
+      {"input":{"words":["one","two","a"],"width":1},"expected":["one","two","a"]},
+      {"input":{"words":["a","b","c","d","e"],"width":5},"expected":["a b c","d e"]},
+      {"input":{"words":["a","b"],"width":2},"expected":["a","b"]},
+      {"input":{"words":[],"width":1},"expected":[]}
+    ]
+  },
+  {
+    "id": "route-code-06",
+    "workload": "code",
+    "request": "Fix this JavaScript sensor report. Each reading has a string id, an integer time and a number or null for value. Return one {id, value} per sensor using its latest non-null reading by time. For tied times, the later non-null entry wins. Order sensors by first appearance, counting null entries. Omit sensors with no usable readings. Return only the corrected function.\n\nfunction solve(input) {\n  const latest = new Map();\n  for (const row of input) {\n    if (row.value) latest.set(row.id, {id: row.id, value: row.value});\n  }\n  return Array.from(latest.values());\n}",
+    "tests": [
+      {"input":[{"id":"A","time":1,"value":17},{"id":"B","time":2,"value":8},{"id":"A","time":3,"value":16}],"expected":[{"id":"A","value":16},{"id":"B","value":8}]},
+      {"input":[{"id":"N","time":90,"value":12},{"id":"N","time":40,"value":8}],"expected":[{"id":"N","value":12}]},
+      {"input":[{"id":"A","time":1,"value":5},{"id":"A","time":2,"value":0}],"expected":[{"id":"A","value":0}]},
+      {"input":[{"id":"P","time":3,"value":2},{"id":"P","time":3,"value":-1},{"id":"P","time":3,"value":null}],"expected":[{"id":"P","value":-1}]},
+      {"input":[{"id":"A","time":4,"value":null},{"id":"B","time":1,"value":7},{"id":"A","time":2,"value":8}],"expected":[{"id":"A","value":8},{"id":"B","value":7}]},
+      {"input":[{"id":"D","time":4,"value":11},{"id":"D","time":5,"value":null}],"expected":[{"id":"D","value":11}]},
+      {"input":[{"id":"A","time":1,"value":null},{"id":"B","time":0,"value":-3.5},{"id":"C","time":4,"value":null}],"expected":[{"id":"B","value":-3.5}]},
+      {"input":[{"id":"10","time":5,"value":0},{"id":"2","time":7,"value":9}],"expected":[{"id":"10","value":0},{"id":"2","value":9}]},
+      {"input":[{"id":"T","time":3,"value":null},{"id":"T","time":0,"value":null}],"expected":[]},
+      {"input":[{"id":"a","time":1,"value":2},{"id":"A","time":1,"value":3},{"id":"a","time":1,"value":0}],"expected":[{"id":"a","value":0},{"id":"A","value":3}]},
+      {"input":[],"expected":[]}
+    ]
+  }
+]
