@@ -1,0 +1,134 @@
+[
+  {
+    "id": "local-extraction-01",
+    "workload": "extraction",
+    "request": "Can you put today's beehive inspection into my log? 'Hive 07. Queen spotted last week. Today we saw fresh eggs but couldn't find the queen. Six frames of brood, two of honey.' Give me just one JSON object with hive (two-digit string), queen_seen (boolean for a direct sighting today), eggs_seen (boolean) and brood_frames (integer).",
+    "expected": {
+      "hive": "07",
+      "queen_seen": false,
+      "eggs_seen": true,
+      "brood_frames": 6
+    }
+  },
+  {
+    "id": "local-extraction-02",
+    "workload": "extraction",
+    "request": "The street works notice said Mill Lane would close at 22:00 on 30 June 2026 and reopen by 06:00 the next day. The crew log says the barriers went up at 22:15 that night and came down at 04:50 the following morning. I need the actual barrier times as local strings in YYYY-MM-DD HH:MM format. Return only a JSON object with the two keys closed and reopened.",
+    "expected": {
+      "closed": "2026-06-30 22:15",
+      "reopened": "2026-07-01 04:50"
+    }
+  },
+  {
+    "id": "local-extraction-03",
+    "workload": "extraction",
+    "request": "Who set the arcade record on Saturday? Ignore practice games and break a tie on points in favor of the earlier finish. Here's the display, newest first.\n17:31 | RAY | 28,400 | level 9 | ranked\n16:15 | KIT | 29,100 | level 10 | practice\n14:02 | ZED | 28,400 | level 8 | ranked\n12:54 | BEA | 27,950 | level 9 | ranked\nRespond with a single JSON object and nothing else. Include only initials (uppercase string), points and level (both integers) for the winner.",
+    "expected": {
+      "initials": "ZED",
+      "points": 28400,
+      "level": 8
+    }
+  },
+  {
+    "id": "local-extraction-04",
+    "workload": "extraction",
+    "request": "I'm cutting drawer fronts. The cabinet drawing gives each opening as 502 mm wide by 183 mm high. The cut list calls for three identical fronts, each 498 mm wide, 179 mm high and 18 mm thick. Please send only one plain JSON object with exactly quantity (integer) and size_mm (array of integers in height, width, thickness order) for the finished fronts.",
+    "expected": {
+      "quantity": 3,
+      "size_mm": [
+        179,
+        498,
+        18
+      ]
+    }
+  },
+  {
+    "id": "local-extraction-05",
+    "workload": "extraction",
+    "request": "Which addresses do we need to remove from our mailing list? We remove permanent failures only. The mail log reads 'Zoe@example.org permanent | fern@example.org temporary | kit@example.org delivered | jo@example.org permanent | zoe@example.org permanent'. Give me one JSON object only, with a single key remove holding an array of lowercase addresses. List each address once in order of its first permanent failure.",
+    "expected": {
+      "remove": [
+        "zoe@example.org",
+        "jo@example.org"
+      ]
+    }
+  },
+  {
+    "id": "local-extraction-06",
+    "workload": "extraction",
+    "request": "Please transcribe my watch test as a single JSON object, no other text. I need just dial_up, dial_down and crown_up, each the signed number of seconds gained per day. Use negative numbers for losses and null for a position we didn't test. My notebook says 'Dial up gains 1.5 seconds a day. Dial down runs 2 seconds a day slow. Crown down runs exactly on time.' Those were the only positions tested.",
+    "expected": {
+      "dial_up": 1.5,
+      "dial_down": -2,
+      "crown_up": null
+    }
+  },
+  {
+    "id": "local-extraction-07",
+    "workload": "extraction",
+    "request": "For my genealogy index I want the passenger on line 31 of this ship's manifest. The columns are line, family name, given name, age in years, port of departure, destination.\n30 | Ríos | Luis | 38 | Cádiz | Veracruz\n31 | Ríos | Inés | 12 | Cádiz | Puebla\n32 | Vega | Inés | 17 | Vigo | Veracruz\nWrite only one JSON object with exactly name (given name, one space, then family name), age (integer) and destination (city string). Keep the original spelling and accents.",
+    "expected": {
+      "name": "Inés Ríos",
+      "age": 12,
+      "destination": "Puebla"
+    }
+  },
+  {
+    "id": "local-extraction-08",
+    "workload": "extraction",
+    "request": "I need a record of the filament used by our 3D printer. The slicer predicted 84 g of PLA for the model and 12 g for the supports. We switched to PETG before printing. The final report shows 81.5 g in the model, 11 g in the supports and 2 g in the purge line. Return one raw JSON object only. Use just material (uppercase string), model_g and supports_g (numbers for actual usage in those two categories).",
+    "expected": {
+      "material": "PETG",
+      "model_g": 81.5,
+      "supports_g": 11
+    }
+  },
+  {
+    "id": "local-classification-01",
+    "workload": "classification",
+    "request": "What exposure should I mark for my balcony on the planting chart? Shade is under three hours of direct sun a day, Partial is at least three but under six, and Sunny is six or more. On a typical day it gets direct sun from 08:30 to 11:00 and again from 16:00 to 16:30. The rest is bright indirect light. Answer with just the chart label as printed.",
+    "expected": "Partial"
+  },
+  {
+    "id": "local-classification-02",
+    "workload": "classification",
+    "request": "Our app beta has one opening. The person next on the list uses version 14 of the operating system and agreed to send feedback, but they work for us. We admit applicants on version 13 or later who agree to send feedback. Anyone missing either requirement goes on the waiting list. Employees are excluded regardless of eligibility. Which code goes on this application? Return only ADMIT, WAIT or EXCLUDE.",
+    "expected": "EXCLUDE"
+  },
+  {
+    "id": "local-classification-03",
+    "workload": "classification",
+    "request": "Tag the outcome of this phone survey attempt. Use complete if the named resident finished the survey, partial if they answered at least one survey question but stopped early, and missed if they answered none. A housemate picked up, confirmed the address and said the resident was out. We left a callback number with the housemate. Only the named resident's answers count. Give just the lowercase tag.",
+    "expected": "missed"
+  },
+  {
+    "id": "local-classification-04",
+    "workload": "classification",
+    "request": "I'm sorting stamps for a collector. A visible postmark puts a stamp in Used. Without a postmark, intact original gum means Mint and missing or damaged gum means Unused. On this stamp the circular marks are part of the printed design. There is no postmark and the original gum has a patch missing where a hinge was removed. Which of those three labels fits? Reply with the label alone, keeping its capitalization.",
+    "expected": "Unused"
+  },
+  {
+    "id": "local-classification-05",
+    "workload": "classification",
+    "request": "Which button should be highlighted in our drawing app after these actions? The user starts with the Pencil, switches to the Brush, paints a line, selects the Eraser and then presses Undo. Undo removes the last mark and leaves the selected tool unchanged. Choose Pencil, Brush or Eraser. Give only the exact button name.",
+    "expected": "Eraser"
+  },
+  {
+    "id": "local-classification-06",
+    "workload": "classification",
+    "request": "For the homework register, mark an assignment OnTime if the first readable submission arrived by the deadline, Late if it arrived later, or Missing if we never received a readable copy. The deadline was 17:00. The 16:53 upload wouldn't open. A working copy arrived at 17:00 and the student uploaded a revised copy at 17:09. Send back the exact status alone.",
+    "expected": "OnTime"
+  },
+  {
+    "id": "local-classification-07",
+    "workload": "classification",
+    "request": "I need one tag for a road sign in our map database. Use limit for a restriction on travel, warning for a hazard ahead and guide for directions to a destination. If a sign includes a distance, classify it by what the distance refers to. The sign reads 'Sharp bend in 200 m' with a curved arrow and gives no speed restriction. Output only the lowercase tag.",
+    "expected": "warning"
+  },
+  {
+    "id": "local-classification-08",
+    "workload": "classification",
+    "request": "Which type of caption error should I log first? We use Timing when a caption appears over half a second early or late, Speaker for the wrong speaker name and Text for incorrect spoken words. If several apply, log the first applicable type in that order. Nina says 'Meet at six.' The caption appears exactly half a second late and reads 'Omar: Meet at seven.' Give the single type exactly as listed, with no explanation.",
+    "expected": "Speaker"
+  }
+]

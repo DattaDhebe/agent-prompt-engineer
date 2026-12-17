@@ -1,0 +1,90 @@
+[
+  {
+    "id": "local-writing-01",
+    "workload": "writing",
+    "request": "I need alt text for a photo on our cycling blog. A courier in a yellow coat is wheeling a blue bicycle across a wooden bridge. A sign on the right reads 'Dismount here'. Someone guessed the courier was late, but please leave out any guesses about timing or mood. Give me only the alt text, in one sentence of at most 30 words. Quote the sign exactly and say where it is.",
+    "rubric": [
+      "Provides only one sentence of alt text with no more than 30 words.",
+      "Describes a courier in a yellow coat wheeling a blue bicycle across a wooden bridge.",
+      "Places the sign on the right and quotes the text 'Dismount here' exactly.",
+      "Includes no speculation about timing or mood."
+    ]
+  },
+  {
+    "id": "local-writing-02",
+    "workload": "writing",
+    "request": "Could you write a correction for our town paper? In Tuesday's article about the youth theatre, we wrongly credited Arun Sen with directing The Tin Boat. Bea Lam directed it. Arun Sen designed the sets. Use the heading 'Correction' and a single paragraph of 35 to 55 words, excluding the heading. Identify the error first, give both correct credits and finish with an apology from us to both people by name.",
+    "rubric": [
+      "Uses the heading 'Correction' and a single paragraph of 35 to 55 words excluding the heading.",
+      "Opens the paragraph by identifying the mistaken directing credit for Arun Sen in Tuesday's youth theatre article about The Tin Boat.",
+      "Correctly credits Bea Lam as director and Arun Sen as set designer.",
+      "Ends with an apology in the paper's own voice naming both people."
+    ]
+  },
+  {
+    "id": "local-writing-03",
+    "workload": "writing",
+    "request": "I'm making a jacket blurb for a time travel novel. Give me one paragraph of 55 to 75 words, in the third person and present tense. Begin with a locksmith named Nell finding a key dated tomorrow inside a sealed clock. Every time she uses it, someone in town forgets her name. End with a question about whether she will risk using it to rescue her brother. Leave her decision a mystery.",
+    "rubric": [
+      "Writes one paragraph of 55 to 75 words in the third person and present tense.",
+      "Begins with Nell, a locksmith, finding a key dated tomorrow inside a sealed clock.",
+      "Says that every use of the key makes someone in town forget Nell's name.",
+      "Ends by asking whether Nell will risk using the key to rescue her brother and leaves the decision unresolved."
+    ]
+  },
+  {
+    "id": "local-writing-04",
+    "workload": "writing",
+    "request": "Turn these notes into my artist bio for a festival programme. Give me just three sentences in the third person, 45 to 65 words altogether. Start with my full name, Oona Price, and say I'm a textile artist based in Leeds. In the next sentence explain how I weave discarded fishing nets into wall hangings. Close by naming Salt Line as my first solo exhibition and giving the year, 2023. Please stick to my notes.",
+    "rubric": [
+      "Gives only a third-person bio of three sentences and 45 to 65 words with no added biographical claims.",
+      "The first sentence starts with 'Oona Price' and identifies her as a textile artist based in Leeds.",
+      "The second sentence explains that she weaves discarded fishing nets into wall hangings.",
+      "The final sentence names Salt Line as her first solo exhibition and dates it to 2023."
+    ]
+  },
+  {
+    "id": "local-writing-05",
+    "workload": "writing",
+    "request": "Help me reply to a guest choosing between two cabins. They need step-free access and would like a lake view. Pine has a ramp from the car park to the door and a view of the woods. Reed overlooks the lake but its only entrance is up six steps. Write the reply directly to the guest in two paragraphs totaling 50 to 75 words. Start by recommending Pine and explain both its features in the first paragraph. Cover Reed's trade-off in the second, then ask if they'd like us to hold Pine. We haven't held it yet.",
+    "rubric": [
+      "Addresses the guest directly in two paragraphs totaling 50 to 75 words.",
+      "Starts by recommending Pine and explains in the first paragraph that its ramp from the car park to the door provides step-free access and that it overlooks the woods.",
+      "The second paragraph describes Reed's lake view and the six steps at its only entrance.",
+      "Ends by asking whether the guest wants Pine held without implying it is already on hold."
+    ]
+  },
+  {
+    "id": "local-writing-06",
+    "workload": "writing",
+    "request": "Write a worked example for a beginner's map reading worksheet. Use exactly three numbered steps, each a single sentence, with no heading. In step one explain what a scale of 1 to 25,000 means for one centimetre on the map, giving the real distance in centimetres. In step two work out the real distance in centimetres for a route measuring 6 cm on the map. In step three convert that answer to kilometres. Show the multiplication in step two and the division in step three.",
+    "rubric": [
+      "Provides exactly three numbered steps of one sentence each with no heading.",
+      "Step one explains that at a scale of 1 to 25,000, one centimetre on the map represents 25,000 centimetres on the ground.",
+      "Step two shows multiplication of 6 by 25,000 to give 150,000 centimetres.",
+      "Step three shows division of 150,000 by 100,000 to give 1.5 kilometres."
+    ]
+  },
+  {
+    "id": "local-writing-07",
+    "workload": "writing",
+    "request": "Our wildlife camera caught a badger at the allotment. Write a playful five-line poem in the badger's own voice, with no title. Use three to seven words on each line. Start under a wheelbarrow. In the middle three lines have me sniff a boot, discover a worm inside it and hear the camera click, in that order, one event per line. End with the exact line 'Keep my good side, please!'",
+    "rubric": [
+      "Provides only a playful first-person poem from the badger's perspective in five lines of three to seven words each.",
+      "The first line places the speaker under a wheelbarrow.",
+      "Lines two, three and four respectively describe sniffing a boot, finding a worm inside it and hearing the camera click.",
+      "The fifth line reads exactly 'Keep my good side, please!'"
+    ]
+  },
+  {
+    "id": "local-writing-08",
+    "workload": "writing",
+    "request": "Can you turn this into a decision record for our minutes? The committee considered buying a new kiln for £4,000 or repairing the current one for £900. They chose the repair because it costs less and keeps the existing shelves usable. The vote was six in favour, two against and one abstention. Inez will book the repair by 12 May. Give me exactly three bullet points, starting with the labels 'Decision', 'Vote' and 'Action' in that order. Keep the whole record under 65 words, including labels. Put both prices and both reasons in the first bullet.",
+    "rubric": [
+      "Uses exactly three bullet points starting with 'Decision', 'Vote' and 'Action' in that order, totaling fewer than 65 words including labels.",
+      "The first bullet records choosing the £900 kiln repair over a £4,000 replacement because it costs less and keeps the existing shelves usable.",
+      "The second bullet reports six in favour, two against and one abstention.",
+      "The third bullet assigns Inez to book the repair by 12 May."
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "local-code-01",
+    "workload": "code",
+    "request": "My JavaScript color picker mangles short hex codes and loses the opacity. Fix this so a valid string becomes an array of four integers [red, green, blue, alpha]. Require a leading # followed by exactly 3, 4, 6 or 8 hex digits, in either case, with no other characters or whitespace. In the short forms double each digit before reading pairs, so #2aF means #22aaFF. Read each pair in base 16 and use 255 for a missing alpha. Return null for any invalid string. Please send only the corrected function solve(input).\n\nfunction solve(input) {\n  const hex = input.slice(1);\n  return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).concat(255);\n}",
+    "tests": [
+      {"input":"#000","expected":[0,0,0,255]},
+      {"input":"#2aF","expected":[34,170,255,255]},
+      {"input":"#AbC0","expected":[170,187,204,0]},
+      {"input":"#0F18","expected":[0,255,17,136]},
+      {"input":"#ffeE09","expected":[255,238,9,255]},
+      {"input":"#0102aBc7","expected":[1,2,171,199]},
+      {"input":"#ff00ff00","expected":[255,0,255,0]},
+      {"input":"#12345","expected":null},
+      {"input":"ffaa11","expected":null},
+      {"input":"#fg0021","expected":null},
+      {"input":"#fffe\n","expected":null},
+      {"input":" #abc","expected":null},
+      {"input":"","expected":null}
+    ]
+  },
+  {
+    "id": "local-code-02",
+    "workload": "code",
+    "request": "Can you fix the scoring in my JavaScript card game? I pass in an array of rank strings. The ranks '2' through '10' are worth their face value, 'J', 'Q' and 'K' are each worth 10, and each 'A' can be either 1 or 11. Return the highest total at or below 21 that uses every card. If every total is above 21, return the smallest total. An empty hand scores 0. Reply with just the repaired function solve(input).\n\nfunction solve(input) {\n  return input.reduce((sum, rank) => sum + (rank === 'A' ? 11 : Number(rank) || 10), 0);\n}",
+    "tests": [
+      {"input":[],"expected":0},
+      {"input":["A"],"expected":11},
+      {"input":["10","J"],"expected":20},
+      {"input":["A","K"],"expected":21},
+      {"input":["A","A"],"expected":12},
+      {"input":["Q","A","A"],"expected":12},
+      {"input":["A","3","7"],"expected":21},
+      {"input":["A","A","A","8"],"expected":21},
+      {"input":["A","A","9","9","A"],"expected":21},
+      {"input":["J","Q","K","A"],"expected":31},
+      {"input":["A","A","A","10","9"],"expected":22},
+      {"input":["2","3","4","5","6"],"expected":20}
+    ]
+  },
+  {
+    "id": "local-code-03",
+    "workload": "code",
+    "request": "Our JavaScript doorbell log drops legitimate rings after a burst of repeats. Please fix it. input.rings contains [button, time] pairs in nondecreasing time order. Buttons are case-sensitive strings and times are whole milliseconds starting at or above zero. Keep the first ring of each button. Keep another only if at least input.delay milliseconds have passed since the last kept ring of that same button. Ignored rings don't restart the wait. The delay is a nonnegative integer. Return an array of the zero-based indices of kept rings in input order. Give me only the fixed function solve(input).\n\nfunction solve(input) {\n  const kept = [];\n  let last = 0;\n  input.rings.forEach(([button, time], i) => {\n    if (time - last > input.delay) kept.push(i);\n    last = time;\n  });\n  return kept;\n}",
+    "tests": [
+      {"input":{"rings":[],"delay":10},"expected":[]},
+      {"input":{"rings":[["a",0]],"delay":8},"expected":[0]},
+      {"input":{"rings":[["a",0],["a",0],["a",1]],"delay":0},"expected":[0,1,2]},
+      {"input":{"rings":[["n",0],["n",1],["n",5]],"delay":5},"expected":[0,2]},
+      {"input":{"rings":[["A",7],["A",7],["a",7]],"delay":1},"expected":[0,2]},
+      {"input":{"rings":[["x",8],["y",9],["x",10],["y",12]],"delay":3},"expected":[0,1,3]},
+      {"input":{"rings":[["n",0],["n",3],["n",6],["n",9],["n",12]],"delay":5},"expected":[0,2,4]},
+      {"input":{"rings":[["b",1],["a",1],["a",3],["b",4],["b",6],["a",6]],"delay":4},"expected":[0,1,4,5]},
+      {"input":{"rings":[["7",1000],["7",1005],["7",1010],["7",1020]],"delay":10},"expected":[0,2,3]},
+      {"input":{"rings":[["hall",11],["roof",12],["bed",13],["hall",14],["bed",18],["roof",18]],"delay":6},"expected":[0,1,2,5]}
+    ]
+  },
+  {
+    "id": "local-code-04",
+    "workload": "code",
+    "request": "Our hiking app misses peaks with flat tops. Can you repair the JavaScript below? The input array gives the elevation at each point along a trail, in whole metres. A peak is one point or a whole run of equal heights with a strictly lower point immediately before it and another immediately after it. Neither end of the trail counts as a peak. Return the zero-based index of the first point of each peak as an array in trail order. Return [] if there are none. Please send only the fixed function solve(input).\n\nfunction solve(input) {\n  const peaks = [];\n  for (let i = 1; i < input.length - 1; i++) {\n    if (input[i] > input[i - 1] && input[i] > input[i + 1]) peaks.push(i);\n  }\n  return peaks;\n}",
+    "tests": [
+      {"input":[],"expected":[]},
+      {"input":[3],"expected":[]},
+      {"input":[1,4],"expected":[]},
+      {"input":[0,1,0],"expected":[1]},
+      {"input":[2,4,4,4,2],"expected":[1]},
+      {"input":[7,7,6,5,5,6,6],"expected":[]},
+      {"input":[1,2,2,3,1],"expected":[3]},
+      {"input":[3,2,2,1],"expected":[]},
+      {"input":[-4,-1,-1,-2,0,-1],"expected":[1,4]},
+      {"input":[1,2,1,2,2,1,2,1],"expected":[1,3,6]},
+      {"input":[3,3,3,3],"expected":[]},
+      {"input":[4,3,3,5,5,5,4,4,3,5,5],"expected":[3]}
+    ]
+  },
+  {
+    "id": "local-code-05",
+    "workload": "code",
+    "request": "Please fix my JavaScript dispatch date helper. The workshop numbers its days from 0, a Monday. Days 5 and 6 of every seven-day cycle are weekends. input.closed lists extra days off as day numbers, possibly unsorted, repeated or on weekends. Starting strictly after input.start, count input.days working days and return the day number you land on. If input.days is zero return input.start even on a day off. All values are integers from 0 through 10000. Return only the corrected function solve(input).\n\nfunction solve(input) {\n  let due = input.start + input.days;\n  if (due % 7 >= 5) due += 2;\n  if (input.closed.includes(due)) due++;\n  return due;\n}",
+    "tests": [
+      {"input":{"start":0,"days":1,"closed":[]},"expected":1},
+      {"input":{"start":5,"days":0,"closed":[5]},"expected":5},
+      {"input":{"start":4,"days":1,"closed":[]},"expected":7},
+      {"input":{"start":6,"days":2,"closed":[7,8]},"expected":10},
+      {"input":{"start":3,"days":2,"closed":[4,4,5,6]},"expected":8},
+      {"input":{"start":0,"days":5,"closed":[7,3,0]},"expected":9},
+      {"input":{"start":10,"days":1,"closed":[14,11]},"expected":15},
+      {"input":{"start":12,"days":5,"closed":[]},"expected":18},
+      {"input":{"start":4,"days":10,"closed":[2,4,12,13,15,15,19]},"expected":21},
+      {"input":{"start":20,"days":15,"closed":[22,30,32,19]},"expected":44},
+      {"input":{"start":0,"days":10000,"closed":[]},"expected":14000}
+    ]
+  },
+  {
+    "id": "local-code-06",
+    "workload": "code",
+    "request": "The preview in my JavaScript audio editor changes when I swap two tracks. Can you fix it? Each object in input.clips has an integer start and an array of integer samples from -128 to 127. Sample i in a clip goes at position start + i, counting from zero. Return an array of exactly input.length samples, where length is an integer from 0 to 1000. Ignore positions outside that array, including negative ones. Use 0 for silence. Add all contributions at each position before limiting its final value to the range -128 through 127. Leave the input unchanged. Reply with only the fixed function solve(input).\n\nfunction solve(input) {\n  const mix = Array(input.length).fill(0);\n  for (const clip of input.clips) {\n    clip.samples.forEach((sample, i) => {\n      mix[clip.start + i] = sample;\n    });\n  }\n  return mix;\n}",
+    "tests": [
+      {"input":{"length":0,"clips":[{"start":0,"samples":[42]}]},"expected":[],"preserveInput":true},
+      {"input":{"length":3,"clips":[]},"expected":[0,0,0],"preserveInput":true},
+      {"input":{"length":5,"clips":[{"start":2,"samples":[-128,127]}]},"expected":[0,0,-128,127,0],"preserveInput":true},
+      {"input":{"length":3,"clips":[{"start":-2,"samples":[7,8,9,10]}]},"expected":[9,10,0],"preserveInput":true},
+      {"input":{"length":2,"clips":[{"start":1,"samples":[2,3]},{"start":3,"samples":[4]}]},"expected":[0,2],"preserveInput":true},
+      {"input":{"length":4,"clips":[{"start":0,"samples":[20,100,-80]},{"start":1,"samples":[50,-60,9]}]},"expected":[20,127,-128,9],"preserveInput":true},
+      {"input":{"length":2,"clips":[{"start":0,"samples":[100,-90]},{"start":0,"samples":[80,-95]},{"start":0,"samples":[-90,110]}]},"expected":[90,-75],"preserveInput":true},
+      {"input":{"length":3,"clips":[{"start":0,"samples":[1,-9,11]},{"start":-1,"samples":[8,-1,9,-11]}]},"expected":[0,0,0],"preserveInput":true},
+      {"input":{"length":5,"clips":[{"start":3,"samples":[8,0,8]},{"start":-1,"samples":[11,12,13,14,15,16]},{"start":1,"samples":[]}]},"expected":[12,13,14,23,16],"preserveInput":true},
+      {"input":{"length":1,"clips":[{"start":-2,"samples":[-3,17]},{"start":1,"samples":[90]},{"start":0,"samples":[-2]}]},"expected":[-2],"preserveInput":true}
+    ]
+  },
+  {
+    "id": "local-code-07",
+    "workload": "code",
+    "request": "My JavaScript file filter treats dots like wildcards. Please repair it and give me just the corrected function solve(input). Return true if input.name matches the entire input.pattern, false otherwise. A ? in the pattern matches any one character. A * matches any sequence, even an empty one. Every other character is literal and case matters. Both strings contain only printable ASCII characters and may be empty. For example, '*.txt' matches 'a.txt' but doesn't match 'atxt' or 'a.txt.zip'.\n\nfunction solve(input) {\n  return new RegExp(input.pattern.replaceAll('*', '.*').replaceAll('?', '.')).test(input.name);\n}",
+    "tests": [
+      {"input":{"name":"","pattern":""},"expected":true},
+      {"input":{"name":"x","pattern":""},"expected":false},
+      {"input":{"name":"","pattern":"**"},"expected":true},
+      {"input":{"name":"","pattern":"?"},"expected":false},
+      {"input":{"name":"a.txt","pattern":"*.txt"},"expected":true},
+      {"input":{"name":"atxt","pattern":"*.txt"},"expected":false},
+      {"input":{"name":"a.txt.zip","pattern":"*.txt"},"expected":false},
+      {"input":{"name":"AB.txt","pattern":"a?.txt"},"expected":false},
+      {"input":{"name":"[mix]+a(1)","pattern":"[mix]+?(1)"},"expected":true},
+      {"input":{"name":"aabcbcd","pattern":"a*bc?d"},"expected":false},
+      {"input":{"name":"aabcbd","pattern":"a**bc?d"},"expected":true},
+      {"input":{"name":"Q$ 7","pattern":"Q$ ?"},"expected":true},
+      {"input":{"name":"abcabc","pattern":"*abc"},"expected":true},
+      {"input":{"name":"9","pattern":"*?*?"},"expected":false}
+    ]
+  },
+  {
+    "id": "local-code-08",
+    "workload": "code",
+    "request": "Our JavaScript build preview puts a job and its prerequisites in the same round. Please fix the preview. The input is an array of jobs, each with a unique string id and a needs array listing other job IDs. All listed IDs exist. Starting with no completed jobs, run every eligible job in each round, in the original input order. A job is eligible if it hasn't run and every job it needs finished in a previous round. Return an array of rounds, each an array of job IDs. Return [] for no jobs or null for any dependency cycle, even if some jobs can run. Leave the input unchanged. Send only the repaired function solve(input).\n\nfunction solve(input) {\n  const done = new Set();\n  const rounds = [];\n  while (done.size < input.length) {\n    const round = [];\n    for (const job of input) {\n      if (!done.has(job.id) && job.needs.every(id => done.has(id))) {\n        done.add(job.id);\n        round.push(job.id);\n      }\n    }\n    if (!round.length) break;\n    rounds.push(round);\n  }\n  return rounds;\n}",
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[{"id":"src","needs":[]}],"expected":[["src"]],"preserveInput":true},
+      {"input":[{"id":"z","needs":[]},{"id":"a","needs":[]},{"id":"b","needs":[]}],"expected":[["z","a","b"]],"preserveInput":true},
+      {"input":[{"id":"a","needs":[]},{"id":"b","needs":["a"]},{"id":"c","needs":["b"]}],"expected":[["a"],["b"],["c"]],"preserveInput":true},
+      {"input":[{"id":"p","needs":["q"]},{"id":"q","needs":["r"]},{"id":"r","needs":[]}],"expected":[["r"],["q"],["p"]],"preserveInput":true},
+      {"input":[{"id":"end","needs":["x","y"]},{"id":"y","needs":["root"]},{"id":"root","needs":[]},{"id":"x","needs":["root"]}],"expected":[["root"],["y","x"],["end"]],"preserveInput":true},
+      {"input":[{"id":"v","needs":["w"]},{"id":"w","needs":["v"]}],"expected":null,"preserveInput":true},
+      {"input":[{"id":"s","needs":[]},{"id":"p","needs":["q"]},{"id":"q","needs":["p","s"]}],"expected":null,"preserveInput":true},
+      {"input":[{"id":"1","needs":["3"]},{"id":"z","needs":["k"]},{"id":"3","needs":[]},{"id":"k","needs":[]},{"id":"last","needs":["z","3"]}],"expected":[["3","k"],["1","z"],["last"]],"preserveInput":true},
+      {"input":[{"id":"A","needs":[]},{"id":"a","needs":["A"]},{"id":"b","needs":["a","A"]},{"id":"x","needs":["A"]}],"expected":[["A"],["a","x"],["b"]],"preserveInput":true}
+    ]
+  }
+]
