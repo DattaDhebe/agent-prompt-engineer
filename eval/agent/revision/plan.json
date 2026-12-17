@@ -1,0 +1,69 @@
+{
+  "question": "Can a fixed role revised using previous first-pass counts protect accuracy across all four workloads and reduce estimated cost per correct task?",
+  "evidence": "Use the last complete Qwen3 4B Instruct short-role studies, route for Codex and confirm for Claude Code. Read only aggregate code and writing pass counts into the revision rule. Choose a fixed conditional reminder for a topic with zero short-role passes or fewer than the standard role. Use the same role for every request in a block. No new inference to choose a revision. The previous evaluations are development work, not paid setup calls. Do not use trial requests, grades, private data or task IDs to choose any reminder.",
+  "revisions": {
+    "codex": {
+      "counts": {
+        "code": {
+          "attempts": 18,
+          "original": 0,
+          "short": 0
+        },
+        "writing": {
+          "attempts": 18,
+          "original": 7,
+          "short": 6
+        }
+      },
+      "chosen": [
+        "code",
+        "writing"
+      ],
+      "suffix": "For a function-only repair, trace boundary cases privately and emit the entire corrected function with the same signature, starting with function. No introductory text, explanation or fences. When drafting prose, include every required fact in the specified order and voice. Before sending, silently check the opening, ending, exclusions and exact length. Revise to fit."
+    },
+    "claude": {
+      "counts": {
+        "code": {
+          "attempts": 24,
+          "original": 9,
+          "short": 14
+        },
+        "writing": {
+          "attempts": 24,
+          "original": 12,
+          "short": 9
+        }
+      },
+      "chosen": [
+        "writing"
+      ],
+      "suffix": "When drafting prose, include every required fact in the specified order and voice. Before sending, silently check the opening, ending, exclusions and exact length. Revise to fit."
+    }
+  },
+  "design": "Reuse the 32 ungraded general cases, eight per workload, with their unchanged executable tests, exact answers and rubrics. The earlier classifier experiment stopped before inference. Run both native clients, three setups and three repeats, 576 task attempts and 18 warmups. Keep the rotated order of the previous protocol within each repeat. Rotate setup order across repeats. Start each block with an empty local cache, a single slot, 12288 context, ten minute keepalive and one charged warmup. Each independent turn starts a fresh client home, using a stable path within short and revised Codex blocks. Same pinned Qwen3 4B model, client versions, tool definitions, reasoning defaults, project, automatic JSON delivery and deadlines across setups. No paid APIs, answer reuse, execution tools, retries, fallback or replacement attempts. Unrelated layout checks and one-word probes are excluded.",
+  "setups": "Small uses the standard role. Compact uses the previously studied common role. Revised appends the frozen feedback to that same role. Compare revised to standard for the primary decision. Report compact against standard and revised against compact separately. In Codex only the latter isolates the effect of feedback from the change of home path. Do not pick a winner after scoring or enable a subset.",
+  "grading": "Require all executable checks on a single JavaScript function, an exact JSON object or exact case-sensitive label, or all four writing criteria by majority of three independent blinded AI reviewers per distinct response to the same writing request. No task edits, answer edits, tuning or case exclusions. Publish only synthetic tasks, sanitized grades, votes, usage and configuration identifiers. Record both raw and delivered grades.",
+  "failures": "Accept CLI usage for completed turns and cross-check against any independently observed Codex usage. On exit 1 after packet validation, score no answer, continue without retry, and use the relay charge only if a single unambiguous complete model response provides it. Otherwise publish null usage, withhold affected prices and disqualify the client. Stop on conflicting usage, a failed warmup or changed layout. Never count an undelivered answer as a pass.",
+  "decision": "Report both cache prices. Charge failures and one warmup per 200 requests with mean setup for pooled results and actual setup for each repeat. No retries means first-pass and eventual success coincide. Zero successes leave cost per success undefined. Require no first-pass decline and at least 30 percent estimated savings per success in each repeat and overall, both prices, every workload, with no inconclusive comparisons. Require an independent repetition before launch. Report both clients separately. The normal launcher stays unchanged.",
+  "sources": {
+    "feedback.mjs": "4bfc6c88f9375dcbc8c5eebb99fccd221603c820d5a2a0f03a7af3d6aabe39d2",
+    "client.mjs": "6fb4526ba47801846f90ec9afcf23d79f9ea3e73dac2f9d50aaf2fdb8e6d7896",
+    "meter.mjs": "bb53b2faefd0ddf6cb303d94649225996f06124596fbb60c28d953673d31b76b",
+    "run.mjs": "aabb961647a91e2be2e232ae4fc6dc8ecce97c9085acfba3b5748ad7081780f2",
+    "report.mjs": "141e6b1d8d406fa5120108c7a5b0789be7294ab0c6b285fd84c535584b4611e6",
+    "../../../profiles/revision.mjs": "aca51929509e0b914d3863744a85e195cfdb52d6ac9fe07fbb041d506087f2b1",
+    "../general/run.mjs": "bc4205a65802813bec982374a2c8f3d96b475d3aaa970bcdbe0e3caf9c2f8f28",
+    "../general/plan.json": "40304b3ff9b54e082cb4b324a599a6c63994c146b93f4f2ed626ec43f0367741",
+    "../route/results.json": "938266d5a5c8dc7fc95bc5d12f9ea208a49fcb318805636b9fd56be5bc7cdfd6",
+    "../confirm/report.mjs": "e0250821fe9d39f6b359f949d6852f33a9af64ea8e73d15460baebb4e4d3bc72",
+    "../confirm/results.json": "feffeaa578429cd2f1ea3a84b7de1f6df1e9a5ad294a4f96686eaffaff7a3906",
+    "../route/client.mjs": "e3465a7c187b70dc66ef85e027dde33e954dfe73ad4e65e929f2a2160ddd9869",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../common/role.mjs": "b866be8053230468e9a481109eadfe0cbffd3549f5b7a4ea70e76397bdc544be",
+    "../route/report.mjs": "442dc7934d1fdcf4a361e45e6f9b38a278da5b58f71036909b2836cb3e736969",
+    "../brief/report.mjs": "5a798b666d67ec1dc8633def164ad2ce2cd1bb9439ab13bcd6bb83470025422f",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825"
+  }
+}
