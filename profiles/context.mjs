@@ -14,7 +14,7 @@ function projectGuide(source, topic) {
       const start = /^ {0,3}(`{3,}|~{3,})/.exec(line);
       if (start) fence = new RegExp('^ {0,3}' + start[1][0] + '{' + start[1].length + ',}\\s*$');
     }
-    if (/^\s*(?:>\s*)?#+\s*(?:end\s+)?optional\s+reference/i.test(line)) {
+    if (/^[\s>]*#+\s*(?:end\s+)?optional\s+reference/i.test(line)) {
       if (fence) return source;
       const opening = /^## Optional reference \((code|classification|extraction|writing)\)$/.exec(line);
       if (opening) {
@@ -37,6 +37,8 @@ function projectGuide(source, topic) {
 export function topicOf(request) {
   if (typeof request !== 'string' || !request.trim() || request.length > 16000) return null;
   // Mixed requests, explicit guide questions and ambiguous pronouns keep all references.
+  if (/\b(?:never|do not|don['’]t|avoid|instead of|without|not to)\s+(?:\w+\s+)?(?:draft|writ|extract|classif|fix|repair|debug|rout|respond|reply|convert)/i.test(request)) return null;
+  if (/\b(?:it|this|that|those|them|these|something|the above|as before)\s*[.!?]*\s*$/i.test(request)) return null;
   if (/\b(?:AGENTS\.md|CLAUDE\.md|all (?:sections|guides|rules)|optional reference|previous (?:task|answer))\b/i.test(request)) return null;
   if (/(?:\b(?:also|then|and|or|plus)\s+|[.;?!\n]\s*)(?:please\s+)?(?:write|draft|compose|reply|classify|label|route|extract|fix|repair|debug|implement|summari[sz]e)\b/i.test(request)) return null;
   const intents = new Set();
@@ -65,7 +67,8 @@ export function chooseGuide(source, request, enabled) {
 // document that happens to quote the guide must never become a replacement site.
 export function projectTurn(agent, packet, request, source, enabled) {
   const messages = agent === 'codex' ? packet.input : agent === 'claude' ? packet.messages : null;
-  if (!Array.isArray(messages) || !source || !request || request.includes(source)) return null;
+  if (!Array.isArray(messages) || messages.some(m => !m || typeof m.role !== 'string') ||
+      !source || !request || request.includes(source)) return null;
   const users = messages.filter(m => m.role === 'user');
   if (users.length !== (agent === 'codex' ? 2 : 1) || messages.some(m => m.role === 'assistant')) return null;
   const parts = users[0].content;

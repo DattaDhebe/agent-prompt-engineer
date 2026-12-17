@@ -4,10 +4,11 @@
   "guideSha256": "cc96012c0ca7b6ee38e9c32db149ecc51269a4e01e01fb1fcfa3f3f4dc232b93",
   "sources": {
     "local.mjs": "9a85c5367953f437a7f36829f3c2004f471a4a80f92f600efb4de31b0ee8d696",
-    "profiles/context.mjs": "7fb39e668ad8781b846e34406758633efe2ff351c0ec6754136c6236b11df9c8",
+    "profiles/context.mjs": "8126fadb230b24574a2f9ba83639cc8b999a1ddabddc040d250cb8ba72d597b4",
     "profiles/select.mjs": "8d5a702e57de5f1d5873c4013d91a14b0268565af0cf73e98fb31a0d1fef3083",
     "eval/agent/context/cold.mjs": "7d11a76cd5d780c2e800c44bb779d5651538cc50d2f78247c992d8df94bd3945"
   },
+  "amendment": "Before any benchmark calls, synthetic unit probes led to stricter fallbacks for negations, pronouns, nested blockquotes and malformed packets. The twelve selections and the trial design are unchanged from c740433.",
   "design": "Inherit agents, runtime, default reasoning, rates, warmup, three repeats, 200 uses, workloads, grading and decision from ../plan.json. Use tasks.json only. Every request starts a fresh read-only single-turn client with a clean home and a new Git project containing the identical guide.md as AGENTS.md and its CLAUDE.md import. Give both arms the unchanged request. Full sends the whole guide. Scoped enables all four routes without using task metadata. Keep all original answers including abstentions, with no output filter, rewrites, paid tools or retries.",
   "order": "Run Codex then Claude Code. For each, prime each arm once. Rotate workloads and items as in the parent protocol. Pair the two arms on each request. Alternate the first arm by parity of task index within workload, workload index and repeat index (zero-based), with baseline first on even parity. Reverse this parity for Claude Code.",
   "cache": "Dedicated loopback Ollama server. Unload between requests and check that no models are loaded before each call. Require zero reported cache reads and writes in each arm. This is a cold-cache study only. Count the original warmup charge on each side once per 200 requests.",
