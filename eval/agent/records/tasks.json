@@ -1,0 +1,92 @@
+[
+  {
+    "id": "record-01",
+    "request": "Which bin is sku LX-38 in? Just the bin code.\n\n[{\"sku\":\"LX-83\",\"finish\":\"oak\",\"bin\":\"J-3\"},{\"sku\":\"LX-38\",\"finish\":\"ash\",\"bin\":\"M-8\"},{\"sku\":\"LX-083\",\"finish\":\"maple\",\"bin\":\"M-3\"},{\"sku\":\"LX-84\",\"finish\":\"oak\",\"bin\":\"J-8\"},{\"sku\":\"LX-830\",\"finish\":\"ash\",\"bin\":\"J-2\"}]",
+    "expected": "M-8"
+  },
+  {
+    "id": "record-02",
+    "request": "[\n  {\"stage\":\"north\",\"minutes\":35,\"session_id\":\"s19a\",\"title\":\"Comets\"},\n  {\"stage\":\"west\",\"minutes\":20,\"session_id\":\"s91\",\"title\":\"Venus\"},\n  {\"stage\":\"east\",\"minutes\":15,\"session_id\":\"s019\",\"title\":\"Mars\"},\n  {\"stage\":\"west\",\"minutes\":55,\"session_id\":\"s19b\",\"title\":\"Mercury\"},\n  {\"stage\":\"south\",\"minutes\":40,\"session_id\":\"s19\",\"title\":\"Jupiter\"},\n  {\"stage\":\"north\",\"minutes\":25,\"session_id\":\"s191\",\"title\":\"Neptune\"},\n  {\"stage\":\"east\",\"minutes\":30,\"session_id\":\"s18\",\"title\":\"Saturn\"}\n]\nFor session_id `s19`, what's the value of `minutes`? Number only please.",
+    "expected": "40"
+  },
+  {
+    "id": "record-03",
+    "request": "Look up tag GT-2B and give me just its variety.\n```json\n[{\"tag\":\"GT-2B\",\"plot\":\"H7\",\"variety\":\"Orca\",\"water_l\":3}, {\"tag\":\"GT-28\",\"plot\":\"H8\",\"variety\":\"Tiger\",\"water_l\":2}, {\"tag\":\"GT-2b\",\"plot\":\"J8\",\"variety\":\"Calypso\",\"water_l\":1}, {\"tag\":\"GT-B2\",\"plot\":\"J7\",\"variety\":\"Pinto\",\"water_l\":4}, {\"tag\":\"GT-02B\",\"plot\":\"K8\",\"variety\":\"Jade\",\"water_l\":2}, {\"tag\":\"GT-2\",\"plot\":\"K7\",\"variety\":\"Scarlet\",\"water_l\":4}]\n```",
+    "expected": "Orca"
+  },
+  {
+    "id": "record-04",
+    "request": "Today's departures\n[\n{\"line\":\"Ivory\",\"trip\":\"N204\",\"bay\":\"02\",\"scheduled\":\"09:05\",\"actual\":\"09:20\"},\n{\"line\":\"Ochre\",\"trip\":\"N240\",\"bay\":\"03\",\"scheduled\":\"09:20\",\"actual\":\"09:22\"},\n{\"line\":\"Azure\",\"trip\":\"M204\",\"bay\":\"07\",\"scheduled\":\"09:10\",\"actual\":\"09:14\"},\n{\"line\":\"Mint\",\"trip\":\"N204B\",\"bay\":\"05\",\"scheduled\":\"09:50\",\"actual\":\"09:45\"},\n{\"line\":\"Ivory\",\"trip\":\"N024\",\"bay\":\"06\",\"scheduled\":\"09:40\",\"actual\":\"09:48\"},\n{\"line\":\"Ochre\",\"trip\":\"N420\",\"bay\":\"04\",\"scheduled\":\"09:30\",\"actual\":\"09:32\"},\n{\"line\":\"Mint\",\"trip\":\"N204A\",\"bay\":\"01\",\"scheduled\":\"09:15\",\"actual\":\"09:19\"},\n{\"line\":\"Azure\",\"trip\":\"N402\",\"bay\":\"08\",\"scheduled\":\"09:55\",\"actual\":\"09:52\"}\n]\n\nI need the actual time for trip N204A. Can you reply with just the value as written?",
+    "expected": "09:19"
+  },
+  {
+    "id": "record-05",
+    "request": "what's the crate_no for exhibit_no 0130? keep the leading zeros, nothing else\n[{\"room\":\"C\",\"exhibit_no\":\"0031\",\"crate_no\":\"0130\",\"medium\":\"oil\"},{\"room\":\"E\",\"exhibit_no\":\"1030\",\"crate_no\":\"0301\",\"medium\":\"wood\"},{\"room\":\"B\",\"exhibit_no\":\"0130\",\"crate_no\":\"0031\",\"medium\":\"clay\"},{\"room\":\"A\",\"exhibit_no\":\"0301\",\"crate_no\":\"1030\",\"medium\":\"glass\"},{\"room\":\"D\",\"exhibit_no\":\"0310\",\"crate_no\":\"1300\",\"medium\":\"bronze\"},{\"room\":\"F\",\"exhibit_no\":\"1300\",\"crate_no\":\"0310\",\"medium\":\"ink\"}]",
+    "expected": "0031"
+  },
+  {
+    "id": "record-06",
+    "request": "```json\n[\n  {\"ref\":\"BF19\",\"origin\":\"Peru\",\"roast\":\"light\",\"grams\":250,\"score\":84.25},\n  {\"ref\":\"BF91\",\"origin\":\"Laos\",\"roast\":\"medium\",\"grams\":200,\"score\":86.75},\n  {\"ref\":\"BF190\",\"origin\":\"Kenya\",\"roast\":\"dark\",\"grams\":300,\"score\":83.5},\n  {\"ref\":\"BF18\",\"origin\":\"Rwanda\",\"roast\":\"light\",\"grams\":250,\"score\":85.75},\n  {\"ref\":\"FB19\",\"origin\":\"Bolivia\",\"roast\":\"medium\",\"grams\":150,\"score\":87.5},\n  {\"ref\":\"BF09\",\"origin\":\"Yemen\",\"roast\":\"dark\",\"grams\":250,\"score\":86.5},\n  {\"ref\":\"BF019\",\"origin\":\"Burundi\",\"roast\":\"medium\",\"grams\":150,\"score\":84.75},\n  {\"ref\":\"BF92\",\"origin\":\"Peru\",\"roast\":\"medium\",\"grams\":300,\"score\":88.25},\n  {\"ref\":\"BF-19\",\"origin\":\"Laos\",\"roast\":\"dark\",\"grams\":200,\"score\":85.25}\n]\n```\nPlease return only the score where ref is \u201cBF-19\u201d.",
+    "expected": "85.25"
+  },
+  {
+    "id": "record-07",
+    "request": "[{\"path\":\"lake\",\"assetId\":\"im106\",\"width\":720,\"height\":1080,\"format\":\"webp\"}, {\"path\":\"hill\",\"assetId\":\"im100\",\"width\":1600,\"height\":900,\"format\":\"jpg\"}, {\"path\":\"cliff\",\"assetId\":\"im016\",\"width\":1280,\"height\":720,\"format\":\"png\"}, {\"path\":\"rock\",\"assetId\":\"im10G\",\"width\":1080,\"height\":1350,\"format\":\"webp\"}, {\"path\":\"dune\",\"assetId\":\"im16\",\"width\":900,\"height\":1600,\"format\":\"jpg\"}, {\"path\":\"mesa\",\"assetId\":\"im160\",\"width\":1350,\"height\":1080,\"format\":\"png\"}, {\"path\":\"vale\",\"assetId\":\"im10g\",\"width\":1920,\"height\":1080,\"format\":\"jpg\"}, {\"path\":\"cove\",\"assetId\":\"im610\",\"width\":800,\"height\":1200,\"format\":\"png\"}, {\"path\":\"bay\",\"assetId\":\"im-106\",\"width\":640,\"height\":960,\"format\":\"webp\"}, {\"path\":\"reef\",\"assetId\":\"im109\",\"width\":960,\"height\":640,\"format\":\"jpg\"}]\n\nHow tall is the image with assetId im10G? Send only the height field.",
+    "expected": "1350"
+  },
+  {
+    "id": "record-08",
+    "request": "For unit FZ11, give me current_c without units or extra text. [{\"unit\":\"FZ1\",\"min_c\":-20,\"current_c\":-16,\"max_c\":-8},{\"unit\":\"FZ11\",\"min_c\":-24,\"current_c\":-18,\"max_c\":-11},{\"unit\":\"FZ-1\",\"min_c\":-21,\"current_c\":-14,\"max_c\":-9},{\"unit\":\"FZ10\",\"min_c\":-16,\"current_c\":-12,\"max_c\":-6},{\"unit\":\"FZ01\",\"min_c\":-23,\"current_c\":-17,\"max_c\":-10}]",
+    "expected": "-18"
+  },
+  {
+    "id": "record-09",
+    "request": "Book list:\n[\n  {\"edition\":2,\"label\":\"Mosaic\",\"imprint\":\"Juniper\",\"code\":\"bk_46\"},\n  {\"edition\":1,\"label\":\"Compass\",\"imprint\":\"Kestrel\",\"code\":\"bk_64\"},\n  {\"edition\":4,\"label\":\"Ripple\",\"imprint\":\"Heather\",\"code\":\"bk_464\"},\n  {\"edition\":3,\"label\":\"Passage\",\"imprint\":\"Ginkgo\",\"code\":\"bk_046\"},\n  {\"edition\":2,\"label\":\"Margin\",\"imprint\":\"Aster\",\"code\":\"BK_46\"},\n  {\"edition\":3,\"label\":\"Mosaic\",\"imprint\":\"Quince\",\"code\":\"bk_460\"},\n  {\"edition\":1,\"label\":\"Margin\",\"imprint\":\"Birch\",\"code\":\"bk-46\"}\n]\nWhich imprint goes with code `BK_46`? Just the name.",
+    "expected": "Aster"
+  },
+  {
+    "id": "record-10",
+    "request": "job_id 1700 \u2014 what's in the failed column? Just the number.\n\n[\n{\"job_id\":\"0710\",\"job_name\":\"previews\",\"queued\":2,\"running\":4,\"failed\":1,\"done\":19},\n{\"job_id\":\"0170\",\"job_name\":\"reindex\",\"queued\":6,\"running\":3,\"failed\":2,\"done\":8},\n{\"job_id\":\"7100\",\"job_name\":\"clean\",\"queued\":1,\"running\":9,\"failed\":4,\"done\":11},\n{\"job_id\":\"1070\",\"job_name\":\"sort\",\"queued\":2,\"running\":1,\"failed\":5,\"done\":12},\n{\"job_id\":\"7010\",\"job_name\":\"resize\",\"queued\":8,\"running\":2,\"failed\":7,\"done\":13},\n{\"job_id\":\"1700\",\"job_name\":\"parse\",\"queued\":4,\"running\":1,\"failed\":0,\"done\":17},\n{\"job_id\":\"7001\",\"job_name\":\"export\",\"queued\":3,\"running\":0,\"failed\":3,\"done\":15},\n{\"job_id\":\"1007\",\"job_name\":\"check\",\"queued\":7,\"running\":2,\"failed\":6,\"done\":14}\n]",
+    "expected": "0"
+  },
+  {
+    "id": "record-11",
+    "request": "[{\"station\":\"TR-09\",\"name\":\"Lumi\u00e8re\",\"zone\":\"N\"},{\"station\":\"TR-19\",\"name\":\"C\u00e8dre\",\"zone\":\"S\"},{\"station\":\"TR-90\",\"name\":\"Rivi\u00e8re\",\"zone\":\"E\"},{\"station\":\"TR-9\",\"name\":\"For\u00eat\",\"zone\":\"W\"},{\"station\":\"RT-09\",\"name\":\"Mus\u00e9e\",\"zone\":\"N\"},{\"station\":\"TR-090\",\"name\":\"Ch\u00e2teau\",\"zone\":\"S\"}]\nCan you pull the name for station TR-09? Only the name, spelling exactly as shown.",
+    "expected": "Lumi\u00e8re"
+  },
+  {
+    "id": "record-12",
+    "request": "I only need one value from this export. What's the colour when row_id is R08A?\n\n```json\n[\n  {\"shelf\":\"A2\",\"row_id\":\"R8\",\"reel\":\"R80\",\"length_m\":15,\"colour\":\"ivory\"},\n  {\"shelf\":\"A3\",\"row_id\":\"R08\",\"reel\":\"R08B\",\"length_m\":20,\"colour\":\"amber\"},\n  {\"shelf\":\"B2\",\"row_id\":\"R80\",\"reel\":\"R8\",\"length_m\":25,\"colour\":\"ocean\"},\n  {\"shelf\":\"B3\",\"row_id\":\"R08A\",\"reel\":\"R08\",\"length_m\":40,\"colour\":\"lilac\"},\n  {\"shelf\":\"A4\",\"row_id\":\"R08B\",\"reel\":\"R08A\",\"length_m\":10,\"colour\":\"coral\"},\n  {\"shelf\":\"B4\",\"row_id\":\"R008\",\"reel\":\"R008A\",\"length_m\":18,\"colour\":\"peach\"},\n  {\"shelf\":\"C2\",\"row_id\":\"R8B\",\"reel\":\"R8A\",\"length_m\":16,\"colour\":\"silver\"},\n  {\"shelf\":\"C3\",\"row_id\":\"R8A\",\"reel\":\"R8B\",\"length_m\":12,\"colour\":\"violet\"},\n  {\"shelf\":\"A5\",\"row_id\":\"R8-0\",\"reel\":\"R008\",\"length_m\":30,\"colour\":\"gold\"},\n  {\"shelf\":\"B5\",\"row_id\":\"R80A\",\"reel\":\"R8-0\",\"length_m\":24,\"colour\":\"slate\"},\n  {\"shelf\":\"C4\",\"row_id\":\"R008A\",\"reel\":\"R80A\",\"length_m\":26,\"colour\":\"jade\"},\n  {\"shelf\":\"C5\",\"row_id\":\"R080\",\"reel\":\"R080\",\"length_m\":22,\"colour\":\"indigo\"}\n]\n```",
+    "expected": "lilac"
+  },
+  {
+    "id": "record-13",
+    "request": "[{\"track\":\"a.2\",\"mix\":\"club\",\"bpm\":122,\"seconds\":185}, {\"track\":\"a.20\",\"mix\":\"dub\",\"bpm\":126,\"seconds\":212}, {\"track\":\"a.12\",\"mix\":\"radio\",\"bpm\":110,\"seconds\":191}, {\"track\":\"a.21\",\"mix\":\"demo\",\"bpm\":112,\"seconds\":220}, {\"track\":\"a.02\",\"mix\":\"live\",\"bpm\":106,\"seconds\":181}]  bpm for track a.02? number only",
+    "expected": "106"
+  },
+  {
+    "id": "record-14",
+    "request": "Find the tier for seatId H-61 and respond with that one word.\n[\n  {\"event\":\"Spring\",\"sector\":\"6\",\"seatId\":\"H-16\",\"tier\":\"circle\",\"price\":52},\n  {\"event\":\"Spring\",\"sector\":\"2\",\"seatId\":\"H-61\",\"tier\":\"floor\",\"price\":48},\n  {\"event\":\"Spring\",\"sector\":\"4\",\"seatId\":\"H-016\",\"tier\":\"upper\",\"price\":32},\n  {\"event\":\"Winter\",\"sector\":\"1\",\"seatId\":\"H-160\",\"tier\":\"box\",\"price\":86},\n  {\"event\":\"Winter\",\"sector\":\"7\",\"seatId\":\"H-116\",\"tier\":\"balcony\",\"price\":45},\n  {\"event\":\"Winter\",\"sector\":\"3\",\"seatId\":\"H-161\",\"tier\":\"stalls\",\"price\":62},\n  {\"event\":\"Autumn\",\"sector\":\"5\",\"seatId\":\"H16\",\"tier\":\"gallery\",\"price\":24}\n]",
+    "expected": "floor"
+  },
+  {
+    "id": "record-15",
+    "request": "Here\u2019s the campsite data.\n[{\"route\":\"fir\",\"padId\":\"LP5\",\"capacity\":10,\"free\":4},{\"route\":\"elm\",\"padId\":\"LP50\",\"capacity\":12,\"free\":8},{\"route\":\"oak\",\"padId\":\"LP05\",\"capacity\":18,\"free\":5},{\"route\":\"ash\",\"padId\":\"LP5A\",\"capacity\":16,\"free\":6},{\"route\":\"pine\",\"padId\":\"LP5a\",\"capacity\":20,\"free\":3},{\"route\":\"birch\",\"padId\":\"LP55\",\"capacity\":14,\"free\":7}]\n\nFor padId \"LP5a\", how many spots are free? Reply with the free value alone.",
+    "expected": "3"
+  },
+  {
+    "id": "record-16",
+    "request": "What does ph say for sample S-703? Copy only that value, including any trailing zeros.\n[\n{\"sample\":\"S-730\",\"ph\":\"7.00\",\"grade\":\"B\",\"batch\":\"B11\"},\n{\"sample\":\"S-073\",\"ph\":\"6.40\",\"grade\":\"C\",\"batch\":\"B09\"},\n{\"sample\":\"S-703\",\"ph\":\"7.10\",\"grade\":\"A\",\"batch\":\"B02\"},\n{\"sample\":\"S-370\",\"ph\":\"6.20\",\"grade\":\"B\",\"batch\":\"B05\"},\n{\"sample\":\"S-037\",\"ph\":\"6.60\",\"grade\":\"A\",\"batch\":\"B08\"},\n{\"sample\":\"S-307\",\"ph\":\"6.90\",\"grade\":\"C\",\"batch\":\"B07\"},\n{\"sample\":\"S-73\",\"ph\":\"7.20\",\"grade\":\"A\",\"batch\":\"B03\"},\n{\"sample\":\"S-37\",\"ph\":\"6.30\",\"grade\":\"B\",\"batch\":\"B04\"}\n]",
+    "expected": "7.10"
+  },
+  {
+    "id": "record-17",
+    "request": "```\n[{\"start\":\"10:30\",\"end\":\"11:00\",\"court\":\"C4\",\"fixtureId\":\"M12-1\"}, {\"start\":\"11:00\",\"end\":\"11:30\",\"court\":\"C2\",\"fixtureId\":\"M1-21\"}, {\"start\":\"12:00\",\"end\":\"12:30\",\"court\":\"C5\",\"fixtureId\":\"M21-1\"}, {\"start\":\"12:30\",\"end\":\"13:00\",\"court\":\"C7\",\"fixtureId\":\"M11-2\"}, {\"start\":\"13:00\",\"end\":\"13:30\",\"court\":\"C1\",\"fixtureId\":\"M1-12\"}, {\"start\":\"13:30\",\"end\":\"14:00\",\"court\":\"C9\",\"fixtureId\":\"M2-11\"}, {\"start\":\"14:00\",\"end\":\"14:30\",\"court\":\"C6\",\"fixtureId\":\"M12-11\"}, {\"start\":\"14:30\",\"end\":\"15:00\",\"court\":\"C8\",\"fixtureId\":\"M12-2\"}, {\"start\":\"15:00\",\"end\":\"15:30\",\"court\":\"C3\",\"fixtureId\":\"M12-01\"}]\n```\n\nWhich court is assigned to fixtureId M12-11? Only send the court code.",
+    "expected": "C6"
+  },
+  {
+    "id": "record-18",
+    "request": "Please get the count for part_no P+14 from this list. Just the digits.\n\n[\n  {\"model\":\"Raven\",\"part_no\":\"P+14\",\"count\":62,\"in_stock\":\"yes\",\"unit\":\"box\"},\n  {\"model\":\"Falcon\",\"part_no\":\"P-14\",\"count\":42,\"in_stock\":\"yes\",\"unit\":\"bag\"},\n  {\"model\":\"Kite\",\"part_no\":\"P14\",\"count\":16,\"in_stock\":\"yes\",\"unit\":\"set\"},\n  {\"model\":\"Heron\",\"part_no\":\"P+41\",\"count\":26,\"in_stock\":\"yes\",\"unit\":\"pack\"},\n  {\"model\":\"Finch\",\"part_no\":\"P+014\",\"count\":28,\"in_stock\":\"yes\",\"unit\":\"pair\"},\n  {\"model\":\"Robin\",\"part_no\":\"P+140\",\"count\":32,\"in_stock\":\"yes\",\"unit\":\"roll\"}\n]",
+    "expected": "62"
+  }
+]
