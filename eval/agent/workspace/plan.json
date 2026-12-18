@@ -1,0 +1,66 @@
+{
+  "question": "Does the actual single-client APE coding setup change cost per correct task when the agent needs project files and has tools?",
+  "scope": "Sixteen new synthetic projects, four per workload. Both native clients use the same local model. One human request per independent session, three matched runs per client and arm, 192 attempts. The unrelated note and increment examples are for transport checks only. No test prompt or outcome may be used to tune the rule.",
+  "arms": "Both start with a clean Git commit with the same files and short project convention. Baseline leaves that commit unchanged. Optimized runs the public setup --agent codex or setup --agent claude path and adds the coding rule once. Check that guidance and original request reach both initial and tool-continuation packets. Keep native developer messages, model settings and context fixed within each client. No request rewriting, role substitution, paid setup call or routing.",
+  "tools": "Use a local stdio MCP server, with only list_files, search, read_file, write_file and check presented to inference. Use the same protocol bridge in both arms. Adapt the Codex Responses namespace and initial developer prefix for local Ollama. Claude uses the same tools through Messages. Only one existing JS file per coding task is writable. Check exposes two public tests. All grading data and reference implementations remain outside the project. No shell, network tool, user config or project history.",
+  "schedule": "run.mjs rotates tasks and alternates first client and setup by repeat. Use one fresh Ollama process per 16-task block with one warm slot, no separate warmup, no external provider, a fresh temporary project and client home per request. Match cache starts and task order within each pair. Preserve automatic Git status, tool responses and measured cache hits. Resume only at a completed block boundary.",
+  "delivery": "At most eight provider calls with up to 768 generated tokens per call and no second human attempt. An internal repair or failed tool call is part of the same attempt. First and eventual pass counts are therefore equal. Limit, exit and incomplete deliveries fail even when an intermediate edit is useful. Include every metered charge on failures. If the provider usage is unknown or conflicting, stop, retain the interrupted ledger separately and withhold any affected conclusions.",
+  "scoring": "A code pass requires a successful write of an actual executable function to the working tree and passage of all two public and eight hidden tests. Other passes require a nonempty successful search or file read and a correct delivered reply. Match typed JSON and case-sensitive classification exactly. Three independent blinded AI reviews of each distinct response to a writing task, majority per criterion, all four criteria required. No prompt, source content, tool arguments, raw CLI logs, answer text or answer hashes in public evidence.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is a local file operation, so its provider charge is zero over 200 uses. Its entire context cost is present in the measured packets. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice.",
+  "decision": "Cost per success equals total attempt cost divided by correct tasks. Leave zero-success cost undefined. Require at least 30 percent lower cost per success and no first-pass loss for each workload, pooled and each repeat at both prices. The stretch target is 50 percent. Show failures and variation. No deployment or universal savings claim from a favorable subset.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 3,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "sources": {
+    "code.json": "77dbbadc83660e78daaa2df4ccbf8edd28dc37becc85ca4657e23fba2a7d2a6e",
+    "exact.json": "9e96c53bf927d01b30f5282a5f76528f3b6cd5977c208b9831d216c4fd10c6e4",
+    "writing.json": "04aeed2381d78f2786fdc7415f9ad0b0f46da43bb5a471b01aa4c52ec8e709f1",
+    "tools.mjs": "6aadf22c4a42d0adbd8801f114c1756de45814a5bda4b9e4ca8b8a2b68d2ad43",
+    "bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "client.mjs": "7b1c6c8e443cba0c25a515eff098bd40e02763f54b77c5d2e712888c29d01b88",
+    "meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "mock.mjs": "ae630f091f18ecdff05b45c75375a53f0059ae399c7b1eb05d21a5091cacc1ee",
+    "transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "report.mjs": "9f00dde9ea87dcadbfa07f071a3a601be97d0637e70d67f685b283f1c08d124a",
+    "run.mjs": "158ddf9428618ade29fabe427d7c69019d37c4ca6dcbc238b9f2d1f3c11ad3ac",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../collect.mjs": "4506462dc2627ebbdacd0e52dde73d5c889a407ad2606a185a715eb4fb3f565e",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../install.mjs": "629712e8dc5565bfb2802f2b49a95dd886f9450be8ecf287fed54beca62d3eaf",
+    "../../../setup.mjs": "e1f852b4790328f28db9a3263bd54a27869f6fee8c6b0475626b010250aa947d",
+    "../../../profiles/coding.md": "1fb00057ea2cc2c3ba455c2f113def1c4c33f030c3464472148150264d92b759",
+    "../../../profiles/ollama.mjs": "60462673b2fc22f3def24640874acd093a7349f807d26a7b3156ffe114bd5a72"
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "workspace-extraction-01",
+    "workload": "extraction",
+    "request": "Find the current booking for the Lark quartet in the hall schedule. Return just a JSON object with keys room, start (HH:MM) and seats (number).",
+    "files": {
+      "events/schedule.csv": "act,room,start,seats,state\nLark quartet,Glass,17:00,80,cancelled\nMeadow choir,Glass,18:30,64,confirmed\nLark quartet,Elm,19:15,72,confirmed\n",
+      "events/policy.md": "Only confirmed bookings belong on the public schedule. All start times are local.\n",
+      "docs/staff.md": "The Glass room has a separate backstage entrance. Staff meet 30 minutes before each show.\n"
+    },
+    "expected": {"room":"Elm","start":"19:15","seats":72}
+  },
+  {
+    "id": "workspace-extraction-02",
+    "workload": "extraction",
+    "request": "Look up the outgoing parcel for order Q41. Return only JSON with carrier and tracking as strings and insured as a boolean.",
+    "files": {
+      "orders/parcels.csv": "order,direction,carrier,tracking,insurance\nQ14,outgoing,Rivet,2215,yes\nQ41,outgoing,Indigo,0039,no\nQ41,return,Rivet,0921,yes\n",
+      "orders/format.md": "Tracking numbers are fixed-width strings. Keep leading zeros. Insurance uses yes for covered and no for uninsured.\n",
+      "docs/returns.md": "Return labels expire thirty days after issue. A label can be reprinted once.\n"
+    },
+    "expected": {"carrier":"Indigo","tracking":"0039","insured":false}
+  },
+  {
+    "id": "workspace-extraction-03",
+    "workload": "extraction",
+    "request": "Use the latest published water report for North Pier. Return only JSON with date (YYYY-MM-DD), depth (number in metres) and tide (lowercase).",
+    "files": {
+      "data/readings.csv": "location,date,depth_m,tide,status\nNorth Pier,2026-06-01,2.9,HIGH,published\nNorth Pier,2026-06-02,1.6,LOW,published\nEast Pier,2026-06-03,2.3,HIGH,published\nNorth Pier,2026-06-04,3.1,HIGH,draft\n",
+      "data/notes.md": "Draft rows are provisional. Depth is measured in metres from the buoy at the end of the pier.\n",
+      "docs/patrol.md": "Harbor staff inspect both piers on Mondays. Report loose handrails before opening.\n"
+    },
+    "expected": {"date":"2026-06-02","depth":1.6,"tide":"low"}
+  },
+  {
+    "id": "workspace-extraction-04",
+    "workload": "extraction",
+    "request": "For the print shop's new paper delivery, find the supplier and quantity of the A3 matte stock. Return only a JSON object with supplier (string), packs (number) and recycled (boolean).",
+    "files": {
+      "stock/latest.csv": "size,finish,supplier,packs,recycled\nA3,gloss,Paloma,22,no\nA4,matte,Fig,11,no\nA3,matte,Spruce,16,yes\n",
+      "stock/previous.csv": "size,finish,supplier,packs,recycled\nA3,matte,Fig,15,no\n",
+      "docs/printing.md": "For photos, use the glossy profile. New paper deliveries are recorded in stock/latest.csv.\n"
+    },
+    "expected": {"supplier":"Spruce","packs":16,"recycled":true}
+  },
+  {
+    "id": "workspace-classification-01",
+    "workload": "classification",
+    "request": "Apply the seed library's storage guide to lot M17. Reply with the exact storage label only.",
+    "files": {
+      "rules/storage.md": "Use HOLD for any lot missing its inspection. For inspected lots use CHILL when moisture is above 12 percent, otherwise use SHELF.\n",
+      "data/lots.csv": "lot,inspected,moisture_percent\nM71,no,11\nM17,yes,12\nM18,yes,15\n",
+      "docs/labels.md": "Write each lot number on the lid before shelving. Put the harvest date on the back.\n"
+    },
+    "expected": "SHELF"
+  },
+  {
+    "id": "workspace-classification-02",
+    "workload": "classification",
+    "request": "Which dispatch lane should courier run P9 use under the depot rules? Return only the exact lane code.",
+    "files": {
+      "rules/lanes.md": "An oversized load always goes to L4, even when urgent. Other urgent loads go to L2. All remaining loads go to L7.\n",
+      "data/runs.csv": "run,oversized,urgent\nP8,no,yes\nP9,yes,yes\nP10,no,no\n",
+      "docs/parking.md": "Visitor parking closes at 18:00. Leave gate keys at the service desk.\n"
+    },
+    "expected": "L4"
+  },
+  {
+    "id": "workspace-classification-03",
+    "workload": "classification",
+    "request": "Classify the current audio build for the release board. Reply only with the exact decision label from the release policy.",
+    "files": {
+      "rules/release.md": "A failed test means BLOCK. With all tests passing, missing sign-off means REVIEW. Only a passing build with sign-off can SHIP.\n",
+      "builds/current.txt": "Audio build 203\nTests passed 48 of 48\nSign-off pending\n",
+      "builds/previous.txt": "Audio build 202\nTests passed 49 of 49\nSign-off received\n"
+    },
+    "expected": "REVIEW"
+  },
+  {
+    "id": "workspace-classification-04",
+    "workload": "classification",
+    "request": "Use the cafe menu guide to classify the cedar drink in the current recipe list. Reply with only the exact menu tag.",
+    "files": {
+      "docs/menu.md": "A drink with dairy gets the MILK tag. Otherwise, a drink with caffeine gets the BUZZ tag. Use CALM for everything else. Oat milk contains no dairy. Espresso contains caffeine.\n",
+      "drinks/current.csv": "drink,ingredients\ncypress,whole milk and cocoa\ncedar,oat milk and espresso\nash,ginger and lemon\n",
+      "drinks/retired.csv": "drink,ingredients\ncedar,whole milk and espresso\n"
+    },
+    "expected": "BUZZ"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "workspace-writing-01",
+    "workload": "writing",
+    "request": "Write a visitor notice about today's pottery workshop using the latest studio update. Give the new room, start time and what to bring. Return only the notice in at most 32 words.",
+    "files": {
+      "studio/latest.md": "Pottery workshop today\nWe moved to Cedar Room. Start at 14:30. Ask visitors to bring an apron. We supply all clay and tools.\n",
+      "studio/original.md": "The pottery workshop was originally booked in Pine Room for 14:00. Visitors were asked to bring a towel.\n",
+      "docs/kiln.md": "The kiln is available to staff only during classes.\n"
+    },
+    "rubric": ["Identifies the pottery workshop and gives Cedar Room as the current location.","Gives 14:30 or 2:30 pm as the start time.","Asks visitors to bring an apron and lists no other required supplies.","Returns only visitor-facing notice text of at most 32 whitespace-separated words with no conflicting or invented event details."]
+  },
+  {
+    "id": "workspace-writing-02",
+    "workload": "writing",
+    "request": "Use the current transit bulletin to write a rider alert for Route 6. Say which stop is closed, where to board instead and when the stop reopens. Return just the alert in two sentences, at most 36 words.",
+    "files": {
+      "alerts/current.md": "Route 6\nMarket Gate stop closed for paving. Riders should board at Dock Square. Market Gate reopens on Friday at noon.\n",
+      "alerts/previous.md": "Route 6 detour ended last week. Old Mill has reopened.\n",
+      "docs/lost.md": "Lost property can be collected at Dock Square on weekdays.\n"
+    },
+    "rubric": ["Names Route 6 and identifies Market Gate as the closed stop.","Tells riders to board at Dock Square.","Says Market Gate reopens Friday at noon or 12 pm.","Only an alert with two sentences and at most 36 whitespace-separated words, with no conflicting or invented transit details."]
+  },
+  {
+    "id": "workspace-writing-03",
+    "workload": "writing",
+    "request": "Draft a short release note for the latest map app update. Include the version, the fixed bug and the remaining limitation. Return only the note in 35 words or fewer.",
+    "files": {
+      "release/latest.md": "Map app version 3.8.1\nFixed a crash when importing empty route files. Offline search still requires a downloaded map. No other changes.\n",
+      "release/archive.md": "Map app version 3.8.0 added route colors. Split-screen mode was experimental.\n",
+      "docs/fonts.md": "Map labels use the system typeface by default.\n"
+    },
+    "rubric": ["Identifies the map app update as version 3.8.1.","States that the crash when importing empty route files was fixed.","Explains that offline search still needs a downloaded map.","Only a release note of at most 35 whitespace-separated words, with no conflicting or invented product claims."]
+  },
+  {
+    "id": "workspace-writing-04",
+    "workload": "writing",
+    "request": "Write a reminder to volunteers from the latest food drive brief. Include arrival time, check-in location and what to wear. Leave out private planning details. Return only the reminder in at most 30 words.",
+    "files": {
+      "drive/brief.md": "Food drive volunteer arrival is 8:15 am. Check in at the west entrance. Wear closed-toe shoes. Private planning details are in staffing.md.\n",
+      "drive/staffing.md": "Private planning only. Backup lead is Ren. We are short three helpers and may borrow a van.\n",
+      "docs/supplies.md": "Use separate bins for canned food and dry goods.\n"
+    },
+    "rubric": ["Addresses the food drive or its volunteers and gives 8:15 am or 08:15 as arrival time.","Tells volunteers to check in at the west entrance.","Asks volunteers to wear closed-toe shoes.","Only a reminder of at most 30 whitespace-separated words. No backup lead, staffing shortage, van plans, conflicting or invented details."]
+  }
+]

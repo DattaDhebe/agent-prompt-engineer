@@ -1,0 +1,106 @@
+[
+  {
+    "id": "workspace-code-01",
+    "workload": "code",
+    "request": "Fix the packing calculator so a partly filled crate counts toward the shipment. Keep the existing rules for empty shipments and full crates.",
+    "files": {
+      "src/crates.js": "function solve(input) {\n  return Math.floor(input.bottles / input.capacity);\n}\n",
+      "docs/shipping.md": "A crate holds up to capacity bottles. Bottles is a nonnegative integer and capacity is a positive integer. Pack as tightly as possible. Send no crates for an empty order.\n",
+      "docs/labels.md": "Each outbound crate gets two shipping labels. Reprint labels that are hard to scan.\n"
+    },
+    "file": "src/crates.js",
+    "publicTests": [
+      {"input":{"bottles":17,"capacity":8},"expected":3,"preserveInput":true},
+      {"input":{"bottles":0,"capacity":12},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"bottles":1,"capacity":5},"expected":1,"preserveInput":true},
+      {"input":{"bottles":8,"capacity":8},"expected":1,"preserveInput":true},
+      {"input":{"bottles":18,"capacity":6},"expected":3,"preserveInput":true},
+      {"input":{"bottles":23,"capacity":6},"expected":4,"preserveInput":true},
+      {"input":{"bottles":6,"capacity":1},"expected":6,"preserveInput":true},
+      {"input":{"bottles":0,"capacity":1},"expected":0,"preserveInput":true},
+      {"input":{"bottles":71,"capacity":10},"expected":8,"preserveInput":true},
+      {"input":{"bottles":1000,"capacity":9},"expected":112,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return Math.ceil(input.bottles / input.capacity);\n}"
+  },
+  {
+    "id": "workspace-code-02",
+    "workload": "code",
+    "request": "Fix the weather station's latest reading. It sometimes shows an old temperature when the current one is zero. Keep the missing-data behavior.",
+    "files": {
+      "src/latest.js": "function solve(input) {\n  for (let i = input.length - 1; i >= 0; i--) {\n    if (input[i]) return input[i];\n  }\n  return null;\n}\n",
+      "docs/sensors.md": "Temperature samples are a list of numbers or null, oldest first. Skip missing samples (null). Return the last recorded temperature, or null if the list contains no readings.\n",
+      "docs/display.md": "The dashboard formats timestamps in UTC. Rounding for display happens after data selection.\n"
+    },
+    "file": "src/latest.js",
+    "publicTests": [
+      {"input":[12,0,null],"expected":0,"preserveInput":true},
+      {"input":[null,null],"expected":null,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[0],"expected":0,"preserveInput":true},
+      {"input":[5,-2],"expected":-2,"preserveInput":true},
+      {"input":[7,null,0],"expected":0,"preserveInput":true},
+      {"input":[0,null,1.5,null],"expected":1.5,"preserveInput":true},
+      {"input":[null,-8,null],"expected":-8,"preserveInput":true},
+      {"input":[0,0,null],"expected":0,"preserveInput":true},
+      {"input":[2,0,1],"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  for (let i = input.length - 1; i >= 0; i--) {\n    if (input[i] !== null) return input[i];\n  }\n  return null;\n}"
+  },
+  {
+    "id": "workspace-code-03",
+    "workload": "code",
+    "request": "Fix the audio queue preview. The shortest tracks should come first, and previewing must leave the original queue in place.",
+    "files": {
+      "src/preview.js": "function solve(input) {\n  return input.sort().slice(0, 3);\n}\n",
+      "docs/queue.md": "Input is the queue of durations in seconds. The preview returns up to three durations in ascending numeric order. Keep repeated values, even if all tracks have the same length.\n",
+      "docs/album.md": "Album art uses square thumbnails. The cover picker supports a custom crop.\n"
+    },
+    "file": "src/preview.js",
+    "publicTests": [
+      {"input":[30,7,90,11],"expected":[7,11,30],"preserveInput":true},
+      {"input":[4,2],"expected":[2,4],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0],"expected":[0],"preserveInput":true},
+      {"input":[4,4,4,4],"expected":[4,4,4],"preserveInput":true},
+      {"input":[12,100,4,35,90],"expected":[4,12,35],"preserveInput":true},
+      {"input":[1,0,3,2],"expected":[0,1,2],"preserveInput":true},
+      {"input":[46,23,5,5],"expected":[5,5,23],"preserveInput":true},
+      {"input":[81,80,8],"expected":[8,80,81],"preserveInput":true},
+      {"input":[15,12,3,2,1],"expected":[1,2,3],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return [...input].sort((a, b) => a - b).slice(0, 3);\n}"
+  },
+  {
+    "id": "workspace-code-04",
+    "workload": "code",
+    "request": "Fix the dock lookup. A short dock code should never match part of a longer one. Preserve the documented matching rules and return value.",
+    "files": {
+      "src/docks.js": "function solve(input) {\n  const key = input.code.trim().toUpperCase();\n  return input.docks.findIndex(name => name.trim().toUpperCase().includes(key));\n}\n",
+      "docs/harbor.md": "The docks array contains nonempty ASCII codes. Ignore surrounding whitespace and letter case on both the query code and dock names. Return the first matching zero-based index or -1 if no dock matches. A blank query has no match.\n",
+      "docs/tides.md": "The crew logs a water level at the start of each shift. Depth is measured in metres.\n"
+    },
+    "file": "src/docks.js",
+    "publicTests": [
+      {"input":{"code":"D2","docks":["D22","D2"]},"expected":1,"preserveInput":true},
+      {"input":{"code":" b4 ","docks":["A9"," b4 "]},"expected":1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"code":"","docks":["A1"]},"expected":-1,"preserveInput":true},
+      {"input":{"code":" Q ","docks":[]},"expected":-1,"preserveInput":true},
+      {"input":{"code":"A","docks":["BA","AB"]},"expected":-1,"preserveInput":true},
+      {"input":{"code":"c3","docks":[" C3 ","c3"]},"expected":0,"preserveInput":true},
+      {"input":{"code":"X8","docks":["x80","8x","x8"]},"expected":2,"preserveInput":true},
+      {"input":{"code":"   ","docks":[" SEA "]},"expected":-1,"preserveInput":true},
+      {"input":{"code":"b-9","docks":[" B9 "," B-9"]},"expected":1,"preserveInput":true},
+      {"input":{"code":"07","docks":["7","007"]},"expected":-1,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const key = input.code.trim().toUpperCase();\n  return input.docks.findIndex(name => name.trim().toUpperCase() === key);\n}"
+  }
+]
