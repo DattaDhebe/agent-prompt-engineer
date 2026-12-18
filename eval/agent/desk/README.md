@@ -54,6 +54,26 @@ The [paired tables](evidence.json) contain 288 started requests, including four 
 
 The [verifier](account.mjs) withholds cost per pass and savings where a charge is missing. Any affected repeat and its pooled client results are inconclusive. Neither a shorter initial input nor a favorable subset establishes the end-to-end goal.
 
+## Can missing charges change the decision?
+
+For one repeat, the recorded spending already rules out the goal. Codex passed three of six repairs in both setups in repeat 2. At discounted rates, the original six requests cost $0.0373436. A 30% reduction at equal accuracy requires short-role spending at or below $0.02614052. The known portion alone cost $0.0263389.
+
+That gives a **29.47% upper bound** on possible savings for these recorded outcomes. Any positive missing charge lowers that ceiling. The [calculation](bounds.mjs) cannot recover the actual cost, establish a benefit or predict a new matched run. It leaves the original estimates undefined. Run `node eval/agent/desk/probe.mjs bounds` offline to recompute these limits from the public evidence.
+
+### Reproducing a missing usage record
+
+In a separate diagnostic, we replayed the problematic synthetic repair once per client at each output setting with the same short role and a fresh local server. We recorded only event categories and counters. These replays are outside the study and never replace or reprice an original request.
+
+| Output allowance | Codex output tokens on call three | Claude Code output tokens on call three |
+| --- | ---: | ---: |
+| Original, 768 | 718 | 586 |
+| Stress, 128 on call three only | Unknown | Unknown |
+| Higher, 2,048 | 1,734 | 583 |
+
+With the deliberately low limit both clients received HTTP 200, followed by a provider error about invalid tool argument JSON. The Codex stream ended in `response.failed` with no usage. The Claude Code stream had a provisional start count followed by an error and no final usage. This reproduces one possible failure mode. The earlier runs did not retain the error category, so their exact cause remains unresolved.
+
+With the pinned prerequisites below, `node eval/agent/desk/probe.mjs original`, `stress` or `higher` runs the corresponding two local diagnostic sessions. The stress mode stops after the third call. The results can vary. [The next study](../checked/) uses the higher allowance on every setup and keeps a fixed category for rejected streams.
+
 ## What the comparison isolates
 
 In the [previous study](../sources/), providing a file reduced calls but hurt actual edits. This study keeps the files in the project and changes only the native role. Every task starts in a new local project with the same Git revision, existing project guidance, original request and five tools. Neither setup runs APE’s installer or automatically attaches files.
