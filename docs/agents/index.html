@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="linked">Workspace · Short role + file</option>
         <option value="guided">Workspace · Guide by request</option>
         <option value="checked">Workspace · Checks on save</option>
         <option value="desk">Workspace · Short role</option>
@@ -92,15 +93,25 @@
       <a data-study="desk" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/desk">Read the study ↗</a>
       <a data-study="checked" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/checked">Read the study ↗</a>
       <a data-study="guided" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/guided">Read the study ↗</a>
+      <a data-study="linked" hidden href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/linked/README.md">Read the study ↗</a>
     </div>
+    <p data-study="linked" hidden><strong>Standard</strong> uses the agent’s usual role. <strong>Short</strong> loads a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/desk.md">shorter role</a>. <strong>Short + file</strong> can also give the agent one approved document before it starts. The selector matched one of six requests that needed a document. Compare Short → Short + file to see the effect of enabling it. Changes on tasks with no delivery can reflect cache history or run variation. All setups keep the original request, project rules and five tools. The installer leaves both changes off.</p>
+    <p data-study="linked" hidden>On the same repair, Claude Code timed out with Standard in repeat 1 and Codex lost usage after an invalid tool response with Short + file in repeat 3. Both attempts count as failures. The missing charges make the affected costs unknown. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/linked/SUPPLEMENT.md">Read the interruption report ↗</a></p>
     <p data-study="guided" hidden><strong>Standard</strong> keeps the agent’s default role. <strong>Guided</strong> uses the request alone to choose a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/guide.mjs">short role</a> with a shared opening and one of four task-specific endings. If no guide matches, the default role stays active. Both setups keep the same project rules, model and five tools. Neither rewrites the request or reply.</p>
     <p data-study="checked" hidden><strong>Standard</strong> uses the agent’s usual role. <strong>Short</strong> loads a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/desk.md">shorter role</a> through the agent’s settings. <strong>Short + checks</strong> also returns public test output to the model after each successful save. All three keep the same request, project rules and five tools. These changes stay off in the installer.</p>
-    <p data-study="workspace">Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#setup">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
+    <p data-study="workspace">Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#start">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
     <p data-study="sources" hidden>Both setups use the standard client and project rules without APE’s coding rule. With <strong>Attach</strong>, the local adapter adds one approved file as data in the user message before the unchanged request. It skips unclear matches. This experiment runs separately from the installer.</p>
     <p data-study="desk" hidden><strong>Standard</strong> uses the client’s usual role. <strong>Short</strong> loads a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/desk.md">shorter role</a> through the client’s own settings in an isolated session. Both setups keep the same user request, project guidance and five tools. The installer leaves your agent’s role unchanged.</p>
     <p data-study="desk" hidden><strong>Both comparisons are inconclusive.</strong> The first Claude Code standard block stopped when the meter could not verify one charge. The paired tables use a separate replacement for all 24 sessions in that block. The interrupted run had 20 completed tasks and one unfinished task. Its 37 measured calls cost an estimated $0.063416 with discounted cache reads or $0.095730 at full input rates, plus the unknown charge. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/desk/partial.json">See the separate record ↗</a></p>
     <p data-study="desk" hidden>Both clients stopped on the same repair with the short role in repeats 2 and 3. The tables count each interrupted task as a failure and include its verified charges. Tool counts are unavailable for those tasks. Where unverified calls appear, known spend is a minimum and cost per pass is undefined. Remaining tasks resumed with a fresh cache.</p>
     <div class="workspace-filters">
+      <label class="cache" data-study="linked" hidden>Comparison
+        <select id="linked-pair" aria-controls="decision workspace-usage workspace-tools workspace-files workspace-subsets workloads">
+          <option value="combined">Standard → Short + file</option>
+          <option value="role">Standard → Short</option>
+          <option value="attachment">Short → Short + file</option>
+        </select>
+      </label>
       <label class="cache" data-study="checked" hidden>Comparison
         <select id="checked-pair" aria-controls="decision workspace-usage workspace-tools workspace-subsets workspace-feedback workloads">
           <option value="combined">Standard → Short + checks</option>
@@ -146,24 +157,26 @@
         <p data-study="desk" hidden>Each session counts as one attempt. Average first input includes all cached and fresh tokens on the initial call. Code repairs must pass executable tests on the saved edit. A missed lookup counts only when a non-code task required a file and the agent had no successful read or matching search. A session counts once for running checks, even if a check failed or ran more than once.</p>
         <p data-study="checked" hidden>Each session counts as one attempt. “Missed lookup” counts non-code tasks that required a file and had no successful read or matching search. “Requested checks” counts sessions where the agent called the check tool at least once. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Where charges are missing, known spend is a minimum and cost per pass is undefined.</p>
         <p data-study="guided" hidden>One attempt per session. “Missed lookup” counts non-code requests that required a file and had no successful read or matching search. “Ran checks” counts sessions with at least one check. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Missing charges leave only a minimum spend and make cost per pass undefined.</p>
+        <p data-study="linked" hidden>Each session counts as one attempt. “Read or found content” counts sessions with a successful read or search. “Missed lookup” counts non-code tasks that needed a file but had neither a successful lookup nor the right attachment. Average first input includes cached and fresh tokens. A missing charge makes known spend a minimum and cost per pass unknown.</p>
       </div>
       <div>
-        <div data-study="sources" hidden>
+        <div data-study="sources linked" hidden>
           <table id="workspace-files">
             <caption>How files reached the model</caption>
             <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Attach</th></tr></thead>
             <tbody></tbody>
           </table>
-          <p>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
+          <p data-study="sources" hidden>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
+          <p data-study="linked" hidden>“Delivery only” counts sessions that received the right file without a successful read or search. Other sessions can include both. We count each attachment once and charge its tokens on every call that received it. A wrong file disqualifies both file comparisons for that client.</p>
         </div>
-        <div data-study="desk checked guided" hidden>
+        <div data-study="desk checked guided linked" hidden>
           <table id="workspace-subsets">
             <caption>First passes by source of information</caption>
             <thead><tr><th scope="col">Task</th><th scope="col">Standard</th><th scope="col">Short</th></tr></thead>
             <tbody></tbody>
           </table>
           <p data-study="desk" hidden>All six code fixes required project files. In each other workload, four requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
-          <p data-study="checked" hidden>All four repairs required a saved edit that passed executable tests. In each other workload, two requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+          <p data-study="checked linked" hidden>All four repairs required a saved edit that passed executable tests. In each other workload, two requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
           <p data-study="guided" hidden>Each of six repairs required a saved change that passed two public and eight hidden tests. Each other workload had three self-contained requests and three requiring a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
         </div>
         <div data-study="guided" hidden>
@@ -192,6 +205,18 @@
       </div>
     </div>
     <p class="workspace-scope-note" role="status" id="workspace-summary"></p>
+    <div id="linked-review" data-study="linked" hidden>
+      <table id="linked-audit">
+        <caption>File selection on separate requests</caption>
+        <thead><tr><th scope="col">Result</th><th scope="col">File requested</th><th scope="col">Controls</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div>
+        <p><strong id="linked-audit-status"></strong></p>
+        <p>Controls should receive no file. The selector must deliver at least one correct file and avoid every wrong or unwanted file. This audit applies to both clients and stays fixed across filters.</p>
+        <p>The cards below show cost and accuracy on the project tasks. The separate audit can block both comparisons involving a file. It leaves Standard → Short unchanged.</p>
+      </div>
+    </div>
     <div id="guide-review" data-study="guided" hidden>
       <table id="guide-audit">
         <caption>Guide selection on 80 separate held-out requests</caption>

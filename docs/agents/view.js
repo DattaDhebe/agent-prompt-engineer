@@ -35,6 +35,7 @@ const lookupState = document.getElementById('lookup-state');
 const lookupCopy = document.getElementById('lookup-copy');
 const lookupMode = document.getElementById('lookup-mode');
 const comparison = document.getElementById('checked-pair');
+const linkedComparison = document.getElementById('linked-pair');
 const readPrice = document.getElementById('read-price');
 const retryMode = document.getElementById('retry-mode');
 const number = n => n.toLocaleString('en-US');
@@ -45,6 +46,11 @@ const workspaceStudies = {
   sources: [typeof sourcesReport === 'undefined' ? null : sourcesReport, 'Attach'],
   desk: [typeof deskReport === 'undefined' ? null : deskReport, 'Short'],
   guided: [typeof guidedReport === 'undefined' || !guidedReport?.selection ? null : guidedReport, 'Guided'],
+  get linked() {
+    if (!linkedComparison || typeof linkedReport === 'undefined' || !linkedReport?.combined?.selection ||
+        typeof workspaceView === 'undefined' || !workspaceView.linkedPair) return [null];
+    return workspaceView.linkedPair(linkedReport, linkedComparison.value);
+  },
   get checked() {
     if (!comparison || typeof checkedReport === 'undefined' || typeof workspaceView === 'undefined' ||
         !workspaceView.checkedPair) return [null];
@@ -497,6 +503,13 @@ function card(id, agent, mode, dataset, label, workspaceBaseline) {
     revisionView.annotate(panel, report, details);
   } else if (workspaceBaseline) {
     workspaceView.annotate(panel, report, workspaceBaseline);
+    if (variant.value === 'linked' && linkedComparison.value === 'attachment' &&
+        !report.optimized.attached && !report.optimized.unknownCalls) {
+      const note = document.createElement('p');
+      note.className = 'guide-note';
+      note.textContent = 'No file was attached for this workload. Differences can reflect generation or cache history.';
+      details.before(note);
+    }
   } else if (variant.value === 'dispatch') {
     const { attempts, before, after } = report.selected;
     const note = document.createElement('p');
@@ -689,7 +702,10 @@ function render() {
   document.getElementById('retry-info').hidden = !retry;
   if (retry) retryView.show(reports, retryMode.value);
   document.getElementById('workspace-info').hidden = !workspace;
-  if (workspace) workspaceView.show(reports, variant.value, label, workspaceBaseline, workspace.selection);
+  if (workspace) {
+    const selection = variant.value === 'linked' ? linkedReport.combined.selection : workspace.selection;
+    workspaceView.show(reports, variant.value, label, workspaceBaseline, selection);
+  }
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
@@ -711,7 +727,7 @@ function render() {
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
   const name = (agent === 'codex' ? 'Codex' : 'Claude Code') +
-    (variant.value === 'checked' ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
+    (['checked', 'linked'].includes(variant.value) ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
   const pipeline = ['json', 'contract'].includes(variant.value);
   const raw = variant.value === 'raw';
   const automatic = variant.value === 'automatic' || raw;
@@ -811,8 +827,15 @@ function render() {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads meet the target under both pricing options. The goal is 30% lower cost with no loss in accuracy.';
   }
+  if (variant.value === 'linked' && linkedComparison.value !== 'role') {
+    decision.textContent += linkedReport.combined.selection.eligible ?
+      ' The file selection audit passed.' : ' The file selection audit blocks both file comparisons.';
+  }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    linked: 'Each client attempted the same 16 projects three times per setup. The 288 attempts include 80 completed sessions, one timeout and 207 supplemental attempts. ' +
+      'Illustrative US dollar costs count verified calls to local Qwen3 4B Instruct, including failures. Two calls lack verified usage. Local selection and tools have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     guided: 'Each client ran 24 new synthetic projects in three repeats. That gave 72 fresh sessions per setup on each client and 288 overall. ' +
       'Each session allowed up to eight calls to local Qwen3 4B Instruct with a limit of 2,048 output tokens per call. Estimates include failed attempts. Selection and tools run locally without a separate fee. ' +
       (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),

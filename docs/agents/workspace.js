@@ -5,6 +5,20 @@ const workspaceView = (() => {
     return [report[pair], pair === 'role' ? 'Short' : 'Short + checks', pair === 'feedback' ? 'Short' : 'Standard'];
   }
 
+  function linkedPair(report, pair) {
+    return [report[pair], pair === 'role' ? 'Short' : 'Short + file', pair === 'attachment' ? 'Short' : 'Standard'];
+  }
+
+  function linkedAuditRows({ tally }) {
+    const { requested, correct, missed, wrong, controls, unwanted } = tally;
+    return [
+      ['Requests', [requested, controls]],
+      ['Correct file', [correct, '—']],
+      ['No file', [missed, controls - unwanted]],
+      ['Wrong or unwanted', [wrong, unwanted]],
+    ];
+  }
+
   function auditRows({ tally }) {
     const labels = {
       code: 'Code fixes', extraction: 'Extraction', classification: 'Classification', writing: 'Writing', controls: 'Controls',
@@ -39,7 +53,7 @@ const workspaceView = (() => {
   }
 
   function breakdown(reports, scope, round, study = 'workspace') {
-    const mixed = ['desk', 'checked', 'guided'].includes(study);
+    const mixed = ['desk', 'checked', 'guided', 'linked'].includes(study);
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
     const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
     const sides = ['baseline', 'optimized'];
@@ -65,6 +79,12 @@ const workspaceView = (() => {
       return sum(r => r.initialInput).map((n, i) =>
         !attempts[i] || runs.some(run => run[sides[i]].initialInput == null) ? null : Math.round(n / attempts[i]));
     };
+    function costPerPass() {
+      // One attempt per session and no paid setup in this study.
+      const first = sum(r => r.first);
+      const unknown = sum(r => r.unknownCalls);
+      return sum(r => r.variableCost).map((cost, i) => first[i] && !unknown[i] ? cost / first[i] : null);
+    }
     return {
       pairs: study === 'guided' ? [...matched('selected', 'Selected'), ...matched('fallback', 'Fallback')] : [],
       outcomes: study === 'checked' ? outcomes(runs.find(r => r.optimized.saves)?.optimized.saves) : '',
@@ -90,6 +110,7 @@ const workspaceView = (() => {
         ['Cache writes', sum(r => r.cacheWrite)],
         ['Output tokens', sum(r => r.output)],
         [mixed ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
+        ...(study === 'linked' ? [['Cost per pass', costPerPass(), dollars]] : []),
       ],
       subsets: mixed ? [
         ['Self-contained', passes('inlinePassed', 'inline'), String],
@@ -106,10 +127,11 @@ const workspaceView = (() => {
         ['Wrong guide', sum(r => r.wrong)],
         ['Default role', sum(r => r.attempts - r.guided)],
       ] : [],
-      files: study === 'sources' ? [
+      files: study === 'sources' || study === 'linked' ? [
         ['File attached', sum(r => r.attached)],
+        ...(study === 'linked' ? [['Delivery only', sum(r => r.attachmentOnly)]] : []),
         ['Wrong file', sum(r => r.wrongSource)],
-        ['Tool lookup hit', sum(r => r.modelReads)],
+        ...(study === 'sources' ? [['Tool lookup hit', sum(r => r.modelReads)]] : []),
         ['Attached bytes', sum(r => r.sourceBytes)],
       ] : [],
       actions: [
@@ -156,6 +178,11 @@ const workspaceView = (() => {
       fill('guide-matched', pairs);
       fill('guide-audit', auditRows(selection));
     }
+    if (study === 'linked') {
+      fill('linked-audit', linkedAuditRows(selection));
+      document.getElementById('linked-audit-status').textContent = selection.eligible ?
+        'The file selector passed the audit.' : 'The file selector failed the audit.';
+    }
     fill('workspace-tools', actions);
     document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
       (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +
@@ -181,5 +208,5 @@ const workspaceView = (() => {
       'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
-  return { checkedPair, auditRows, guidedDecision, breakdown, show, annotate };
+  return { checkedPair, linkedPair, linkedAuditRows, auditRows, guidedDecision, breakdown, show, annotate };
 })();

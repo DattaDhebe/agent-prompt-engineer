@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Supplying an explicitly named document
+
+The [initial preflight](named/README.md) selected no eligible documents and stopped before inference. In the [independent follow-up](linked/README.md), one of six document requests triggered delivery. Five of six deliveries still included a successful tool lookup. The task failed across both clients and all three setups.
+
+[Compare 288 attempts](https://dattadhebe.github.io/ape/agents/#linked), including one interrupted attempt and 207 sessions under a [separate supplemental protocol](linked/SUPPLEMENT.md). Two unverified charges prevent primary savings estimates. The shorter role alone lowered estimated cost per success in Codex by 57.2% on this mix but missed the classification and repeat checks. Claude Code lost two correct results with the shorter role alone. Both changes stay out of setup.
+
 ## Selecting a guide for the current request
 
 In [288 new sessions](guided/README.md), selecting one of four compact roles raised first passes from 18 to 24 of 72 in Codex and from 23 to 26 in Claude Code. Estimated savings per correct task were 29.1% and 26.8% with discounted cache reads. Each client lost a correct repair in one repeat. The selector also switched on two of 40 controls that called for the default role. It stays disabled.
