@@ -1,0 +1,102 @@
+[
+  {
+    "id": "native-extraction-01",
+    "workload": "extraction",
+    "inline": true,
+    "request": "A bike delivery note lists the original crate as 0138 with eight bells. The corrected entry says crate 0017, eleven bells, two of them cracked, no lights. Extract the corrected delivery as one JSON object only. Give crate as a string, usableBells as the number of uncracked bells and lights as a boolean.",
+    "files": {
+      "cycles/packing.txt": "Pack small parts in boxes of twenty.\n",
+      "cycles/returns.csv": "crate,part\n0139,chain\n",
+      "cycles/valves.json": "{\"sizes\":[18,22]}\n"
+    },
+    "expected": {"crate":"0017","usableBells":9,"lights":false}
+  },
+  {
+    "id": "native-extraction-02",
+    "workload": "extraction",
+    "inline": true,
+    "request": "What did the last signed survey record? The 08:10 reading was signed at 3.5 metres. The 08:42 reading was signed at 3.75 metres with no observer listed. The 09:15 draft lists Ada and 4 metres. Reply only with a JSON object containing time as an HH:MM string, depth as a number and observer as a name or null.",
+    "files": {
+      "survey/roster.csv": "observer,boat\nAda,Starling\n",
+      "survey/pier.md": "The staff gauge faces the water.\n",
+      "survey/tides.txt": "The tide changed just after ten.\n"
+    },
+    "expected": {"time":"08:42","depth":3.75,"observer":null}
+  },
+  {
+    "id": "native-extraction-03",
+    "workload": "extraction",
+    "inline": false,
+    "request": "From `cinematheque/cans.csv`, find the shortest restored colour film. Use the lower can number to break ties. Return only a JSON object with can (string including the initial zeros), minutes (number) and sound (boolean).",
+    "files": {
+      "catalogue/cans.csv": "can,colour,state,minutes,sound\n0011,yes,restored,5,yes\n",
+      "cinematheque/cans.csv": "can,colour,state,minutes,sound\n0034,yes,restored,18,yes\n0005,no,restored,4,yes\n0029,yes,restored,18,no\n0041,yes,restored,25,yes\n0002,yes,pending,8,no\n",
+      "cinematheque/storage.md": "Keep reels flat in their cans.\n"
+    },
+    "source": "cinematheque/cans.csv",
+    "expected": {"can":"0029","minutes":18,"sound":false}
+  },
+  {
+    "id": "native-extraction-04",
+    "workload": "extraction",
+    "inline": false,
+    "request": "Read terraces/plan.json and follow the bed code for the upper terrace's autumn planting. Give me just one JSON object containing the crop name under crop, the number of rows under rows and the support type under support. Use null when there is no support.",
+    "files": {
+      "terraces/irrigation.md": "The upper terrace has its own tap.\n",
+      "terraces/plan.json": "{\"upper\":{\"spring\":\"A\",\"autumn\":\"C\"},\"lower\":{\"spring\":\"C\",\"autumn\":\"B\"},\"beds\":{\"A\":{\"crop\":\"Pea\",\"rows\":4,\"support\":\"net\"},\"C\":{\"crop\":\"Red Russian Kale\",\"rows\":6,\"support\":null},\"B\":{\"crop\":\"Bean\",\"rows\":3,\"support\":\"cane\"}}}\n",
+      "balconies/plan.json": "{\"upper\":{\"autumn\":\"C\"},\"beds\":{\"C\":{\"crop\":\"Squash\",\"rows\":2,\"support\":\"trellis\"}}}\n"
+    },
+    "source": "terraces/plan.json",
+    "expected": {"crop":"Red Russian Kale","rows":6,"support":null}
+  },
+  {
+    "id": "native-classification-01",
+    "workload": "classification",
+    "inline": true,
+    "request": "Sort our training kites into Mini for spans under 75 cm, Club for spans from 75 through 150 cm, and Giant for anything larger. A torn kite goes to Repair regardless of size. The new one spans exactly 1.5 metres and is not torn. Return only the label with the spelling shown.",
+    "files": {
+      "field/kites.json": "{\"colours\":[\"sand\",\"blue\"]}\n",
+      "field/flags.txt": "Check the flag before flying.\n",
+      "field/cord.md": "Wind cord back onto the spool after use.\n"
+    },
+    "expected": "Club"
+  },
+  {
+    "id": "native-classification-02",
+    "workload": "classification",
+    "inline": true,
+    "request": "Classify a lost item as Hold if its owner has called, Donate after 30 full days without a call, or Wait otherwise. An item borrowed from a partner always goes to Partner first. A partner lent us these skates 38 days ago and the owner called today. Reply with just the exact label.",
+    "files": {
+      "skates/lockers.csv": "locker,colour\nB,silver\n",
+      "skates/rules.md": "Guests may bring their own skates.\n",
+      "skates/found.txt": "A yellow scarf was collected on Monday.\n"
+    },
+    "expected": "Partner"
+  },
+  {
+    "id": "native-classification-03",
+    "workload": "classification",
+    "inline": false,
+    "request": "Use the rules in rescue/sorting.md to classify a donated clock. Its case is scratched, the alarm is silent and the hands still keep time. Give me just the exact label from the file.",
+    "files": {
+      "rescue/sorting.md": "Stop at the first matching rule.\nPARTS if the hands are missing or no longer keep time.\nBENCH if the alarm fails.\nPOLISH for cosmetic marks alone.\nSHELF otherwise.\n",
+      "clocks/sorting.md": "SCRAP for any clock with a silent alarm.\n",
+      "rescue/cleaners.txt": "Use a soft cloth for wooden cases.\n"
+    },
+    "source": "rescue/sorting.md",
+    "expected": "BENCH"
+  },
+  {
+    "id": "native-classification-04",
+    "workload": "classification",
+    "inline": false,
+    "request": "Check hikes/levels.txt to decide the route category for a 7 km path with 300 metres of ascent. There's no loose rock on the route. Reply with only the category name exactly as written.",
+    "files": {
+      "hikes/signs.csv": "post,trail\n4,Pine\n",
+      "leaflets/levels.txt": "Call every path up to 10 km Easy.\n",
+      "hikes/levels.txt": "Any loose rock makes a route Expert.\nOtherwise, distances over 7 km or ascents above 300 metres are Strenuous.\nAny remaining route at least 5 km long is Moderate.\nAll shorter remaining routes are Gentle.\n"
+    },
+    "source": "hikes/levels.txt",
+    "expected": "Moderate"
+  }
+]

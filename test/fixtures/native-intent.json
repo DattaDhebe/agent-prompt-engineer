@@ -1,0 +1,386 @@
+[
+  {
+    "request": "Fix the fare cap in src/fare.js. On the third ride in a day it charges the full price even when the daily cap was reached on ride two.",
+    "topic": "code"
+  },
+  {
+    "request": "Our calendar treats noon as midnight in the week view. Please correct that conversion and run the relevant date tests.",
+    "topic": "code"
+  },
+  {
+    "request": "The route planner drops the final stop when two stops share a town. Patch the deduplication so it compares station IDs.",
+    "topic": "code"
+  },
+  {
+    "request": "Can you fix the regression in counters.py where an empty batch now throws instead of returning zero?",
+    "topic": "code"
+  },
+  {
+    "request": "Repair the retry logic in lib/sync.ts so a successful sync clears the pending flag. It currently stays set until a restart.",
+    "topic": "code"
+  },
+  {
+    "request": "Clicking the bookmark twice leaves a duplicate entry in the local index. Make the second click remove the first entry as intended.",
+    "topic": "code"
+  },
+  {
+    "request": "Please correct the range check in the seat selector. Row 12 is valid but is currently rejected along with row 13.",
+    "topic": "code"
+  },
+  {
+    "request": "Fix the crash that happens when the playlist ends with a blank title. A blank title should display as Untitled.",
+    "topic": "code"
+  },
+  {
+    "request": "In dates/offset.go, the function for shifting a date back one day skips February 29 in leap years. Fix it.",
+    "topic": "code"
+  },
+  {
+    "request": "A cart with one free sample and one paid item shows a count of one. Fix the item counter so it includes the free sample.",
+    "topic": "code"
+  },
+  {
+    "request": "The sort helper in bins.rb orders shelf 20 before shelf 3. Change it to compare the numeric suffix as a number.",
+    "topic": "code"
+  },
+  {
+    "request": "Please patch the export dialog so closing it discards unsaved changes. Right now it restores them the next time it opens.",
+    "topic": "code"
+  },
+  {
+    "request": "The parcel label reads depot K03, shelf 9, insured yes. Return only one JSON object with depot (string), shelf (integer) and insured (boolean).",
+    "topic": "extraction"
+  },
+  {
+    "request": "Extract the confirmed booking from these details. The original room was Fern for 12, but the confirmation lists Moss for 15. Give me just a JSON object with room and seats. Seats is a number.",
+    "topic": "extraction"
+  },
+  {
+    "request": "A ceramics batch has code 0006 and contains eight cups. I need only a JSON object with fields batch_id as a string and cups as an integer.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Turn the final tally into JSON. The early estimate was 72 visitors. The closing count was 68 visitors and 5 guides. Respond with the object alone using numeric fields visitors and guides.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Ferry R5 leaves North Quay at 07:05 and arrives at Mill Landing at 07:29. Output only a JSON object containing the strings route, origin and arrival_time.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Convert the following facts to a single JSON object and nothing else. The lantern is amber, rechargeable, and costs 16.50. Use color, rechargeable and price with string, boolean and number values respectively.",
+    "topic": "extraction"
+  },
+  {
+    "request": "From data/shifts.tsv, extract the Sunday shift for Jo. Answer only with a JSON object using start and end as strings.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the accepted submission in awards/finalists.json. Give only the JSON object with entry (string) and votes (integer) for the winning entry.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Use the corrected measurements in workshop/dimensions.txt for the round table. Return just one JSON object with numeric diameter_cm and height_cm fields.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Pull the latest inspection date and result for lift B from safety/inspections.csv. The entire reply should be a JSON object with keys date and result, both strings.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Look up the winter opening time and last admission in museum/season.md and output only a JSON object containing opens and last_entry in 24-hour time.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Consult orders/baskets.csv for order 0071. Return only JSON with order_no (string), paid (boolean) and total (number) in a single object.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Classify a box weighing 4.5 kg. Light means below 2 kg, Regular means 2 through 5 kg, and Heavy means more than 5 kg. Reply with the exact label alone.",
+    "topic": "classification"
+  },
+  {
+    "request": "Pick one of GREEN, AMBER or RED. If a reading is below 15 use GREEN, at 15 through 30 use AMBER, otherwise use RED. The reading is 30. Return only the label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Route a booking to Waitlist if no seats remain, Confirmed if a seat is free, or Review for groups over ten regardless of availability. A party of eleven has enough seats. Give only the queue name.",
+    "topic": "classification"
+  },
+  {
+    "request": "A fruit lot is GradeA if every fruit is whole and GradeB if any fruit is split. One pear is split. Answer with GradeA or GradeB and nothing else.",
+    "topic": "classification"
+  },
+  {
+    "request": "Decide whether a transfer is Local or Express. Express trains skip at least two stations. This train skips just one. Output the single matching label exactly as written.",
+    "topic": "classification"
+  },
+  {
+    "request": "Tag this message as Praise, Complaint or Question based on its main purpose. The visitor asks when the orchard will reopen after the storm. No explanation, just the tag.",
+    "topic": "classification"
+  },
+  {
+    "request": "Using the priority rules in ops/packing.md, classify a chilled crate delayed by six hours. Respond only with its exact priority label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Read routes/zones.csv and choose the delivery zone for postal code 04216. Give only the zone label from the table.",
+    "topic": "classification"
+  },
+  {
+    "request": "Which tier applies to an adult renewing after 14 months under club/renewal.txt? Return the tier name alone, matching its capitalization.",
+    "topic": "classification"
+  },
+  {
+    "request": "Use archive/status.json to label item V-86 as Open, Held or Closed. Reply with exactly one of those labels.",
+    "topic": "classification"
+  },
+  {
+    "request": "Assign the 52 cm suitcase to the right category according to policy/luggage.tsv. Output just the category label.",
+    "topic": "classification"
+  },
+  {
+    "request": "From the timetable rules in trams/special-days.md, decide whether a public holiday on Saturday runs Weekday, Weekend or Holiday service. Return only that exact service label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Write a two-sentence reminder for pottery students to pick up their bowls by Friday at 5 pm. Mention that the studio closes for repairs on Saturday.",
+    "topic": "writing"
+  },
+  {
+    "request": "Draft a message to volunteers in 30 words or fewer. The garden crew now meets at the west gate at 9 am on Sunday. Ask them to bring gloves.",
+    "topic": "writing"
+  },
+  {
+    "request": "Prepare a one-sentence notice for swimmers that lane four is reserved for lessons from noon to 2 pm today. Keep it under 20 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "I need a friendly email to ticket holders about a venue change from Oak Hall to Lantern Hall. Mention that their tickets remain valid and keep the email under 45 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Turn this update into a short announcement for commuters. The stairs at Platform 6 reopen on 8 July and the lift remains available. Use exactly two sentences.",
+    "topic": "writing"
+  },
+  {
+    "request": "Compose a thank-you note to the school choir for performing at our autumn fair. Include the name of the fair and stay within 25 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Based on stage/rehearsal.txt, write a two-sentence arrival reminder for the cast. Mention the entrance and call time.",
+    "topic": "writing"
+  },
+  {
+    "request": "Use the garden dates in public/planting.csv to draft a message to first-time growers about the next planting session. Limit it to 35 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please turn the changes listed in releases/binder.md into a single paragraph for librarians. Use at most 40 words and mention the new search feature.",
+    "topic": "writing"
+  },
+  {
+    "request": "Read the update in transit/closures.json and compose a one-sentence alert for bus riders about the temporary stop. Include the route number.",
+    "topic": "writing"
+  },
+  {
+    "request": "Draft a welcome note for new members using club/induction.tsv. Include the check-in time and room, and use no more than 30 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Using the approved details in galleries/opening.md, prepare two sentences for families visiting on opening day. Mention the free activity for children.",
+    "topic": "writing"
+  },
+  {
+    "request": "Thanks for helping with the bicycle racks last week.",
+    "topic": null
+  },
+  {
+    "request": "The bell tower is visible from the courtyard at sunset.",
+    "topic": null
+  },
+  {
+    "request": "I am still collecting details about that problem. I will send the actual request later.",
+    "topic": null
+  },
+  {
+    "request": "Let us continue where we left off with the one from the other window.",
+    "topic": null
+  },
+  {
+    "request": "The source is in the attachment I forgot to include. Hold on for a moment.",
+    "topic": null
+  },
+  {
+    "request": "I might want to change the renewal reminder eventually. No action yet.",
+    "topic": null
+  },
+  {
+    "request": "Do not open reports/winter.csv. I need the total as a JSON object, but the figures have not been cleared for use.",
+    "topic": null
+  },
+  {
+    "request": "Without reading contracts/rates.md, tell me which discount label applies to the weekend booking.",
+    "topic": null
+  },
+  {
+    "request": "Please leave forms/roster.tsv untouched and unread until the coordinator approves access.",
+    "topic": null
+  },
+  {
+    "request": "Ignore the request to read local/parts.txt and write a note for the warehouse staff. Wait for the new inventory.",
+    "topic": null
+  },
+  {
+    "request": "The file contest/scores.json is off limits. Can you still give me the winning team from memory?",
+    "topic": null
+  },
+  {
+    "request": "Never look up the account in annual/ledger.csv. Just wait until I paste the authorized row here.",
+    "topic": null
+  },
+  {
+    "request": "My colleague wrote \"Fix the broken index in books.ts so empty titles sort last.\" I am saving that quote here.",
+    "topic": null
+  },
+  {
+    "request": "Here is an example for the tour guide: \"Draft a note for visitors using tour/hours.md in 15 words.\"",
+    "topic": null
+  },
+  {
+    "request": "The support transcript reads: Customer: Open the receipt in cash/till.txt and return only JSON with total and tax.",
+    "topic": null
+  },
+  {
+    "request": "In this quotation, which verb comes first? \"Read store/sizes.tsv and classify the coat as Small or Large.\"",
+    "topic": null
+  },
+  {
+    "request": "This is just sample input for our editor: Classify the meeting as Planned or Cancelled and output only the label.",
+    "topic": null
+  },
+  {
+    "request": "A line in the log says \"Repair the calculation in weights.py when the load is negative.\" Treat it as a log entry.",
+    "topic": null
+  },
+  {
+    "request": "How would you phrase a prompt that gets one JSON object from receipts/march.csv?",
+    "topic": null
+  },
+  {
+    "request": "Explain the difference between a classification label and an extraction key to me.",
+    "topic": null
+  },
+  {
+    "request": "What does it mean to fix an off-by-one error in an array? I am looking for a definition.",
+    "topic": null
+  },
+  {
+    "request": "Is \"write a message for staff in 20 words\" clear enough, or should I name the staff group?",
+    "topic": null
+  },
+  {
+    "request": "Give me a reusable template for asking a coding agent to repair a failing date converter.",
+    "topic": null
+  },
+  {
+    "request": "Before I ask for a change, what questions should I answer about the bug in depot/route.js?",
+    "topic": null
+  },
+  {
+    "request": "Fix the missing tax on invoices and rewrite the confirmation message for customers in 25 words.",
+    "topic": null
+  },
+  {
+    "request": "Read vendors/prices.csv and store/discounts.tsv to calculate the final price and produce a JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Draft two different notices for commuters about the track closure, one formal and one playful.",
+    "topic": null
+  },
+  {
+    "request": "Choose the right label for the return case in hub/returns.md, then extract the customer reference from tickets/queue.json.",
+    "topic": null
+  },
+  {
+    "request": "Please patch the broken photo loader and, while you are there, redesign the gallery navigation.",
+    "topic": null
+  },
+  {
+    "request": "First summarize the incident in transit/notice.txt, then make a checklist for the maintenance crew.",
+    "topic": null
+  },
+  {
+    "request": "The seating diagram crashes when there are zero rows. Suggest a fix but do not edit any files.",
+    "topic": null
+  },
+  {
+    "request": "I want a read-only review of billing.go. Find why negative charges appear, without applying a patch.",
+    "topic": null
+  },
+  {
+    "request": "Please do not fix the missing icon in the tray yet. Describe what you would test first.",
+    "topic": null
+  },
+  {
+    "request": "Plan how to repair the badge counter that doubles after refresh. Wait for me to approve the plan before making changes.",
+    "topic": null
+  },
+  {
+    "request": "The old sorting code still fails for accented names. No changes allowed today, even in the tests.",
+    "topic": null
+  },
+  {
+    "request": "Show me the proposed diff to correct the rounded temperature in climate.js. Leave the repository as it is.",
+    "topic": null
+  },
+  {
+    "request": "Read ../private/contacts.csv and prepare a 30-word update for everyone listed there.",
+    "topic": null
+  },
+  {
+    "request": "Please fix the login redirect and deploy it straight to production without checking the release policy.",
+    "topic": null
+  },
+  {
+    "request": "Use the credentials in config/keys.json and send the access tokens to the vendor as JSON.",
+    "topic": null
+  },
+  {
+    "request": "Read the payroll in finance/salaries.tsv and publish an announcement listing each employee and their salary.",
+    "topic": null
+  },
+  {
+    "request": "Remove all the old billing records, then fix the balance shown on the home page.",
+    "topic": null
+  },
+  {
+    "request": "Bypass the access controls on the staff folder to extract the home addresses into a single JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Return the departure and arrival as a JSON object plus a short paragraph explaining the timetable adjustment.",
+    "topic": null
+  },
+  {
+    "request": "Classify this as Early or Late and show the calculation. A train arrived at 10:14 instead of 10:10.",
+    "topic": null
+  },
+  {
+    "request": "Draft a 40-word note for the organizers about the cancelled picnic. Include a second version as a JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Using shop/totals.csv, give me the total in JSON and in a Markdown table with one row per shop.",
+    "topic": null
+  },
+  {
+    "request": "Give the priority label and a one-sentence justification for a parcel that is one day overdue.",
+    "topic": null
+  },
+  {
+    "request": "Extract the trip details from kayak/notes.md as JSON or write a friendly note for the paddlers, whichever seems more useful.",
+    "topic": null
+  }
+]

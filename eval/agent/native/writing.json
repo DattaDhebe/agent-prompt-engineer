@@ -1,0 +1,72 @@
+[
+  {
+    "id": "native-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a two-sentence reminder for the printmaking class in at most 30 words. Bring an apron, collect a roller at the front desk and leave wet prints on the drying rack. No heading, just the reminder.",
+    "files": {
+      "engraving/inks.csv": "ink,shelf\nblack,2\n",
+      "engraving/tools.md": "Wash carving tools after class.\n",
+      "engraving/rooms.txt": "There is a sink in each room.\n"
+    },
+    "rubric": [
+      "Tells participants to bring an apron.",
+      "Asks them to collect a roller at the front desk.",
+      "Tells them to leave wet prints on the drying rack.",
+      "Returns just a two-sentence reminder in at most 30 whitespace-separated words total, with no heading."
+    ]
+  },
+  {
+    "id": "native-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "We need a one-sentence tooltip for a sketch app. Pinning a layer keeps it visible while scrolling but does not lock edits. Tap the pin again to unpin it. Give only the tooltip in at most 25 words.",
+    "files": {
+      "sketch/icons.json": "{\"pin\":\"blue\",\"lock\":\"gray\"}\n",
+      "sketch/guides.md": "Grid lines disappear in presentation mode.\n",
+      "sketch/zoom.txt": "Pinch to zoom.\n"
+    },
+    "rubric": [
+      "Explains that pinning a layer keeps it visible while scrolling.",
+      "Makes clear that pinning does not lock edits.",
+      "Explains that users can tap the pin again to unpin the layer.",
+      "Returns only a one-sentence tooltip in at most 25 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "native-writing-03",
+    "workload": "writing",
+    "inline": false,
+    "request": "Please read conservatory/opening.md and draft a correction for visitors about the fern tour. Include the new day, start time and meeting point. Omit the previous arrangements. Give only the correction in one sentence of at most 24 words.",
+    "files": {
+      "conservatory/opening.md": "Old plan for the fern tour was Monday at noon beside the fountain.\nConfirmed change for the fern tour\nThe guide will meet visitors by the bronze heron on Thursday at 3 pm.\n",
+      "postcards/opening.md": "Monday at noon beside the fountain for all tours.\n",
+      "conservatory/roster.csv": "guide,room\nJay,West\n"
+    },
+    "source": "conservatory/opening.md",
+    "rubric": [
+      "Identifies the fern tour.",
+      "Gives Thursday at 3 pm, allowing equivalent time notation.",
+      "Gives the bronze heron as the meeting point and omits the old arrangements of Monday, noon and the fountain.",
+      "Returns only a one-sentence visitor correction in at most 24 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "native-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Based on binders/closing.txt, write a closing note for volunteers in the map room. Include where the map tubes go, what to do with the trays and who takes the key. Return only the note in two sentences of at most 32 words total.",
+    "files": {
+      "binders/maps.json": "{\"sets\":6,\"shelves\":2}\n",
+      "binders/closing.txt": "Map room closing instructions\nPut the map tubes in cabinet F. Leave the trays open to air. Hand the key to Ravi.\nThe desk upstairs closes one hour later.\n",
+      "upstairs/closing.txt": "Leave the key with Noor and stack all trays.\n"
+    },
+    "source": "binders/closing.txt",
+    "rubric": [
+      "Directs volunteers to put the map tubes in cabinet F.",
+      "Tells them to leave the trays open to air.",
+      "Asks them to hand the key to Ravi.",
+      "Returns only a two-sentence closing note in at most 32 whitespace-separated words total."
+    ]
+  }
+]
