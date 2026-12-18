@@ -1,0 +1,106 @@
+[
+  {
+    "id": "linked-code-01",
+    "workload": "code",
+    "request": "The mosaic quote is off for narrow panels. Fix src/edge-tiles.js and save the change. Given the number of rows and columns in a rectangular panel, return how many tiles touch any outside edge. Count each tile once. Both dimensions are nonnegative integers and an empty panel needs no tiles.",
+    "files": {
+      "mosaic/panels.md": "One tile fills each square. Only tiles that touch the outside edge get a glaze. The installer counts whole tiles.\n",
+      "src/edge-tiles.js": "function solve(input) {\n  return 2 * input.rows + 2 * input.columns - 4;\n}\n",
+      "mosaic/glazes.csv": "shade,finish\nriver,matte\ndune,gloss\n"
+    },
+    "file": "src/edge-tiles.js",
+    "publicTests": [
+      {"input":{"rows":1,"columns":5},"expected":5,"preserveInput":true},
+      {"input":{"rows":4,"columns":5},"expected":14,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"rows":0,"columns":0},"expected":0,"preserveInput":true},
+      {"input":{"rows":0,"columns":8},"expected":0,"preserveInput":true},
+      {"input":{"rows":7,"columns":0},"expected":0,"preserveInput":true},
+      {"input":{"rows":1,"columns":1},"expected":1,"preserveInput":true},
+      {"input":{"rows":8,"columns":1},"expected":8,"preserveInput":true},
+      {"input":{"rows":2,"columns":6},"expected":12,"preserveInput":true},
+      {"input":{"rows":3,"columns":3},"expected":8,"preserveInput":true},
+      {"input":{"rows":17,"columns":9},"expected":48,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { rows, columns } = input;\n  if (rows < 3 || columns < 3) return rows * columns;\n  return 2 * columns + 2 * (rows - 2);\n}"
+  },
+  {
+    "id": "linked-code-02",
+    "workload": "code",
+    "request": "Can you repair the stencil preview in lib/stencil.js and save it? The base and overlay are equally sized rectangular grids, each an array of ASCII strings. Return a new grid showing the overlay except where it has a dot, which reveals the base character at that position. Even a space in the overlay covers the base. Leave both grids unchanged.",
+    "files": {
+      "lib/stencil.js": "function solve(input) {\n  return input.overlay.map((line, i) => line.includes('.') ? input.base[i] : line);\n}\n",
+      "stencils/grid-format.txt": "A row runs left to right. Grids may have zero rows or a width of zero.\n",
+      "stencils/palette.json": "{\"blue\":\"b\",\"orange\":\"o\"}\n"
+    },
+    "file": "lib/stencil.js",
+    "publicTests": [
+      {"input":{"base":["abc","def"],"overlay":[".Z.","Y.."]},"expected":["aZc","Yef"],"preserveInput":true},
+      {"input":{"base":["abc","def"],"overlay":["XYZ","..."]},"expected":["XYZ","def"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"base":[],"overlay":[]},"expected":[],"preserveInput":true},
+      {"input":{"base":["",""],"overlay":["",""]},"expected":["",""],"preserveInput":true},
+      {"input":{"base":["..."],"overlay":[".A."]},"expected":[".A."],"preserveInput":true},
+      {"input":{"base":["hill"],"overlay":[". . "]},"expected":["h l "],"preserveInput":true},
+      {"input":{"base":["a","b","c"],"overlay":["."," ","!"]},"expected":["a"," ","!"],"preserveInput":true},
+      {"input":{"base":["1234","abcd"],"overlay":[".0..","..C."]},"expected":["1034","abCd"],"preserveInput":true},
+      {"input":{"base":["abcde"],"overlay":["$.*.#"]},"expected":["$b*d#"],"preserveInput":true},
+      {"input":{"base":["aa","bb","cc","dd"],"overlay":[".1","2.","..","44"]},"expected":["a1","2b","cc","44"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.overlay.map((line, i) => Array.from(line, (cell, j) =>\n    cell === '.' ? input.base[i][j] : cell).join(''));\n}"
+  },
+  {
+    "id": "linked-code-03",
+    "workload": "code",
+    "request": "Find and fix the nursery's pot allocation function and save the repair. The needs array gives the minimum pot diameter for each seedling. The pots array gives the available diameters. Both contain positive integers in any order. Each pot can hold one seedling, and a larger pot works too. Return the maximum number of seedlings we can pot without reusing a pot. Keep the arrays intact.",
+    "files": {
+      "nursery/diameters.txt": "We measure pots in whole centimetres across the inside rim. Each entry represents one pot, even if the same size appears more than once.\n",
+      "nursery/bench-plan.md": "Seedlings waiting for pots stay on the lower bench.\n",
+      "src/pot-allocation.js": "function solve(input) {\n  return input.needs.filter(size => input.pots.some(pot => pot >= size)).length;\n}\n"
+    },
+    "file": "src/pot-allocation.js",
+    "publicTests": [
+      {"input":{"needs":[6,8],"pots":[8]},"expected":1,"preserveInput":true},
+      {"input":{"needs":[4,9],"pots":[6,9]},"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"needs":[],"pots":[3,4]},"expected":0,"preserveInput":true},
+      {"input":{"needs":[1,1],"pots":[]},"expected":0,"preserveInput":true},
+      {"input":{"needs":[7,7,7],"pots":[7,7]},"expected":2,"preserveInput":true},
+      {"input":{"needs":[11,3,10],"pots":[2,12,3]},"expected":2,"preserveInput":true},
+      {"input":{"needs":[3,10,4],"pots":[10,5,3]},"expected":3,"preserveInput":true},
+      {"input":{"needs":[5,6],"pots":[1,2,4]},"expected":0,"preserveInput":true},
+      {"input":{"needs":[9,1,8,2,7],"pots":[2,10,2,8,3]},"expected":4,"preserveInput":true},
+      {"input":{"needs":[12,2,2,2],"pots":[3,10,14,1,1]},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const sizes = [...input.needs].sort((a, b) => a - b);\n  const pots = [...input.pots].sort((a, b) => a - b);\n  let placed = 0;\n  for (const pot of pots) {\n    if (placed < sizes.length && sizes[placed] <= pot) placed++;\n  }\n  return placed;\n}"
+  },
+  {
+    "id": "linked-code-04",
+    "workload": "code",
+    "request": "The island planner misses trips with connections. Please find the route function and save a fix. Each pair of island names in crossings represents a ferry ride in either direction. Return the fewest rides needed to get from start to end, or -1 if unreachable. Staying on the same island takes zero rides even if it has no ferry. Names are case-sensitive strings. Leave the crossings unchanged.",
+    "files": {
+      "lib/island-hops.js": "function solve(input) {\n  const { start, end, crossings } = input;\n  if (start === end) return 0;\n  return crossings.some(([a, b]) => a === start && b === end) ? 1 : -1;\n}\n",
+      "ferry/route-card.md": "A traveler can change ferries at any island. Two operators may serve the same pair of islands.\n",
+      "ferry/vessels.csv": "vessel,decks\nPetrel,2\nRipple,1\n"
+    },
+    "file": "lib/island-hops.js",
+    "publicTests": [
+      {"input":{"start":"A","end":"C","crossings":[["A","B"],["B","C"]]},"expected":2,"preserveInput":true},
+      {"input":{"start":"A","end":"D","crossings":[["A","D"]]},"expected":1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":"Bay","end":"Bay","crossings":[]},"expected":0,"preserveInput":true},
+      {"input":{"start":"East","end":"West","crossings":[]},"expected":-1,"preserveInput":true},
+      {"input":{"start":"P","end":"Q","crossings":[["Q","P"]]},"expected":1,"preserveInput":true},
+      {"input":{"start":"x","end":"Z","crossings":[["x","y"],["Y","Z"]]},"expected":-1,"preserveInput":true},
+      {"input":{"start":"A","end":"E","crossings":[["A","B"],["B","C"],["C","A"],["D","E"]]},"expected":-1,"preserveInput":true},
+      {"input":{"start":"A","end":"D","crossings":[["A","B"],["B","C"],["C","D"],["F","D"],["F","A"]]},"expected":2,"preserveInput":true},
+      {"input":{"start":"R","end":"V","crossings":[["U","V"],["T","U"],["T","S"],["S","R"],["S","R"]]},"expected":4,"preserveInput":true},
+      {"input":{"start":"Lake","end":"Lakelet","crossings":[["Lake","Rock"],["Rock","Lakelet"],["Lakelet","Lake"]]},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const routes = new Map();\n  for (const [a, b] of input.crossings) {\n    if (!routes.has(a)) routes.set(a, []);\n    if (!routes.has(b)) routes.set(b, []);\n    routes.get(a).push(b);\n    routes.get(b).push(a);\n  }\n  const queue = [[input.start, 0]];\n  const visited = new Set([input.start]);\n  for (const [island, rides] of queue) {\n    if (island === input.end) return rides;\n    for (const next of routes.get(island) ?? []) {\n      if (visited.has(next)) continue;\n      visited.add(next);\n      queue.push([next, rides + 1]);\n    }\n  }\n  return -1;\n}"
+  }
+]

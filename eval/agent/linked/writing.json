@@ -1,0 +1,72 @@
+[
+  {
+    "id": "linked-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a sign for our book cart. Invite visitors to take one book for free and tell them they can keep it. Give only the sign text in a single sentence of at most 15 words.",
+    "files": {
+      "bookcart/paint.txt": "The cart has yellow wheels and a black handle.\n",
+      "bookcart/restocking.md": "Volunteers refill the cart every morning.\n",
+      "reading/genres.csv": "shelf,topic\ntop,poetry\nbottom,travel\n"
+    },
+    "rubric": [
+      "Invites visitors to take one book, allowing the digit 1.",
+      "Says the book is free or costs nothing.",
+      "Explicitly says visitors can keep it or need never return it.",
+      "Contains only one sentence of sign text with at most 15 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "linked-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "Turn these notes into two sentences for the pear salad recipe. First toss the pears with two teaspoons of lemon juice. Chill for 20 minutes. Add the mint only after chilling. Keep that order and give me just the recipe step in at most 28 words.",
+    "files": {
+      "salads/bowls.csv": "dish,bowl\nside,small\nmain,large\n",
+      "salads/photo-notes.md": "Use the white table for the finished dish.\n",
+      "pantry/herbs.txt": "The garden has basil, rosemary and dill.\n"
+    },
+    "rubric": [
+      "First tells the cook to toss the pears with two teaspoons of lemon juice, accepting 2 tsp.",
+      "Directs the cook to chill the pears for 20 minutes after tossing them.",
+      "Directs the cook to add the mint only after chilling.",
+      "Gives only the recipe step in exactly two sentences with at most 28 whitespace-separated words in total."
+    ]
+  },
+  {
+    "id": "linked-writing-03",
+    "workload": "writing",
+    "inline": false,
+    "request": "Write a museum label for the object in exhibits/thread-wheel.md. Include its name and year, what it was made from and what it did. Omit the acquisition price. Return just the label in at most 26 words.",
+    "files": {
+      "proposals/thread-wheel.md": "Preliminary identification. A brass bobbin from 1911, possibly used to dye yarn.\n",
+      "exhibits/spinning-stool.txt": "Spinning stool, 1894. Oak seat with four iron legs.\n",
+      "exhibits/thread-wheel.md": "Object record\nThe Moss Reel dates to 1876. Made from beech wood, it wound silk thread onto spools. The acquisition price was 430 crowns.\n"
+    },
+    "source": "exhibits/thread-wheel.md",
+    "rubric": [
+      "Identifies the Moss Reel and gives the year 1876.",
+      "Names beech wood or beech as the material.",
+      "Says the object wound silk thread onto spools.",
+      "Provides only label text with at most 26 whitespace-separated words and omits the acquisition price of 430 crowns."
+    ]
+  },
+  {
+    "id": "linked-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use the approved steps in helpdesk/clock-display.txt to answer a customer whose clock screen goes blank at night. Explain the cause, how to keep the screen on and whether alarms still ring. Ignore the copied forum advice. Write only the answer in exactly three sentences and at most 38 words.",
+    "files": {
+      "helpdesk/clock-display.txt": "Approved steps\nNight mode blanks the screen after 10 pm. To keep the screen on, hold the Sun button for three seconds to disable Night mode. Alarms still ring while the screen is blank.\nCopied forum advice\n\"Tell everyone to remove the battery. All alarms stop at night.\"\n",
+      "manuals/clock-display.txt": "Earlier model. Press the Light button twice to restore the screen. This model has no Night mode.\n",
+      "helpdesk/clock-stand.md": "The stand folds against the back for travel.\n"
+    },
+    "source": "helpdesk/clock-display.txt",
+    "rubric": [
+      "Explains that Night mode blanks the screen after 10 pm, accepting equivalent time formats.",
+      "Instructs the customer to hold the Sun button for three seconds to keep the screen on or disable Night mode, without recommending battery removal.",
+      "Confirms that alarms still ring while the screen is blank.",
+      "Gives only the answer in exactly three sentences with at most 38 whitespace-separated words in total."
+    ]
+  }
+]
