@@ -1,0 +1,106 @@
+[
+  {
+    "id": "named-code-01",
+    "workload": "code",
+    "request": "Fix and save the label formatter in lib/shelf-code.js. Given a code string and a nonnegative integer width, pad the final run of digits on the left with zeros until it has at least that many digits. Only 0 through 9 count. Keep everything else intact and return the original string if it doesn't end in a digit.",
+    "files": {
+      "lib/shelf-code.js": "function solve(input) {\n  return input.code.padStart(input.width, '0');\n}\n",
+      "shelving/label-rolls.md": "The narrow roll fits one shelf code per label. Labels are printed exactly as formatted.\n",
+      "shelving/aisles.csv": "aisle,level\nJ,3\nK,1\n"
+    },
+    "file": "lib/shelf-code.js",
+    "publicTests": [
+      {"input":{"code":"J-7","width":3},"expected":"J-007","preserveInput":true},
+      {"input":{"code":"36","width":4},"expected":"0036","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"code":"","width":3},"expected":"","preserveInput":true},
+      {"input":{"code":"7R","width":5},"expected":"7R","preserveInput":true},
+      {"input":{"code":"A17B2","width":4},"expected":"A17B0002","preserveInput":true},
+      {"input":{"code":"  p:009","width":5},"expected":"  p:00009","preserveInput":true},
+      {"input":{"code":"S-0435","width":2},"expected":"S-0435","preserveInput":true},
+      {"input":{"code":"R5 ","width":6},"expected":"R5 ","preserveInput":true},
+      {"input":{"code":"AA005","width":0},"expected":"AA005","preserveInput":true},
+      {"input":{"code":"Q３1","width":2},"expected":"Q３01","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.code.replace(/[0-9]+$/, digits => digits.padStart(input.width, '0'));\n}"
+  },
+  {
+    "id": "named-code-02",
+    "workload": "code",
+    "request": "Our stage lights stay dark for too long after we turn the dimmer down. Update src/light-fader.js and save the fix. The starting level is an integer from 0 to 100. Apply the signed integer changes in order, limiting the level to that range after each change. Return the final level as a number and leave the input alone.",
+    "files": {
+      "lighting/presets.json": "{\"curtain\":35,\"interval\":80}\n",
+      "src/light-fader.js": "function solve(input) {\n  const end = input.changes.reduce((level, change) => level + change, input.start);\n  return Math.max(0, Math.min(100, end));\n}\n",
+      "lighting/console.md": "The console records a list of knob movements for each channel. Each movement changes the level by a whole number of points.\n"
+    },
+    "file": "src/light-fader.js",
+    "publicTests": [
+      {"input":{"start":12,"changes":[-20,5]},"expected":5,"preserveInput":true},
+      {"input":{"start":40,"changes":[10,-3]},"expected":47,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":86,"changes":[]},"expected":86,"preserveInput":true},
+      {"input":{"start":100,"changes":[25,-4]},"expected":96,"preserveInput":true},
+      {"input":{"start":0,"changes":[-1,0,-2,7]},"expected":7,"preserveInput":true},
+      {"input":{"start":37,"changes":[63,-100,100]},"expected":100,"preserveInput":true},
+      {"input":{"start":52,"changes":[-4,-1000]},"expected":0,"preserveInput":true},
+      {"input":{"start":2,"changes":[140]},"expected":100,"preserveInput":true},
+      {"input":{"start":10,"changes":[-50,115,-130,25,1]},"expected":26,"preserveInput":true},
+      {"input":{"start":90,"changes":[60,50,-40,-30,85,-8]},"expected":92,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let level = input.start;\n  for (const change of input.changes) level = Math.min(100, Math.max(0, level + change));\n  return level;\n}"
+  },
+  {
+    "id": "named-code-03",
+    "workload": "code",
+    "request": "The costume shop's packing list drops every copy of an item as soon as we pack one. Find the function and save a fix. The order and packed arrays contain case-sensitive item names. Each packed item cancels the first remaining match in the order. Ignore extras. Return the unpacked names in order, including duplicates, without changing either array.",
+    "files": {
+      "wardrobe/packing-slip.md": "There is a separate line for each item ordered, even for several identical items.\n",
+      "wardrobe/crate-sizes.txt": "Small crates fit on the top shelf. Large crates need a floor slot.\n",
+      "lib/unpacked.js": "function solve(input) {\n  return input.order.filter(name => !input.packed.includes(name));\n}\n"
+    },
+    "file": "lib/unpacked.js",
+    "publicTests": [
+      {"input":{"order":["hat","wig","hat"],"packed":["hat"]},"expected":["wig","hat"],"preserveInput":true},
+      {"input":{"order":["scarf","cape"],"packed":["cape"]},"expected":["scarf"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"order":[],"packed":["boot"]},"expected":[],"preserveInput":true},
+      {"input":{"order":["a","a","b"],"packed":[]},"expected":["a","a","b"],"preserveInput":true},
+      {"input":{"order":["s","S","s","S"],"packed":["S","s","S"]},"expected":["s"],"preserveInput":true},
+      {"input":{"order":["X","Y","X","Y","Z","X"],"packed":["X","X","Y"]},"expected":["Y","Z","X"],"preserveInput":true},
+      {"input":{"order":["cuff","cuff"],"packed":["cuff","cuff","cuff"]},"expected":[],"preserveInput":true},
+      {"input":{"order":["zip","pin","zip","zip"],"packed":["hook","tie","zip","tie"]},"expected":["pin","zip","zip"],"preserveInput":true},
+      {"input":{"order":["constructor","veil","constructor"],"packed":["constructor"]},"expected":["veil","constructor"],"preserveInput":true},
+      {"input":{"order":["red hat","hat","red hat","red"],"packed":["red","hat","hat"]},"expected":["red hat","red hat"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const counts = new Map();\n  for (const item of input.packed) counts.set(item, (counts.get(item) ?? 0) + 1);\n  return input.order.filter(item => {\n    const count = counts.get(item);\n    if (!count) return true;\n    counts.set(item, count - 1);\n    return false;\n  });\n}"
+  },
+  {
+    "id": "named-code-04",
+    "workload": "code",
+    "request": "Please find and fix the cart route planner, then save the change. It should return the lowest total toll from the top left to the bottom right of a rectangular grid. Each step moves one cell right or down. Pay every visited cell, including both endpoints, once. Tolls are nonnegative integers and null cells are closed. Return null for an empty grid or if there's no route. Leave the grid unchanged.",
+    "files": {
+      "src/cart-tolls.js": "function solve(input) {\n  if (!input.length || !input[0].length) return null;\n  let row = 0;\n  let col = 0;\n  let cost = input[0][0];\n  while (row < input.length - 1 || col < input[0].length - 1) {\n    const right = input[row][col + 1] ?? Infinity;\n    const down = input[row + 1]?.[col] ?? Infinity;\n    if (right === Infinity && down === Infinity) return null;\n    if (right <= down) col++;\n    else row++;\n    cost += input[row][col];\n  }\n  return cost;\n}\n",
+      "carts/route-map.md": "The planner receives an array of rows. Each row runs from left to right. A zero marks a free crossing.\n",
+      "carts/cart-colors.csv": "depot,color\nvale,moss\nridge,amber\n"
+    },
+    "file": "src/cart-tolls.js",
+    "publicTests": [
+      {"input":[[1,1,80],[3,null,60],[1,1,1]],"expected":7,"preserveInput":true},
+      {"input":[[4,2],[3,5]],"expected":11,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":null,"preserveInput":true},
+      {"input":[[]],"expected":null,"preserveInput":true},
+      {"input":[[9]],"expected":9,"preserveInput":true},
+      {"input":[[null,1],[2,3]],"expected":null,"preserveInput":true},
+      {"input":[[0,0,null]],"expected":null,"preserveInput":true},
+      {"input":[[0,1,null],[null,null,0],[4,1,2]],"expected":null,"preserveInput":true},
+      {"input":[[0,0,0,0],[1,1,1,0]],"expected":0,"preserveInput":true},
+      {"input":[[3,1,4,9],[2,null,1,3],[0,1,1,null],[9,9,0,2]],"expected":9,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  if (!input[0]?.length) return null;\n  const costs = Array(input[0].length).fill(Infinity);\n  costs[0] = 0;\n  for (const row of input) {\n    for (let i = 0; i < row.length; i++) {\n      const best = Math.min(costs[i], costs[i - 1] ?? Infinity);\n      costs[i] = row[i] === null ? Infinity : best + row[i];\n    }\n  }\n  const total = costs.at(-1);\n  return Number.isFinite(total) ? total : null;\n}"
+  }
+]

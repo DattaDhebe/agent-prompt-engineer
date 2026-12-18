@@ -1,0 +1,80 @@
+{
+  "question": "Does providing one explicitly named, approved document with a short local role reduce cost per correct task without first-pass losses?",
+  "scope": "Sixteen new synthetic projects, four per workload. All code tasks require a real edit. In each other workload two requests contain the full input and two require project data. Three setups per client, three repeats, 288 sessions. Use only the independent inventory fixture for integration checks. Do not tune on held-out tasks or answers.",
+  "arms": "Standard retains the original client role. Short uses the previously published desk.md as the native role in an isolated client home. Short + file uses the same role and may supply one read-only document explicitly named in the request. The selector sees only the user request and an approved synthetic project inventory. A miss leaves the packet unchanged. Attach only validated data beside the original user text on every turn. No role routing, extra inference, answer rewriting or automatic checks on save. Keep project rules, user text, model, reasoning, tools, initial files, settings and limits matched.",
+  "comparisons": "Primary is standard vs short + file. Also compare standard vs short alone and short alone vs short + file. The last pair isolates document delivery. Count the same sessions only once. Earlier cache activity and stochastic variation can affect otherwise identical requests.",
+  "tools": "Use a local stdio MCP server, with only list_files, search, read_file, write_file and check presented to inference. Use the same protocol bridge in all three setups. Adapt the Codex Responses namespace and initial developer prefix for local Ollama. Claude uses the same tools through Messages. Only one existing JS file per coding task is writable. Check exposes two public tests. All grading data and reference implementations remain outside the project. No shell, network tool, user config or project history.",
+  "schedule": "Rotate task order by repeat. Rotate all three setups through first, second and third position for each client. Each 16-request block begins with a new local server and empty cache with one warm slot. Each session has a fresh client home and clean synthetic Git project. Only resume at complete block boundaries.",
+  "delivery": "One attempt per session with at most eight provider calls and up to 2048 generated tokens per call for all setups. Include tool turns and internal repairs. First and eventual successes are equal. Client exit, limit or incomplete delivery fails. If a stream lacks verified usage, reject delivery, count the started attempt as failed, retain all earlier charges, report one unknown call by fixed category, stop that cache segment and start only remaining tasks in a cold process. Do not repeat incomplete attempts. Withhold cost per success and savings on affected bills. Disqualify affected client comparisons and flag the interrupted repeats and pooled results as inconclusive. Stop collection on other infrastructure failures.",
+  "scoring": "A code pass requires a successful write of an actual executable function to the working tree and passage of all two public and eight hidden tests. Other tasks require a correct delivered reply. For requests with the data only on disk, a successful nonempty file read, search or delivery of the exact expected document is also required. No lookup is required for self-contained requests. Match typed JSON and case-sensitive classification exactly. Three independent blinded AI reviews of each distinct response to a writing task, majority per criterion, all four criteria required. No raw request, source content, tool arguments, raw CLI logs, answer text or answer hashes in public evidence.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is local role selection and document verification, so its provider charge is zero over 200 uses. Role and attachment tokens in subsequent calls are fully metered. There is no fee for running the selector or tools locally. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice.",
+  "decision": "Cost per success equals total attempt cost divided by correct tasks. Leave zero-success cost undefined. Require at least 30 percent lower cost per success and no first-pass loss for each workload, pooled and each repeat at both prices. The stretch target is 50 percent. Show failures and variation. No deployment or universal savings claim from a favorable subset. Any loss of first passes on the inline or file-dependent subset of a workload in a repeat or overall vetoes that workload. Always show both subsets. Do not promote a role for other agent versions or settings. Any mistaken attachment disqualifies both attachment comparisons for the affected client. Independently test 32 intended reads and 48 controls after freezing. Require at least one correct read, no wrong selections and no unwanted reads for either client to qualify with attachments. Keep role-only results separate. The decision includes all tasks, including misses. No promotion from this isolated local test alone.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 3,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "sources": {
+    "code.json": "6f1cf340f0a0a344533516b6522162c706ce450115fca734ae4e2908542eb66b",
+    "exact.json": "1ef8d8e454347286e4945f35255ae0f7257eb1c5c74052dd5c8e7ac61dfbae25",
+    "writing.json": "1db0138030870c4f0a86ed8367247054e169659a89d9b9006bd4eef5dfcbe322",
+    "run.mjs": "63e4ff5a19e9e92d8105abdd9a3b935789ffe179f1aec37a37f8ac41de1a40a7",
+    "transport.mjs": "4ad8c81e7c3713997f55fe0420e8da0ff53280049db87e56d28e42ffe99ff5e3",
+    "client.mjs": "35fc5c505bae254bd17e60dcfa8560cafbaa2b359ce34054b5dd56e948956198",
+    "mock.mjs": "77389f8c0a088000040fe5a184ba651dccd0295740aa6eb5764f4971fd0ca1f0",
+    "audit.mjs": "9436b449b110e22a41b8db212cf8c883e1e0c9a62dec96147cacacb98d9db20a",
+    "report.mjs": "b105e7edc2e610b30044d226dae424cda52a2cb1edbb122ffd6c8bdf81a438d5",
+    "../../../test/fixtures/named-intent.json": "b28aa75815cd7c20cf1a0f961975b754085d3e72aa6809d3e4ff45303016bb7f",
+    "../../../profiles/named-file.mjs": "908c74d7a42dd4975109ea4f56f6a399d55e1f78508ec9711d9e4f94fc08aaac",
+    "../checked/plan.json": "168991df3026bd41a011b9331ae0c5a7f6c5e71a0dc3a9a3f8ce8a73185e0c6e",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../desk/account.mjs": "80bece2523f4a2e62599bd83608acc1859806139de0f1e0117ab8e37fb8e1840",
+    "../desk/report.mjs": "8f353664015c3611b4ac612eae3631f8dd1e8cf8f91f5e491f99740ac49de075",
+    "../workspace/report.mjs": "9f00dde9ea87dcadbfa07f071a3a601be97d0637e70d67f685b283f1c08d124a",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70",
+    "../../../profiles/approved-files.mjs": "c6b648685ccc4faa16221a7b9c3ab6ce9cfa8fe6ae911b06da7050239d32b9eb",
+    "../../../profiles/source-context.mjs": "bbf3c31440a039014a6eee750b35edaff7fdb2982450b0fc9d3b01d582dbda7e",
+    "../guided/plan.json": "02c7e67cae49712100ac62826d3821f2f46ddf4b8f29e518b7182bcb74099eda",
+    "../checked/client.mjs": "968644b44d1c49ec47bdce73197f233818f611314bcdf0552457dbca8dfe30be",
+    "../checked/transport.mjs": "a265d29497fa9fcb0c97e8150930f57df5b02ceabb8e64f6441d0deb90c91b63",
+    "../checked/tools.mjs": "1728186058d446d121482b75cc33491bd12850d7fb2dccc6e8396b4d747fbf55",
+    "../checked/diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../desk/transport.mjs": "0f079227694095e546c4297df362b80c496686b277717c89848be92e1cab080d",
+    "../desk/client.mjs": "411b4b25bfabd00933fb6bb997594a6feba96f29f5e90294c5e26a243215c1b1",
+    "../../../profiles/desk.md": "a0128c288088df654a76fd7f978c21959c3cf60e51769c043f1a622aa3caff5c",
+    "../context/cold.mjs": "78e89bc655733640b0d9d80aee00d015ac96eb24c126aa0787e313d1cd2634e9",
+    "../route/native.mjs": "2a323b175d1ec7955149b9bbd86ace6ef2914cf6e224ef274e961bcb07644da4",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105"
+  }
+}
