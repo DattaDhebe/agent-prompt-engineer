@@ -1,0 +1,67 @@
+{
+  "question": "Does automatic selection of a compact native role for a single task improve first-attempt accuracy and reduce cost per success against the same client's default role?",
+  "scope": "24 new synthetic projects, six per workload. Code requires a saved edit. In each other workload half the requests include their own facts and half require a file. Three repeats, two setups and two clients give 288 sessions. Keep 80 independent intent examples and all projects separate from selector and guide development. Run the local audit and real trials after publication of this plan. Never tune against these fixtures.",
+  "arms": "Baseline uses the standard native role. Guided uses only the user request to choose a fixed native role with a shared beginning and one of four specific endings. A null selection keeps the default role. Both run in isolated homes. Use identical synthetic project instructions, user text, tools, local model, limits and reasoning configuration. No file attachments, save feedback, output rewriting, retries outside the session, model switch or optimizer inference.",
+  "tools": "Use a local stdio MCP server, with only list_files, search, read_file, write_file and check presented to inference. Use the same protocol bridge in both arms. Adapt the Codex Responses namespace and initial developer prefix for local Ollama. Claude uses the same tools through Messages. Only one existing JS file per coding task is writable. Check exposes two public tests. All grading data and reference implementations remain outside the project. No shell, network tool, user config or project history.",
+  "schedule": "Rotate requests and alternate setup and client order by repeat. Each 24-project block starts a new Ollama server with an empty cache and one warm slot. Reset client home and synthetic Git project for each session. Resume only at a complete block boundary.",
+  "delivery": "One attempt per session with at most eight provider calls and up to 2048 generated tokens per call for all setups. Include tool turns and internal repairs. First and eventual successes are equal. Client exit, limit or incomplete delivery fails. If a stream lacks verified usage, reject delivery, count the started attempt as failed, retain all earlier charges, report one unknown call by fixed category, stop that cache segment and start only remaining tasks in a cold process. Do not repeat incomplete attempts. Withhold cost per success and savings on affected bills. Disqualify affected client comparisons and flag the interrupted repeats and pooled results as inconclusive. Stop collection on other infrastructure failures.",
+  "scoring": "A code pass requires a successful write of an actual executable function to the working tree and passage of all two public and eight hidden tests. Other tasks require a correct delivered reply. For requests with the data only on disk, a successful nonempty file read or search is also required. No lookup is required for self-contained requests. Match typed JSON and case-sensitive classification exactly. Three independent blinded AI reviews of each distinct response to a writing task, majority per criterion, all four criteria required. No prompt, source content, tool arguments, raw CLI logs, answer text or answer hashes in public evidence.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is local role selection, so its provider charge is zero over 200 uses. All role and tool tokens consumed by the model are metered. There is no fee for running public tests locally. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice.",
+  "decision": "Cost per success equals total attempt cost divided by correct tasks. Leave zero-success cost undefined. Require at least 30 percent lower cost per success and no first-pass loss for each workload, pooled and each repeat at both prices. The stretch target is 50 percent. Show failures and variation. No deployment or universal savings claim from a favorable subset. Any loss of first passes on the inline or file-dependent subset of a workload in a repeat or overall vetoes that workload. Always show both subsets. Do not promote a role for other agent versions or settings. No promotion from this isolated local test alone.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 3,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "sources": {
+    "code.json": "410740ddab1468f48ed51626fc3ae654afde7425dbb304ce770215de938cae5f",
+    "exact.json": "c8edadb7310120b64b173bddb948e0a0fcb7ed2b36a75d168b8016fe3dbe5ac4",
+    "writing.json": "7a460254b34f745eeebd6a293f0eca1db7b83bb92e17ee351f290b4f01a68e94",
+    "run.mjs": "1a17f014e28c5134c4911c61120d2025923f28495926c8acb2c7fcab5b701f0b",
+    "transport.mjs": "987afc34dd38acd8990bfc8f039b5ea88f2632978d70d386fcf8fed24a2209cc",
+    "client.mjs": "7b15b78188bbdcbec9c7ec190038600f6a3f6c67c29ecb63aeec689cf9dd0041",
+    "mock.mjs": "d8c69fa4389375abb66a34057179c078eedba3384728fd0efc0c93561938b5fb",
+    "audit.mjs": "fe771f927bf98ffc96ccd6ee070082a0c895d66d21747087515c1722f1d71573",
+    "report.mjs": "577879bd642a8ca210d24d40e5f84d438ebfdf919789a08c2f6a42e6709d6703",
+    "../../../test/fixtures/guided-intent.json": "543fce93a6dcf8247873afe15dd2988e25dc9d875dfb5bae9616412dcddf57cf",
+    "../../../profiles/guide.mjs": "ed506ece7f1b94e2efa58741ff5f41f16b636c5030a4e96ed975f658325cfeaf",
+    "../checked/plan.json": "168991df3026bd41a011b9331ae0c5a7f6c5e71a0dc3a9a3f8ce8a73185e0c6e",
+    "../workspace/transport.mjs": "930a4e1785701547c17ce6cfeee100c2ce1f0723eefca2310284f5c1c69917b1",
+    "../workspace/bridge.mjs": "9234ffa0eb7d55df3153a2b66c7a8a14d841b2beb765b3ff3a16e6fa3ce3c7cd",
+    "../workspace/meter.mjs": "a6f26d1301d81c857e8b911effc74e6089de0d217829328d70671764d24b7c8d",
+    "../desk/account.mjs": "80bece2523f4a2e62599bd83608acc1859806139de0f1e0117ab8e37fb8e1840",
+    "../desk/report.mjs": "8f353664015c3611b4ac612eae3631f8dd1e8cf8f91f5e491f99740ac49de075",
+    "../workspace/report.mjs": "9f00dde9ea87dcadbfa07f071a3a601be97d0637e70d67f685b283f1c08d124a",
+    "../score.mjs": "a0179e469bb639282c81ced8a960181a60c4df2bf9e4d4ca630b8de5532bf82e",
+    "../code-grade.mjs": "6ad6988546978bc0a084877ecb5debc778fc8137ba701c3d1bc81e8009252dbf",
+    "../prefix/report.mjs": "62a11029c3ccf2d0ec87f9bdb6ced713ae1ced238be47bdecff0dcb0b9d67825",
+    "../report.mjs": "b19d691f340725512ebb77a8a7a1bedd5e72157417bf2f5f271c4faed57f9d47",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  },
+  "selection": "Measure false selections on 40 controls, guide coverage and incorrect guides on ten each of four intended classes. Require at least one correct guide for each class and no wrong or unexpected selections in the audit. Any false selection vetoes deployment for both clients. Report measured workload performance separately. Require zero wrong selections in the project comparison and at least one activation per workload in each repeat. Keep abstentions in the comparison. Do not promote a role in the installer from this test."
+}

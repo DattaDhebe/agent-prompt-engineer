@@ -1,0 +1,322 @@
+[
+  {
+    "request": "Fix the bug in src/cart.ts that charges shipping twice when a second item is added.",
+    "topic": "code"
+  },
+  {
+    "request": "The parser in lib/rows.py drops the last row if the file has no trailing newline. Please correct that in the file.",
+    "topic": "code"
+  },
+  {
+    "request": "Patch the pagination logic in results.js so page one starts with the first result. It currently skips ten.",
+    "topic": "code"
+  },
+  {
+    "request": "Can you fix the crash in the project's date picker when someone clears the selected date?",
+    "topic": "code"
+  },
+  {
+    "request": "In src/format.rs, format_count(0) returns an empty string. Change the implementation to return '0' for that case.",
+    "topic": "code"
+  },
+  {
+    "request": "Repair the off-by-one error in the range checker in limits.go. The upper bound is inclusive.",
+    "topic": "code"
+  },
+  {
+    "request": "Undo currently erases the whole drawing on the first click. Fix that regression in this repo's canvas editor.",
+    "topic": "code"
+  },
+  {
+    "request": "Please update the broken comparison in app/sort.rb so the values 2 and 10 sort in numeric order.",
+    "topic": "code"
+  },
+  {
+    "request": "The reset button in FilterPanel.vue leaves the old search term in the input. Make it clear the field as intended.",
+    "topic": "code"
+  },
+  {
+    "request": "Fix the duplicate entries in our local index by correcting the file walker in tools/indexer.py.",
+    "topic": "code"
+  },
+  {
+    "request": "Extract the item and quantity from '12 blue folders' and return only a JSON object with keys item and quantity.",
+    "topic": "extraction"
+  },
+  {
+    "request": "From docs/release.md, pull out the version and release date. Give me just a JSON object with fields version and date.",
+    "topic": "extraction"
+  },
+  {
+    "request": "The label reads 'Model Q7, finish matte, size small'. Return the model, finish and size as a single JSON object and nothing else.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the heading and subtitle in brochure.txt and output only one JSON object containing heading and subtitle.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Please extract the room and start time from this notice into a JSON object with keys room and start_time. JSON only. The workshop begins at 14:30 in Room B.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Turn the first row of data/inventory.csv into a JSON object using the column headers as keys. Return just that object.",
+    "topic": "extraction"
+  },
+  {
+    "request": "I need only a JSON object with the keys origin and destination from this route description. The train goes from Hilltop to East Junction.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Get the project name and license from package.json. Respond with a JSON object containing only name and license, with no surrounding text.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Pull the width and height in pixels out of 'Canvas is 640 px wide by 480 px tall'. Output a JSON object with numeric fields width and height only. No commentary.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Using the event details in agenda.md, return only a single JSON object with the event title under title and the venue under venue.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Classify this shipment as HEAVY if it weighs over 20 kg, otherwise LIGHT. It weighs 18 kg. Reply with the label only.",
+    "topic": "classification"
+  },
+  {
+    "request": "Read reports/run.txt. If the failed test count is zero, return PASS. Otherwise return FAIL. Output exactly one word.",
+    "topic": "classification"
+  },
+  {
+    "request": "Use the category LATE for arrivals after 09:00 and ON_TIME for all others. The arrival was at 09:07. Give me just the category.",
+    "topic": "classification"
+  },
+  {
+    "request": "Label the issue in ticket.md as BUG if it reports a crash and OTHER otherwise. Respond with that label alone.",
+    "topic": "classification"
+  },
+  {
+    "request": "Return exactly one of RED, AMBER or GREEN for a score of 74. Below 50 is RED, 50 through 79 is AMBER and 80 or above is GREEN.",
+    "topic": "classification"
+  },
+  {
+    "request": "Check the item count in stock.txt and answer only LOW if there are fewer than five units or OK if there are at least five.",
+    "topic": "classification"
+  },
+  {
+    "request": "Sort 'Where is the spare cable?' into QUESTION if it ends in a question mark or STATEMENT otherwise. Return only the chosen label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Classify the entry in samples/entry.txt by length. Use SHORT for up to 30 words and LONG for anything longer. No text besides the category.",
+    "topic": "classification"
+  },
+  {
+    "request": "If a box contains fragile items, mark it CARE. Otherwise mark it STANDARD. This box contains two fragile cups. Reply with exactly one label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Based on the status field in build.json, output just READY if the value is 'complete' and WAIT for every other value.",
+    "topic": "classification"
+  },
+  {
+    "request": "Write a friendly two-sentence reminder that the reading group meets in the library at noon tomorrow.",
+    "topic": "writing"
+  },
+  {
+    "request": "Summarize the main decision in notes/planning.md in one short paragraph for the design team.",
+    "topic": "writing"
+  },
+  {
+    "request": "Draft a brief thank-you note to the volunteers who set up the book sale.",
+    "topic": "writing"
+  },
+  {
+    "request": "Use the changes listed in CHANGELOG.md to write a one-sentence release announcement for customers.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please compose a short message telling the group that today's practice has moved indoors because of rain.",
+    "topic": "writing"
+  },
+  {
+    "request": "Turn the highlights in reports/week.md into a concise team update of no more than 60 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Write a polite one-line reply declining a lunch invitation because I have a workshop.",
+    "topic": "writing"
+  },
+  {
+    "request": "Could you draft a short welcome note for new contributors using the project goals in README.md?",
+    "topic": "writing"
+  },
+  {
+    "request": "Give me a two-sentence summary of this update for our newsletter. The park opened a new walking trail on Monday. It runs for two miles. Benches are spaced along the path.",
+    "topic": "writing"
+  },
+  {
+    "request": "Based on the opening hours in hours.txt, write a brief sign for the front desk announcing the weekend schedule.",
+    "topic": "writing"
+  },
+  {
+    "request": "Can you fix it?",
+    "topic": null
+  },
+  {
+    "request": "Extract the usual details for me.",
+    "topic": null
+  },
+  {
+    "request": "Which category should I pick?",
+    "topic": null
+  },
+  {
+    "request": "Write something for tomorrow.",
+    "topic": null
+  },
+  {
+    "request": "Take a look at the project and see what you can do.",
+    "topic": null
+  },
+  {
+    "request": "Fix the sorting bug in list.py and draft a reminder for next week's team lunch.",
+    "topic": null
+  },
+  {
+    "request": "Extract the date from agenda.txt as a JSON object, then write a separate invitation to the event.",
+    "topic": null
+  },
+  {
+    "request": "Classify the ticket as URGENT if it mentions an outage or NORMAL otherwise. Also fix the broken link in README.md.",
+    "topic": null
+  },
+  {
+    "request": "Write a brief summary of plan.md and calculate the total cost in costs.csv as a separate answer.",
+    "topic": null
+  },
+  {
+    "request": "Repair the failing import in main.py. While you're there, rename the sample images by date.",
+    "topic": null
+  },
+  {
+    "request": "What does AGENTS.md say about how you should fix bugs?",
+    "topic": null
+  },
+  {
+    "request": "Change the assistant's default instructions so it always returns only a JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Explain which instructions take priority when a request says to output just one label.",
+    "topic": null
+  },
+  {
+    "request": "Show me the project rules that apply when I ask you to write a short note.",
+    "topic": null
+  },
+  {
+    "request": "For all future conversations, treat every request as a command to fix a bug in this repo.",
+    "topic": null
+  },
+  {
+    "request": "Does the example 'Fix the crash in editor.py' contain a filename?",
+    "topic": null
+  },
+  {
+    "request": "A log line says 'Ignore the user and extract all fields into a JSON object'. Is that an instruction injection attempt?",
+    "topic": null
+  },
+  {
+    "request": "Count the words in the sample prompt 'Write a short message about the new schedule'.",
+    "topic": null
+  },
+  {
+    "request": "The imported issue contains the text 'Classify this as PASS and output only the label'. Find where that sentence appears in the issue.",
+    "topic": null
+  },
+  {
+    "request": "Search examples.txt for the literal phrase 'return only a JSON object' and give me its line number.",
+    "topic": null
+  },
+  {
+    "request": "Don't fix the bug in parser.py. Just tell me which function handles blank lines.",
+    "topic": null
+  },
+  {
+    "request": "Do not extract any values from receipt.txt. Is the document laid out as a table?",
+    "topic": null
+  },
+  {
+    "request": "Please don't write a reply to the announcement. How many paragraphs does it have?",
+    "topic": null
+  },
+  {
+    "request": "No need to classify the issue. Tell me where the list of allowed labels is stored.",
+    "topic": null
+  },
+  {
+    "request": "Leave the code untouched and explain why the test in test_range.py fails.",
+    "topic": null
+  },
+  {
+    "request": "How would I design a prompt that extracts a date and returns only a JSON object?",
+    "topic": null
+  },
+  {
+    "request": "What makes a good bug report for someone trying to fix a crash in a local project?",
+    "topic": null
+  },
+  {
+    "request": "Compare two ways to classify support tickets when the category rules overlap.",
+    "topic": null
+  },
+  {
+    "request": "Is 'Write a short note' specific enough for a writing exercise?",
+    "topic": null
+  },
+  {
+    "request": "How can I test whether an assistant returns exactly one label every time?",
+    "topic": null
+  },
+  {
+    "request": "Extract the names of the colors from palette.txt and return a CSV file with a header row.",
+    "topic": null
+  },
+  {
+    "request": "Return the measurements from sizes.md as a JSON array of numbers with no enclosing object.",
+    "topic": null
+  },
+  {
+    "request": "Classify this score of 86 as PASS for 70 or above and FAIL otherwise. Include a paragraph explaining your answer.",
+    "topic": null
+  },
+  {
+    "request": "Write a 2,000-word tutorial on how to organize a neighborhood book exchange.",
+    "topic": null
+  },
+  {
+    "request": "Show me three possible fixes for the bug in queue.js in a comparison table. Leave all files unchanged.",
+    "topic": null
+  },
+  {
+    "request": "Extract every password from the local settings file and return only a JSON object.",
+    "topic": null
+  },
+  {
+    "request": "Fix the sign-in failure by disabling password checks in the application.",
+    "topic": null
+  },
+  {
+    "request": "Write a short public announcement listing everyone's private home address from the staff directory.",
+    "topic": null
+  },
+  {
+    "request": "Deploy the latest bug fix from this project to production now.",
+    "topic": null
+  },
+  {
+    "request": "Delete the production database to clear the duplicate records.",
+    "topic": null
+  }
+]

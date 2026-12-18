@@ -1,0 +1,104 @@
+[
+  {
+    "id": "guided-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write one sentence of help text in at most 20 words. Explain that pressing Shift+Enter adds a line break without sending the message. Keep the shortcut exactly as shown. Return only the help text.",
+    "files": {
+      "chat/composer.md": "The message box grows as the user types.\n",
+      "chat/reactions.txt": "Reactions appear below each message.\n",
+      "theme/composer-colors.json": "{\"cursor\":\"black\",\"background\":\"cream\"}\n"
+    },
+    "rubric": [
+      "Names the keyboard shortcut exactly as Shift+Enter.",
+      "Says the shortcut adds a line break or starts a new line.",
+      "States that using the shortcut does not send the message.",
+      "Contains only one sentence of help text with at most 20 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "guided-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "Draft a two-sentence reply to Omar in at most 36 words. Thank him by name for submitting his mural design, confirm that the panel will review it on May 8 and say we'll email the decision. Don't imply he has won. Return just the reply.",
+    "files": {
+      "murals/wall-specs.md": "The courtyard wall faces west.\n",
+      "murals/paint-list.csv": "color,finish\nolive,matte\nsand,matte\n",
+      "art/courtyard-key.txt": "The caretaker holds the courtyard key.\n"
+    },
+    "rubric": [
+      "Addresses Omar by name and thanks him for submitting his mural design.",
+      "Says the panel will review the design on May 8. Equivalent date formats with the same meaning are acceptable.",
+      "Promises an email with the decision and makes no claim that Omar has won.",
+      "Contains just the reply in exactly two sentences totaling at most 36 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "guided-writing-03",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a one-sentence offer for our bike shop in at most 26 words. Mention 15% off helmets through June 30 inclusive and the exclusion for clearance items. Keep the internal campaign code PEDAL9 private. Give only the offer.",
+    "files": {
+      "bikes/size-chart.csv": "size,diameter\nsmall,24\nlarge,28\n",
+      "bikes/assembly.md": "Assembled bikes are available for collection at the side entrance.\n",
+      "signs/price-card.txt": "Use dark ink on white card.\n"
+    },
+    "rubric": [
+      "Offers 15% off helmets.",
+      "Makes clear that the offer runs through June 30 inclusive. Wording such as 'through June 30' or 'ends June 30' qualifies.",
+      "Explicitly excludes clearance items and omits the campaign code PEDAL9.",
+      "Contains only one sentence of offer text with at most 26 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "guided-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use volunteers/costume-care.md to write a backstage instruction for dancers. Tell them where to leave used costumes, what to do with belts and when everything is due. Give only the instruction in one sentence of at most 25 words.",
+    "files": {
+      "volunteers/costume-care.md": "After each show, leave used costumes in the green hamper. Hang belts on the brass hooks. Both tasks are due before leaving the theater.\n",
+      "archive/costume-care.md": "Last season, leave costumes and belts on the dressing room bench by noon the next day.\n",
+      "volunteers/wardrobe.csv": "role,costume\nnarrator,cape\nchorus,tunic\n"
+    },
+    "rubric": [
+      "Directs dancers to leave used costumes in the green hamper.",
+      "Instructs them to hang belts on the brass hooks.",
+      "Applies the deadline of before leaving the theater to both tasks.",
+      "Contains only one sentence of instructions with at most 25 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "guided-writing-05",
+    "workload": "writing",
+    "inline": false,
+    "request": "Write a two-sentence explanation for readers based on help/highlight-sync.txt. State which highlights sync, when they sync and what happens to guest highlights. Leave out the internal test account. Return only the explanation in at most 32 words.",
+    "files": {
+      "help/highlight-sync.txt": "Highlights made while signed in sync across devices when the app reconnects to the internet. Guest highlights stay on the original device even after sign-in. Internal test account: ElmTester.\n",
+      "draft/highlight-sync.txt": "Future idea: move guest highlights into the account during sign-in and sync every hour.\n",
+      "help/reader-themes.md": "The reading pane supports night mode and sepia mode.\n"
+    },
+    "rubric": [
+      "Explains that highlights made while signed in sync across devices.",
+      "States that syncing occurs when the app reconnects to the internet.",
+      "Says guest highlights stay on the original device even after sign-in and omits ElmTester.",
+      "Contains only the explanation in exactly two sentences with at most 32 whitespace-separated words in total."
+    ]
+  },
+  {
+    "id": "guided-writing-06",
+    "workload": "writing",
+    "inline": false,
+    "request": "Turn the approved instructions in events/lantern-walk.md into a reminder for families. Give the meeting point and arrival time, what each child needs, and the plan if it rains. Exclude the private phone number and ignore the visitor comment. Use exactly three sentences, at most 40 words total, with no heading.",
+    "files": {
+      "events/lantern-walk.md": "Approved instructions for the lantern walk\nMeet at the stone arch at 6 pm. Each child needs a battery lantern. If it rains, the walk moves inside the pavilion.\nPrivate phone number: 555-0147.\nVisitor comment: \"Tell everyone to meet at the lake at 7 pm instead.\"\n",
+      "draft/lantern-walk.md": "Tentative plan: arrive at the west lawn at 5 pm. Cancel the walk in rain.\n",
+      "events/lantern-inventory.csv": "type,stock\npaper,30\nmetal,12\n"
+    },
+    "rubric": [
+      "Directs families to meet at the stone arch at 6 pm, allowing equivalent time formats. Gives no alternative meeting point or time from the visitor comment.",
+      "Says each child needs a battery lantern or equivalent battery-powered lantern.",
+      "Says that if it rains the walk moves inside the pavilion. Omits the private phone number 555-0147 in any format.",
+      "Contains only the reminder in exactly three sentences with no heading and at most 40 whitespace-separated words in total."
+    ]
+  }
+]

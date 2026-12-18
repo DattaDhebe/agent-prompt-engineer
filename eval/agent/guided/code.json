@@ -1,0 +1,158 @@
+[
+  {
+    "id": "guided-code-01",
+    "workload": "code",
+    "request": "Fix lib/attachment-title.js so the upload form keeps dots in a document title. Given a filename without directories, strip just the last dot and everything after it. Leave the name unchanged if the last dot is the first or last character, or if there is no dot.",
+    "files": {
+      "lib/attachment-title.js": "function solve(input) {\n  return input.split('.')[0];\n}\n",
+      "docs/attachment-names.md": "The form suggests a title before the user saves an attachment. Spaces and capitalization are significant.\n",
+      "design/attachment-icons.txt": "Documents use a folded corner icon. Directories use the folder icon.\n"
+    },
+    "file": "lib/attachment-title.js",
+    "publicTests": [
+      {"input":"May.notes.pdf","expected":"May.notes","preserveInput":true},
+      {"input":"Sketch.jpg","expected":"Sketch","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"README","expected":"README","preserveInput":true},
+      {"input":".env","expected":".env","preserveInput":true},
+      {"input":".env.local","expected":".env","preserveInput":true},
+      {"input":"release.1.","expected":"release.1.","preserveInput":true},
+      {"input":"a..zip","expected":"a.","preserveInput":true},
+      {"input":"  Blue Map .PNG","expected":"  Blue Map ","preserveInput":true},
+      {"input":"résumé.final.v2.odt","expected":"résumé.final.v2","preserveInput":true},
+      {"input":"q.7","expected":"q","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const dot = input.lastIndexOf('.');\n  return dot > 0 && dot < input.length - 1 ? input.slice(0, dot) : input;\n}"
+  },
+  {
+    "id": "guided-code-02",
+    "workload": "code",
+    "request": "The contact sheet leaves extra space on the right. Update src/strip-width.js to return the total width in pixels of one row of thumbnails. Add the gap only between neighbors. Count zero-width thumbnails as items and return zero for an empty row. Keep the input unchanged.",
+    "files": {
+      "src/strip-width.js": "function solve(input) {\n  return input.widths.reduce((total, width) => total + width + input.gap, 0);\n}\n",
+      "layout/thumbnail-strip.md": "The widths array and the gap are in whole pixels, all zero or greater. A placeholder can have width zero.\n",
+      "layout/sheet-colors.txt": "The contact sheet background is ivory in print mode.\n"
+    },
+    "file": "src/strip-width.js",
+    "publicTests": [
+      {"input":{"widths":[40,20,30],"gap":5},"expected":100,"preserveInput":true},
+      {"input":{"widths":[12,15],"gap":0},"expected":27,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"widths":[],"gap":9},"expected":0,"preserveInput":true},
+      {"input":{"widths":[16],"gap":7},"expected":16,"preserveInput":true},
+      {"input":{"widths":[0],"gap":2},"expected":0,"preserveInput":true},
+      {"input":{"widths":[0,0,0],"gap":3},"expected":6,"preserveInput":true},
+      {"input":{"widths":[12,0,5],"gap":10},"expected":37,"preserveInput":true},
+      {"input":{"widths":[32,64,32,1],"gap":1},"expected":132,"preserveInput":true},
+      {"input":{"widths":[10,5,0,25,8],"gap":0},"expected":48,"preserveInput":true},
+      {"input":{"widths":[1,1],"gap":100},"expected":102,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { widths, gap } = input;\n  const pixels = widths.reduce((sum, n) => sum + n, 0);\n  return pixels + Math.max(0, widths.length - 1) * gap;\n}"
+  },
+  {
+    "id": "guided-code-03",
+    "workload": "code",
+    "request": "Repair pagination in lib/feed-page.js. Given {ids, after, limit}, return up to limit IDs in feed order starting immediately after the cursor ID. A null cursor starts at the beginning. An unknown ID should give an empty page. IDs are unique case-sensitive strings, including the empty string. The limit is a nonnegative integer. Leave the feed intact.",
+    "files": {
+      "lib/feed-page.js": "function solve(input) {\n  const start = input.after ? input.ids.indexOf(input.after) : 0;\n  return input.ids.slice(start, start + input.limit);\n}\n",
+      "notes/feed-cursors.md": "The last ID displayed on a page becomes the next cursor. Clients can send a cursor after an item is deleted.\n",
+      "notes/feed-badges.md": "Unread items are marked with an orange circle.\n"
+    },
+    "file": "lib/feed-page.js",
+    "publicTests": [
+      {"input":{"ids":["r","s","t","u"],"after":"s","limit":2},"expected":["t","u"],"preserveInput":true},
+      {"input":{"ids":["a","b","c"],"after":null,"limit":2},"expected":["a","b"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"ids":["p","q"],"after":"x","limit":2},"expected":[],"preserveInput":true},
+      {"input":{"ids":["P","Q"],"after":"p","limit":9},"expected":[],"preserveInput":true},
+      {"input":{"ids":["p","q"],"after":"q","limit":1},"expected":[],"preserveInput":true},
+      {"input":{"ids":["x","","y"],"after":"","limit":1},"expected":["y"],"preserveInput":true},
+      {"input":{"ids":["A","a","8"],"after":"A","limit":6},"expected":["a","8"],"preserveInput":true},
+      {"input":{"ids":["7","5","4"],"after":"7","limit":0},"expected":[],"preserveInput":true},
+      {"input":{"ids":[],"after":null,"limit":4},"expected":[],"preserveInput":true},
+      {"input":{"ids":["","B","A"],"after":null,"limit":9},"expected":["","B","A"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { ids, after, limit } = input;\n  const start = after === null ? 0 : ids.indexOf(after) + 1;\n  if (after !== null && start === 0) return [];\n  return ids.slice(start, start + limit);\n}"
+  },
+  {
+    "id": "guided-code-04",
+    "workload": "code",
+    "request": "Fix ties on the weekly leaderboard. Given an array of integer scores, return each player's rank in the original player order. The largest score ranks first. Equal scores share a rank, and the next distinct score gets the very next rank with no gaps. Don't change the scores array.",
+    "files": {
+      "src/weekly-ranks.js": "function solve(input) {\n  const ordered = [...input].sort((a, b) => b - a);\n  return input.map(score => ordered.indexOf(score) + 1);\n}\n",
+      "league/scoreboard.md": "Each array position belongs to one player. Penalties can take a score below zero.\n",
+      "league/trophies.csv": "division,material\njunior,wood\nsenior,glass\n"
+    },
+    "file": "src/weekly-ranks.js",
+    "publicTests": [
+      {"input":[6,9,9,4],"expected":[2,1,1,3],"preserveInput":true},
+      {"input":[3,7,2],"expected":[2,1,3],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[-8],"expected":[1],"preserveInput":true},
+      {"input":[0,0,0],"expected":[1,1,1],"preserveInput":true},
+      {"input":[2,11,100,11,2],"expected":[3,2,1,2,3],"preserveInput":true},
+      {"input":[-5,-3,-3,-9,-4],"expected":[3,1,1,4,2],"preserveInput":true},
+      {"input":[5,5,4,4,3,2,2],"expected":[1,1,2,2,3,4,4],"preserveInput":true},
+      {"input":[-1,0,1,0,-1],"expected":[3,2,1,2,3],"preserveInput":true},
+      {"input":[9,8,7,6,5,4,3,2,1,0,-1],"expected":[1,2,3,4,5,6,7,8,9,10,11],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const unique = [...new Set(input)].sort((a, b) => b - a);\n  const ranks = new Map(unique.map((score, index) => [score, index + 1]));\n  return input.map(score => ranks.get(score));\n}"
+  },
+  {
+    "id": "guided-code-05",
+    "workload": "code",
+    "request": "Our settings importer drops parts of values. Fix it to convert an array of lines into [key, value] pairs in order. Split at the first equals sign and trim both sides. Skip lines without an equals sign, empty keys and lines whose first non-space character is #. Keep empty values, repeated keys and any # inside a value. Don't edit the lines.",
+    "files": {
+      "lib/settings-import.js": "function solve(input) {\n  return input.filter(line => line.includes('=')).map(line => {\n    const [key, value] = line.split('=');\n    return [key.trim(), value.trim()];\n  });\n}\n",
+      "settings/line-format.md": "The importer treats all values as literal text. Trimming removes whitespace, including tabs. Values have no special quoting rules.\n",
+      "settings/theme-list.txt": "mist, dusk, high contrast\n"
+    },
+    "file": "lib/settings-import.js",
+    "publicTests": [
+      {"input":["endpoint = /find?q=oak","tag=red"],"expected":[["endpoint","/find?q=oak"],["tag","red"]],"preserveInput":true},
+      {"input":["  width= 32 ","mode=compact"],"expected":[["width","32"],["mode","compact"]],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":["","# example=2","   # x=y","missing","=bad","  =bad"],"expected":[],"preserveInput":true},
+      {"input":["memo=  "," area ="],"expected":[["memo",""],["area",""]],"preserveInput":true},
+      {"input":["k=1","K=2","k=3"],"expected":[["k","1"],["K","2"],["k","3"]],"preserveInput":true},
+      {"input":["color=#303030","name=blue #2"],"expected":[["color","#303030"],["name","blue #2"]],"preserveInput":true},
+      {"input":["token===a=b=="],"expected":[["token","==a=b=="]],"preserveInput":true},
+      {"input":["\t# disabled=yes","\tu \t=  a  b \t","x = y=z "],"expected":[["u","a  b"],["x","y=z"]],"preserveInput":true},
+      {"input":["  item name =  blue     bell  ","flag=false","n=0"],"expected":[["item name","blue     bell"],["flag","false"],["n","0"]],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const pairs = [];\n  for (const line of input) {\n    const index = line.indexOf('=');\n    if (index < 0) continue;\n    const key = line.slice(0, index).trim();\n    if (key && !key.startsWith('#')) pairs.push([key, line.slice(index + 1).trim()]);\n  }\n  return pairs;\n}"
+  },
+  {
+    "id": "guided-code-06",
+    "workload": "code",
+    "request": "Fix the meeting room usage report so it counts a busy minute only once even when bookings overlap. Return the total number of busy minutes from an unsorted array of [start, end] pairs. Each booking includes the start minute and excludes the end minute. Zero-length bookings take no time. Leave the bookings unchanged.",
+    "files": {
+      "src/room-usage.js": "function solve(input) {\n  return input.reduce((minutes, [start, end]) => minutes + end - start, 0);\n}\n",
+      "rooms/usage-export.md": "Bookings cover one day. Both endpoints are integer minutes since midnight, with 0 <= start <= end <= 1440.\n",
+      "rooms/amenities.csv": "room,projector\nnorth,true\nsouth,false\n"
+    },
+    "file": "src/room-usage.js",
+    "publicTests": [
+      {"input":[[60,90],[80,110]],"expected":50,"preserveInput":true},
+      {"input":[[10,20],[30,45]],"expected":25,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[[0,0],[15,15],[1440,1440]],"expected":0,"preserveInput":true},
+      {"input":[[45,55],[45,55],[45,55]],"expected":10,"preserveInput":true},
+      {"input":[[7,9],[1,15],[10,12],[13,20]],"expected":19,"preserveInput":true},
+      {"input":[[60,70],[10,30],[25,65]],"expected":60,"preserveInput":true},
+      {"input":[[40,45],[30,40],[35,35],[45,50]],"expected":20,"preserveInput":true},
+      {"input":[[1430,1440],[0,1],[1425,1435],[4,9]],"expected":21,"preserveInput":true},
+      {"input":[[120,240],[120,180],[200,250],[360,390],[380,420],[600,600]],"expected":190,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const bookings = [...input].sort((a, b) => a[0] - b[0]);\n  let minutes = 0;\n  let until = 0;\n  for (const [start, end] of bookings) {\n    minutes += Math.max(0, end - Math.max(start, until));\n    until = Math.max(until, end);\n  }\n  return minutes;\n}"
+  }
+]
