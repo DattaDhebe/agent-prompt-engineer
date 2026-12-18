@@ -48,6 +48,8 @@ const workspaceStudies = {
   guided: [typeof guidedReport === 'undefined' || !guidedReport?.selection ? null : guidedReport, 'Guided'],
   steady: [typeof steadyReport === 'undefined' || !steadyReport?.selection ||
     typeof workspaceView === 'undefined' || !workspaceView.repeats ? null : steadyReport, 'Steady'],
+  native: [typeof nativeReport === 'undefined' || !nativeReport?.selection || typeof nativeReport.sources !== 'boolean' ||
+    typeof workspaceView === 'undefined' || !workspaceView.nativeSourceStatus ? null : nativeReport, 'Hook'],
   get linked() {
     if (!linkedComparison || typeof linkedReport === 'undefined' || !linkedReport?.combined?.selection ||
         typeof workspaceView === 'undefined' || !workspaceView.linkedPair) return [null];
@@ -708,6 +710,9 @@ function render() {
   if (workspace) {
     const selection = variant.value === 'linked' ? linkedReport.combined.selection : workspace.selection;
     workspaceView.show(reports, variant.value, label, workspaceBaseline, selection);
+    if (variant.value === 'native') {
+      document.getElementById('native-source-status').textContent = workspaceView.nativeSourceStatus(workspace.sources);
+    }
   }
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
@@ -774,8 +779,8 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (retry) {
     decision.textContent = name + ' · Inconclusive. The original run was interrupted. Keep the standard role.';
-  } else if (['guided', 'steady'].includes(variant.value)) {
-    decision.textContent = name + ' · ' + workspaceView.guidedDecision(workspace.selection, reports, count);
+  } else if (['guided', 'steady', 'native'].includes(variant.value)) {
+    decision.textContent = name + ' · ' + workspaceView.guidedDecision(workspace.selection, reports, count, workspace.sources);
   } else if (workspace && (workspace.interrupted?.agent === agent ||
       Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
     decision.textContent = name + ' · Inconclusive. Missing charges prevent a complete cost comparison. Keep the standard setup.';
@@ -836,6 +841,10 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    native: 'Each client attempted 16 synthetic projects four times per setup, for 256 sessions overall. ' +
+      'Both requested temperature zero on local Qwen3 4B Instruct. Each session allowed eight calls with up to 2,048 output tokens each. ' +
+      'Estimates include reminder tokens, tool turns and failures. The hook and local tools have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     steady: 'Each client attempted 24 synthetic projects four times per setup, for 384 sessions overall. ' +
       'Both setups requested temperature zero on local Qwen3 4B Instruct, with up to eight calls per session and 2,048 output tokens per call. ' +
       'Estimates count failures. Guide selection, JSON cleanup and tools run locally without a separate fee. ' +

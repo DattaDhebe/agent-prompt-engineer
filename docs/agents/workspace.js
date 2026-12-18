@@ -29,14 +29,21 @@ const workspaceView = (() => {
     });
   }
 
-  function guidedDecision(selection, reports, count) {
+  function guidedDecision(selection, reports, count, sources) {
     const groups = Object.values(reports);
-    const audit = selection.eligible ? 'The guide selection audit passed.' :
-      'The guide selection audit blocks rollout for both clients.';
+    const native = typeof sources === 'boolean';
+    const subject = native ? 'The hook selection audit' : 'The guide selection audit';
+    const audit = subject + (selection.eligible ? ' passed.' : ' blocks rollout for both clients.');
+    const sourceIssue = sources === false ? ' A reminder misidentified the source of a project task.' : '';
     const comparison = groups.some(g => g.baseline.unknownCalls || g.optimized.unknownCalls) ?
       'Missing charges make the cost comparison inconclusive.' :
       count + ' of ' + groups.length + ' workloads cleared the 30% savings and accuracy checks in every repeat at both prices.';
-    return audit + ' ' + comparison + ' Keep the standard role.';
+    return audit + sourceIssue + ' ' + comparison + (native ? ' Keep the hook off.' : ' Keep the standard role.');
+  }
+
+  function nativeSourceStatus(sources) {
+    return sources ? 'All selected reminders matched the project tasks’ source requirements.' :
+      'At least one reminder got the source requirement wrong, blocking rollout for both clients.';
   }
 
   function outcomes(saves) {
@@ -53,7 +60,8 @@ const workspaceView = (() => {
   }
 
   function breakdown(reports, scope, round, study = 'workspace') {
-    const guides = study === 'guided' || study === 'steady';
+    const native = study === 'native';
+    const guides = native || study === 'guided' || study === 'steady';
     const mixed = guides || ['desk', 'checked', 'linked'].includes(study);
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
     const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
@@ -89,6 +97,12 @@ const workspaceView = (() => {
     const before = study === 'steady' ? sum(r => r.first - r.recovered) : null;
     return {
       pairs: guides ? [...matched('selected', 'Selected'), ...matched('fallback', 'Fallback')] : [],
+      spend: native ? [
+        ['Pass · first call', sum(r => r.spendByCall.passed.first), dollars],
+        ['Pass · later calls', sum(r => r.spendByCall.passed.later), dollars],
+        ['Fail · first call', sum(r => r.spendByCall.failed.first), dollars],
+        ['Fail · later calls', sum(r => r.spendByCall.failed.later), dollars],
+      ] : [],
       delivery: study === 'steady' ? [
         ['JSON replies changed', sum(r => r.delivered)],
         ['Passes recovered', sum(r => r.recovered)],
@@ -118,7 +132,7 @@ const workspaceView = (() => {
         ['Cache writes', sum(r => r.cacheWrite)],
         ['Output tokens', sum(r => r.output)],
         [mixed ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
-        ...(['linked', 'steady'].includes(study) ? [['Cost per pass', costPerPass(), dollars]] : []),
+        ...(['linked', 'steady', 'native'].includes(study) ? [['Cost per pass', costPerPass(), dollars]] : []),
       ],
       subsets: mixed ? [
         ['Self-contained', passes('inlinePassed', 'inline'), String],
@@ -130,10 +144,10 @@ const workspaceView = (() => {
         ['Unavailable', sum(r => r.unavailable)],
       ] : [],
       guided: guides ? [
-        ['Guide selected', sum(r => r.guided)],
-        ['Passed with guide', sum(r => r.guidedPassed)],
-        ['Wrong guide', sum(r => r.wrong)],
-        ['Default role', sum(r => r.attempts - r.guided)],
+        [native ? 'Reminder selected' : 'Guide selected', sum(r => r.guided)],
+        [native ? 'Passed with reminder' : 'Passed with guide', sum(r => r.guidedPassed)],
+        [native ? 'Wrong task' : 'Wrong guide', sum(r => r.wrong)],
+        [native ? 'No reminder' : 'Default role', sum(r => r.attempts - r.guided)],
       ] : [],
       files: study === 'sources' || study === 'linked' ? [
         ['File attached', sum(r => r.attached)],
@@ -168,13 +182,13 @@ const workspaceView = (() => {
   function repeats(study) {
     const round = document.getElementById('workspace-round');
     const fourth = round.querySelector('[value="4"]');
-    const steady = study === 'steady';
-    if (steady && !fourth) round.add(new Option('4', '4'));
-    if (!steady && fourth) {
+    const four = study === 'steady' || study === 'native';
+    if (four && !fourth) round.add(new Option('4', '4'));
+    if (!four && fourth) {
       if (round.value === '4') round.value = 'all';
       fourth.remove();
     }
-    round.options[0].textContent = steady ? 'All four' : 'All three';
+    round.options[0].textContent = four ? 'All four' : 'All three';
   }
 
   function show(reports, study, label, baseline = 'Standard', selection) {
@@ -184,7 +198,7 @@ const workspaceView = (() => {
     for (const header of info.querySelectorAll('.route-grid thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, files, subsets, actions, feedback, outcomes, guided, pairs, delivery } =
+    const { usage, files, subsets, actions, feedback, outcomes, guided, pairs, delivery, spend } =
       breakdown(reports, scope.value, round.value, study);
     const note = document.getElementById('save-outcomes');
     note.textContent = outcomes;
@@ -194,13 +208,17 @@ const workspaceView = (() => {
     if (subsets.length) fill('workspace-subsets', subsets);
     if (feedback.length) fill('workspace-feedback', feedback);
     if (delivery.length) fill('steady-delivery', delivery);
+    if (spend.length) fill('native-spend', spend);
     if (guided.length) {
       fill('workspace-guided', guided);
       fill('guide-matched', pairs);
       const audit = auditRows(selection);
       const total = audit.reduce((sum, [, [requests]]) => sum + requests, 0);
+      const native = study === 'native';
+      document.getElementById('workspace-guided').caption.textContent =
+        native ? 'Hook reminders in project sessions' : 'Guide use in project sessions';
       document.getElementById('guide-audit').caption.textContent =
-        'Guide selection on ' + total + ' separate held-out requests';
+        (native ? 'Hook selection on ' : 'Guide selection on ') + total + ' separate held-out requests';
       fill('guide-audit', audit);
     }
     if (study === 'linked') {
@@ -234,5 +252,5 @@ const workspaceView = (() => {
       'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
-  return { checkedPair, linkedPair, linkedAuditRows, auditRows, guidedDecision, breakdown, repeats, show, annotate };
+  return { checkedPair, linkedPair, linkedAuditRows, auditRows, guidedDecision, nativeSourceStatus, breakdown, repeats, show, annotate };
 })();

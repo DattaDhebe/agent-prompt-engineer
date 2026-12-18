@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Measuring automatic reminders in both clients
+
+In [256 local sessions](native/README.md), the project hook left Codex at 13 first passes out of 64 and raised Claude Code from 20 to 23. With discounted cache reads, estimated cost per pass rose 24.5% in Codex and fell 13.1% in Claude Code. Each client lost a pass on the matched requests where the hook added a reminder. The separate audit missed eight of 12 repair requests and triggered once on sample input. The hook stays off. [Compare the four repeats and the cost of failures](https://dattadhebe.github.io/ape/agents/#native).
+
 ## Checking a file reminder in both native clients
 
 In [144 fresh sessions](cue/README.md), Codex and Claude Code each delivered a project hook’s fixed reminder on 19 of 32 intended requests and one of 40 controls. The hook missed five of eight writing requests. It stays disabled. A local server checked the initial messages without generating replies. This is an activation check only. [See the follow-up under Guide selection](https://dattadhebe.github.io/ape/agents/#steady).

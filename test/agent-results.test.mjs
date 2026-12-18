@@ -5,7 +5,7 @@ import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
 import { agentScript, browserDetector, prefixScript, verifiedBatch, verifiedCache, verifiedContext,
-  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady } from '../scripts/export-agent-results.mjs';
+  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady, verifiedNative } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
@@ -17,11 +17,11 @@ test('shared browser cards reproduce all three independently scored prefix compa
   assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
 });
 
-test('the demo includes all thirty-one comparison views', async () => {
+test('the demo includes all thirty-two comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady', 'native']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
@@ -273,6 +273,40 @@ test('the four-round dashboard recovers original and delivered prices for both c
               assert.ok(n !== null && Math.abs(n - price) < 1e-12);
             samePrice(delivery[3][1][i], before.costPerSuccess);
             samePrice(usage.at(-1)[1][i], after.costPerSuccess);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('native hook dashboard shows matched outcomes without mixing in JSON delivery', async () => {
+  const { breakdown } = runInNewContext(await read('docs/agents/workspace.js') + '\nworkspaceView', {
+    number: String, dollars: String,
+  });
+  const expected = await verifiedNative();
+  const saved = JSON.parse(runInNewContext(await read('docs/agents/results.js') + '\nJSON.stringify(nativeReport)'));
+  assert.deepEqual(saved, expected);
+  for (const agents of Object.values(saved.results)) {
+    for (const tasks of Object.values(agents)) {
+      for (const [key, group] of Object.entries(tasks)) {
+        for (const round of ['all', '1', '2', '3', '4']) {
+          const view = breakdown(tasks, key, round, 'native');
+          assert.equal(view.delivery.length, 0);
+          const row = round === 'all' ? group : group.byRepeat[Number(round) - 1];
+          for (const [i, side] of ['baseline', 'optimized'].entries()) {
+            const result = row[side];
+            const passes = value => value?.attempts ? value.first + '/' + value.attempts : '—';
+            assert.equal(view.pairs[0][1][i], passes(result.selected));
+            assert.equal(view.pairs[3][1][i], passes(result.fallback));
+            assert.equal(view.guided[0][1][i], result.guided);
+            const { passed, failed } = result.spendByCall;
+            const amounts = Array.from(view.spend, ([, values]) => values[i]);
+            assert.deepEqual(amounts, [passed.first, passed.later, failed.first, failed.later]);
+            assert.ok(Math.abs(amounts.reduce((n, amount) => n + amount, 0) - result.variableCost) < 1e-12);
+            const actual = view.usage.at(-1)[1][i];
+            if (result.costPerSuccess === null) assert.equal(actual, null);
+            else assert.ok(actual !== null && Math.abs(actual - result.costPerSuccess) < 1e-12);
           }
         }
       }
