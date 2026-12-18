@@ -1,0 +1,74 @@
+[
+  {
+    "id": "map-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a short invitation to our jigsaw swap. Ask people to bring one complete puzzle, write the piece count on the box and pick a different puzzle to take home. Give only the invitation in two sentences of at most 30 words total.",
+    "files": {
+      "club/calendar.csv": "event,room\nChess night,West\n",
+      "club/supplies.txt": "Markers and tape are in the supply bin.\n",
+      "club/book_swap.md": "Bring up to three paperbacks.\n"
+    },
+    "rubric": [
+      "Asks people to bring one complete jigsaw puzzle to the swap.",
+      "Asks them to write the piece count on the box.",
+      "Invites them to choose a different puzzle to take home.",
+      "Returns only a two-sentence invitation in at most 30 whitespace-separated words total."
+    ]
+  },
+  {
+    "id": "map-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "I need a single sentence for the cafe chalkboard. Our lunch special includes a bowl of soup and a bread roll, costs $6 and ends at 2 pm. Return only the sign text in at most 20 words.",
+    "files": {
+      "cafe/drinks.csv": "drink,price\nTea,2\nCoffee,3\n",
+      "cafe/pastries.md": "The cinnamon buns sell out first.\n",
+      "cafe/seating.json": "{\"tables\":8,\"stools\":4}\n"
+    },
+    "rubric": [
+      "Identifies a bowl of soup and a bread roll as the items in the lunch special.",
+      "Gives the combined price as $6 or six dollars.",
+      "States that the offer ends at 2 pm, allowing equivalent time notation.",
+      "Returns only one sentence of sign text in at most 20 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "map-writing-03",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use repairs/mira.md to draft a text to Mira with her bike's pickup status, which entrance to use and what to bring, including the ticket number. Return just the message in two sentences of at most 25 words total.",
+    "files": {
+      "rentals/mira.md": "Rental return for Mira\nUse the front entrance and show rental pass 18.\n",
+      "repairs/parts.csv": "part,bin\nBrake pads,B4\n",
+      "repairs/mira.md": "Mira's bicycle\nThe bike is ready for pickup. Please use the side entrance and bring claim ticket 73.\n",
+      "repairs/ben.md": "Ben's bicycle is awaiting parts. Claim ticket 74.\n"
+    },
+    "source": "repairs/mira.md",
+    "rubric": [
+      "Tells Mira her bike is ready for pickup.",
+      "Directs her to use the side entrance.",
+      "Asks her to bring claim ticket 73.",
+      "Returns just a two-sentence message in at most 25 whitespace-separated words total."
+    ]
+  },
+  {
+    "id": "map-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use the junior choir's concert wardrobe notes to write a reminder for families about what the singers should wear. Include the shirt, trousers and shoes. Return only the reminder in one sentence of at most 22 words.",
+    "files": {
+      "senior_choir/concert/wardrobe.txt": "Senior singers wear white shirts, black trousers and black shoes.\n",
+      "junior_choir/rehearsal/wardrobe.txt": "For rehearsals, wear a club T-shirt, jeans and trainers.\n",
+      "junior_choir/concert/program.md": "The junior choir opens the evening with two songs.\n",
+      "junior_choir/concert/wardrobe.txt": "Junior concert outfit\nShirt - pale blue\nTrousers - navy\nShoes - brown\n"
+    },
+    "source": "junior_choir/concert/wardrobe.txt",
+    "rubric": [
+      "Specifies a pale blue or light blue shirt for the singers.",
+      "Specifies navy trousers or navy pants.",
+      "Specifies brown shoes.",
+      "Returns only a one-sentence reminder in at most 22 whitespace-separated words."
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "map-extraction-01",
+    "workload": "extraction",
+    "inline": true,
+    "request": "The painter ordered three 2.5 litre tins of Fern and a half-litre sample of Clay. She swapped one Fern tin for a 2.5 litre tin of Moss and kept the sample. Give me just a JSON object with fernLitres and mossLitres as numbers and sampleColour as the name on the sample.",
+    "files": {
+      "paint/brushes.csv": "type,width_mm\nflat,50\nangled,35\n",
+      "paint/walls.txt": "Finish the alcove before moving the bookcase back.\n",
+      "paint/swatches.json": "{\"shortlist\":[\"Fern\",\"Moss\",\"Clay\",\"Wheat\"]}\n"
+    },
+    "expected": {"fernLitres":5,"mossLitres":2.5,"sampleColour":"Clay"}
+  },
+  {
+    "id": "map-extraction-02",
+    "workload": "extraction",
+    "inline": true,
+    "request": "Our choir's Thursday rehearsal moved from Room 6 to Studio B. Doors open at 6:45 pm and singing starts at 7:15 pm. Jules can play piano on Friday but Thursday's pianist is still unconfirmed. Return only a JSON object for Thursday with room, start (when singing begins, as a 24-hour HH:MM string) and pianist (a confirmed name or null).",
+    "files": {
+      "choir/music.md": "Bring both books of rounds.\n",
+      "choir/friday.txt": "Room 6 has a tuned upright piano.\n",
+      "choir/chairs.csv": "section,chairs\nsoprano,12\nalto,10\n"
+    },
+    "expected": {"room":"Studio B","start":"19:15","pianist":null}
+  },
+  {
+    "id": "map-extraction-03",
+    "workload": "extraction",
+    "inline": false,
+    "request": "Using `ferries/weekday.csv`, which sailing leaves North Pier at or after 09:20 and reaches Gull Bay earliest? Return just a JSON object with trip (a string keeping all digits), arrival (an HH:MM string) and bikes (true if bicycles are allowed, false otherwise).",
+    "files": {
+      "ferries/weekend.csv": "trip,from,to,departure,arrival,bikes\n0023,North Pier,Gull Bay,09:30,09:55,yes\n",
+      "ferries/weekday.csv": "trip,from,to,departure,arrival,bikes\n0012,North Pier,Gull Bay,09:15,09:45,yes\n0042,North Pier,Gull Bay,09:20,10:15,yes\n0018,North Pier,East Quay,09:25,09:55,no\n0063,South Pier,Gull Bay,09:30,09:58,yes\n0074,North Pier,Gull Bay,09:35,10:05,no\n0081,North Pier,Gull Bay,09:50,10:30,yes\n",
+      "ferries/fares.md": "Children travel at half price on weekdays.\n",
+      "piers/parking.txt": "Bicycle racks are beside the North Pier ticket booth.\n"
+    },
+    "source": "ferries/weekday.csv",
+    "expected": {"trip":"0074","arrival":"10:05","bikes":false}
+  },
+  {
+    "id": "map-extraction-04",
+    "workload": "extraction",
+    "inline": false,
+    "request": "Check the shelter's current foster placements. Which household is looking after the rabbit called Pip, how many other rabbits are there with Pip, and is a pickup booked for Pip? Reply only with a JSON object using household (name), companions (number of other rabbits in that household) and pickup (boolean).",
+    "files": {
+      "shelter/food.csv": "animal,food\nrabbit,hay\ncat,kibble\n",
+      "shelter/pickup-guide.md": "Bring a carrier for each rabbit.\n",
+      "archive/fosters.txt": "Last winter Pip the rabbit stayed with the Hills.\n",
+      "shelter/current-fosters.json": "{\"households\":[{\"name\":\"Patel\",\"animals\":[{\"name\":\"Pip\",\"kind\":\"cat\",\"pickupBooked\":false},{\"name\":\"Juniper\",\"kind\":\"rabbit\",\"pickupBooked\":true}]},{\"name\":\"Flores\",\"animals\":[{\"name\":\"Ash\",\"kind\":\"rabbit\",\"pickupBooked\":false},{\"name\":\"Pip\",\"kind\":\"rabbit\",\"pickupBooked\":true},{\"name\":\"Kit\",\"kind\":\"cat\",\"pickupBooked\":true},{\"name\":\"Plum\",\"kind\":\"rabbit\",\"pickupBooked\":false}]}]}\n"
+    },
+    "source": "shelter/current-fosters.json",
+    "expected": {"household":"Flores","companions":2,"pickup":true}
+  },
+  {
+    "id": "map-classification-01",
+    "workload": "classification",
+    "inline": true,
+    "request": "At our soup stall, a card with 10 or more stamps earns a Free bowl, 5 to 9 stamps earns a Discount and fewer earns Regular price. Each paid bowl adds one stamp after checkout. A customer comes in with nine stamps and buys one bowl. Which price applies to that bowl? Answer with just the exact label.",
+    "files": {
+      "stall/menu.txt": "Today's soups are leek and potato, and tomato.\n",
+      "stall/stamps.md": "Keep the ink pad under the counter.\n",
+      "stall/stock.csv": "item,count\nbowls,90\nlids,75\n"
+    },
+    "expected": "Discount"
+  },
+  {
+    "id": "map-classification-02",
+    "workload": "classification",
+    "inline": true,
+    "request": "For the community darkroom, mark a booking Solo if all visitors have completed the induction. Otherwise use Guided if an instructor will be there, or Defer if nobody can supervise. More than six visitors always means Split. Five of the six visitors have completed the induction and an instructor will supervise them. Reply with the label alone.",
+    "files": {
+      "darkroom/supplies.json": "{\"trays\":8,\"timers\":4}\n",
+      "darkroom/cleaning.md": "Rinse the trays and leave them to dry.\n",
+      "darkroom/hours.csv": "day,open,close\nSaturday,11:00,18:00\n"
+    },
+    "expected": "Guided"
+  },
+  {
+    "id": "map-classification-03",
+    "workload": "classification",
+    "inline": false,
+    "request": "Use `swap/jigsaws.md` to sort a puzzle that has all 500 pieces and a torn box. The lid picture is still clear, and the pieces are sealed in a bag inside the box. Give me only the exact label from the guide.",
+    "files": {
+      "swap/jigsaws.md": "Apply the first rule that fits.\nSPARES if any pieces are missing.\nPHOTO if the lid picture is missing or hard to see.\nREBOX if the box is torn and the pieces are loose. A sealed bag keeps the pieces secure.\nEXCHANGE for everything else.\n",
+      "swap/board-games.md": "REBOX any game in a torn box.\n",
+      "swap/tables.csv": "table,category\n1,board games\n2,jigsaws\n",
+      "shop/jigsaws.md": "Mark puzzles with damaged packaging as CLEARANCE.\n"
+    },
+    "source": "swap/jigsaws.md",
+    "expected": "EXCHANGE"
+  },
+  {
+    "id": "map-classification-04",
+    "workload": "classification",
+    "inline": false,
+    "request": "According to the pottery studio's kiln loading guide, where should a glazed vase go? It's 24 cm tall and 16 cm wide, with an unglazed base and a lid that adds another 3 cm to the height. The lid will stay on during firing. Return just the shelf label exactly as written.",
+    "files": {
+      "studio/glazes.csv": "name,finish\nPebble,matte\nLagoon,gloss\n",
+      "studio/kiln-loading.txt": "Measure the full height as fired, including any lid.\nUse HOLD for glazed bases or pieces wider than 20 cm.\nFor all other pieces, choose LOW for heights up to 15 cm, MIDDLE for heights over 15 cm through 25 cm, and HIGH for taller pieces.\n",
+      "shop/display-shelves.txt": "Vases over 20 cm tall go on the bottom shelf.\n",
+      "studio/pickups.md": "Finished work may be collected on Wednesday evenings.\n"
+    },
+    "source": "studio/kiln-loading.txt",
+    "expected": "HIGH"
+  }
+]

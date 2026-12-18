@@ -1,0 +1,110 @@
+[
+  {
+    "id": "map-code-01",
+    "workload": "code",
+    "request": "Some song titles get cut off when we import a playlist. Please fix lib/track-label.js and save it. We want [artist, title] from each line. Split only at the first exact ' - ' (space, hyphen, space) and preserve everything on either side, including extra spaces. When there's no separator, use an empty artist and the whole line as the title.",
+    "files": {
+      "radio/rotation.csv": "hour,show\n6,Early Birds\n15,Afternoon Mix\n",
+      "lib/track-label.js": "function solve(input) {\n  const [artist, title] = input.split(' - ');\n  return title === undefined ? ['', input] : [artist, title];\n}\n",
+      "radio/import.md": "The playlist reader removes line endings before building the labels for the studio display.\n",
+      "radio/samples.txt": "Dune - Liftoff\nStation break\n"
+    },
+    "file": "lib/track-label.js",
+    "publicTests": [
+      {"input":"Oak - Harbor - Live","expected":["Oak","Harbor - Live"],"preserveInput":true},
+      {"input":"Traffic update","expected":["","Traffic update"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":["",""],"preserveInput":true},
+      {"input":" - Solo","expected":["","Solo"],"preserveInput":true},
+      {"input":"Lea - ","expected":["Lea",""],"preserveInput":true},
+      {"input":"Sea-Glass - Low-Tide","expected":["Sea-Glass","Low-Tide"],"preserveInput":true},
+      {"input":"  Reed  -  Night  -  Edit  ","expected":["  Reed "," Night  -  Edit  "],"preserveInput":true},
+      {"input":"Fox- Run -Home","expected":["","Fox- Run -Home"],"preserveInput":true},
+      {"input":" -  - ","expected":[""," - "],"preserveInput":true},
+      {"input":"Ivy - One - Two - Three","expected":["Ivy","One - Two - Three"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const at = input.indexOf(' - ');\n  return at === -1 ? ['', input] : [input.slice(0, at), input.slice(at + 3)];\n}"
+  },
+  {
+    "id": "map-code-02",
+    "workload": "code",
+    "request": "Our pottery studio's rotating shelf sometimes reports a negative slot when we turn it backwards. Find the slot calculator and save a fix. Slots are numbered 1 through count. Starting at start, move by steps and return the final slot number. Positive steps go up, negative steps go down, and we can turn any number of full circles in either direction.",
+    "files": {
+      "studio/shelves.json": "{\"small\":6,\"large\":12}\n",
+      "studio/layout.md": "Each shelf has at least one slot. The pointer starts on a valid slot and advances in whole steps.\n",
+      "src/shelf/slot.js": "function solve(input) {\n  const { count, start, steps } = input;\n  return (start - 1 + steps) % count + 1;\n}\n"
+    },
+    "file": "src/shelf/slot.js",
+    "publicTests": [
+      {"input":{"count":6,"start":2,"steps":-3},"expected":5,"preserveInput":true},
+      {"input":{"count":8,"start":8,"steps":2},"expected":2,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"count":1,"start":1,"steps":-10},"expected":1,"preserveInput":true},
+      {"input":{"count":12,"start":12,"steps":0},"expected":12,"preserveInput":true},
+      {"input":{"count":7,"start":1,"steps":-1},"expected":7,"preserveInput":true},
+      {"input":{"count":5,"start":3,"steps":-17},"expected":1,"preserveInput":true},
+      {"input":{"count":6,"start":4,"steps":-24},"expected":4,"preserveInput":true},
+      {"input":{"count":9,"start":7,"steps":-4},"expected":3,"preserveInput":true},
+      {"input":{"count":10,"start":5,"steps":38},"expected":3,"preserveInput":true},
+      {"input":{"count":8,"start":8,"steps":-26},"expected":6,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { count, start, steps } = input;\n  const position = (start - 1 + steps) % count;\n  return (position + count) % count + 1;\n}"
+  },
+  {
+    "id": "map-code-03",
+    "workload": "code",
+    "request": "The results board sometimes shows the wrong crews when a heat has more finishers than places on the board. Fix src/results/board.js and save the change. Return the names of the fastest crews, up to the given limit, in order from lowest time to highest. For equal times keep the original order, even at the cutoff. Leave the finishers array as it was so we can still print the arrival sheet.",
+    "files": {
+      "regatta/lanes.csv": "lane,flag\n1,red\n2,blue\n3,white\n",
+      "src/results/board.js": "function solve(input) {\n  return input.finishers.slice(0, input.limit)\n    .sort((a, b) => a.time - b.time)\n    .map(crew => crew.name);\n}\n",
+      "regatta/board.json": "{\"heading\":\"Heat results\",\"units\":\"seconds\"}\n",
+      "docs/timing.md": "The timing desk records a numeric time in seconds for each crew. The number of places on the board is a nonnegative integer.\n",
+      "regatta/heats.txt": "First heat at 09:00\nSecond heat at 09:30\n"
+    },
+    "file": "src/results/board.js",
+    "publicTests": [
+      {"input":{"limit":2,"finishers":[{"name":"Ash","time":72},{"name":"Elm","time":64},{"name":"Beech","time":60}]},"expected":["Beech","Elm"],"preserveInput":true},
+      {"input":{"limit":2,"finishers":[{"name":"Vale","time":54},{"name":"Bay","time":54}]},"expected":["Vale","Bay"],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"limit":3,"finishers":[]},"expected":[],"preserveInput":true},
+      {"input":{"limit":0,"finishers":[{"name":"Dawn","time":42},{"name":"Wind","time":37}]},"expected":[],"preserveInput":true},
+      {"input":{"limit":6,"finishers":[{"name":"North","time":101},{"name":"South","time":95}]},"expected":["South","North"],"preserveInput":true},
+      {"input":{"limit":1,"finishers":[{"name":"Bend","time":99},{"name":"Ridge","time":98.9},{"name":"Cape","time":98.9}]},"expected":["Ridge"],"preserveInput":true},
+      {"input":{"limit":2,"finishers":[{"name":"Wake","time":50},{"name":"Bank","time":50},{"name":"Lock","time":49}]},"expected":["Lock","Wake"],"preserveInput":true},
+      {"input":{"limit":3,"finishers":[{"name":"East","time":71.2},{"name":"Pine","time":70.9},{"name":"Alba","time":71.2},{"name":"Hill","time":73}]},"expected":["Pine","East","Alba"],"preserveInput":true},
+      {"input":{"limit":2,"finishers":[{"name":"Fin","time":62},{"name":"Eel","time":61},{"name":"Ray","time":60},{"name":"Wave","time":59}]},"expected":["Wave","Ray"],"preserveInput":true},
+      {"input":{"limit":1,"finishers":[{"name":"Brook","time":105},{"name":"Lake","time":99}]},"expected":["Lake"],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return [...input.finishers]\n    .sort((a, b) => a.time - b.time)\n    .slice(0, input.limit)\n    .map(crew => crew.name);\n}"
+  },
+  {
+    "id": "map-code-04",
+    "workload": "code",
+    "request": "Our greenhouse report adds up separate humid spells. Please find the calculation and save a fix so it returns the length of the longest uninterrupted spell in hours. The readings array has one humidity percentage per hour, in time order. Every reading at or above threshold counts, and a lower reading ends the spell. Return zero if no hours qualify. Keep the original readings unchanged.",
+    "files": {
+      "reports/humidity.js": "function solve(input) {\n  return input.readings.filter(value => value >= input.threshold).length;\n}\n",
+      "reports/units.json": "{\"humidity\":\"%\",\"duration\":\"hours\"}\n",
+      "greenhouse/zones.csv": "zone,crop\nA,basil\nB,mint\n",
+      "greenhouse/log.md": "The logger records a number between 0 and 100 each hour. Reports cover one zone at a time.\n"
+    },
+    "file": "reports/humidity.js",
+    "publicTests": [
+      {"input":{"threshold":80,"readings":[81,80,73,90]},"expected":2,"preserveInput":true},
+      {"input":{"threshold":60,"readings":[40,61,62,65]},"expected":3,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"threshold":70,"readings":[]},"expected":0,"preserveInput":true},
+      {"input":{"threshold":95,"readings":[90,88,94]},"expected":0,"preserveInput":true},
+      {"input":{"threshold":80,"readings":[80]},"expected":1,"preserveInput":true},
+      {"input":{"threshold":0,"readings":[0,25,0,100]},"expected":4,"preserveInput":true},
+      {"input":{"threshold":75,"readings":[75,74,85,75,90,74,88,87]},"expected":3,"preserveInput":true},
+      {"input":{"threshold":90,"readings":[95,89,91,89,90]},"expected":1,"preserveInput":true},
+      {"input":{"threshold":70,"readings":[72,75,69,69,72,70,71,80]},"expected":4,"preserveInput":true},
+      {"input":{"threshold":62.5,"readings":[63,62.5,64,62.4,65,68,60]},"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let longest = 0;\n  let current = 0;\n  for (const value of input.readings) {\n    current = value >= input.threshold ? current + 1 : 0;\n    longest = Math.max(longest, current);\n  }\n  return longest;\n}"
+  }
+]
