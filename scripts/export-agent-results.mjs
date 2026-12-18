@@ -35,6 +35,7 @@ import { published as verifiedRetry } from '../eval/agent/retry/combined.mjs';
 import { published as verifiedWorkspace } from '../eval/agent/workspace/evidence.mjs';
 import { published as verifiedSources } from '../eval/agent/sources/evidence.mjs';
 import { published as verifiedDesk } from '../eval/agent/desk/evidence.mjs';
+import { published as verifiedSteady } from '../eval/agent/steady/evidence.mjs';
 import { published as verifiedLinked } from '../eval/agent/linked/evidence.mjs';
 import { published as verifiedGuided } from '../eval/agent/guided/evidence.mjs';
 import { published as verifiedChecked } from '../eval/agent/checked/evidence.mjs';
@@ -156,7 +157,7 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision, verifiedLean, verifiedRetry, verifiedWorkspace, verifiedSources, verifiedDesk, verifiedChecked, verifiedGuided, verifiedLinked };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision, verifiedLean, verifiedRetry, verifiedWorkspace, verifiedSources, verifiedDesk, verifiedChecked, verifiedGuided, verifiedLinked, verifiedSteady };
 
 export async function browserRevision() {
   const body = (await readText(new URL('../profiles/revision.mjs', import.meta.url)))
@@ -286,6 +287,9 @@ export async function agentScript() {
     'const workspaceReport = ' + JSON.stringify(await verifiedWorkspace()) + ';\n' +
     'const sourcesReport = ' + JSON.stringify(await verifiedSources()) + ';\n' +
     'const deskReport = ' + JSON.stringify(await verifiedDesk()) + ';\n' +
+    // The original replies have the same charges. The view reconstructs
+    // their results from recovered counts instead of shipping a second copy.
+    'const steadyReport = ' + JSON.stringify(await verifiedSteady(), (k, v) => k === 'raw' ? undefined : v) + ';\n' +
     'const linkedReport = ' + JSON.stringify(await verifiedLinked()) + ';\n' +
     'const guidedReport = ' + JSON.stringify(await verifiedGuided()) + ';\n' +
     'const checkedReport = ' + JSON.stringify(await verifiedChecked()) + ';\n' +

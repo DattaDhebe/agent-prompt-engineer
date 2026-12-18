@@ -5,7 +5,7 @@ import { automaticJSON, rawJSON } from '../profiles/raw-json.mjs';
 import { jsonObject } from '../profiles/json-object.mjs';
 import { readText } from '../eval/run.mjs';
 import { agentScript, browserDetector, prefixScript, verifiedBatch, verifiedCache, verifiedContext,
-  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults } from '../scripts/export-agent-results.mjs';
+  verifiedDecision, verifiedMixed, verifiedPrefix, verifiedResults, verifiedSteady } from '../scripts/export-agent-results.mjs';
 import { accuracyBudget } from '../eval/agent/decision/impact.mjs';
 import { atReadRate } from '../eval/agent/cache/pricing.mjs';
 
@@ -17,11 +17,11 @@ test('shared browser cards reproduce all three independently scored prefix compa
   assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
 });
 
-test('the demo includes all thirty comparison views', async () => {
+test('the demo includes all thirty-one comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk', 'checked', 'guided', 'linked', 'steady']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
@@ -42,6 +42,7 @@ test('the demo includes all thirty comparison views', async () => {
   assert.match(html, /id="linked-pair"/);
   assert.match(html, /id="linked-audit"/);
   assert.match(html, /id="workspace-guided"/);
+  assert.match(html, /id="steady-delivery"/);
   assert.match(html, /id="guide-audit"/);
   assert.match(html, /id="route-mode"/);
   assert.match(html, /id="route-price"/);
@@ -244,5 +245,37 @@ test('the public exporter rejects altered identities, leaked answers and unmatch
     const changed = structuredClone(records);
     alter(changed);
     await assert.rejects(verifiedResults(changed));
+  }
+});
+
+test('the four-round dashboard recovers original and delivered prices for both clients and price assumptions', async () => {
+  const { breakdown } = runInNewContext(await read('docs/agents/workspace.js') + '\nworkspaceView', {
+    number: String, dollars: String,
+  });
+  const { results, raw } = await verifiedSteady();
+  const saved = JSON.parse(runInNewContext(await read('docs/agents/results.js') + '\nJSON.stringify(steadyReport)'));
+  assert.deepEqual(saved.results, results);
+  assert.ok(!Object.hasOwn(saved, 'raw'));
+  for (const [mode, groups] of Object.entries(results)) {
+    for (const [agent, tasks] of Object.entries(groups)) {
+      for (const [key, group] of Object.entries(tasks)) {
+        const original = raw.results[mode][agent][key];
+        for (const round of ['all', '1', '2', '3', '4']) {
+          const { delivery, usage } = breakdown(tasks, key, round, 'steady');
+          const row = g => round === 'all' ? g : g.byRepeat[Number(round) - 1];
+          for (const [i, side] of ['baseline', 'optimized'].entries()) {
+            const before = row(original)[side];
+            const after = row(group)[side];
+            assert.equal(delivery[0][1][i], after.delivered);
+            assert.equal(delivery[1][1][i], after.first - before.first);
+            assert.equal(delivery[2][1][i], before.first);
+            const samePrice = (n, price) => price === null ? assert.equal(n, null) :
+              assert.ok(n !== null && Math.abs(n - price) < 1e-12);
+            samePrice(delivery[3][1][i], before.costPerSuccess);
+            samePrice(usage.at(-1)[1][i], after.costPerSuccess);
+          }
+        }
+      }
+    }
   }
 });

@@ -94,6 +94,8 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+**Did task-specific instructions meet the 30% goal?** Only for Claude Code repairs in the [384-session local comparison](https://dattadhebe.github.io/ape/agents/#steady). First passes rose from 7 to 12 of 24 and estimated cost per correct repair fell 47.9%. Writing fell from 8 to 4 passes. Codex saved an estimated 31.8% per correct task across the mix, but lost a repair in one round. [See all four repeats, including the wrong guide selection](eval/agent/steady/README.md). Setup keeps the default role.
+
 **Does providing the file help?** In [288 local attempts across three setups](https://dattadhebe.github.io/ape/agents/#linked), the selector attached a document for just one task. Both clients failed it in all three setups. The shorter role alone improved Codex from 12 to 25 correct tasks out of 48, while Claude Code dropped from 20 to 18. [Two missing charges and workload regressions](eval/agent/linked/README.md) rule out a general savings claim. Both experiments stay off.
 
 **When does a shorter role help?** In [288 project sessions with automatic guide selection](https://dattadhebe.github.io/ape/agents/#guided), estimated cost per correct task fell 29.1% in Codex and 26.8% in Claude Code with discounted cache reads. Both clients lost a correct repair in one round. Two unrelated requests triggered a guide in a separate audit. [See the failures and matched results](eval/agent/guided/README.md). Setup keeps the default role.
