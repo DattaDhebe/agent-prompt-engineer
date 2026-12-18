@@ -1,0 +1,104 @@
+[
+  {
+    "id": "desk-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a tooltip for the Pin button. Pinning keeps a chat at the top of the inbox. You can pin up to three chats. Click the button again to unpin. Include all three points and give me only the tooltip in 25 words or fewer.",
+    "files": {
+      "settings/theme.txt": "The default theme follows the system.\n",
+      "docs/fonts.md": "Use the condensed face for headings.\n",
+      "demo/calendar.csv": "month,color\nApril,blue\n"
+    },
+    "rubric": [
+      "Says pinning keeps a chat at the top of the inbox.",
+      "States the maximum is three chats or 3 chats.",
+      "Explains that using the same button again unpins the chat.",
+      "Returns only tooltip copy of at most 25 whitespace-separated words with no invented behavior."
+    ]
+  },
+  {
+    "id": "desk-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "Draft a reply to Mira about her duplicate charge. We reversed the extra payment today. Her bank may take up to five business days to show the credit. Address Mira by name, apologize for the duplicate charge and include both facts. Leave out our internal case number XN42. Return only the reply, at most 40 words.",
+    "files": {
+      "docs/gallery.md": "Use landscape images for the carousel.\n",
+      "examples/genres.csv": "book,genre\nDoorways,fiction\n",
+      "themes/hint.txt": "Cards use the selected accent color.\n"
+    },
+    "rubric": [
+      "Apologizes to Mira by name for the duplicate charge.",
+      "Confirms that the extra payment was reversed today.",
+      "Explains that the bank may take up to five business days to show the credit and does not guarantee a specific posting date.",
+      "Returns only a reply of at most 40 whitespace-separated words, omitting XN42 and any other internal or invented case details."
+    ]
+  },
+  {
+    "id": "desk-writing-03",
+    "workload": "writing",
+    "inline": true,
+    "request": "Our API starts rejecting requests without a region field on 6 October. Clients should send the two-letter region code with every request. Write a two-sentence advisory for developers with the date, consequence and action. Return just the advisory in no more than 35 words.",
+    "files": {
+      "demo/sounds.csv": "sound,duration\nchime,2\n",
+      "docs/player.md": "Double tap to pause playback.\n",
+      "config/captions.txt": "Use white text with a dark background.\n"
+    },
+    "rubric": [
+      "Gives 6 October or October 6 as the effective date.",
+      "Explains that the API will reject requests missing the region field.",
+      "Tells developers to send a two-letter region code with every request.",
+      "Returns only the advisory in exactly two sentences and at most 35 whitespace-separated words, with no invented API requirements."
+    ]
+  },
+  {
+    "id": "desk-writing-04",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a brief maintenance banner. Image uploads will pause on Sunday from 02:00 to 03:00 UTC. Viewing existing images will still work. Give the day, full time window and what will still work. Keep only the banner text, 28 words or fewer.",
+    "files": {
+      "docs/search.md": "Press Enter to open the highlighted result.\n",
+      "demo/countries.csv": "code,name\nPT,Portugal\n",
+      "layout/margins.txt": "Allow 12 pixels around each tile.\n"
+    },
+    "rubric": [
+      "Identifies image uploads as temporarily paused or unavailable.",
+      "Gives Sunday and the full 02:00 to 03:00 UTC window, allowing equivalent 12-hour times with AM and UTC.",
+      "States that existing images can still be viewed.",
+      "Returns only banner text of at most 28 whitespace-separated words, with no invented effects or promises."
+    ]
+  },
+  {
+    "id": "desk-writing-05",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use updates/focus-mode.md to write a release note for desktop users. Explain what Focus mode hides, how to turn it on and what stays visible. Skip the internal project name. Return just the note in at most 32 words.",
+    "files": {
+      "updates/focus-mode.md": "Focus mode hides the activity feed. Select Focus from the View menu to turn it on. The chat panel stays visible. Internal project name Skylark.\n",
+      "docs/window.md": "Resize the desktop app by dragging any window edge.\n",
+      "updates/themes.txt": "A dark theme shipped in the previous update.\n"
+    },
+    "rubric": [
+      "States that Focus mode hides the activity feed.",
+      "Explains that selecting Focus in the View menu activates it.",
+      "States that the chat panel remains visible.",
+      "Returns only release note text of at most 32 whitespace-separated words, with no mention of Skylark or invented features."
+    ]
+  },
+  {
+    "id": "desk-writing-06",
+    "workload": "writing",
+    "inline": false,
+    "request": "Turn ops/preview-delay.txt into a customer update. Say which feature is delayed, give the new launch date and explain what customers can use in the meantime. Leave out internal causes. Return just two sentences totaling at most 38 words.",
+    "files": {
+      "docs/previews.md": "Preview cards use the system font.\n",
+      "ops/preview-delay.txt": "Live invoice previews are delayed until 18 November. Customers can use the PDF download until then. Internal cause is a failed cache migration.\n",
+      "ops/maintenance.md": "The activity dashboard is updated weekly.\n"
+    },
+    "rubric": [
+      "Identifies live invoice previews as delayed.",
+      "Gives 18 November or November 18 as the new launch date.",
+      "Explains that customers can download a PDF in the meantime.",
+      "Returns only a two-sentence customer update of at most 38 whitespace-separated words. Omits internal causes including the failed cache migration and adds no invented details."
+    ]
+  }
+]

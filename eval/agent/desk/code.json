@@ -1,0 +1,158 @@
+[
+  {
+    "id": "desk-code-01",
+    "workload": "code",
+    "request": "Fix lib/line-endings.js so importing Windows notes stops adding extra blank lines. Convert both CRLF and lone CR to LF and preserve real blank lines and all other text.",
+    "files": {
+      "lib/line-endings.js": "function solve(input) {\n  return input.replace(/\\r/g, '\\n');\n}\n",
+      "docs/notes-import.md": "The importer accepts a string. Preserve every existing LF. One CRLF pair represents one line break. The importer must neither add nor remove trailing line breaks.\n",
+      "docs/notebook-icons.md": "The sidebar groups notebooks by icon color. Notebooks without a color use gray.\n"
+    },
+    "file": "lib/line-endings.js",
+    "publicTests": [
+      {"input":"one\r\ntwo","expected":"one\ntwo","preserveInput":true},
+      {"input":"one\rtwo\n","expected":"one\ntwo\n","preserveInput":true}
+    ],
+    "tests": [
+      {"input":"","expected":"","preserveInput":true},
+      {"input":"\r\n","expected":"\n","preserveInput":true},
+      {"input":"a\r\n\r\nb","expected":"a\n\nb","preserveInput":true},
+      {"input":"\r\r\n\r","expected":"\n\n\n","preserveInput":true},
+      {"input":"\titem\r\ntwo  \n\n","expected":"\titem\ntwo  \n\n","preserveInput":true},
+      {"input":"x\\r\\ny","expected":"x\\r\\ny","preserveInput":true},
+      {"input":"\nA\rB\r\nC\r\nD","expected":"\nA\nB\nC\nD","preserveInput":true},
+      {"input":" café\r\n☀\r","expected":" café\n☀\n","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.replace(/\\r\\n?/g, '\\n');\n}"
+  },
+  {
+    "id": "desk-code-02",
+    "workload": "code",
+    "request": "Fix src/scale-photo.js so portraits fit inside the height limit as well as the width limit. Keep the aspect ratio, round both dimensions down and never enlarge a photo.",
+    "files": {
+      "src/scale-photo.js": "function solve(input) {\n  const scale = Math.min(1, input.boxWidth / input.width);\n  return [Math.floor(input.width * scale), Math.floor(input.height * scale)];\n}\n",
+      "docs/photo-frame.md": "The four input dimensions are positive integers in pixels. Use the largest uniform scale that fits the box, capped at 1. Return [width, height] with each scaled value rounded down.\n",
+      "docs/photo-upload.md": "Photo uploads use an album identifier. If the destination is unknown, the import waits until the user chooses an album.\n"
+    },
+    "file": "src/scale-photo.js",
+    "publicTests": [
+      {"input":{"width":100,"height":300,"boxWidth":100,"boxHeight":150},"expected":[50,150],"preserveInput":true},
+      {"input":{"width":30,"height":12,"boxWidth":96,"boxHeight":96},"expected":[30,12],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"width":800,"height":600,"boxWidth":200,"boxHeight":200},"expected":[200,150],"preserveInput":true},
+      {"input":{"width":600,"height":800,"boxWidth":200,"boxHeight":200},"expected":[150,200],"preserveInput":true},
+      {"input":{"width":75,"height":50,"boxWidth":75,"boxHeight":50},"expected":[75,50],"preserveInput":true},
+      {"input":{"width":75,"height":50,"boxWidth":75,"boxHeight":25},"expected":[37,25],"preserveInput":true},
+      {"input":{"width":160,"height":90,"boxWidth":80,"boxHeight":90},"expected":[80,45],"preserveInput":true},
+      {"input":{"width":101,"height":200,"boxWidth":400,"boxHeight":125},"expected":[63,125],"preserveInput":true},
+      {"input":{"width":90,"height":90,"boxWidth":90,"boxHeight":45},"expected":[45,45],"preserveInput":true},
+      {"input":{"width":80,"height":49,"boxWidth":30,"boxHeight":24},"expected":[30,18],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const scale = Math.min(1, input.boxWidth / input.width, input.boxHeight / input.height);\n  return [Math.floor(input.width * scale), Math.floor(input.height * scale)];\n}"
+  },
+  {
+    "id": "desk-code-03",
+    "workload": "code",
+    "request": "Fix the headcount in lib/badge-scan.js. Scanning the same badge in twice should count that visitor once, and scanning out a badge that is already out should do nothing. Visitors can return later.",
+    "files": {
+      "lib/badge-scan.js": "function solve(input) {\n  let count = 0;\n  for (const scan of input) count += scan.action === 'in' ? 1 : -1;\n  return count;\n}\n",
+      "docs/gallery-door.md": "Start with an empty gallery. Each scan has a case-sensitive string badge and an action of 'in' or 'out'. Scans arrive in time order. Return the number of distinct badges currently inside.\n",
+      "docs/gallery-audio.md": "Visitors can borrow audio guides at the desk. Collect the guides before closing the gallery.\n"
+    },
+    "file": "lib/badge-scan.js",
+    "publicTests": [
+      {"input":[{"badge":"m","action":"in"},{"badge":"m","action":"in"}],"expected":1,"preserveInput":true},
+      {"input":[{"badge":"m","action":"in"},{"badge":"r","action":"in"},{"badge":"m","action":"out"}],"expected":1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[{"badge":"z","action":"out"}],"expected":0,"preserveInput":true},
+      {"input":[{"badge":"a","action":"in"},{"badge":"a","action":"out"},{"badge":"a","action":"out"}],"expected":0,"preserveInput":true},
+      {"input":[{"badge":"a","action":"in"},{"badge":"a","action":"out"},{"badge":"a","action":"in"}],"expected":1,"preserveInput":true},
+      {"input":[{"badge":"q","action":"in"},{"badge":"Q","action":"in"},{"badge":"q","action":"out"}],"expected":1,"preserveInput":true},
+      {"input":[{"badge":"04","action":"in"},{"badge":"4","action":"in"},{"badge":"04","action":"in"},{"badge":"4","action":"out"}],"expected":1,"preserveInput":true},
+      {"input":[{"badge":"j","action":"out"},{"badge":"a","action":"in"},{"badge":"b","action":"in"},{"badge":"j","action":"out"},{"badge":"a","action":"in"}],"expected":2,"preserveInput":true},
+      {"input":[{"badge":"a","action":"in"},{"badge":"z","action":"out"},{"badge":"b","action":"in"},{"badge":"c","action":"in"},{"badge":"b","action":"out"},{"badge":"b","action":"out"},{"badge":"b","action":"in"}],"expected":3,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const inside = new Set();\n  for (const scan of input) {\n    if (scan.action === 'in') inside.add(scan.badge);\n    else inside.delete(scan.badge);\n  }\n  return inside.size;\n}"
+  },
+  {
+    "id": "desk-code-04",
+    "workload": "code",
+    "request": "Fix src/price-tags.js so prices always show two digits after the decimal point. A refund should have one minus sign before the dollar sign, including refunds under a dollar.",
+    "files": {
+      "src/price-tags.js": "function solve(input) {\n  return '$' + Math.floor(input / 100) + '.' + (input % 100);\n}\n",
+      "docs/shelf-displays.md": "Input is an integer number of cents from -10000000 to 10000000. Price tags must be strings in dollars with no spaces or thousands separators. Print the minus sign only for negative values.\n",
+      "docs/aisle-numbers.md": "Aisles are numbered from the main door. Seasonal displays are separate from numbered aisles.\n"
+    },
+    "file": "src/price-tags.js",
+    "publicTests": [
+      {"input":505,"expected":"$5.05","preserveInput":true},
+      {"input":987,"expected":"$9.87","preserveInput":true}
+    ],
+    "tests": [
+      {"input":0,"expected":"$0.00","preserveInput":true},
+      {"input":1,"expected":"$0.01","preserveInput":true},
+      {"input":-1,"expected":"-$0.01","preserveInput":true},
+      {"input":-101,"expected":"-$1.01","preserveInput":true},
+      {"input":-80,"expected":"-$0.80","preserveInput":true},
+      {"input":9999999,"expected":"$99999.99","preserveInput":true},
+      {"input":-300,"expected":"-$3.00","preserveInput":true},
+      {"input":110,"expected":"$1.10","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const cents = Math.abs(input);\n  return (input < 0 ? '-' : '') + '$' + Math.floor(cents / 100) + '.' + String(cents % 100).padStart(2, '0');\n}"
+  },
+  {
+    "id": "desk-code-05",
+    "workload": "code",
+    "request": "The forklift mileage report undercounts trips that go right and down together. Fix it so each leg counts all horizontal and vertical travel. Start at the origin and stop at the last delivery.",
+    "files": {
+      "src/route-length.js": "function solve(input) {\n  let x = 0, y = 0, total = 0;\n  for (const stop of input) {\n    total += Math.abs((stop.x - x) + (stop.y - y));\n    x = stop.x;\n    y = stop.y;\n  }\n  return total;\n}\n",
+      "docs/warehouse-routes.md": "Each delivery point has integer x and y coordinates. Visit them in order from (0, 0). Forklifts travel along the grid, one unit per step. Return total distance. Do not include the trip back to base.\n",
+      "docs/warehouse-shifts.md": "Supervisors assign each shift a color. The weekly schedule uses that color for every operator on the shift.\n"
+    },
+    "file": "src/route-length.js",
+    "publicTests": [
+      {"input":[{"x":3,"y":-2}],"expected":5,"preserveInput":true},
+      {"input":[{"x":1,"y":2},{"x":3,"y":3}],"expected":6,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[{"x":0,"y":0}],"expected":0,"preserveInput":true},
+      {"input":[{"x":-1,"y":3},{"x":-3,"y":1}],"expected":8,"preserveInput":true},
+      {"input":[{"x":5,"y":0},{"x":0,"y":5}],"expected":15,"preserveInput":true},
+      {"input":[{"x":1,"y":1},{"x":1,"y":1},{"x":2,"y":0}],"expected":4,"preserveInput":true},
+      {"input":[{"x":-3,"y":-8},{"x":0,"y":0}],"expected":22,"preserveInput":true},
+      {"input":[{"x":0,"y":5},{"x":0,"y":3},{"x":0,"y":-2}],"expected":12,"preserveInput":true},
+      {"input":[{"x":10,"y":1},{"x":2,"y":7},{"x":-1,"y":-1}],"expected":36,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let x = 0, y = 0, total = 0;\n  for (const stop of input) {\n    total += Math.abs(stop.x - x) + Math.abs(stop.y - y);\n    x = stop.x;\n    y = stop.y;\n  }\n  return total;\n}"
+  },
+  {
+    "id": "desk-code-06",
+    "workload": "code",
+    "request": "Our label previews cut emoji in half. Fix the preview length limit so it counts Unicode code points and only appends the existing suffix when text was actually truncated.",
+    "files": {
+      "src/label-preview.js": "function solve(input) {\n  return input.text.length <= input.limit ? input.text : input.text.slice(0, input.limit) + '...';\n}\n",
+      "docs/printer-layout.md": "The input contains a text string and a nonnegative integer limit. Preserve the source code points exactly. When the label is too long, print the first limit code points followed by three periods. The periods do not use up the limit.\n",
+      "docs/printer-roll.md": "A roll contains 250 labels. Replace the roll when the printer displays an empty tray warning.\n"
+    },
+    "file": "src/label-preview.js",
+    "publicTests": [
+      {"input":{"text":"A🟦B","limit":2},"expected":"A🟦...","preserveInput":true},
+      {"input":{"text":"green","limit":5},"expected":"green","preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"text":"","limit":0},"expected":"","preserveInput":true},
+      {"input":{"text":"abc","limit":0},"expected":"...","preserveInput":true},
+      {"input":{"text":"🧶","limit":1},"expected":"🧶","preserveInput":true},
+      {"input":{"text":"🌙🌕🌘","limit":2},"expected":"🌙🌕...","preserveInput":true},
+      {"input":{"text":"a💡","limit":4},"expected":"a💡","preserveInput":true},
+      {"input":{"text":"café","limit":4},"expected":"cafe...","preserveInput":true},
+      {"input":{"text":"🎶📌A","limit":3},"expected":"🎶📌A","preserveInput":true},
+      {"input":{"text":"蓝 白","limit":2},"expected":"蓝 ...","preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const points = Array.from(input.text);\n  return points.length <= input.limit ? input.text : points.slice(0, input.limit).join('') + '...';\n}"
+  }
+]

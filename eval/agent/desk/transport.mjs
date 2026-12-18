@@ -1,0 +1,82 @@
+import { prepare as native, codexEvents, reconcile } from '../workspace/transport.mjs';
+import { bridge } from '../workspace/bridge.mjs';
+import { meter } from '../workspace/meter.mjs';
+import { project, role } from './client.mjs';
+
+// The historical adapter verifies tool schemas, project guidance and the
+// exact initial request. Both arms use the same unchanged project files.
+export function prepare(agent, arm, request, packet, index) {
+  const result = native(agent, 'baseline', request, packet, index);
+  const { body } = result;
+  const instructions = agent === 'codex' ? body.instructions : body.system;
+  const serialized = JSON.stringify(instructions ?? '');
+  const expected = arm === 'optimized' ? 1 : 0;
+  const occurrences = text => text.split(JSON.stringify(role).slice(1, -1)).length - 1;
+  if (!['optimized', 'baseline'].includes(arm) || occurrences(serialized) !== expected ||
+      occurrences(JSON.stringify(body)) !== expected) throw new Error('Native role was missing or duplicated.');
+  return result;
+}
+
+function parse(agent, cli, calls) {
+  const failed = status => ({ status, answer: '' });
+  if (cli.capped) return failed('limit');
+  let r, events;
+  try {
+    if (agent === 'claude') r = JSON.parse(cli.stdout);
+    else events = cli.stdout.trim().split(/\r?\n/).map(line => JSON.parse(line));
+  } catch { return failed('exit'); }
+  if (agent === 'claude') {
+    if (r.usage) reconcile(agent, r.usage, calls);
+    if (r.subtype === 'error_max_turns') return failed('limit');
+    if (cli.ok && r.usage && r.type === 'result' && r.subtype === 'success' &&
+        !r.is_error && typeof r.result === 'string') return { status: 'complete', answer: r.result };
+  } else if (cli.ok) {
+    const last = events.filter(e => e.type === 'item.completed' && e.item?.type === 'agent_message').at(-1);
+    if (events.at(-1)?.type === 'turn.completed' && typeof last?.item.text === 'string') {
+      reconcile(agent, events.at(-1).usage, calls);
+      return { status: 'complete', answer: last.item.text };
+    }
+  }
+  return failed('exit');
+}
+
+export async function execute({ endpoint, agent, arm, item, plan, onCharge }) {
+  if (!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(endpoint)) throw new Error('Only local inference is supported.');
+  const calls = [];
+  let refused = false;
+  const { tools, final, result } = await project({ item, arm, agent }, run => bridge({
+    agent, model: plan.runtime.model, limit: plan.limit, run,
+  }, async ({ packet, index, path, res, reject }) => {
+    if (refused) return reject();
+    const { body, hash } = prepare(agent, arm, item.request, packet, index);
+    if (hash !== plan.toolHashes[agent]) throw new Error('Client tools or reasoning settings changed.');
+    const response = await fetch(endpoint + path, { method: 'POST', body: JSON.stringify(body),
+      headers: { 'content-type': 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(240000) });
+    if (!response.ok) throw new Error('Local model returned HTTP ' + response.status + '. Charge unknown.');
+    const counter = meter(agent, { ollama: true });
+    const parts = [];
+    for await (const part of response.body) {
+      counter.push(part);
+      parts.push(part);
+    }
+    const usage = counter.finish();
+    calls.push(usage);
+    await onCharge(usage);
+    if (usage.input + usage.cacheRead + usage.cacheWrite + usage.output >= plan.context) {
+      throw new Error('Reached context ceiling.');
+    }
+    const bytes = Buffer.concat(parts);
+    let output;
+    try { output = agent === 'codex' ? codexEvents(bytes.toString('utf8')) : bytes; }
+    catch {
+      refused = true;
+      return reject();
+    }
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    res.end(output);
+  }));
+  if (!calls.length) throw new Error('Missing inference charge.');
+  const outcome = parse(agent, result, calls);
+  const answer = item.file ? (tools.some(t => t.tool === 'write_file' && t.ok) ? final : '') : outcome.answer;
+  return { id: item.id, answer, status: refused ? 'exit' : outcome.status, tools, calls };
+}

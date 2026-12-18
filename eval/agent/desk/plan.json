@@ -1,0 +1,53 @@
+{
+  "question": "Can a short native role for a bounded local project keep first-pass accuracy while reducing cost per completed task?",
+  "scope": "Twenty-four new synthetic tasks, six per workload, across 288 fresh native sessions. All six code requests require working tree edits. In each other workload four requests include all data, two require a project read. Neither runner uses task labels or answers for routing. The independent note and increment examples are for transport and tool development. Hold out all 24 prompts from tuning.",
+  "arms": "Both arms have identical clean Git projects, existing project guidance, original user requests, sandbox, enabled tools, model and reasoning settings. Neither adds an installer rule or attaches a source file. Standard uses the client's normal role. Short uses profiles/desk.md through native role file settings for this isolated test only. Verify guidance and the exact request on submission, expected role once or absent, and identical tool hashes on every call. Do not rewrite or intercept answers.",
+  "tools": "Use a local stdio MCP server, with only list_files, search, read_file, write_file and check presented to inference. Use the same protocol bridge in both arms. Adapt the Codex Responses namespace and initial developer prefix for local Ollama. Claude uses the same tools through Messages. Only one existing JS file per coding task is writable. Check exposes two public tests. All grading data and reference implementations remain outside the project. No shell, network tool, user config or project history.",
+  "schedule": "run.mjs rotates tasks and alternates first client and role by repeat. Use one fresh Ollama process per 24-task block with one warm slot, no separate warmup, no external provider, a fresh temporary project and client home per request. Match cache starts and task order within each pair. Preserve automatic Git status, tool responses and measured cache hits. Resume only at a completed block boundary.",
+  "delivery": "At most eight provider calls with up to 768 generated tokens per call and no second human attempt. An internal repair or failed tool call is part of the same attempt. First and eventual pass counts are therefore equal. Limit, exit and incomplete deliveries fail even when an intermediate edit is useful. Include every metered charge on failures. If the provider usage is unknown or conflicting, stop, retain the interrupted ledger separately and withhold any affected conclusions.",
+  "scoring": "A code pass requires a successful write of an actual executable function to the working tree and passage of all two public and eight hidden tests. Other tasks require a correct delivered reply. For requests with the data only on disk, a successful nonempty file read or search is also required. No lookup is required for self-contained requests. Match typed JSON and case-sensitive classification exactly. Three independent blinded AI reviews of each distinct response to a writing task, majority per criterion, all four criteria required. No prompt, source content, tool arguments, raw CLI logs, answer text or answer hashes in public evidence.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is local role selection, so its provider charge is zero over 200 uses. The entire role cost is present in the measured packets. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice.",
+  "decision": "Cost per success equals total attempt cost divided by correct tasks. Leave zero-success cost undefined. Require at least 30 percent lower cost per success and no first-pass loss for each workload, pooled and each repeat at both prices. The stretch target is 50 percent. Show failures and variation. No deployment or universal savings claim from a favorable subset. Any loss of first passes on the inline or file-dependent subset of a workload in a repeat or overall vetoes that workload. Always show both subsets. Do not promote a role for other agent versions or settings.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 3,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "sources": {
+    "code.json": "217e82241dacd1fd148b16102b8077dd899a80d56a72b2c5dbfcfbe8cafa4fd6",
+    "exact.json": "3f9f2dfaf80560c6e6b20149d1ae06dc5e7a1e08df2284a651710c1b2882ae12",
+    "writing.json": "bdc3d66d66565e2c6bde5be9ee1b78f1149de323bb2969acb89fbd2cd422d46e",
+    "client.mjs": "411b4b25bfabd00933fb6bb997594a6feba96f29f5e90294c5e26a243215c1b1",
+    "mock.mjs": "0b40fccb8c57d3d122eca03d5165c1105d2b326becd4cde48a3dfff5f26c791a",
+    "transport.mjs": "0f079227694095e546c4297df362b80c496686b277717c89848be92e1cab080d",
+    "run.mjs": "94c79cadd75a250e0fdee126c3d3c98cfeab3c540b5f57c6926a0485b513451f",
+    "report.mjs": "8f353664015c3611b4ac612eae3631f8dd1e8cf8f91f5e491f99740ac49de075",
+    "../../../profiles/desk.md": "a0128c288088df654a76fd7f978c21959c3cf60e51769c043f1a622aa3caff5c",
+    "../workspace/plan.json": "a6b44d4bf09d328cb2dd0647164f3679869ab91bcf2b7fd7c388218620c628e2",
+    "../sources/plan.json": "6fb38c62a4a1ba9ced17f619f44376db1e150a54bde6505f50900eacee2d4275"
+  }
+}
