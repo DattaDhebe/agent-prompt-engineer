@@ -112,11 +112,13 @@ aside p{margin:8px 0}
 #workspace-info>p{color:var(--muted)}
 #workspace-info div[data-study] p{margin-bottom:16px}
 .workspace-filters{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.workspace-filters label{min-width:0;max-width:100%}
+#checked-pair{min-width:0}
 #workspace-info table{font-size:14px}
 #workspace-info caption{font-size:15px;font-weight:600;padding-bottom:4px;color:var(--ink)}
 #workspace-info :is(th,td){padding:4px 2px}
 #workspace-info td:last-child{color:var(--purple)}
-#workspace-info tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
+#workspace-info table:not(#workspace-feedback) tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
 .workspace-scope-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:420px){
   .workspace-filters label{width:100%}

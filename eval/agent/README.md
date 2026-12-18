@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Checking saved changes
+
+In [288 new project sessions](checked/README.md), a shorter native role with checks on save raised first passes from 12 to 18 of 48 in Codex and from 10 to 14 in Claude Code. Both clients passed 9/12 repairs, up from 6/12. All three setups failed every classification task. Neither client met the target. All 667 model calls had usage records.
+
+[Compare the three setups](https://dattadhebe.github.io/ape/agents/#checked). The short role alone had the most passes in each client. Of five sessions where the first save failed an automatic check, all five had another edit and only two passed full grading. Setup keeps the native role and original tool responses.
+
 ## Shorter agent instructions with project tools
 
 In the [288-request comparison](desk/README.md), shortening the native role reduced the average initial input in both clients. Codex passed 41 of 72 tasks with the short role, up from 28. Claude Code passed 34, down from 35. Repeated metering failures on one repair left both cost comparisons inconclusive. [See missed charges and first passes separately](https://dattadhebe.github.io/ape/agents/#desk). The standard role stays in place.

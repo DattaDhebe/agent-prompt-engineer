@@ -34,6 +34,7 @@ const lookupAnswer = document.getElementById('lookup-answer');
 const lookupState = document.getElementById('lookup-state');
 const lookupCopy = document.getElementById('lookup-copy');
 const lookupMode = document.getElementById('lookup-mode');
+const comparison = document.getElementById('checked-pair');
 const readPrice = document.getElementById('read-price');
 const retryMode = document.getElementById('retry-mode');
 const number = n => n.toLocaleString('en-US');
@@ -43,8 +44,12 @@ const workspaceStudies = {
   workspace: [typeof workspaceReport === 'undefined' ? null : workspaceReport, 'APE'],
   sources: [typeof sourcesReport === 'undefined' ? null : sourcesReport, 'Attach'],
   desk: [typeof deskReport === 'undefined' ? null : deskReport, 'Short'],
+  get checked() {
+    if (!comparison || typeof checkedReport === 'undefined' || typeof workspaceView === 'undefined' ||
+        !workspaceView.checkedPair) return [null];
+    return workspaceView.checkedPair(checkedReport, comparison.value);
+  },
 };
-const workspaceStudy = () => workspaceStudies[variant.value]?.[0];
 
 function previewBrief() {
   const id = briefRules.standaloneTopic(briefRequest.value);
@@ -429,7 +434,7 @@ function newRow(body, label) {
   return row;
 }
 
-function card(id, agent, mode, dataset, label) {
+function card(id, agent, mode, dataset, label, workspaceBaseline) {
   const switchModel = variant.value === 'route' && routeView.switching();
   const revision = revisionStudy();
   const recorded = dataset[mode][agent][id];
@@ -489,8 +494,8 @@ function card(id, agent, mode, dataset, label) {
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
   if (revision) {
     revisionView.annotate(panel, report, details);
-  } else if (workspaceStudy()) {
-    workspaceView.annotate(panel, report);
+  } else if (workspaceBaseline) {
+    workspaceView.annotate(panel, report, workspaceBaseline);
   } else if (variant.value === 'dispatch') {
     const { attempts, before, after } = report.selected;
     const note = document.createElement('p');
@@ -601,7 +606,7 @@ function card(id, agent, mode, dataset, label) {
       cost.textContent = retry?.unknown ? 'Unknown' : dollars(run.costPerSuccess);
       const cell = row.insertCell();
       cell.append(run.first + '/' + run.attempts, cost);
-      if (workspaceStudy()) {
+      if (workspaceBaseline) {
         const calls = document.createElement('small');
         calls.textContent = number(run.calls) + (run.calls === 1 ? ' call' : ' calls');
         cell.append(calls);
@@ -648,9 +653,9 @@ function render() {
   const agent = controls.querySelector('input:checked').value;
   const revision = revisionStudy();
   const retry = variant.value === 'retry';
-  const workspace = workspaceStudy();
+  const [workspace, workspaceLabel, workspaceBaseline = 'Standard'] = workspaceStudies[variant.value] ?? [];
   const [dataset, label] = revision ? revisionView.dataset(revision) : retry ? [retryReport[retryMode.value], 'Short retry'] :
-    workspace ? [workspace.results, workspaceStudies[variant.value][1]] : {
+    workspace ? [workspace.results, workspaceLabel] : {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
@@ -683,7 +688,7 @@ function render() {
   document.getElementById('retry-info').hidden = !retry;
   if (retry) retryView.show(reports, retryMode.value);
   document.getElementById('workspace-info').hidden = !workspace;
-  if (workspace) workspaceView.show(reports, variant.value, label);
+  if (workspace) workspaceView.show(reports, variant.value, label, workspaceBaseline);
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
@@ -693,7 +698,7 @@ function render() {
   if (!solo.hidden) showFollowUp(mode);
   if (!briefPanel.hidden) previewBrief();
   if (!batchInfo.hidden) batchTotals(reports);
-  const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label));
+  const cards = Object.keys(reports).map(id => card(id, agent, mode, dataset, label, workspace && workspaceBaseline));
   if (variant.value === 'recheck') cards.push(replication(agent, mode));
   const lookup = variant.value === 'records';
   lookupPanel.hidden = !lookup;
@@ -704,7 +709,8 @@ function render() {
   if (variant.value === 'decision') cards.push(scenario(reports.classification));
   grid.replaceChildren(...cards);
   const count = grid.querySelectorAll('.eligible').length;
-  const name = agent === 'codex' ? 'Codex' : 'Claude Code';
+  const name = (agent === 'codex' ? 'Codex' : 'Claude Code') +
+    (variant.value === 'checked' ? ' · ' + workspaceBaseline + ' → ' + workspaceLabel : '');
   const pipeline = ['json', 'contract'].includes(variant.value);
   const raw = variant.value === 'raw';
   const automatic = variant.value === 'automatic' || raw;
@@ -804,6 +810,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    checked: 'Each client ran 16 new synthetic projects three times per setup. The three comparisons reuse the same 288 fresh sessions, 96 per setup across both clients. ' +
+      'Each session allowed up to eight calls to local Qwen3 4B Instruct with up to 2,048 output tokens per call. Estimates include failures. Local setup and tools have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     desk: 'Each client ran 24 synthetic projects three times per role, for 288 fresh sessions in total. ' +
       'Each session allowed up to eight calls to local Qwen3 4B Instruct. Costs include failed attempts. Local setup and tools have no separate fee. ' +
       (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),

@@ -1,7 +1,25 @@
 'use strict';
 
 const workspaceView = (() => {
+  function checkedPair(report, pair) {
+    return [report[pair], pair === 'role' ? 'Short' : 'Short + checks', pair === 'feedback' ? 'Short' : 'Standard'];
+  }
+
+  function outcomes(saves) {
+    if (!saves) return '';
+    const { failedFirst, revised, recovered, lastPublicPass, accepted, missing } = saves;
+    const first = failedFirst
+      ? 'Of ' + failedFirst + ' that failed public tests on the first save, ' + revised +
+        ' had another edit and ' + recovered + ' passed full grading.'
+      : 'No recorded first save failed a public test.';
+    const last = lastPublicPass
+      ? ' Of ' + lastPublicPass + ' with a final save that passed public tests, ' + accepted + ' passed full grading.'
+      : '';
+    return 'Repair sessions · ' + first + last + (missing ? ' Missing tool history in ' + missing + '.' : '');
+  }
+
   function breakdown(reports, scope, round, study = 'workspace') {
+    const mixed = study === 'desk' || study === 'checked';
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
     const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
     const sides = ['baseline', 'optimized'];
@@ -10,21 +28,27 @@ const workspaceView = (() => {
       const totals = sum(run => run[total]);
       return sum(run => run[correct]).map((n, i) => totals[i] ? n + '/' + totals[i] : '—');
     };
+    const firstInput = () => {
+      const attempts = sum(r => r.attempts);
+      return sum(r => r.initialInput).map((n, i) =>
+        !attempts[i] || runs.some(run => run[sides[i]].initialInput == null) ? null : Math.round(n / attempts[i]));
+    };
     return {
+      outcomes: study === 'checked' ? outcomes(runs.find(r => r.optimized.saves)?.optimized.saves) : '',
       usage: [
         ['Sessions', sum(r => r.attempts)],
         ...(study === 'sources' ? [['Correct results', sum(r => r.correct)]] : []),
         ['First passes', sum(r => r.first)],
-        ...(study === 'desk' ? [
+        ...(mixed ? [
           ['Read or found content', sum(r => r.modelReads)],
           ['Missed lookup', sum(r => r.noLookup)],
-          ['Ran checks', sum(r => r.checked)],
+          [study === 'checked' ? 'Requested checks' : 'Ran checks', sum(r => r.checked)],
         ] : [[study === 'sources' ? 'No lookup credit' : 'No content read', sum(r => r.noLookup)]]),
         ['Edited a file', sum(r => r.edited)],
         ['Call limit reached', sum(r => r.statuses.limit)],
         ['Client exits', sum(r => r.statuses.exit)],
-        ...(study === 'desk' ? [
-          ['Avg. first input', sum(r => r.initialInput).map((n, i) => Math.round(n / sum(r => r.attempts)[i]))],
+        ...(mixed ? [
+          ['Avg. first input', firstInput(), n => n === null ? '—' : number(n)],
           ['Metered calls', sum(r => r.calls)],
           ['Unverified calls', sum(r => r.unknownCalls)],
         ] : [['Model calls', sum(r => r.calls)]]),
@@ -32,11 +56,16 @@ const workspaceView = (() => {
         ['Cache reads', sum(r => r.cacheRead)],
         ['Cache writes', sum(r => r.cacheWrite)],
         ['Output tokens', sum(r => r.output)],
-        [study === 'desk' ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
+        [mixed ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
       ],
-      subsets: study === 'desk' ? [
+      subsets: mixed ? [
         ['Self-contained', passes('inlinePassed', 'inline'), String],
         ['Needs a file', passes('filePassed', 'fileTasks'), String],
+      ] : [],
+      feedback: study === 'checked' ? [
+        ['Passed', sum(r => r.autoPass)],
+        ['Failed', sum(r => r.autoFail)],
+        ['Unavailable', sum(r => r.unavailable)],
       ] : [],
       files: study === 'sources' ? [
         ['File attached', sum(r => r.attached)],
@@ -67,23 +96,28 @@ const workspaceView = (() => {
     }
   }
 
-  function show(reports, study, label) {
+  function show(reports, study, label, baseline = 'Standard') {
     const info = document.getElementById('workspace-info');
-    for (const node of info.querySelectorAll('[data-study]')) node.hidden = node.dataset.study !== study;
+    for (const node of info.querySelectorAll('[data-study]')) node.hidden = !node.dataset.study.split(' ').includes(study);
+    for (const header of info.querySelectorAll('thead th:nth-child(2)')) header.textContent = baseline;
     for (const header of info.querySelectorAll('thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, files, subsets, actions } = breakdown(reports, scope.value, round.value, study);
+    const { usage, files, subsets, actions, feedback, outcomes } = breakdown(reports, scope.value, round.value, study);
+    const note = document.getElementById('save-outcomes');
+    note.textContent = outcomes;
+    note.hidden = !outcomes;
     fill('workspace-usage', usage);
     if (files.length) fill('workspace-files', files);
     if (subsets.length) fill('workspace-subsets', subsets);
+    if (feedback.length) fill('workspace-feedback', feedback);
     fill('workspace-tools', actions);
     document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
       (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +
-      '. These filters affect the activity tables only. The cards below compare all three repeats.';
+      '. Activity and repeat filters affect only these tables. The cards below compare all three repeats.';
   }
 
-  function annotate(panel, report) {
+  function annotate(panel, report, baseline = 'Standard') {
     panel.classList.add('workspace');
     const table = panel.querySelector('table');
     const head = table.tHead.rows[0];
@@ -94,13 +128,13 @@ const workspaceView = (() => {
     head.cells[2].textContent = 'Cost per pass';
     head.insertBefore(calls, head.cells[2]);
     const rows = table.tBodies[0].rows;
-    rows[0].cells[0].textContent = 'Standard';
+    rows[0].cells[0].textContent = baseline;
     rows[0].insertCell(2).textContent = number(report.baseline.calls);
     rows[1].insertCell(2).textContent = number(report.optimized.calls);
-    panel.querySelector('.repeats thead th:nth-child(2)').textContent = 'Standard';
+    panel.querySelector('.repeats thead th:nth-child(2)').textContent = baseline;
     panel.querySelector('.repeats caption').textContent = missing ?
       'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
-  return { breakdown, show, annotate };
+  return { checkedPair, breakdown, show, annotate };
 })();

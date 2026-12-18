@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="checked">Workspace · Checks on save</option>
         <option value="desk">Workspace · Short role</option>
         <option value="sources">Workspace · Approved file</option>
         <option value="workspace">Workspace · APE setup</option>
@@ -88,15 +89,24 @@
       <a data-study="workspace" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workspace">Read the study ↗</a>
       <a data-study="sources" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/sources">Read the study ↗</a>
       <a data-study="desk" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/desk">Read the study ↗</a>
+      <a data-study="checked" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/checked">Read the study ↗</a>
     </div>
+    <p data-study="checked" hidden><strong>Standard</strong> uses the agent’s usual role. <strong>Short</strong> loads a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/desk.md">shorter role</a> through the agent’s settings. <strong>Short + checks</strong> also returns public test output to the model after each successful save. All three keep the same request, project rules and five tools. These changes stay off in the installer.</p>
     <p data-study="workspace">Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#setup">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
     <p data-study="sources" hidden>Both setups use the standard client and project rules without APE’s coding rule. With <strong>Attach</strong>, the local adapter adds one approved file as data in the user message before the unchanged request. It skips unclear matches. This experiment runs separately from the installer.</p>
     <p data-study="desk" hidden><strong>Standard</strong> uses the client’s usual role. <strong>Short</strong> loads a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/desk.md">shorter role</a> through the client’s own settings in an isolated session. Both setups keep the same user request, project guidance and five tools. The installer leaves your agent’s role unchanged.</p>
     <p data-study="desk" hidden><strong>Both comparisons are inconclusive.</strong> The first Claude Code standard block stopped when the meter could not verify one charge. The paired tables use a separate replacement for all 24 sessions in that block. The interrupted run had 20 completed tasks and one unfinished task. Its 37 measured calls cost an estimated $0.063416 with discounted cache reads or $0.095730 at full input rates, plus the unknown charge. <a href="https://github.com/DattaDhebe/ape/blob/main/eval/agent/desk/partial.json">See the separate record ↗</a></p>
     <p data-study="desk" hidden>Both clients stopped on the same repair with the short role in repeats 2 and 3. The tables count each interrupted task as a failure and include its verified charges. Tool counts are unavailable for those tasks. Where unverified calls appear, known spend is a minimum and cost per pass is undefined. Remaining tasks resumed with a fresh cache.</p>
     <div class="workspace-filters">
+      <label class="cache" data-study="checked" hidden>Comparison
+        <select id="checked-pair" aria-controls="decision workspace-usage workspace-tools workspace-subsets workspace-feedback workloads">
+          <option value="combined">Standard → Short + checks</option>
+          <option value="role">Standard → Short</option>
+          <option value="feedback">Short → Short + checks</option>
+        </select>
+      </label>
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -105,7 +115,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -123,6 +133,7 @@
         <p data-study="workspace">One attempt per session. “No content read” counts sessions without a nonempty read or matching search. Code must pass tests in the edited file. Other tasks require both a lookup and a correct answer.</p>
         <p data-study="sources" hidden>One attempt per session. Correct results count completed answers that passed grading, including saved code that passed public and hidden tests. For other tasks, first passes also require a successful read, matching search or verified attachment. Extraction and classification require exact answers. Three AI reviewers graded writing without seeing the setup.</p>
         <p data-study="desk" hidden>Each session counts as one attempt. Average first input includes all cached and fresh tokens on the initial call. Code repairs must pass executable tests on the saved edit. A missed lookup counts only when a non-code task required a file and the agent had no successful read or matching search. A session counts once for running checks, even if a check failed or ran more than once.</p>
+        <p data-study="checked" hidden>Each session counts as one attempt. “Missed lookup” counts non-code tasks that required a file and had no successful read or matching search. “Requested checks” counts sessions where the agent called the check tool at least once. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Where charges are missing, known spend is a minimum and cost per pass is undefined.</p>
       </div>
       <div>
         <div data-study="sources" hidden>
@@ -133,13 +144,23 @@
           </table>
           <p>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
         </div>
-        <div data-study="desk" hidden>
+        <div data-study="desk checked" hidden>
           <table id="workspace-subsets">
             <caption>First passes by source of information</caption>
             <thead><tr><th scope="col">Task</th><th scope="col">Standard</th><th scope="col">Short</th></tr></thead>
             <tbody></tbody>
           </table>
-          <p>All six code fixes required project files. In each other workload, four requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+          <p data-study="desk" hidden>All six code fixes required project files. In each other workload, four requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+          <p data-study="checked" hidden>All four repairs required a saved edit that passed executable tests. In each other workload, two requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+        </div>
+        <div data-study="checked" hidden>
+          <table id="workspace-feedback">
+            <caption>Automatic checks on save</caption>
+            <thead><tr><th scope="col">Result</th><th scope="col">Standard</th><th scope="col">Short + checks</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="save-outcomes" hidden></p>
+          <p>Only Short + checks runs tests on save. Each successful write counts once, including repeated edits. A failed test leaves the write successful. Full grading requires a completed session and a saved edit that passes two public and eight hidden cases.</p>
         </div>
         <table id="workspace-tools">
           <caption>Tool use in the same sessions</caption>

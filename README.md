@@ -88,6 +88,8 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+In [288 new project sessions](https://dattadhebe.github.io/ape/agents/#checked), a shorter role with automatic checks raised correct repairs from 6 to 9 out of 12 in both clients. One repeat cost more per correct repair in each client. Every classification attempt failed. Neither client met the 30% target across workloads. The [experimental callback](eval/agent/checked/README.md#try-the-callback-in-a-trusted-host) stays out of setup.
+
 A [test of shorter native instructions](https://dattadhebe.github.io/ape/agents/#desk) reduced the average first input in Codex and Claude Code. The clients made more calls, accuracy varied and several charges were unknown. Setup leaves the native role alone.
 
 **[Compare cost per correct task for any coding agent](https://dattadhebe.github.io/ape/compare/)**. Enter only totals in your browser. Keep bills separate from token estimates. Use the same tasks, settings and starting files for at least two repeats. Include failed attempts, retries and tool charges. The calculator shows first-pass accuracy, eventual success and cost per success with a share of setup. A cheaper run can still lose correct answers. Try the example to see how that changes the decision.
