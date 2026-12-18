@@ -1,0 +1,53 @@
+{
+  "question": "Does automatically supplying a single approved file improve accuracy and reduce cost per correct project task?",
+  "scope": "Sixteen new synthetic projects, four per workload. Three repeats with each client and arm yield 192 attempts. Keep these tasks separate from tuning. The atlas board and tool dispatch checks are development fixtures.",
+  "arms": "Both arms start with identical project guidance, a clean Git commit and no APE coding rule. The candidate reads an owner-approved file from an identical local snapshot when a single filename or multiword subject matches. Send JSON as user data immediately before the unchanged request on each local provider call. No source on abstention. No routing, prompt rewrite or extra inference. This tests an experimental replacement for the rule, independent of the installer.",
+  "files": "All three synthetic project files are eligible. Choose from request and names alone. Validate exact text and a maximum of 1536 UTF-8 bytes. Use the starting snapshot throughout, even after edits. Compare to the expected source only in scoring. Reject a run if delivery or measurement cannot be verified.",
+  "tools": "Use a local stdio MCP server, with only list_files, search, read_file, write_file and check presented to inference. Use the same protocol bridge in both arms. Adapt the Codex Responses namespace and initial developer prefix for local Ollama. Claude uses the same tools through Messages. Only one existing JS file per coding task is writable. Check exposes two public tests. All grading data and reference implementations remain outside the project. No shell, network tool, user config or project history.",
+  "schedule": "run.mjs rotates tasks and alternates first client and arm by repeat. Use one fresh Ollama process per 16-task block with one warm slot, no separate warmup, no external provider, a fresh temporary project and client home per request. Match cache starts and task order within each pair. Preserve automatic Git status, tool responses and measured cache hits. Resume only at a completed block boundary.",
+  "delivery": "At most eight provider calls with up to 768 generated tokens per call and no second human attempt. An internal repair or failed tool call is part of the same attempt. First and eventual pass counts are therefore equal. Limit, exit and incomplete deliveries fail even when an intermediate edit is useful. Include every metered charge on failures. If the provider usage is unknown or conflicting, stop, retain the interrupted ledger separately and withhold any affected conclusions.",
+  "scoring": "A code pass requires a successful write of an actual executable function to the working tree and passage of all two public and eight hidden tests. Other passes require a nonempty successful search, file read or verified automatic attachment of the correct source and a correct delivered reply. Match typed JSON and case-sensitive classification exactly. Three independent blinded AI reviews of each distinct response to a writing task, majority per criterion, all four criteria required. No prompt, source content, tool arguments, raw CLI logs, answer text or answer hashes in public evidence.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is local, so its provider charge is zero over 200 uses. Its entire context cost is present in the measured packets. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice.",
+  "decision": "Cost per success equals total attempt cost divided by correct tasks. Leave zero-success cost undefined. Require at least 30 percent lower cost per success and no first-pass loss for each workload, pooled and each repeat at both prices. The stretch target is 50 percent. Show failures and variation. No deployment or universal savings claim from a favorable subset. Any incorrect attachment vetoes qualification for the whole client.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 3,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "sources": {
+    "code.json": "cb7f29376b89fddae8ead73e8c584d885a053d73558b3f560395e46dd2866de7",
+    "exact.json": "626ecec0a4a427bdddf334e01f5e1f7fb5770334b39b337718a79680605e9f35",
+    "writing.json": "bcb9ecbb6a711ee199a7b489d19782dc5568afbc678b3a4ef24d812f3d587a11",
+    "adapter.mjs": "66ce4aa11603bfd70d04744f40d479892d190c5e5b963a537bfd536bfc7c1d56",
+    "run.mjs": "a4e2f1e3f0ab596d0c5ebec00094e6dbb2c4dfbf33506d33fc2c0960348b0b97",
+    "report.mjs": "e872e06d20b4105beec83748438252a8da2af04d5fbb6a68500c582950d33200",
+    "../../../profiles/approved-files.mjs": "c6b648685ccc4faa16221a7b9c3ab6ce9cfa8fe6ae911b06da7050239d32b9eb",
+    "../../../profiles/source-context.mjs": "bbf3c31440a039014a6eee750b35edaff7fdb2982450b0fc9d3b01d582dbda7e",
+    "../workspace/plan.json": "a6b44d4bf09d328cb2dd0647164f3679869ab91bcf2b7fd7c388218620c628e2",
+    "../locator/development.json": "8c124d1521a12d12b2cd8d881eb8510ecd1326b2661696f66584c1d8a8b22810"
+  }
+}

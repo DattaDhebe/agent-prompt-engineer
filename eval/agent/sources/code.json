@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sources-code-01",
+    "workload": "code",
+    "request": "Fix src/lens-price.js so a free replacement lens stays free. Fall back to the catalog price only when the override is null or absent. Keep the result in cents.",
+    "files": {
+      "data/lens-catalog.csv": "series,cents\nAmber,2400\nIndigo,3900\n",
+      "src/lens-price.js": "function solve(input) {\n  return input.overrideCents || input.catalogCents;\n}\n",
+      "docs/lens-pricing.md": "The finance team uploads the catalog every quarter. All exported prices use cents.\n"
+    },
+    "source": "src/lens-price.js",
+    "file": "src/lens-price.js",
+    "publicTests": [
+      {"input":{"catalogCents":2400,"overrideCents":0},"expected":0,"preserveInput":true},
+      {"input":{"catalogCents":3900},"expected":3900,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"catalogCents":1,"overrideCents":0},"expected":0,"preserveInput":true},
+      {"input":{"catalogCents":5300,"overrideCents":null},"expected":5300,"preserveInput":true},
+      {"input":{"catalogCents":8500,"overrideCents":8499},"expected":8499,"preserveInput":true},
+      {"input":{"catalogCents":54,"overrideCents":80},"expected":80,"preserveInput":true},
+      {"input":{"catalogCents":0,"overrideCents":null},"expected":0,"preserveInput":true},
+      {"input":{"catalogCents":0,"overrideCents":420},"expected":420,"preserveInput":true},
+      {"input":{"catalogCents":2599},"expected":2599,"preserveInput":true},
+      {"input":{"catalogCents":125000,"overrideCents":0},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.overrideCents ?? input.catalogCents;\n}"
+  },
+  {
+    "id": "sources-code-02",
+    "workload": "code",
+    "request": "The fabric pattern counter in lib/weave-scan.js misses overlapping matches. Count every possible starting position, preserve case sensitivity and return zero for an empty motif.",
+    "files": {
+      "docs/weave-layout.md": "Each character represents a thread color. Symbols are single ASCII characters and punctuation represents literal colors too.\n",
+      "samples/weave-scan.txt": "One pattern per line\nRRBGGR\nRgBBRg\n",
+      "lib/weave-scan.js": "function solve(input) {\n  const { row, motif } = input;\n  if (!motif) return 0;\n  let hits = 0;\n  let at = row.indexOf(motif);\n  while (at !== -1) {\n    hits++;\n    at = row.indexOf(motif, at + motif.length);\n  }\n  return hits;\n}\n"
+    },
+    "source": "lib/weave-scan.js",
+    "file": "lib/weave-scan.js",
+    "publicTests": [
+      {"input":{"row":"ABABA","motif":"ABA"},"expected":2,"preserveInput":true},
+      {"input":{"row":"GG","motif":""},"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"row":"RRRRR","motif":"RR"},"expected":4,"preserveInput":true},
+      {"input":{"row":"WGWGWGW","motif":"WGW"},"expected":3,"preserveInput":true},
+      {"input":{"row":"CoCo","motif":"co"},"expected":0,"preserveInput":true},
+      {"input":{"row":"A.B.B","motif":"."},"expected":2,"preserveInput":true},
+      {"input":{"row":"","motif":"R"},"expected":0,"preserveInput":true},
+      {"input":{"row":"Red","motif":"RedBlue"},"expected":0,"preserveInput":true},
+      {"input":{"row":"BbBbBb","motif":"Bb"},"expected":3,"preserveInput":true},
+      {"input":{"row":"ABCD","motif":"ABCD"},"expected":1,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { row, motif } = input;\n  if (!motif) return 0;\n  let hits = 0;\n  for (let i = 0; i + motif.length <= row.length; i++) {\n    if (row.startsWith(motif, i)) hits++;\n  }\n  return hits;\n}"
+  },
+  {
+    "id": "sources-code-03",
+    "workload": "code",
+    "request": "Fix the drum offset calculation so turning the dial backwards wraps around to the correct zero-based slot. Large forward and backward turns should work too. Keep the existing result for a drum with zero slots.",
+    "files": {
+      "src/drum-offset.js": "function solve(input) {\n  if (input.slots === 0) return -1;\n  return (input.start + input.steps) % input.slots;\n}\n",
+      "notes/drum-assembly.md": "The brass handle advances one numbered slot per click. The starting slot is always valid on a mounted drum.\n",
+      "notes/offset-calibration.txt": "Calibration offsets in the optical sensor are independent of the drum position.\n"
+    },
+    "source": "src/drum-offset.js",
+    "file": "src/drum-offset.js",
+    "publicTests": [
+      {"input":{"start":1,"steps":-3,"slots":8},"expected":6,"preserveInput":true},
+      {"input":{"start":0,"steps":2,"slots":0},"expected":-1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":0,"steps":-1,"slots":12},"expected":11,"preserveInput":true},
+      {"input":{"start":3,"steps":-38,"slots":6},"expected":1,"preserveInput":true},
+      {"input":{"start":9,"steps":124,"slots":10},"expected":3,"preserveInput":true},
+      {"input":{"start":5,"steps":0,"slots":7},"expected":5,"preserveInput":true},
+      {"input":{"start":0,"steps":-7,"slots":1},"expected":0,"preserveInput":true},
+      {"input":{"start":4,"steps":-24,"slots":5},"expected":0,"preserveInput":true},
+      {"input":{"start":0,"steps":-4,"slots":0},"expected":-1,"preserveInput":true},
+      {"input":{"start":6,"steps":3,"slots":9},"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  if (input.slots === 0) return -1;\n  const index = (input.start + input.steps) % input.slots;\n  return index < 0 ? index + input.slots : index;\n}"
+  },
+  {
+    "id": "sources-code-04",
+    "workload": "code",
+    "request": "Our reporting widget overcounts power outages. Fix the project function so one continuous offline spell counts once, including a spell that starts at the first sample. Preserve the readings.",
+    "files": {
+      "guide/widget-colors.md": "Display a yellow bar while the device is offline. Restore the green bar on reconnection.\n",
+      "src/telemetry.js": "function solve(input) {\n  // Each boolean indicates whether the device was online at this sample.\n  return input.filter(online => !online).length;\n}\n",
+      "examples/voltage.csv": "device,nominal\nLamp,12\nClock,9\n"
+    },
+    "source": "src/telemetry.js",
+    "file": "src/telemetry.js",
+    "publicTests": [
+      {"input":[true,false,false,true,false],"expected":2,"preserveInput":true},
+      {"input":[],"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[false,false,false],"expected":1,"preserveInput":true},
+      {"input":[true,true],"expected":0,"preserveInput":true},
+      {"input":[false,true,false],"expected":2,"preserveInput":true},
+      {"input":[false],"expected":1,"preserveInput":true},
+      {"input":[false,false,true,false,false,true,false,false],"expected":3,"preserveInput":true},
+      {"input":[true,false,true,true,true,false],"expected":2,"preserveInput":true},
+      {"input":[true,false,false,false,true],"expected":1,"preserveInput":true},
+      {"input":[true],"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.filter((online, i) => !online && (i === 0 || input[i - 1])).length;\n}"
+  }
+]

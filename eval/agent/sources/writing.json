@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sources-writing-01",
+    "workload": "writing",
+    "request": "Write a short pickup reminder for telescope borrowers using desk/return-window.md. Tell them where and when to collect the equipment and what to show. Leave out internal codes and keep it to 30 words or fewer.",
+    "files": {
+      "desk/return-window.md": "Telescope loan desk\nPickup is Saturday from 10:00 to 11:30 at the West Kiosk. Borrowers must show their membership card. Internal inventory code XJ52 must stay off public messages.\n",
+      "desk/key-return.md": "After-hours key returns go in the wall box beside the South Gate. The day desk cannot issue replacement keys.\n",
+      "archive/return-window.md": "Superseded telescope loan pickup. Friday from 16:00 to 17:00 at the South Gate. Photo ID required.\n"
+    },
+    "source": "desk/return-window.md",
+    "rubric": [
+      "Identifies telescope pickup and gives the West Kiosk as the collection point.",
+      "States Saturday with the full 10:00 to 11:30 window, accepting unambiguous equivalent times in the morning.",
+      "Asks borrowers to show their membership card and does not impose any extra identification requirements.",
+      "Returns only a borrower-facing reminder of at most 30 whitespace-separated words, omitting XJ52 and all conflicting or invented pickup details."
+    ]
+  },
+  {
+    "id": "sources-writing-02",
+    "workload": "writing",
+    "request": "Turn ops/film-swap.txt into a two-sentence notice for cinema patrons. Include the replacement title, its start time and how to get a refund. Omit staff names.",
+    "files": {
+      "ops/film-roster.txt": "Jo hosts the early show. Vanya handles the subtitles desk for the main feature.\n",
+      "drafts/film-swap.txt": "Draft only. Host a matinee of Blue Radio at 15:20. Offer credits online.\n",
+      "ops/film-swap.txt": "Confirmed screening change\nRiver Song replaces Night Shore at 18:45. Patrons can get a refund at the box office by presenting their ticket. Shift supervisor: Parisa.\n"
+    },
+    "source": "ops/film-swap.txt",
+    "rubric": [
+      "Names River Song as the replacement film.",
+      "Gives the replacement start as 18:45 or 6:45 pm.",
+      "Explains that patrons obtain a refund by showing their ticket at the box office.",
+      "Contains only a two-sentence patron notice with no staff names or unsupported screening or refund details."
+    ]
+  },
+  {
+    "id": "sources-writing-03",
+    "workload": "writing",
+    "request": "Use the fountain bulletin to write a public update about the reopening. Mention the location, reopening day and the remaining restriction. Give only the update in 26 words or fewer.",
+    "files": {
+      "parks/fountain-repairs.txt": "The maintenance team replaced two valves. Matching stone tiles arrive next month.\n",
+      "parks/fountain-bulletin.md": "Public reopening\nThe fountain in Finch Square reopens on Thursday. The upper terrace remains closed until further notice. Water service has resumed.\n",
+      "parks/pavilion-bulletin.md": "The Finch Square pavilion reopens on Monday. The rehearsal room remains unavailable.\n"
+    },
+    "source": "parks/fountain-bulletin.md",
+    "rubric": [
+      "Identifies the fountain and places it in Finch Square.",
+      "Says the fountain reopens on Thursday.",
+      "States that the upper terrace remains closed and gives no definite opening date for it.",
+      "Contains only a public update in at most 26 whitespace-separated words with no contradictory or invented reopening details."
+    ]
+  },
+  {
+    "id": "sources-writing-04",
+    "workload": "writing",
+    "request": "Draft the customer notice for our next export format change using the approved rollout details in this project. Give the effective date, the new default and how to keep the old format. Limit it to 35 words.",
+    "files": {
+      "plans/proposal.md": "Rejected proposal. On 2 July switch spreadsheet downloads to TSV. Keep CSV via a support ticket.\n",
+      "plans/decision.md": "Approved customer rollout\nOn 16 July, spreadsheet exports default to XLSX. To keep CSV, choose CSV in Export Preferences. Only new exports change.\n",
+      "plans/training.txt": "The team rehearses the rollout on 9 July using the sandbox. The training calendar is for staff only.\n"
+    },
+    "source": "plans/decision.md",
+    "rubric": [
+      "Identifies a spreadsheet export change taking effect on 16 July, allowing equivalent unambiguous dates.",
+      "Gives XLSX as the new default format.",
+      "Tells customers they can retain CSV by choosing CSV in Export Preferences.",
+      "Returns only a customer notice in at most 35 whitespace-separated words with no invented or conflicting rollout details."
+    ]
+  }
+]
