@@ -2,7 +2,7 @@
 
 This experiment asks whether an agent can answer more cheaply when a project already has a handbook covering several kinds of work. A local selector can omit sections that the project owner explicitly marked as optional. It preserves the request, the shared rules and the entire selected section. It never rewrites files in the customer's project.
 
-The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/#context) uses two native clients with one local model. The results cover independent, read-only tasks in a fresh session, including returning a repaired JavaScript function. They do not establish savings for live repository edits, warm models, hosted services or unrelated projects.
+The [interactive comparison](https://dattadhebe.github.io/ape/agents/#context) uses two native clients with one local model. The results cover independent, read-only tasks in a fresh session, including returning a repaired JavaScript function. They do not establish savings for live repository edits, warm models, hosted services or unrelated projects.
 
 ## Results
 
@@ -31,11 +31,11 @@ The [independent language probes](../../../test/fixtures/intent.json) uncovered 
 
 ## Try the local client
 
-Use a full checkout of this repository on Node.js 22 or 24. You need Git, local Ollama with `qwen2.5-coder:7b` installed and the native CLI you want to run. If `claude` is outside PATH, set `APE_CLAUDE_BIN` to its executable. Run from the root of a project you trust, replacing `../agent-prompt-engineer` with the path to your checkout.
+Use a full checkout of this repository on Node.js 22 or 24. You need Git, local Ollama with `qwen2.5-coder:7b` installed and the native CLI you want to run. If `claude` is outside PATH, set `APE_CLAUDE_BIN` to its executable. Run from the root of a project you trust, replacing `../ape` with the path to your checkout.
 
 ```sh
-node ../agent-prompt-engineer/local.mjs codex
-node ../agent-prompt-engineer/local.mjs claude
+node ../ape/local.mjs codex
+node ../ape/local.mjs claude
 ```
 
 Choose one client. Type a task in ordinary language and press Enter. Each line starts a new independent session. Use `/exit` to finish. Pipe a complete task on standard input for multiline requests. The answer goes to stdout. A status line on stderr tells you whether the guide was shortened. Append `--full` to keep the original context for the entire invocation.
@@ -94,11 +94,11 @@ An example for extraction in a guide with relevant incident conventions follows.
 Run these commands with the agent you intend to use and your expected future volume per workload. Here the volume is 200. Collection requires 18 local inferences per workload and two warmups per agent. It saves checkpoints for the same guide, cases, version and volume. New calibration inputs create a separate directory. An interrupted private call with unverifiable token use cannot authorize selection.
 
 ```sh
-node ../agent-prompt-engineer/calibrate.mjs collect claude cases.local.json 200
-node ../agent-prompt-engineer/calibrate.mjs score claude
+node ../ape/calibrate.mjs collect claude cases.local.json 200
+node ../ape/calibrate.mjs score claude
 ```
 
-If writing is included, run `node ../agent-prompt-engineer/calibrate.mjs blind claude` **before** scoring. The command prints a review file location. Have a reviewer fill in only the four-digit `checks` fields in rubric order. Use 1 for pass and 0 for fail. Keep the reviewer blind to costs, pairing and trial order.
+If writing is included, run `node ../ape/calibrate.mjs blind claude` **before** scoring. The command prints a review file location. Have a reviewer fill in only the four-digit `checks` fields in rubric order. Use 1 for pass and 0 for fail. Keep the reviewer blind to costs, pairing and trial order.
 
 Scoring code repairs executes synthetic model output in a restricted Node process. Use only trusted test cases in an appropriately isolated environment. The [grader](../code-grade.mjs) cannot safely contain hostile code. An optional `"preserveInput": true` on a test checks that the JSON input still has its original value after the function returns. The frozen study checked return values alone. None of its code answers passed.
 
@@ -106,11 +106,11 @@ The calibration check charges every call from both setups, including failures, o
 
 The launcher checks the project, instructions, CLI version, model, tool definitions, selector and cold-cache condition again. It uses a stricter request check than the original experiment. Two local intent checks have to agree, and the guide must appear in a recognized native instruction block. The selector is a heuristic for English requests. Always keep essential rules outside optional sections.
 
-To turn selection off for the project and agent, run `node ../agent-prompt-engineer/calibrate.mjs disable claude` or the equivalent Codex command. This preserves your local measurements. Cases, answers, reviews and the activation record are under `.agent-local/trials/projects/` in the **tool checkout**, which Git ignores. Keep those files private. The public results contain only synthetic IDs, hashes, choices, grades and usage.
+To turn selection off for the project and agent, run `node ../ape/calibrate.mjs disable claude` or the equivalent Codex command. This preserves your local measurements. Cases, answers, reviews and the activation record are under `.agent-local/trials/projects/` in the **tool checkout**, which Git ignores. Keep those files private. The public results contain only synthetic IDs, hashes, choices, grades and usage.
 
 ## Reproduce the published comparison
 
-The [frozen design](plan.json), [guide](guide.md) and [12 requests](tasks.json) specify the comparison. The [pre-collection commit](https://github.com/DattaDhebe/agent-prompt-engineer/commit/4dc3388c423037cc2d7a177b0168f1ba9feda24c) contains the original client. The current CLI adds a terminal interface and a private calibration check. The published experiment still uses the original topic arrays independently of local activation settings.
+The [frozen design](plan.json), [guide](guide.md) and [12 requests](tasks.json) specify the comparison. The [pre-collection commit](https://github.com/DattaDhebe/ape/commit/4dc3388c423037cc2d7a177b0168f1ba9feda24c) contains the original client. The current CLI adds a terminal interface and a private calibration check. The published experiment still uses the original topic arrays independently of local activation settings.
 
 Each trial starts in a fresh Git directory with the same files in each arm. A loopback observer checks that the client loaded the whole guide and the exact task before any change. It verifies the resulting guide hash and tool definitions. The experiment alternates the first arm, checks that no models are loaded before each call, and requires zero cache read and write tokens. One warmup on each side counts once per 200 requests. The separate calibration projection assigns the entire cost of the client's trial set to the optimized side. All prices are estimates using [the base rates](../plan.json). They exclude hardware costs, reviewer time and software development.
 

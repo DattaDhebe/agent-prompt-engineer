@@ -2,10 +2,11 @@
   "name": "agent-prompt-engineer",
   "version": "0.6.0",
   "private": true,
-  "description": "Install shared agent instructions or run independent local requests in Codex and Claude Code",
+  "description": "Set up lightweight project instructions for coding agents and measure cost per correct task",
   "license": "MIT",
-  "repository": "github:DattaDhebe/agent-prompt-engineer",
+  "repository": "github:DattaDhebe/ape",
   "bin": {
+    "ape": "install.mjs",
     "agent-prompt-engineer": "install.mjs"
   },
   "files": [

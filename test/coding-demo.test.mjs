@@ -21,7 +21,7 @@ test('every client in Get started gets a pinned preview, check and reversible in
     opencode: 'AGENTS.md', agents: 'AGENTS.md',
   };
   assert.deepEqual(choices, [...Object.keys(files), 'custom']);
-  const base = readme.match(/npx --ignore-scripts github:DattaDhebe\/agent-prompt-engineer#[a-f0-9]{40} setup\n/)[0].trim();
+  const base = readme.match(/npx --ignore-scripts github:DattaDhebe\/ape#[a-f0-9]{40} setup\n/)[0].trim();
   assert.ok(readme.includes(codingSetupFor('all').message));
   for (const [name, expected] of Object.entries(files)) {
     const { command, check, undo, message, files: actual } = codingSetupFor(name);

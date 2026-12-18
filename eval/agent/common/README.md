@@ -1,6 +1,6 @@
 # Can a single shorter role reduce the cost of correct answers?
 
-[Compare both clients and try your prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#common) · [Frozen design](plan.json) · [288 attempts, 12 warmups and review votes](results.json)
+[Compare both clients and try your prices](https://dattadhebe.github.io/ape/agents/#common) · [Frozen design](plan.json) · [288 attempts, 12 warmups and review votes](results.json)
 
 **Keep the standard instructions in both clients.** The shared role used fewer tokens in all three rounds. Both clients lost correct classifications in round two. Claude Code also fell from seven to six correct extractions overall. The role applies to every request, so a gain in code repair alone cannot qualify it.
 
@@ -36,7 +36,7 @@ Each setup handled 72 tasks per client. Trial spending covers every measured tas
 
 Codex processed 64.6% fewer trial tokens. Fresh input barely changed, so the discounted estimate fell only 18.7%. Claude Code processed 51.2% fewer tokens, mostly fresh input, cutting the estimate by 47.8%.
 
-The [price calculator](https://dattadhebe.github.io/agent-prompt-engineer/agents/#common) keeps the observed answers and token counts fixed. Open **Try your own token prices** and enter fresh input, read and output rates per million tokens. The calculator reprices every warmup and task separately and checks first passes and cost per success in each round. A price change cannot reverse an accuracy loss. Accuracy on other models remains untested.
+The [price calculator](https://dattadhebe.github.io/ape/agents/#common) keeps the observed answers and token counts fixed. Open **Try your own token prices** and enter fresh input, read and output rates per million tokens. The calculator reprices every warmup and task separately and checks first passes and cost per success in each round. A price change cannot reverse an accuracy loss. Accuracy on other models remains untested.
 
 ## What went wrong?
 
@@ -54,7 +54,7 @@ We tested the native request layout in 20 fresh sessions against a mock that rej
 
 ## How we compared costs and accuracy
 
-We [committed the plan](https://github.com/DattaDhebe/agent-prompt-engineer/commit/2cb960839b51d077d650811afebe64d9e32c071c) with the cases, grading rules, collector and role before collecting answers. Independent authors prepared the tasks without seeing the candidate role. Each client used the same version on both sides, Codex CLI 0.177.4 or Claude Code 2.1.351. The model was local `qwen2.5-coder:7b` on Ollama 0.40.22 with the [pinned digest and reasoning defaults](../plan.json).
+We [committed the plan](https://github.com/DattaDhebe/ape/commit/2cb960839b51d077d650811afebe64d9e32c071c) with the cases, grading rules, collector and role before collecting answers. Independent authors prepared the tasks without seeing the candidate role. Each client used the same version on both sides, Codex CLI 0.177.4 or Claude Code 2.1.351. The model was local `qwen2.5-coder:7b` on Ollama 0.40.22 with the [pinned digest and reasoning defaults](../plan.json).
 
 Each repeat uses 24 distinct requests in a rotated order shared across setups and clients. We reverse the order of clients and setups in the second repeat. Each setup and repeat starts with an empty model cache and one measured warmup. We use a fresh temporary client home for each request, one inference lane, a 12,288-token context and a ten-minute keepalive. Both setups have a 300-second relay timeout and a 330-second CLI timeout. We increased both limits for this new study after the earlier timeout. No answer reuse, paid tools, supplementary prompts or retries.
 

@@ -1,6 +1,6 @@
 # Do shorter agent instructions reduce the cost of a correct answer?
 
-[Explore results and try the selector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#brief) · [Frozen plan](plan.json) · [384 attempts, 12 warmups and reviewer votes](results.json)
+[Explore results and try the selector](https://dattadhebe.github.io/ape/agents/#brief) · [Frozen plan](plan.json) · [384 attempts, 12 warmups and reviewer votes](results.json)
 
 **Only Codex code repairs met all checks in this experiment.** First passes rose from 5 to 12 out of 24, and estimated cost per correct repair fell 62.5% with discounted cache reads and 74.4% at full input prices. Half the candidate repairs still failed. All other comparisons missed at least one condition. The regular launcher keeps its default role.
 
@@ -51,7 +51,7 @@ We verified instruction loading, the original user message, role, tool definitio
 
 ## Selection mistakes and skipped requests
 
-The [initial selector](https://github.com/DattaDhebe/agent-prompt-engineer/commit/cfc1f74f4eeb2c6edacda9c70c704f828d3d31b3) incorrectly selected four of 24 ambiguous or unrelated requests, including a quote and a second deliverable. We rejected it before any benchmark inference. Those 48 language checks became development examples. We added an abstention rule and [froze the amended protocol](https://github.com/DattaDhebe/agent-prompt-engineer/commit/8bcd2aacbc36b0b9b4a54fa1e12f46f04851f00b) with a [new language test](../../../test/fixtures/standalone-intent.json). The selector author saw selection counts on the main tasks before the amendment. The author did not see their wording, answers or grades. All 32 tasks, grading rules and prices stayed fixed.
+The [initial selector](https://github.com/DattaDhebe/ape/commit/cfc1f74f4eeb2c6edacda9c70c704f828d3d31b3) incorrectly selected four of 24 ambiguous or unrelated requests, including a quote and a second deliverable. We rejected it before any benchmark inference. Those 48 language checks became development examples. We added an abstention rule and [froze the amended protocol](https://github.com/DattaDhebe/ape/commit/8bcd2aacbc36b0b9b4a54fa1e12f46f04851f00b) with a [new language test](../../../test/fixtures/standalone-intent.json). The selector author saw selection counts on the main tasks before the amendment. The author did not see their wording, answers or grades. All 32 tasks, grading rules and prices stayed fixed.
 
 | Role | Recognized on new language test | Wrong selections among 64 other requests | Selected on the 8 measured tasks |
 | --- | ---: | ---: | ---: |

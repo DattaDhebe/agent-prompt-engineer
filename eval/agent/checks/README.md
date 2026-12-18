@@ -1,6 +1,6 @@
 # Can automatic task checks lower the cost of a correct answer?
 
-[Try the selector and your token prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#checks) · [Frozen design](plan.json) · [All measurements and votes](results.json)
+[Try the selector and your token prices](https://dattadhebe.github.io/ape/agents/#checks) · [Frozen design](plan.json) · [All measurements and votes](results.json)
 
 **Keep the original instructions for both clients.** Codex used 64.3% fewer tokens and passed 20/72 tasks versus 18/72 originally. It lost both previously correct repairs and fell from eight correct drafts to three. Claude Code passed 16/48 versus 12/48 on the complete pairs. An interrupted baseline prevents a full Claude Code cost comparison.
 
@@ -81,9 +81,9 @@ To repeat this diagnostic with the local synthetic runs, use `node eval/agent/ch
 
 A fixed reminder asks the model to check a repair, a classification or a piece of writing. The [selector](../../../profiles/check-router.mjs) uses a five-way logistic regression over words, word pairs and simple format cues. It can abstain. The highest score must reach 0.45, and the text must pass a second set of checks for a self-contained request. Only a [fixed string](../../../profiles/verify-task.mjs) can become an instruction. User text never enters it.
 
-1. We [froze the 24 tasks and an initial rule](https://github.com/DattaDhebe/agent-prompt-engineer/commit/d14da4e5f76cb8203a07f39e9b5605ba38d59bc2) before running the first language screen. That rule caught only 4 of 32 eligible requests and made no incorrect selections. It matched just two of the 24 tasks. We treated that first language screen as development data and made no model calls with the rule.
-2. We trained locally on 285 synthetic examples across five earlier language panels. The benchmark requests, answers and private logs were excluded. We [froze the classifier](https://github.com/DattaDhebe/agent-prompt-engineer/commit/2d31495fcf83a23573463071815efa6bbe2c7961) before scoring it against [108 fresh requests](../../../test/fixtures/constraint-panel.json), including 60 ambiguous or unrelated controls. A topic was disabled for any wrong selection or zero correct matches.
-3. We [committed the final plan](https://github.com/DattaDhebe/agent-prompt-engineer/commit/a5872c16b51f5e08f1777d9ef84577bf2483d065) before collecting answers. The schedule includes every task, including the 18 without extra reminders. The plan disqualifies both clients for a single wrong selection on these tasks.
+1. We [froze the 24 tasks and an initial rule](https://github.com/DattaDhebe/ape/commit/d14da4e5f76cb8203a07f39e9b5605ba38d59bc2) before running the first language screen. That rule caught only 4 of 32 eligible requests and made no incorrect selections. It matched just two of the 24 tasks. We treated that first language screen as development data and made no model calls with the rule.
+2. We trained locally on 285 synthetic examples across five earlier language panels. The benchmark requests, answers and private logs were excluded. We [froze the classifier](https://github.com/DattaDhebe/ape/commit/2d31495fcf83a23573463071815efa6bbe2c7961) before scoring it against [108 fresh requests](../../../test/fixtures/constraint-panel.json), including 60 ambiguous or unrelated controls. A topic was disabled for any wrong selection or zero correct matches.
+3. We [committed the final plan](https://github.com/DattaDhebe/ape/commit/a5872c16b51f5e08f1777d9ef84577bf2483d065) before collecting answers. The schedule includes every task, including the 18 without extra reminders. The plan disqualifies both clients for a single wrong selection on these tasks.
 
 | Reminder | Rule hits / 12 | Wrong selections | Learned hits / 12 | Wrong selections | Enabled for study | Tasks selected / 6 |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |

@@ -1,6 +1,6 @@
 # Choosing the short role for individual requests
 
-[Initial selection rules](https://github.com/DattaDhebe/agent-prompt-engineer/commit/5af842f59ea9801245eb6ed892d49821e9fbadb4) · [Comparison design](design.json)
+[Initial selection rules](https://github.com/DattaDhebe/ape/commit/5af842f59ea9801245eb6ed892d49821e9fbadb4) · [Comparison design](design.json)
 
 The previous [4B study](../revision/README.md) found that the short role helped with extraction and classification. It applied the same role to every request. An automatic selector needs its own evaluation, including the requests it leaves unchanged.
 
@@ -21,7 +21,7 @@ All four categories failed before inference. **No agent calls ran with this sele
 
 We moved all 1,017 examples to development and added [a separate check for a single output and concrete evidence](../../../profiles/evidence-task.mjs). The [new panel](../../../test/fixtures/evidence-intent.json) has another 128 independently written requests. The same [predeclared rules](design.json) apply, including disabling any task family with a wrong choice. The previous suite had never been sent to a model. Independent review clarified that one code limit applies to inputs and that equivalent divisions count in the map exercise. The tests and expected results stayed the same.
 
-The [second frozen screen](https://github.com/DattaDhebe/agent-prompt-engineer/commit/4b94eed9cc266d22eba05d6f3507d4c248620c97) also failed all four categories. It made no wrong choices on 1,017 development examples, then made five on the independent panel. These two screens used different requests, so their error counts do not establish a head-to-head improvement.
+The [second frozen screen](https://github.com/DattaDhebe/ape/commit/4b94eed9cc266d22eba05d6f3507d4c248620c97) also failed all four categories. It made no wrong choices on 1,017 development examples, then made five on the independent panel. These two screens used different requests, so their error counts do not establish a head-to-head improvement.
 
 | Task | Recognized / 16 | Wrong | What was missing or contradictory |
 | --- | ---: | ---: | --- |

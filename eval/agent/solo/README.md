@@ -2,7 +2,7 @@
 
 **Inconclusive.** The original setup completed 12 of the [72 planned attempts](plan.json). During warmup for the second setup, the Codex client timed out before returning usage. No candidate repairs ran. Its cost and accuracy are unknown. The regular launcher keeps the original instructions.
 
-[Explore the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/#brief) · [12 grades and the interrupted warmup](interrupted.json) · [Frozen cases and 113 executable checks](tasks.json)
+[Explore the results](https://dattadhebe.github.io/ape/agents/#brief) · [12 grades and the interrupted warmup](interrupted.json) · [Frozen cases and 113 executable checks](tasks.json)
 
 ## What finished
 
@@ -22,7 +22,7 @@ The interrupted warmup has a recorded block header and no usage record. Its cost
 
 ## Why the selector stays off
 
-The [original experiment](../brief/README.md) used four types of request in one cache. Only Codex code repairs passed every check in that study. We [froze a repair-only follow-up](https://github.com/DattaDhebe/agent-prompt-engineer/commit/5ba906048e882a4e9e565f771eccab8af41c9ad3) to test the same selector, role and client on new cases. An offline check showed the selector would have activated on four of the 12 new tasks.
+The [original experiment](../brief/README.md) used four types of request in one cache. Only Codex code repairs passed every check in that study. We [froze a repair-only follow-up](https://github.com/DattaDhebe/ape/commit/5ba906048e882a4e9e565f771eccab8af41c9ad3) to test the same selector, role and client on new cases. An offline check showed the selector would have activated on four of the 12 new tasks.
 
 On a [separate language test](../../../test/fixtures/solo-intent.json), the selector recognized 10 of 15 eligible requests. It also selected two of 30 other requests. One asked for two functions. One needed a missing build log. Either error rules out automatic use even if the cost target holds.
 
@@ -37,7 +37,7 @@ We set a minimum of 8 of 16 eligible requests and zero false selections before s
 | Original | 10/16 | 10/32 |
 | Stricter | 1/16 | 2/32 |
 
-The stricter rule still selected a request that needed an unavailable style guide and one that depended on a team's meeting decision. It failed both criteria. These are task selection results. They do not measure code quality or savings. [Try both rules offline](https://dattadhebe.github.io/agent-prompt-engineer/agents/#brief).
+The stricter rule still selected a request that needed an unavailable style guide and one that depended on a team's meeting decision. It failed both criteria. These are task selection results. They do not measure code quality or savings. [Try both rules offline](https://dattadhebe.github.io/ape/agents/#brief).
 
 ## Method
 

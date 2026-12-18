@@ -1,6 +1,6 @@
 # Does one repair reminder help on mixed tasks?
 
-[Explore all three setups](https://dattadhebe.github.io/agent-prompt-engineer/agents/#lean) · [Frozen plan](plan.json) · [Usage, grades and anonymous votes](results.json)
+[Explore all three setups](https://dattadhebe.github.io/ape/agents/#lean) · [Frozen plan](plan.json) · [Usage, grades and anonymous votes](results.json)
 
 **Keep the standard role in both clients.** The revised role lowered estimated cost per correct extraction while both clients kept 18/24 passes. It lost writing passes in both clients and four classifications in Codex. This fails the project’s combined accuracy and cost goal.
 
@@ -27,7 +27,7 @@ Each cell in the rounds column gives the standard and revised first passes out o
 
 ## What changed with just the reminder?
 
-The [Short → Revised view](https://dattadhebe.github.io/agent-prompt-engineer/agents/#lean) keeps the role and client home strategy fixed and changes only the repair clause. Positive cost changes indicate a more expensive success in the revised setup.
+The [Short → Revised view](https://dattadhebe.github.io/ape/agents/#lean) keeps the role and client home strategy fixed and changes only the repair clause. Positive cost changes indicate a more expensive success in the revised setup.
 
 | Client and workload | Standard → short → revised passes / 24 | Short → revised cost change, discounted | Full price |
 | --- | --- | ---: | ---: |
@@ -59,7 +59,7 @@ All 576 attempts and 18 warmups returned usage. The two Codex meters agreed on a
 
 ## What stayed fixed
 
-[The protocol](https://github.com/DattaDhebe/agent-prompt-engineer/commit/e0ee61554f9d10f5f5b82018322c9c76452117c4) pinned all setups and grading rules before inference. The two [language screens](../local/README.md) failed before any client answered the 32 cases. No selector ran in this study. Each setup used the same original requests and project guide, with the same automatic JSON processing. The role changes apply only inside the isolated study.
+[The protocol](https://github.com/DattaDhebe/ape/commit/e0ee61554f9d10f5f5b82018322c9c76452117c4) pinned all setups and grading rules before inference. The two [language screens](../local/README.md) failed before any client answered the 32 cases. No selector ran in this study. Each setup used the same original requests and project guide, with the same automatic JSON processing. The role changes apply only inside the isolated study.
 
 - Each agent used a standard role, a [short role](../common/role.mjs) and that same short role with one [conditional reminder](plan.json) on every task. No writing reminder was included. Each setup ran first, second and third once. Task and client order also rotated.
 - We used Codex CLI 0.177.4 and Claude Code 2.1.351 with local Qwen3 4B Instruct pinned by digest, Ollama 0.40.22, default reasoning and matching tools within each comparison. Each block began with an empty cache, one model slot, 12,288 tokens of context and a metered warmup. Every request started with an empty client home. The two shorter Codex setups reused the path to it. Short → revised isolates the reminder from that path change.

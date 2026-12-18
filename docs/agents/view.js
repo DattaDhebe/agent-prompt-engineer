@@ -365,7 +365,7 @@ function lookupDetails(report, audit) {
     '. False selections · ' + audit.falseSelections + '/' + audit.unrelated + '.';
   const next = document.createElement('p');
   const link = document.createElement('a');
-  link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/pasted';
+  link.href = 'https://github.com/DattaDhebe/ape/tree/main/eval/agent/pasted';
   link.textContent = 'Separate offline test ↗';
   next.append(link, ' · A broader rule answered ' + pastedScreen.correct + '/' + pastedScreen.total +
     ' new tasks and ' + pastedScreen.intent.answered + '/' + pastedScreen.intent.eligible +
@@ -697,12 +697,12 @@ function render() {
         falsePositive + '/' + (trueNegative + falsePositive) + ' unrelated or unclear requests.';
       const link = note.querySelector('a');
       link.textContent = raw ? 'Review the automatic delivery study ↗' : 'Review the language test ↗';
-      link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/' +
+      link.href = 'https://github.com/DattaDhebe/ape/' +
         (raw ? 'tree/main/eval/agent/automatic' : 'blob/main/test/fixtures/raw-object-intent.json');
     } else if (variant.value === 'contract') {
       const link = note.querySelector('a');
       link.textContent = count ? 'Run the local JSON pipeline ↗' : 'Read the project study ↗';
-      link.href = 'https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/delivery' +
+      link.href = 'https://github.com/DattaDhebe/ape/tree/main/eval/agent/delivery' +
         (count ? '#try-a-project-with-a-fixed-output-contract' : '');
     }
     note.querySelector('.gain').textContent = (gained ? gained + ' more replies passed' : 'No additional replies passed') +

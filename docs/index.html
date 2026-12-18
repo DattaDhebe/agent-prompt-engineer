@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Copy tested prompts for support tickets, product reviews and CI logs. Shorten your own prompts, build templates and compare costs. No signup or prompt uploads.">
-  <link rel="canonical" href="https://dattadhebe.github.io/agent-prompt-engineer/">
+  <meta name="description" content="Set up APE in your coding agent. Ask for changes in plain language, check results and compare token costs. No signup or prompt uploads.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dattadhebe.github.io/agent-prompt-engineer/">
-  <meta property="og:title" content="Agent Prompt Engineer · Tested prompts you can copy">
+  <meta property="og:url" content="https://dattadhebe.github.io/ape/">
+  <meta property="og:title" content="APE · Agent Prompt Engineer">
   <meta property="og:description" content="Explore 28 examples with recorded answers, compare token costs or shorten a prompt in your browser. Free and open source.">
-  <meta property="og:image" content="https://dattadhebe.github.io/agent-prompt-engineer/preview.png">
+  <meta property="og:image" content="https://dattadhebe.github.io/ape/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A reusable ticket routing prompt and its recorded results in Agent Prompt Engineer.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-  <title>Prompt editor · Agent Prompt Engineer</title>
+  <title>APE · Agent Prompt Engineer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%235640cd' rx='10'/%3E%3Cpath stroke='white' d='m8 10 8 8-8 8m20-16-8 8 8 8' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -42,7 +42,7 @@
     </nav>
     <div class="tools">
       <button class="btn primary github" id="openSetup" aria-haspopup="dialog" aria-controls="setup">Get started<svg><use href="#arrow"/></svg></button>
-      <a class="btn github star" href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener" aria-label="Open the repository to star it on GitHub"><svg><use href="#star"/></svg><span>Star on GitHub</span></a>
+      <a class="btn github star" href="https://github.com/DattaDhebe/ape" target="_blank" rel="noopener" aria-label="Open the repository to star it on GitHub"><svg><use href="#star"/></svg><span>Star on GitHub</span></a>
     </div>
   </div>
 </header>
@@ -168,24 +168,24 @@
           <div class="row divider">Cost break-even <strong id="breakEven"></strong></div>
           <div class="row">Net tokens saved <strong id="net"></strong></div>
         </div>
-        <p class="hint">Check accuracy before switching prompts. These projections assume the same workload and rates in future runs. <a href="https://dattadhebe.github.io/agent-prompt-engineer/agents/">Compare Codex and Claude Code results ↗</a> · <a href="https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse">Try different cache prices ↗</a></p>
+        <p class="hint">Check accuracy before switching prompts. These projections assume the same workload and rates in future runs. <a href="https://dattadhebe.github.io/ape/agents/">Compare Codex and Claude Code results ↗</a> · <a href="https://dattadhebe.github.io/ape/agents/#reuse">Try different cache prices ↗</a></p>
       </div>
     </div>
   </section>
   <aside id="thanks" hidden>
     <span>Did this help? You can support the project with a GitHub star.</span>
-    <a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener"><svg><use href="#star"/></svg>Star on GitHub ↗</a>
+    <a href="https://github.com/DattaDhebe/ape" target="_blank" rel="noopener"><svg><use href="#star"/></svg>Star on GitHub ↗</a>
     <button id="dismissThanks" aria-label="Dismiss star suggestion">×</button>
   </aside>
   <aside class="guides" aria-label="Check your model">
     <strong>Test your model</strong>
-    <a href="https://dattadhebe.github.io/agent-prompt-engineer/prompts/support-ticket-routing/" target="_blank" rel="noopener">Support tickets ↗</a>
-    <a href="https://dattadhebe.github.io/agent-prompt-engineer/prompts/product-review-sentiment/" target="_blank" rel="noopener">Product reviews ↗</a>
-    <a href="https://dattadhebe.github.io/agent-prompt-engineer/prompts/first-failing-test/" target="_blank" rel="noopener">CI logs ↗</a>
+    <a href="https://dattadhebe.github.io/ape/prompts/support-ticket-routing/" target="_blank" rel="noopener">Support tickets ↗</a>
+    <a href="https://dattadhebe.github.io/ape/prompts/product-review-sentiment/" target="_blank" rel="noopener">Product reviews ↗</a>
+    <a href="https://dattadhebe.github.io/ape/prompts/first-failing-test/" target="_blank" rel="noopener">CI logs ↗</a>
   </aside>
   <footer>
     <span><svg><use href="#lock"/></svg>Runs in your browser. No prompt uploads.</span>
-    <div><button id="shareDemo" class="quiet">Copy demo link</button><a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval" target="_blank" rel="noopener">Benchmarks ↗</a></div>
+    <div><button id="shareDemo" class="quiet">Copy demo link</button><a href="https://github.com/DattaDhebe/ape/tree/main/eval" target="_blank" rel="noopener">Benchmarks ↗</a></div>
   </footer>
 </main>
 <dialog id="setup" aria-labelledby="setupTitle">
@@ -234,10 +234,10 @@
   <h3 class="setupStep"><span class="stepNumber" aria-hidden="true">3</span>Start a fresh session</h3>
   <p class="hint">Enable project instructions if your agent supports them. Try a task like this one.</p>
   <p class="codingExample">“Fix the Save button so a double-click sends just one request. Let me retry if saving fails.”</p>
-  <p class="hint">Review the diff and check that the tests cover both double-clicks and retries.</p>
+  <p class="hint"><a href="https://dattadhebe.github.io/ape/save-button.zip" download>Download a two-file practice project</a>. Unzip it, open that folder in your agent and set it up there. Run <code>node check.mjs</code> before and after the fix. The starter fails on the double-click.</p>
   <details id="otherSetup">
   <summary>More options, skills and downloads</summary>
-  <p>Already working in <a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener">this repository</a>? Start a fresh Codex, Claude Code or Gemini CLI session with project instructions enabled.</p>
+  <p>Already working in <a href="https://github.com/DattaDhebe/ape" target="_blank" rel="noopener">this repository</a>? Start a fresh Codex, Claude Code or Gemini CLI session with project instructions enabled.</p>
   <h3><label for="installMode">Other setup methods</label></h3>
   <select id="installMode">
     <option value="project">Automatic · All three agents</option>
@@ -263,7 +263,7 @@
   <code id="installCommand" tabindex="0"></code>
   <div class="row installActions">
     <button class="btn primary" id="copyCommand"><svg><use href="#copy"/></svg>Copy command</button>
-    <a class="quiet" id="manualDownload" href="https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip">Download ZIP</a>
+    <a class="quiet" id="manualDownload" href="https://github.com/DattaDhebe/ape/releases/latest/download/agent-instructions.zip">Download ZIP</a>
   </div>
   <p id="setupAdvice" aria-live="polite"></p>
   <details>
@@ -272,7 +272,7 @@
     <p id="projectRules" tabindex="0"></p>
     <button class="quiet" id="copyRules">Copy shared rules</button>
   </details>
-  <p class="hint"><a href="https://github.com/DattaDhebe/agent-prompt-engineer#use-in-your-own-project" target="_blank" rel="noopener">Setup and verification guide ↗</a></p>
+  <p class="hint"><a href="https://github.com/DattaDhebe/ape#use-in-your-own-project" target="_blank" rel="noopener">Setup and verification guide ↗</a></p>
   </details>
 </dialog>
 <div id="notice" role="status" hidden></div>

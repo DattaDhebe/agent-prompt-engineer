@@ -1,6 +1,6 @@
 # Can different tasks reuse the same instructions?
 
-[Compare the prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#prefix) · [Frozen design](plan.json) · [All 240 attempts and 12 warmups](results.json)
+[Compare the prices](https://dattadhebe.github.io/ape/agents/#prefix) · [Frozen design](plan.json) · [All 240 attempts and 12 warmups](results.json)
 
 **Leave the regular launcher in place.** Codex data extraction was the only comparison to pass at both prices in all three repeats. With the existing JSON formatter on both sides, it went from two to three correct answers out of five each time. At the assumed discount the estimated cost per correct answer fell 76.4%. With reads priced as fresh input, it fell 33.3%. On [16 independent extraction requests](../recheck/README.md) the full-price saving fell to 9.1%, below the required 30%.
 
@@ -53,7 +53,7 @@ This time, every repeat started a separate empty local server for each client an
 
 ## What the comparison counts
 
-We [froze the code, cases and controls](https://github.com/DattaDhebe/agent-prompt-engineer/commit/8ae8152948d49544a4a85ced97c8e74576fb206a) before measuring the [20 synthetic tasks](tasks.json). Each repeat rotates the order. The middle repeat reverses the order of clients and setups. In each setup we used the same temporary Git root, standard installed rules, pinned tool definitions, default reasoning settings and local model. These were fresh, read-only Codex CLI 0.177.4 and Claude Code 2.1.351 sessions with the same local `qwen2.5-coder:7b` on Ollama 0.40.22. The [base plan](../plan.json) pins the model digest. The [Codex adapter](../../../profiles/ollama.mjs) preserves developer instructions. We used one local inference lane and 12,288 tokens of context.
+We [froze the code, cases and controls](https://github.com/DattaDhebe/ape/commit/8ae8152948d49544a4a85ced97c8e74576fb206a) before measuring the [20 synthetic tasks](tasks.json). Each repeat rotates the order. The middle repeat reverses the order of clients and setups. In each setup we used the same temporary Git root, standard installed rules, pinned tool definitions, default reasoning settings and local model. These were fresh, read-only Codex CLI 0.177.4 and Claude Code 2.1.351 sessions with the same local `qwen2.5-coder:7b` on Ollama 0.40.22. The [base plan](../plan.json) pins the model digest. The [Codex adapter](../../../profiles/ollama.mjs) preserves developer instructions. We used one local inference lane and 12,288 tokens of context.
 
 The main comparison runs the existing [automatic JSON formatter](../automatic/README.md) on **both** setups. This isolates changes to the prefix. The dashboard also scores both raw responses and compares a raw control with a candidate using automatic JSON. All three views use the same 240 attempts. Each response pays for all its tokens in each comparison. Only extraction grades can differ across views.
 

@@ -6,7 +6,7 @@ This first version recognized too few ordinary phrasings to justify a full model
 
 The rule checks for a single named field and a unique string identifier in pasted compact JSON. It requires exact round-trip serialization and rejects duplicate IDs, duplicate keys, unsafe integers, missing matches, positional ambiguity and unsupported instructions. It reads neither a project file nor a previous answer. Its English patterns are intentionally narrow. The three [development examples](development.mjs) all passed, but these examples overstate coverage of ordinary requests.
 
-We [froze the candidate](https://github.com/DattaDhebe/agent-prompt-engineer/commit/18016dd9b22ffdaa4e78ef41f755ac5190d0ddbf) before running the recognition checks. To reproduce the offline decision from the repository root, run the following commands with Node.js 22 or 24.
+We [froze the candidate](https://github.com/DattaDhebe/ape/commit/18016dd9b22ffdaa4e78ef41f755ac5190d0ddbf) before running the recognition checks. To reproduce the offline decision from the repository root, run the following commands with Node.js 22 or 24.
 
 ```sh
 node eval/agent/table/run.mjs audit

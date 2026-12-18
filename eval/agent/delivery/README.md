@@ -4,7 +4,7 @@ A program expecting raw JSON can reject a correct object inside a Markdown code 
 
 **Codex cleared the 30% target on this task.** Its estimated cost per correct delivery fell 58.6% overall and 40%, 66.7% and 70% across the three repeats. The Claude Code comparison was inconclusive. No inference, tokens or total spend were saved. More answers passed the same exact check on the first attempt.
 
-[Compare both clients](https://dattadhebe.github.io/agent-prompt-engineer/agents/#contract) · [Inspect the numeric results](results.json) · [Try the filter](https://dattadhebe.github.io/agent-prompt-engineer/agents/#try-json)
+[Compare both clients](https://dattadhebe.github.io/ape/agents/#contract) · [Inspect the numeric results](results.json) · [Try the filter](https://dattadhebe.github.io/ape/agents/#try-json)
 
 | Local client | Raw → pipeline passes by repeat | Total | Estimated cost per correct delivery | Decision |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ The primary comparison uses all ten tasks. A separate sensitivity check excludes
 
 ## What happened with ordinary requests?
 
-The [experimental detector](../../../profiles/delivery.mjs) checked the wording before applying the same filter. It selected none of the ten requests, leaving the original results unchanged. In an [independent check](../../../test/fixtures/raw-object-intent.json) it missed all 12 explicit requests and correctly skipped 28 unclear or unrelated ones. It remains disabled. The [automatic comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/#automatic) uses the same 60 inferences as the fixed pipeline. The two views do not count as 120 attempts.
+The [experimental detector](../../../profiles/delivery.mjs) checked the wording before applying the same filter. It selected none of the ten requests, leaving the original results unchanged. In an [independent check](../../../test/fixtures/raw-object-intent.json) it missed all 12 explicit requests and correctly skipped 28 unclear or unrelated ones. It remains disabled. The [automatic comparison](https://dattadhebe.github.io/ape/agents/#automatic) uses the same 60 inferences as the fixed pipeline. The two views do not count as 120 attempts.
 
 ## Try a project with a fixed output contract
 
@@ -31,7 +31,7 @@ Use this only for a workflow in which the receiving program always requires one 
 From the root of a trusted Git project with the [standard rules](../../../AGENTS.md) installed, use a full repository checkout, Node.js 22 or 24, Git, the native client and local Ollama. The launcher starts an isolated loopback server, so make sure `ollama` is on PATH and the model is installed. Adjust the relative path to your checkout.
 
 ```sh
-node ../agent-prompt-engineer/objects.mjs codex
+node ../ape/objects.mjs codex
 ```
 
 Enter an independent task, for example “Extract the product and count as a JSON object with fields product and count. The order contains 6 lamps.” Use `/exit` to finish. You can also pipe one multiline request to the command. The reply goes to standard output. Token counts and the decision go to standard error. The benchmark included a warmup. This command skips it, so a single cold request can cost more than the measured average.
@@ -59,7 +59,7 @@ This corrects the local transport on **both** sides of this comparison. The olde
 
 ## Reproduce the comparison
 
-The [commit before collection](https://github.com/DattaDhebe/agent-prompt-engineer/commit/edc81d446a213c58412271667bf51f5b86e783e1) fixes the [ten tasks](tasks.json), [protocol](plan.json), [filter](../../../profiles/json-object.mjs), [detector](../../../profiles/delivery.mjs), client and grading code. We used the same local model, default reasoning settings and disabled shell and network tools for each consumer within a client.
+The [commit before collection](https://github.com/DattaDhebe/ape/commit/edc81d446a213c58412271667bf51f5b86e783e1) fixes the [ten tasks](tasks.json), [protocol](plan.json), [filter](../../../profiles/json-object.mjs), [detector](../../../profiles/delivery.mjs), client and grading code. We used the same local model, default reasoning settings and disabled shell and network tools for each consumer within a client.
 
 1. Verify the published scores offline with `node eval/agent/delivery/run.mjs verify` from this repository. It checks the source hashes, run order, token counts, developer block count and paired outcomes. This reconstructs the estimates from numeric results. Raw replies are absent.
 2. Optionally run `node eval/agent/delivery/roles.mjs` to check the local provider. This sends twelve small synthetic requests and one template check to the local service on port 11434. On a version without render-only support the last request may generate one token. These diagnostics are separate from the study and are unnecessary for normal use.

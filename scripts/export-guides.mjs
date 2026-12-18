@@ -2,8 +2,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { reviewedPrompts } from './export-prompts.mjs';
 
-const site = 'https://dattadhebe.github.io/agent-prompt-engineer/';
-const repo = 'https://github.com/DattaDhebe/agent-prompt-engineer';
+const site = 'https://dattadhebe.github.io/ape/';
+const repo = 'https://github.com/DattaDhebe/ape';
 const guides = {
   tickets: {
     path: 'support-ticket-routing',

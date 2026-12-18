@@ -1,8 +1,14 @@
-# Agent Prompt Engineer
+# APE · Agent Prompt Engineer
 
-[![Tests](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/agent-prompt-engineer/#setup) · [Compare results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) · [MIT license](LICENSE)
+[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#setup) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE)
 
 **Set up your coding agent once. Then describe the change in your own words.**
+
+```sh
+npx --ignore-scripts DattaDhebe/ape setup
+```
+
+Run this once at the root of a trusted project. It previews changes before writing. For a pinned build or a client without a terminal, [choose your agent](https://dattadhebe.github.io/ape/#setup).
 
 > Fix the Save button so a double-click sends just one request. Let me retry if saving fails.
 
@@ -10,7 +16,7 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ## Get started with any coding agent
 
-**[Choose your agent and copy the setup message →](https://dattadhebe.github.io/agent-prompt-engineer/#setup)**
+**[Choose your agent and copy the setup message →](https://dattadhebe.github.io/ape/#setup)**
 
 1. Open the project you want to change. Paste the setup message into your coding agent. It needs terminal access, Node.js 22 or 24 and Git for this route.
 2. Review the proposed files and approve the changes. The agent runs a file check.
@@ -23,18 +29,18 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ```text
 Run this preview in the project root.
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent all --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent all --dry-run
 Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
 </details>
 
-### Set up from a terminal
+### Pin a specific build
 
 Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#2680125f447ed2efab705186da1d44bb115dfb77 setup
+npx --ignore-scripts github:DattaDhebe/ape#2680125f447ed2efab705186da1d44bb115dfb77 setup
 ```
 
 | Agent | Setup option | Project file |
@@ -55,6 +61,12 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 
 The one-time message and terminal options were inspired by [REA’s setup flow](https://rea.tools/get-started/).
 
+### Try it on a tiny project
+
+[Download the Save button exercise](https://dattadhebe.github.io/ape/save-button.zip) or [inspect the two files](examples/save-button). Unzip in an empty folder outside your other projects. Run `node check.mjs` with Node.js 22 or 24. The starter sends two requests and fails. Set up APE, start a fresh agent session and give it the Save request above. Have it edit only `save.mjs`. Run the same check to verify the result.
+
+To compare token use, try the same request in a separate untouched copy without APE. Use the same agent, model, tools and settings. Record usage through the first passing check, including failed attempts. Keep failures visible. One example cannot establish typical savings.
+
 ## Optional local launcher
 
 For read-only experiments, use the [general instructions](#automatic-setup) with the launcher below. The coding setup above works directly in your usual agent without Ollama.
@@ -62,21 +74,21 @@ For read-only experiments, use the [general instructions](#automatic-setup) with
 **Use the local launcher with Ollama.** After setup, choose one command in your trusted Git project. You need the native client and a local copy of `qwen2.5-coder:7b`. No separate checkout is needed.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 ask codex
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 ask claude
+npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 ask codex
+npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 ask claude
 ```
 
-Try “A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.” The [verified launcher](eval/agent/automatic/README.md#run-it-locally) recognizes requests for one raw JSON object and can remove an unwanted Markdown fence without another model call. [Try the detection rule in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#raw).
+Try “A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.” The [verified launcher](eval/agent/automatic/README.md#run-it-locally) recognizes requests for one raw JSON object and can remove an unwanted Markdown fence without another model call. [Try the detection rule in your browser](https://dattadhebe.github.io/ape/agents/#raw).
 
 Each line starts an independent read-only turn. Paste the relevant data or code. For repository edits, start your regular agent in the project with the installed rules. Append `--full` to the launcher command for unchanged replies, or type `/exit` to finish.
 
 ## Measure your own tasks
 
-Use a trusted Git project with the instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. The commands below use the [tested launcher build](https://github.com/DattaDhebe/agent-prompt-engineer/commit/9aa95ff8435333d0d96614e310eb8da0fb1132f0). The v0.6.0 installer predates these flags.
+Use a trusted Git project with the instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. The commands below use the [tested launcher build](https://github.com/DattaDhebe/ape/commit/9aa95ff8435333d0d96614e310eb8da0fb1132f0). The v0.6.0 installer predates these flags.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#9aa95ff8435333d0d96614e310eb8da0fb1132f0 ask codex --track
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#9aa95ff8435333d0d96614e310eb8da0fb1132f0 ask claude --4b --track
+npx --ignore-scripts github:DattaDhebe/ape#9aa95ff8435333d0d96614e310eb8da0fb1132f0 ask codex --track
+npx --ignore-scripts github:DattaDhebe/ape#9aa95ff8435333d0d96614e310eb8da0fb1132f0 ask claude --4b --track
 ```
 
 Ask one question per line. Check the answer against your acceptance criteria. Type `/pass` or `/fail` to finish that task. Use `/retry` to mark the current attempt as failed and repeat the same question in a fresh turn. `/exit` ends the session. You can omit `--track` to skip ratings.
@@ -94,17 +106,17 @@ If one task passes immediately and another passes on a retry, the summary shows 
 
 The original prompt returned `login`. The revised one returned `billing`. Across 15 synthetic tickets, the revised prompt passed 15 checks, up from 13, and used **28.65% fewer tokens** before setup costs on one local model. [See the measurements and limitations](eval/README.md).
 
-[![Ticket routing example showing the prompt, test input and recorded answers](docs/preview.png)](https://dattadhebe.github.io/agent-prompt-engineer/prompts/support-ticket-routing/)
+[![Ticket routing example showing the prompt, test input and recorded answers](docs/preview.png)](https://dattadhebe.github.io/ape/prompts/support-ticket-routing/)
 
 Pick a prompt and check three replies from your own model. Each page includes the original wording, the revised prompt and the answer key.
 
 | Try it | What can go wrong |
 | --- | --- |
-| [Route support tickets](https://dattadhebe.github.io/agent-prompt-engineer/prompts/support-ticket-routing/) | A refund request asks the model to choose the wrong queue. |
-| [Classify product reviews](https://dattadhebe.github.io/agent-prompt-engineer/prompts/product-review-sentiment/) | An opening complaint hides a positive verdict. |
-| [Find the first failing test](https://dattadhebe.github.io/agent-prompt-engineer/prompts/first-failing-test/) | A warning quotes an earlier failure. |
+| [Route support tickets](https://dattadhebe.github.io/ape/prompts/support-ticket-routing/) | A refund request asks the model to choose the wrong queue. |
+| [Classify product reviews](https://dattadhebe.github.io/ape/prompts/product-review-sentiment/) | An opening complaint hides a positive verdict. |
+| [Find the first failing test](https://dattadhebe.github.io/ape/prompts/first-failing-test/) | A warning quotes an earlier failure. |
 
-The checker runs in your browser. **Copy score** includes only the task title, counts and repo link. [Browse all 28 recorded examples](https://dattadhebe.github.io/agent-prompt-engineer/#prompts/tickets) or [share a failure with an anonymized example](https://github.com/DattaDhebe/agent-prompt-engineer/issues/new?template=prompt-case.md).
+The checker runs in your browser. **Copy score** includes only the task title, counts and repo link. [Browse all 28 recorded examples](https://dattadhebe.github.io/ape/#prompts/tickets) or [share a failure with an anonymized example](https://github.com/DattaDhebe/ape/issues/new?template=prompt-case.md).
 
 If this saves you time, **star the repository** so other developers can find it.
 
@@ -118,7 +130,7 @@ These earlier general-purpose instructions include reusable prompt templates. Ch
 | [Claude Code](https://code.claude.com/docs/en/memory#agentsmd) | [CLAUDE.md](CLAUDE.md) imports the same rules with `@AGENTS.md`. |
 | [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | [GEMINI.md](GEMINI.md) imports `@./AGENTS.md`. |
 | [VS Code with Copilot](https://code.visualstudio.com/docs/agent-customization/custom-instructions) | Use the project’s `AGENTS.md` when supported, or the Copilot-only install below. |
-| Other agents | Use a client that reads project instructions. For attachment-only chats, attach [AGENTS.md](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/AGENTS.md) and tell the assistant to follow it. |
+| Other agents | Use a client that reads project instructions. For attachment-only chats, attach [AGENTS.md](https://github.com/DattaDhebe/ape/releases/latest/download/AGENTS.md) and tell the assistant to follow it. |
 
 A GitHub connection can give an agent access to files without making this repository its active workspace. Open the repo itself or install the files in the project where the agent works. Check for disabled project instructions, higher-priority overrides and existing local rules if behavior differs.
 
@@ -126,15 +138,15 @@ A GitHub connection can give an agent access to files without making this reposi
 
 ### Use in your own project
 
-[Download the small ZIP](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip) and place `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the top of your project. Merge existing instructions instead of replacing them. Start a new agent session. No need to copy this repo’s examples, website or tests.
+[Download the small ZIP](https://github.com/DattaDhebe/ape/releases/latest/download/agent-instructions.zip) and place `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the top of your project. Merge existing instructions instead of replacing them. Start a new agent session. No need to copy this repo’s examples, website or tests.
 
 The [npx](https://docs.npmjs.com/cli/v11/commands/npx/) command above runs the [installer](install.mjs) from the tagged GitHub project. Append `--dry-run` to preview changes or `--check` to verify files. If you prefer to inspect the source locally, run these commands from the directory containing your project and replace `my-project` with its folder name.
 
 ```sh
-git clone --branch v0.6.0 --depth 1 https://github.com/DattaDhebe/agent-prompt-engineer.git
-node agent-prompt-engineer/install.mjs --target my-project --dry-run
-node agent-prompt-engineer/install.mjs --target my-project
-node agent-prompt-engineer/install.mjs --target my-project --check
+git clone --branch v0.6.0 --depth 1 https://github.com/DattaDhebe/ape.git
+node ape/install.mjs --target my-project --dry-run
+node ape/install.mjs --target my-project
+node ape/install.mjs --target my-project --check
 ```
 
 Matching files stay unchanged. Conflicts stop the installation. The read-only `--check` command also works after a manual merge. It detects missing files and differing instructions. It cannot confirm what a running agent loaded.
@@ -144,7 +156,7 @@ Matching files stay unchanged. Conflicts stop the installation. The read-only `-
 In a trusted project, preview which files would change. Check the [shared rule](AGENTS.md) against your project conventions before applying it. Close other editors that might save those files during setup.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target . --merge --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 --target . --merge --dry-run
 ```
 
 Remove `--dry-run` to apply. The installer appends a marked block to each guide that needs it and creates missing guides. It reuses active imports. If `AGENTS.md` already has its own rules, new Claude and Gemini guidance uses the shared line directly to avoid importing unrelated instructions. Run the command with `--check` in place of `--merge`, then open a fresh agent session.
@@ -152,7 +164,7 @@ Remove `--dry-run` to apply. The installer appends a marked block to each guide 
 To undo, preview the restoration and remove `--dry-run` when ready.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target . --undo-merge --dry-run
+npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 --target . --undo-merge --dry-run
 ```
 
 Undo restores original bytes and removes files created by the merge. Use the same installer version. Automatic undo stops if any of the three guides has changed. Review the diff manually in that case. Merging requires regular unlinked UTF-8 files within 32 KiB after setup, no nonempty Codex override and no concurrent edits. Keep a backup or use version control. Recovery from a write failure is best effort.
@@ -172,7 +184,7 @@ For a single integration, append one of these options to the command. Use the sa
 | `--mode skill` | `.agents/skills/agent-prompt-engineer/` | You want prompt editing on demand in Codex |
 | `--mode claude` | `.claude/skills/agent-prompt-engineer/` | You want prompt editing on demand in Claude Code |
 
-**Try the skill.** In Codex, ask “Use `$agent-prompt-engineer` to shorten this prompt while preserving every exception.” In [Claude Code](https://code.claude.com/docs/en/skills), try `/agent-prompt-engineer` followed by the task. The [skill ZIP](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-prompt-engineer.zip) works with [Agent Skills](https://agentskills.io/specification) clients. These modes leave always-on project rules unchanged.
+**Try the skill.** In Codex, ask “Use `$agent-prompt-engineer` to shorten this prompt while preserving every exception.” In [Claude Code](https://code.claude.com/docs/en/skills), try `/agent-prompt-engineer` followed by the task. The [skill ZIP](https://github.com/DattaDhebe/ape/releases/latest/download/agent-prompt-engineer.zip) works with [Agent Skills](https://agentskills.io/specification) clients. These modes leave always-on project rules unchanged.
 
 ### Install the on-demand plugin
 
@@ -181,14 +193,14 @@ Choose one method for the same prompt-editing skill. The plugin uses this reposi
 **[Codex CLI](https://developers.openai.com/plugins/build/plugins#how-local-marketplaces-work)**
 
 ```sh
-codex plugin marketplace add DattaDhebe/agent-prompt-engineer
+codex plugin marketplace add DattaDhebe/ape
 codex plugin add agent-prompt-engineer@dattadhebe-skills
 ```
 
 **[Claude Code](https://code.claude.com/docs/en/plugins/publish#publish-through-your-own-marketplace)** (2.1.292 or later)
 
 ```sh
-claude plugin install agent-prompt-engineer --marketplace DattaDhebe/agent-prompt-engineer
+claude plugin install agent-prompt-engineer --marketplace DattaDhebe/ape
 ```
 
 Start a fresh session. In Codex, select the installed skill from the skills picker. In Claude Code, use `/agent-prompt-engineer:agent-prompt-engineer`. Try “Turn this into one reusable prompt. Extract the owner and deadline from meeting notes as JSON. Use null for missing fields.”
@@ -198,7 +210,7 @@ Start a fresh session. In Codex, select the installed skill from the skills pick
 With Node.js 22.20 or newer, install the on-demand skill for both clients in the current project. Review the destinations and any conflicts before confirming.
 
 ```sh
-npx --ignore-scripts skills@1.11.0 add DattaDhebe/agent-prompt-engineer@v0.6.0 --skill agent-prompt-engineer -a codex claude-code --copy
+npx --ignore-scripts skills@1.11.0 add DattaDhebe/ape@v0.6.0 --skill agent-prompt-engineer -a codex claude-code --copy
 ```
 
 The [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) can also write `skills-lock.json`. Its [telemetry](https://github.com/vercel-labs/skills#telemetry) can be disabled with `DISABLE_TELEMETRY=1`.
@@ -221,43 +233,43 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 
 ## Reduce token costs
 
-**What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/agent-prompt-engineer/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
+**What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/ape/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
 
-**Does one code repair reminder help?** [Compare the three roles](https://dattadhebe.github.io/agent-prompt-engineer/agents/#lean) across [576 local attempts](eval/agent/lean/README.md). With discounted cache reads, estimated cost per correct extraction fell 81.6% in Codex and 48.3% in Claude Code. Both held at 18/24 extractions. Writing accuracy fell in both, so this role stays off.
+**Does one code repair reminder help?** [Compare the three roles](https://dattadhebe.github.io/ape/agents/#lean) across [576 local attempts](eval/agent/lean/README.md). With discounted cache reads, estimated cost per correct extraction fell 81.6% in Codex and 48.3% in Claude Code. Both held at 18/24 extractions. Writing accuracy fell in both, so this role stays off.
 
-**Can the agent learn from past mistakes?** [Try the feedback rule with your own scores](https://dattadhebe.github.io/agent-prompt-engineer/agents/#revision). In [576 local attempts](eval/agent/revision/README.md), the revised setup improved extraction and classification over the standard role in both clients. Most of the gain came from shortening the instructions. Adding reminders cost Claude Code five passes compared with the short role alone. Both clients keep their standard role.
+**Can the agent learn from past mistakes?** [Try the feedback rule with your own scores](https://dattadhebe.github.io/ape/agents/#revision). In [576 local attempts](eval/agent/revision/README.md), the revised setup improved extraction and classification over the standard role in both clients. Most of the gain came from shortening the instructions. Adding reminders cost Claude Code five passes compared with the short role alone. Both clients keep their standard role.
 
-**Can the agent choose when to shorten its instructions?** [Try the café ticket or paste your own request](https://dattadhebe.github.io/agent-prompt-engineer/agents/#dispatch). The experimental rule picked four of 32 tasks. Claude Code passed 41/96 attempts with each setup. One ticket accounted for all three extra extraction passes. Writing and code scores fell. [Two Codex calls ended without usage data](eval/agent/dispatch/README.md), so its total cost is unknown.
+**Can the agent choose when to shorten its instructions?** [Try the café ticket or paste your own request](https://dattadhebe.github.io/ape/agents/#dispatch). The experimental rule picked four of 32 tasks. Claude Code passed 41/96 attempts with each setup. One ticket accounted for all three extra extraction passes. Writing and code scores fell. [Two Codex calls ended without usage data](eval/agent/dispatch/README.md), so its total cost is unknown.
 
-**Would a smaller model cost less per correct answer?** [Compare model prices and shorter instructions](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route) using [432 local attempts](eval/agent/route/README.md). In a [192-attempt Claude Code follow-up](https://dattadhebe.github.io/agent-prompt-engineer/agents/#confirm), a shorter role helped code repair but reduced writing accuracy. The launcher keeps the standard instructions.
+**Would a smaller model cost less per correct answer?** [Compare model prices and shorter instructions](https://dattadhebe.github.io/ape/agents/#route) using [432 local attempts](eval/agent/route/README.md). In a [192-attempt Claude Code follow-up](https://dattadhebe.github.io/ape/agents/#confirm), a shorter role helped code repair but reduced writing accuracy. The launcher keeps the standard instructions.
 
-**Would your agent remember the right command?** [Try the project memory and retry preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#work). Change a simulated lockfile or repeat a failed command. The [study](eval/agent/work/README.md) found missed questions and missed stalls, so both experiments stay off.
+**Would your agent remember the right command?** [Try the project memory and retry preview](https://dattadhebe.github.io/ape/agents/#work). Change a simulated lockfile or repeat a failed command. The [study](eval/agent/work/README.md) found missed questions and missed stalls, so both experiments stay off.
 
 **How do other tools compare?** [Check the cost and accuracy evidence](eval/agent/comparisons.md) for TokenEconomizer, Parsec, RTK and other approaches. Compare the cost of a correct result and check how often each tool solved the task.
 
-**Which checks would your request trigger?** [Try the local selector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#checks) and enter your token prices. The [new experiment](eval/agent/checks/README.md) cut estimated Codex spending by 65.7% on 72 attempts per setup. Extraction and classification improved, but repairs and writing lost accuracy. Claude Code had one unmetered failure. The experiment stays off in both clients.
+**Which checks would your request trigger?** [Try the local selector](https://dattadhebe.github.io/ape/agents/#checks) and enter your token prices. The [new experiment](eval/agent/checks/README.md) cut estimated Codex spending by 65.7% on 72 attempts per setup. Extraction and classification improved, but repairs and writing lost accuracy. Claude Code had one unmetered failure. The experiment stays off in both clients.
 
-**How much does a shorter role save at your prices?** [Enter your token rates](https://dattadhebe.github.io/agent-prompt-engineer/agents/#common) to reprice 288 attempts. With discounted cache reads, Codex used 64.6% fewer trial tokens and spent an estimated 18.7% less. Claude Code spent an estimated 47.8% less but passed fewer tasks overall. Both clients lost correct classifications in round two. [The shared role stays off](eval/agent/common/README.md).
+**How much does a shorter role save at your prices?** [Enter your token rates](https://dattadhebe.github.io/ape/agents/#common) to reprice 288 attempts. With discounted cache reads, Codex used 64.6% fewer trial tokens and spent an estimated 18.7% less. Claude Code spent an estimated 47.8% less but passed fewer tasks overall. Both clients lost correct classifications in round two. [The shared role stays off](eval/agent/common/README.md).
 
-**Can shorter instructions help fix code?** In [384 local attempts](eval/agent/brief/README.md), Codex passed **5 → 12 of 24** JavaScript repairs. Estimated cost per correct repair fell 62.5% with discounted cache reads. Half the repairs still failed. Claude Code lost a correct repair in one repeat. A [Codex follow-up](eval/agent/solo/README.md) stopped during warmup and found two mistakes in the rule for choosing shorter instructions. [Try both experimental rules](https://dattadhebe.github.io/agent-prompt-engineer/agents/#brief). Both stay off in the regular launcher.
+**Can shorter instructions help fix code?** In [384 local attempts](eval/agent/brief/README.md), Codex passed **5 → 12 of 24** JavaScript repairs. Estimated cost per correct repair fell 62.5% with discounted cache reads. Half the repairs still failed. Claude Code lost a correct repair in one repeat. A [Codex follow-up](eval/agent/solo/README.md) stopped during warmup and found two mistakes in the rule for choosing shorter instructions. [Try both experimental rules](https://dattadhebe.github.io/ape/agents/#brief). Both stay off in the regular launcher.
 
-**Can a pasted table skip a model call?** [Try a single-value lookup](https://dattadhebe.github.io/agent-prompt-engineer/agents/#records) in your browser. The rule answered four of 18 tasks locally without a model. In Claude Code, estimated cost per success fell 25.6%, but accuracy dropped in one repeat. Codex had an unmetered failure. [Automatic lookup stays off](eval/agent/records/README.md).
+**Can a pasted table skip a model call?** [Try a single-value lookup](https://dattadhebe.github.io/ape/agents/#records) in your browser. The rule answered four of 18 tasks locally without a model. In Claude Code, estimated cost per success fell 25.6%, but accuracy dropped in one repeat. Codex had an unmetered failure. [Automatic lookup stays off](eval/agent/records/README.md).
 
-**Can one call handle several requests?** In [288 task evaluations](eval/agent/batch/README.md), grouping short requests cut total trial tokens by **36.8% for Codex** and **32.1% for Claude Code**. Both clients got fewer code repairs right on the first try. A separate language test found seven requests the detector incorrectly marked as safe to group. Grouping stays disabled. [Compare calls, retries and accuracy](https://dattadhebe.github.io/agent-prompt-engineer/agents/#batch).
+**Can one call handle several requests?** In [288 task evaluations](eval/agent/batch/README.md), grouping short requests cut total trial tokens by **36.8% for Codex** and **32.1% for Claude Code**. Both clients got fewer code repairs right on the first try. A separate language test found seven requests the detector incorrectly marked as safe to group. Grouping stays disabled. [Compare calls, retries and accuracy](https://dattadhebe.github.io/ape/agents/#batch).
 
 **Does your task need raw JSON?** On 16 new requests repeated three times, [automatic delivery](eval/agent/automatic/README.md) increased first-pass results from **20 to 37 of 48** for Codex and **4 to 34 of 48** for Claude Code. Estimated cost per correct delivery fell 45.9% and 88.2% respectively. The same model replies went to both consumers. The improvement came entirely from formatting, with identical total spend and token use.
 
-**Can a better prompt save enough?** [Try the accuracy calculator](https://dattadhebe.github.io/agent-prompt-engineer/agents/#decision) or run `node eval/agent/preflight.mjs` offline. In our classification test the new rule added an example only to requests that already passed. It missed all 25 errors across the two baselines. The rule stays disabled. [Check your own baseline before paying for another run](eval/agent/README.md#screen-a-candidate-offline).
+**Can a better prompt save enough?** [Try the accuracy calculator](https://dattadhebe.github.io/ape/agents/#decision) or run `node eval/agent/preflight.mjs` offline. In our classification test the new rule added an example only to requests that already passed. It missed all 25 errors across the two baselines. The rule stays disabled. [Check your own baseline before paying for another run](eval/agent/README.md#screen-a-candidate-offline).
 
-**How much is a cache hit worth?** [Try different cache prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#recheck) on 192 new extraction attempts. Codex improved from 31/48 to 34/48. Estimated cost per correct answer fell 68.4% with a 90% read discount and just 9.1% at full price. Claude Code fell from 27/48 to 25/48. The [follow-up](eval/agent/recheck/README.md) missed the target set for the [first study](eval/agent/prefix/README.md). Both clients keep their original cache settings.
+**How much is a cache hit worth?** [Try different cache prices](https://dattadhebe.github.io/ape/agents/#recheck) on 192 new extraction attempts. Codex improved from 31/48 to 34/48. Estimated cost per correct answer fell 68.4% with a 90% read discount and just 9.1% at full price. Claude Code fell from 27/48 to 25/48. The [follow-up](eval/agent/recheck/README.md) missed the target set for the [first study](eval/agent/prefix/README.md). Both clients keep their original cache settings.
 
-**Does your program always expect one JSON object?** In an earlier study, an [opt-in local pipeline](eval/agent/delivery/README.md#try-a-project-with-a-fixed-output-contract) removed a single Markdown fence around a valid object. Codex delivered **29/30 correct answers, up from 12/30**. Estimated cost per correct delivery fell **58.6%** at identical total token use and spend. Claude Code improved from 1/30 to 30/30, but two repeats had zero baseline passes, so its cost comparison is inconclusive. The earlier detector missed all ten tasks and stays off. [Try the fixed filter](https://dattadhebe.github.io/agent-prompt-engineer/agents/#try-json).
+**Does your program always expect one JSON object?** In an earlier study, an [opt-in local pipeline](eval/agent/delivery/README.md#try-a-project-with-a-fixed-output-contract) removed a single Markdown fence around a valid object. Codex delivered **29/30 correct answers, up from 12/30**. Estimated cost per correct delivery fell **58.6%** at identical total token use and spend. Claude Code improved from 1/30 to 30/30, but two repeats had zero baseline passes, so its cost comparison is inconclusive. The earlier detector missed all ten tasks and stays off. [Try the fixed filter](https://dattadhebe.github.io/ape/agents/#try-json).
 
-**Already have a long project guide?** The [local client](eval/agent/context/README.md) tests whether it can skip unrelated reference sections for ordinary requests. In our [project guide test](https://dattadhebe.github.io/agent-prompt-engineer/agents/#context), input tokens fell 21.9% with Codex and 14.1% with Claude Code. Too few answers were correct to establish cost savings per success. The earlier Codex runs also used a local model template that [omitted developer instructions](eval/agent/delivery/README.md#how-we-checked-the-instructions). The client now preserves those instructions on the tested setup and keeps the full guide unless your own project passes its checks.
+**Already have a long project guide?** The [local client](eval/agent/context/README.md) tests whether it can skip unrelated reference sections for ordinary requests. In our [project guide test](https://dattadhebe.github.io/ape/agents/#context), input tokens fell 21.9% with Codex and 14.1% with Claude Code. Too few answers were correct to establish cost savings per success. The earlier Codex runs also used a local model template that [omitted developer instructions](eval/agent/delivery/README.md#how-we-checked-the-instructions). The client now preserves those instructions on the tested setup and keeps the full guide unless your own project passes its checks.
 
-**Without a model** — [Open the browser editor](https://dattadhebe.github.io/agent-prompt-engineer/) or [download the offline HTML](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
+**Without a model** — [Open the browser editor](https://dattadhebe.github.io/ape/) or [download the offline HTML](https://github.com/DattaDhebe/ape/releases/latest/download/prompt-workbench.html). Review common English wording changes, build templates and compare costs using your own token counts. The editor runs locally and measures characters. Token counts depend on the model.
 
-**Will a rewrite pay off?** [Try the calculator with nine new tickets](https://dattadhebe.github.io/agent-prompt-engineer/#savings/triage-holdout). The original routed 8/9 correctly and the rewrite routed 9/9 on one local model. After the rewrite and two rounds of testing, 100 more tickets would cost **2,083 extra tokens**. At 200 tickets the projected saving is **1,617 tokens**.
+**Will a rewrite pay off?** [Try the calculator with nine new tickets](https://dattadhebe.github.io/ape/#savings/triage-holdout). The original routed 8/9 correctly and the rewrite routed 9/9 on one local model. After the rewrite and two rounds of testing, 100 more tickets would cost **2,083 extra tokens**. At 200 tickets the projected saving is **1,617 tokens**.
 
 Recheck those answers and change `--uses` to your expected volume. Run this offline from a clone of the repository with Node.js 22 or 24.
 
@@ -290,4 +302,4 @@ These are development examples from one model. The optimizer requires every cand
 
 ## Contribute
 
-Run `node --test` for the offline checks. [Share an anonymized failure](https://github.com/DattaDhebe/agent-prompt-engineer/issues/new?template=prompt-case.md) or [contribute an example in your language](CONTRIBUTING.md).
+Run `node --test` for the offline checks. [Share an anonymized failure](https://github.com/DattaDhebe/ape/issues/new?template=prompt-case.md) or [contribute an example in your language](CONTRIBUTING.md).

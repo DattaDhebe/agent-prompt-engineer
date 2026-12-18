@@ -1,12 +1,12 @@
 # Cost per successful task
 
-[Compare the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) from 4,797 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
+[Compare the results](https://dattadhebe.github.io/ape/agents/) from 4,797 recorded single-turn replies, plus three attempted requests with missing usage, 288 grouped and individual task evaluations and 216 evaluations of tasks over pasted records. Codex CLI and Claude Code used local Ollama models. Each prompt comparison holds the model fixed. These measurements cannot predict the bill or accuracy of a hosted model.
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
 ## One reminder for function-only repairs
 
-[Compare all three roles](https://dattadhebe.github.io/agent-prompt-engineer/agents/#lean) or [reproduce the 576 attempts](lean/README.md). On 32 new tasks, adding just the repair reminder to a short role produced no extra correct repairs in either client. It changed classification scores in opposite directions.
+[Compare all three roles](https://dattadhebe.github.io/ape/agents/#lean) or [reproduce the 576 attempts](lean/README.md). On 32 new tasks, adding just the repair reminder to a short role produced no extra correct repairs in either client. It changed classification scores in opposite directions.
 
 | Client | Standard → short → revised passes / 96 | What happened compared with standard |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Both clients kept 18/24 correct extractions under every setup. Against standard 
 
 ## Learning from previous attempts
 
-[Compare the standard, short and revised roles](https://dattadhebe.github.io/agent-prompt-engineer/agents/#revision) or [reproduce the 576-attempt study](revision/README.md). All setups used the same local Qwen3 4B Instruct model. The revision rule selected fixed reminders from earlier code and writing scores. It needed no model call and received no user text.
+[Compare the standard, short and revised roles](https://dattadhebe.github.io/ape/agents/#revision) or [reproduce the 576-attempt study](revision/README.md). All setups used the same local Qwen3 4B Instruct model. The revision rule selected fixed reminders from earlier code and writing scores. It needed no model call and received no user text.
 
 | Client | Standard → short → revised passes / 96 | Why the revised setup stays off |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Against standard instructions, both clients cleared the 30% cost and first-pass 
 
 ## Choosing shorter instructions by task
 
-[Try the offline selector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#dispatch) or [inspect the 346 replies and two interrupted attempts](dispatch/README.md). On Qwen3 4B Instruct, the selector changed four of 32 requests. Claude Code passed 41/96 attempts in both setups. Estimated cost per success fell 4.8% with discounted reads. A single café ticket accounted for the three additional extraction passes, while writing lost one pass and unchanged repairs lost two. Codex completed one paired round. The full comparison is inconclusive.
+[Try the offline selector](https://dattadhebe.github.io/ape/agents/#dispatch) or [inspect the 346 replies and two interrupted attempts](dispatch/README.md). On Qwen3 4B Instruct, the selector changed four of 32 requests. Claude Code passed 41/96 attempts in both setups. Estimated cost per success fell 4.8% with discounted reads. A single café ticket accounted for the three additional extraction passes, while writing lost one pass and unchanged repairs lost two. Codex completed one paired round. The full comparison is inconclusive.
 
 A [learned selector](general/README.md) recognized 47 of 64 eligible requests on a separate panel, up from 26 with fixed rules. Both selected two unsupported requests. Additional safeguards missed six cases on the next panel, so the runner stopped before making any calls. The launcher keeps its standard role.
 
@@ -36,19 +36,19 @@ A [learned selector](general/README.md) recognized 47 of 64 eligible requests on
 
 ## Same-model savings and a separate model switch
 
-[Compare 432 local attempts](route/README.md) or [try the price slider](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route). On Qwen3 4B Instruct, Claude Code passed 36/72 attempts with both the standard and shorter role. Estimated cost per success fell by 41.8% to 54.2% across all four workloads at discounted cache prices. Only 3/18 repairs passed. Codex passed 26 → 31 of 72 attempts overall, but its writing score declined and no repairs passed. The launcher stays unchanged.
+[Compare 432 local attempts](route/README.md) or [try the price slider](https://dattadhebe.github.io/ape/agents/#route). On Qwen3 4B Instruct, Claude Code passed 36/72 attempts with both the standard and shorter role. Estimated cost per success fell by 41.8% to 54.2% across all four workloads at discounted cache prices. Only 3/18 repairs passed. Codex passed 26 → 31 of 72 attempts overall, but its writing score declined and no repairs passed. The launcher stays unchanged.
 
-In a [separate 192-attempt follow-up](confirm/README.md), Claude Code improved on code repair and classification, held steady on extraction and lost three writing passes. [Inspect all three repeats](https://dattadhebe.github.io/agent-prompt-engineer/agents/#confirm). Estimated cost per successful writing task fell 28.0% with discounted reads and 29.6% with full-price input. The writing regression rules out the shorter role for general use.
+In a [separate 192-attempt follow-up](confirm/README.md), Claude Code improved on code repair and classification, held steady on extraction and lost three writing passes. [Inspect all three repeats](https://dattadhebe.github.io/ape/agents/#confirm). Estimated cost per successful writing task fell 28.0% with discounted reads and 29.6% with full-price input. The writing regression rules out the shorter role for general use.
 
 ## Project commands and repeated failures
 
-[Try the memory and retry preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#work). Across [144 command attempts](work/README.md), Codex improved from 0 to 4 exact command-only answers in 36 attempts. Claude Code improved from 0 to 1. Both baseline costs per success are undefined. Neither result supports a savings claim.
+[Try the memory and retry preview](https://dattadhebe.github.io/ape/agents/#work). Across [144 command attempts](work/README.md), Codex improved from 0 to 4 exact command-only answers in 36 attempts. Claude Code improved from 0 to 1. Both baseline costs per success are undefined. Neither result supports a savings claim.
 
 A separate diagnostic recognized 8 of 20 stalls with no false alarms on 28 controls. Claude Code received the warning on its third repeated failure in a scripted native session. The isolated Codex session rejected the commands before execution. Both helpers remain experimental.
 
 ## Automatic task checks
 
-[Try the local selector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#checks) and compare [275 recorded replies and an interrupted call](checks/README.md). Both clients used a shorter role in the experimental setup. A classifier added a fixed reminder on six of 24 tasks. Codex also used a stable path with a fresh empty home.
+[Try the local selector](https://dattadhebe.github.io/ape/agents/#checks) and compare [275 recorded replies and an interrupted call](checks/README.md). Both clients used a shorter role in the experimental setup. A classifier added a fixed reminder on six of 24 tasks. Codex also used a stable path with a fresh empty home.
 
 Codex passed 18 → 20 of 72 tasks. With discounted cache reads, estimated cost per correct extraction fell 88.9% and classification fell 83.4%. Repairs fell from 2/18 to 0/18 and writing fell from 8/18 to 3/18. Claude Code passed 12 → 16 of 48 tasks on two completed pairs. A failure in the other baseline left full cost unknown. Keep the standard role in both clients.
 
@@ -56,11 +56,11 @@ Codex passed 18 → 20 of 72 tasks. With discounted cache reads, estimated cost 
 
 In [288 attempts](common/README.md), a short read-only role applied to every request. Codex improved from 20 to 23 first passes out of 72. Claude Code fell from 25 to 23. Estimated trial spending fell 18.7% and 47.8% respectively at the discounted cache rate. Neither client qualified across all four workloads. Claude Code repairs alone cleared the accuracy and cost checks with a 57.2% reduction per correct repair. Both clients lost classifications in round two, and Claude Code writing dropped from 5/18 to 2/18.
 
-[Try your own prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#common) to include all failures and measured warmup costs in each 200-task projection. The same role applies to every workload. It stays disabled.
+[Try your own prices](https://dattadhebe.github.io/ape/agents/#common) to include all failures and measured warmup costs in each 200-task projection. The same role applies to every workload. It stays disabled.
 
 ## Shorter agent instructions
 
-We used the clients' own options to replace the built-in role on selected read-only requests. In [384 attempts](brief/README.md), only Codex code fixes cleared the checks. First passes rose from 5/24 to 12/24 and estimated cost per correct repair fell 62.5% with discounted reads. Claude Code repairs rose from 11/24 to 13/24 overall, with a loss in the first repeat. Writing fell from 5/24 to 3/24 in Claude Code. The regular launcher keeps its default role. [Try the experimental selector and compare all four workloads](https://dattadhebe.github.io/agent-prompt-engineer/agents/#brief).
+We used the clients' own options to replace the built-in role on selected read-only requests. In [384 attempts](brief/README.md), only Codex code fixes cleared the checks. First passes rose from 5/24 to 12/24 and estimated cost per correct repair fell 62.5% with discounted reads. Claude Code repairs rose from 11/24 to 13/24 overall, with a loss in the first repeat. Writing fell from 5/24 to 3/24 in Claude Code. The regular launcher keeps its default role. [Try the experimental selector and compare all four workloads](https://dattadhebe.github.io/ape/agents/#brief).
 
 In the [repair-only follow-up](solo/README.md), Codex passed 2/12 baseline tasks before the candidate warmup timed out. The comparison is inconclusive. A language check found two false selections. On a further 48 requests, a stricter rule reduced false selections from 10 to 2 but recognized only one of 16 valid repairs. Both rules remain disabled.
 
@@ -68,7 +68,7 @@ In the [repair-only follow-up](solo/README.md), Codex passed 2/12 baseline tasks
 
 The [first study](prefix/README.md) started the server with an empty cache before each repeat. In 240 attempts, only **Codex extraction** passed the cost and accuracy checks at both prices, rising from 6 to 9 correct answers out of 15. Claude Code writing fell from three correct answers to one. Every other comparison lost a pass or had no successes in at least one repeat.
 
-The [independent extraction study](recheck/README.md) added 192 attempts. Both setups again used the same automatic JSON formatter. Codex improved from 31/48 to 34/48, but estimated savings fell to 9.1% at full input prices. Claude Code dropped from 27/48 to 25/48. Neither cache change qualifies. [Compare the studies at different cache prices](https://dattadhebe.github.io/agent-prompt-engineer/agents/#recheck).
+The [independent extraction study](recheck/README.md) added 192 attempts. Both setups again used the same automatic JSON formatter. Codex improved from 31/48 to 34/48, but estimated savings fell to 9.1% at full input prices. Claude Code dropped from 27/48 to 25/48. Neither cache change qualifies. [Compare the studies at different cache prices](https://dattadhebe.github.io/ape/agents/#recheck).
 
 ## JavaScript repair requests
 
@@ -83,23 +83,23 @@ Each screen used different requests. Neither advanced to model calls or changed 
 
 ## Single-value lookups
 
-The [record lookup study](records/README.md) cut model calls from 54 to 42 per client in the completed blocks. Claude Code passed 32 → 34 tasks overall but fell from 12 → 10 in one repeat. An earlier Codex call failed with unknown usage. Automatic lookup stays disabled. [Try the conversion check](https://dattadhebe.github.io/agent-prompt-engineer/agents/#records) and see how a request for a weekday differs from a request for a date.
+The [record lookup study](records/README.md) cut model calls from 54 to 42 per client in the completed blocks. Claude Code passed 32 → 34 tasks overall but fell from 12 → 10 in one repeat. An earlier Codex call failed with unknown usage. Automatic lookup stays disabled. [Try the conversion check](https://dattadhebe.github.io/ape/agents/#records) and see how a request for a weekday differs from a request for a date.
 
 Coverage varied sharply with wording. The first [table rule](table/README.md) answered 1/12 new tasks, the [second rule](lookup/README.md) deferred all 16 and a separate [broader rule](pasted/README.md) answered 4/20. These offline screens used different questions. They have no measured cost comparisons.
 
 ## Grouped requests
 
-The [grouping experiment](batch/README.md) used 236 measured calls, including two retries. Codex went from 72 to 45 calls and Claude Code from 72 to 47. Both clients lost a first-pass code repair. Codex classification cleared the cost and accuracy thresholds, but the detector selected a request that depended on previous context. All grouping stays disabled. [Explore the results by workload](https://dattadhebe.github.io/agent-prompt-engineer/agents/#batch).
+The [grouping experiment](batch/README.md) used 236 measured calls, including two retries. Codex went from 72 to 45 calls and Claude Code from 72 to 47. Both clients lost a first-pass code repair. Codex classification cleared the cost and accuracy thresholds, but the detector selected a request that depended on previous context. All grouping stays disabled. [Explore the results by workload](https://dattadhebe.github.io/ape/agents/#batch).
 
 ## Automatic JSON delivery
 
-Both clients cleared the 30% threshold in the [new automatic JSON study](automatic/README.md). The detector selected 14 of 16 requests and stayed out of all 60 unrelated or ambiguous language checks. Codex passed 20 → 37 of 48 exact checks and Claude Code passed 4 → 34. Estimated cost per correct delivery fell 45.9% and 88.2% at unchanged total usage. Ten unwrapped replies still contained wrong answers. [Try the detector locally in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#raw) or [start a verified local session](automatic/README.md#run-it-locally).
+Both clients cleared the 30% threshold in the [new automatic JSON study](automatic/README.md). The detector selected 14 of 16 requests and stayed out of all 60 unrelated or ambiguous language checks. Codex passed 20 → 37 of 48 exact checks and Claude Code passed 4 → 34. Estimated cost per correct delivery fell 45.9% and 88.2% at unchanged total usage. Ten unwrapped replies still contained wrong answers. [Try the detector locally in your browser](https://dattadhebe.github.io/ape/agents/#raw) or [start a verified local session](automatic/README.md#run-it-locally).
 
 These gains apply to a specific local output format. The other workloads still lack consistent savings. The project installer remains unchanged.
 
 ## Classification with one example
 
-The [120-attempt study](decision/README.md) tested whether an automatic example helps an agent choose one label. The selector reached none of the 14 original Codex mistakes or the 11 Claude Code mistakes. All changes in first-pass accuracy came from requests that were identical across runs. [Explore the results](https://dattadhebe.github.io/agent-prompt-engineer/agents/#decision) and see how much accuracy would need to improve at the measured spending level.
+The [120-attempt study](decision/README.md) tested whether an automatic example helps an agent choose one label. The selector reached none of the 14 original Codex mistakes or the 11 Claude Code mistakes. All changes in first-pass accuracy came from requests that were identical across runs. [Explore the results](https://dattadhebe.github.io/ape/agents/#decision) and see how much accuracy would need to improve at the measured spending level.
 
 ## Screen a candidate offline
 
@@ -131,11 +131,11 @@ Use anonymous IDs, one row per task per repeat and disjoint token counts. Rates 
 
 Two new comparisons add **300 distinct attempts** on twenty tasks. Each client handled five code repairs, five extraction requests, five classification requests and five writing requests in three rotations. A [format detector](mixed/README.md) tried to identify the required reply format automatically. It recognized only two of the twenty requests. Claude Code passed 2/15 extraction checks originally and 7/15 after automatic formatting. Codex improved from 9/15 to 10/15. No other type of reply changed.
 
-We also [tested cache reuse](cache/README.md) while keeping every client home empty. The original Claude Code calls serve as the baseline for both comparisons. Codex has a separate baseline with background Git transfers disabled. The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse) shows why a smaller fresh-input count can coexist with a higher total token count. Adjust the cache price to see which results depend on a discount.
+We also [tested cache reuse](cache/README.md) while keeping every client home empty. The original Claude Code calls serve as the baseline for both comparisons. Codex has a separate baseline with background Git transfers disabled. The [interactive comparison](https://dattadhebe.github.io/ape/agents/#reuse) shows why a smaller fresh-input count can coexist with a higher total token count. Adjust the cache price to see which results depend on a discount.
 
 ## JSON in an installed project
 
-On [ten fresh extraction requests](delivery/README.md), a fixed JSON pipeline improved first-attempt delivery in Codex from 12/30 to 29/30. Estimated cost per correct delivery fell 58.6% overall and at least 40% in each repeat. Claude Code improved from 1/30 to 30/30, but two baseline repeats had zero successes. Its comparison is inconclusive. The [earlier automatic detector](https://dattadhebe.github.io/agent-prompt-engineer/agents/#automatic) missed every eligible request and stays off. [Try the opt-in pipeline](delivery/README.md#try-a-project-with-a-fixed-output-contract).
+On [ten fresh extraction requests](delivery/README.md), a fixed JSON pipeline improved first-attempt delivery in Codex from 12/30 to 29/30. Estimated cost per correct delivery fell 58.6% overall and at least 40% in each repeat. Claude Code improved from 1/30 to 30/30, but two baseline repeats had zero successes. Its comparison is inconclusive. The [earlier automatic detector](https://dattadhebe.github.io/ape/agents/#automatic) missed every eligible request and stays off. [Try the opt-in pipeline](delivery/README.md#try-a-project-with-a-fixed-output-contract).
 
 **Historical Codex results below have a limitation.** The local Qwen template omitted developer messages even when the CLI sent them. The [role check and adapter](delivery/README.md#how-we-checked-the-instructions) confirm the problem and preserve those instructions in the new project JSON study. The original counts remain available for reproducibility.
 
@@ -145,7 +145,7 @@ We ran [144 more attempts](context/results.json) with the same team handbook in 
 
 ## Raw JSON delivery
 
-A parser that expects one JSON object may reject a correct answer wrapped in Markdown. We [froze the filter and ten new requests](https://github.com/DattaDhebe/agent-prompt-engineer/commit/38b8ee8cc900c318b9b256b6554835da6b63c38c) before testing. Each agent made 30 attempts. Each response went to two consumers, one reading the original and one applying the [filter](../../profiles/json-object.mjs). Both had to deliver the exact object on the first try. The filter had no access to expected values.
+A parser that expects one JSON object may reject a correct answer wrapped in Markdown. We [froze the filter and ten new requests](https://github.com/DattaDhebe/ape/commit/38b8ee8cc900c318b9b256b6554835da6b63c38c) before testing. Each agent made 30 attempts. Each response went to two consumers, one reading the original and one applying the [filter](../../profiles/json-object.mjs). Both had to deliver the exact object on the first try. The filter had no access to expected values.
 
 | Client | Raw → filtered passes by repeat | Total | Estimated cost per correct delivery | Reduction |
 | --- | --- | ---: | ---: | ---: |
@@ -158,7 +158,7 @@ One of 27 unwrapped Claude Code replies and two of six unwrapped Codex replies s
 
 ### Use in an existing JSON pipeline
 
-[Try the filter in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#try-json) with an example or your own reply. It runs locally. Browser text boxes normalize line endings.
+[Try the filter in your browser](https://dattadhebe.github.io/ape/agents/#try-json) with an example or your own reply. It runs locally. Browser text boxes normalize line endings.
 
 From a checkout with Node.js 22 or 24, pipe the **answer text** through the filter before your existing parser. For example, in a shell with a configured [Claude Code print command](https://code.claude.com/docs/en/cli-reference), add the pipe once to a script that receives a task in `$request`.
 
@@ -172,7 +172,7 @@ Use this step only where one raw object is required. It reads one complete UTF-8
 
 ## Direct answers
 
-After seeing simulated tool calls and unwanted formatting in the first experiment, we [froze a one-line instruction and twelve fresh requests](https://github.com/DattaDhebe/agent-prompt-engineer/commit/bcf6ebc7a0c976759e7b3031c249c5dacc526f3d). Both agents loaded the instruction automatically in all 72 treatment trials. The same observer verified each original request, the tool definitions and one inference per attempt. A blinded reviewer scored the 30 distinct writing responses together.
+After seeing simulated tool calls and unwanted formatting in the first experiment, we [froze a one-line instruction and twelve fresh requests](https://github.com/DattaDhebe/ape/commit/bcf6ebc7a0c976759e7b3031c249c5dacc526f3d). Both agents loaded the instruction automatically in all 72 treatment trials. The same observer verified each original request, the tool definitions and one inference per attempt. A blinded reviewer scored the 30 distinct writing responses together.
 
 | Agent | Workload | Original → direct passes out of 9 | Estimated cost per success |
 | --- | --- | ---: | ---: |
@@ -204,7 +204,7 @@ The profile loaded in all 72 experimental trials. **Keep the original behavior o
 | Claude Code | Classification | 5 → 4 | $0.001505 → $0.001630 |
 | Claude Code | Writing | 5 → 3 | $0.001843 → $0.002708 |
 
-Every row represents nine attempts in each setup. Prices use observed cache counts. Improvements from zero passes are worth investigating, but there is no baseline cost per success in those rows. The [interactive comparison](https://dattadhebe.github.io/agent-prompt-engineer/agents/) shows the three repeats separately.
+Every row represents nine attempts in each setup. Prices use observed cache counts. Improvements from zero passes are worth investigating, but there is no baseline cost per success in those rows. The [interactive comparison](https://dattadhebe.github.io/ape/agents/) shows the three repeats separately.
 
 ## One relevant check
 
@@ -261,7 +261,7 @@ The [recorded result](feedback-results.json) was a rejection. Both prompts passe
 
 ## Original experiment
 
-The [protocol](plan.json) and [12 synthetic tasks](heldout.json) were [committed before collection](https://github.com/DattaDhebe/agent-prompt-engineer/commit/ac2fe4fead7c76d614c3cd153feae8fad766c680). The prompts, acceptance criteria, trial count and volume were fixed before seeing answers. The profile was written without access to the held-out questions or answers. Use separate development examples for future revisions.
+The [protocol](plan.json) and [12 synthetic tasks](heldout.json) were [committed before collection](https://github.com/DattaDhebe/ape/commit/ac2fe4fead7c76d614c3cd153feae8fad766c680). The prompts, acceptance criteria, trial count and volume were fixed before seeing answers. The profile was written without access to the held-out questions or answers. Use separate development examples for future revisions.
 
 Each arm ran 12 tasks three times in a rotating order. Every attempt used a new Git directory, agent home and CLI process. The baseline directory contained no project rules. The experimental arm used the actual installer to add a [short instruction file](../../profiles/routine.md) and its Claude Code import. The user request was unchanged. The agent selected the relevant check during generation. There was no separate model call to rewrite the request.
 

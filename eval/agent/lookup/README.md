@@ -4,7 +4,7 @@
 
 On [80 separate language checks](../../../test/fixtures/lookup-intent.json), it returned eight correct values from 30 eligible requests and left all 50 unsafe cases untouched. The [rule](../../../profiles/lookup.mjs) still depended heavily on specific word orders and an explicit instruction to give a bare value.
 
-We [froze the protocol](https://github.com/DattaDhebe/agent-prompt-engineer/commit/9b55e8196cb6898f8486c9e6eee6b51f343c6e4d) before screening. With no local completions, the original and candidate would both ask the model the same 48 questions in the same order. We stopped before making those calls. This experiment has no cost or agent accuracy estimate.
+We [froze the protocol](https://github.com/DattaDhebe/ape/commit/9b55e8196cb6898f8486c9e6eee6b51f343c6e4d) before screening. With no local completions, the original and candidate would both ask the model the same 48 questions in the same order. We stopped before making those calls. This experiment has no cost or agent accuracy estimate.
 
 Check the coverage and identical schedules offline with Node.js 22 or 24.
 

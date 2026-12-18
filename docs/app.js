@@ -174,7 +174,7 @@ function showPrompt() {
   const correct = key => task.cases.filter(c => c[key] === c.expected).length;
   text('accuracy', 'Checks passed  ' + correct('before') + '/' + task.cases.length +
     ' → ' + correct('after') + '/' + task.cases.length);
-  el('reportLink').href = 'https://github.com/DattaDhebe/agent-prompt-engineer/blob/main/eval/' + task.run + '-results.json';
+  el('reportLink').href = 'https://github.com/DattaDhebe/ape/blob/main/eval/' + task.run + '-results.json';
   text('batchInfo', 'Across ' + task.cases.length + ' cases the batch used ' + number(task.beforeTokens) +
     ' → ' + number(task.afterTokens) + ' tokens. Generation and testing cost ' + number(task.setup) +
     ' tokens, with estimated break-even at ' + task.breakEven + ' future uses.');

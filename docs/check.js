@@ -64,7 +64,7 @@
     const { correct, checked } = grade();
     if (report.disabled) return;
     return copy(title + '\n' + correct + '/' + checked + ' correct · ' + checked + '/' + trials.length +
-      ' checked\nhttps://github.com/DattaDhebe/agent-prompt-engineer');
+      ' checked\nhttps://github.com/DattaDhebe/ape');
   };
   form.onsubmit = event => event.preventDefault();
   form.oninput = () => {

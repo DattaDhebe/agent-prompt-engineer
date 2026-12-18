@@ -1,6 +1,6 @@
 # Can a single example improve label accuracy?
 
-**Keep the original request.** The [experimental rule](../../../profiles/decision.mjs) selected one of ten classification requests. Both agents answered that request correctly in every repeat, with and without the example. The selector missed every original error. [Explore the results and the accuracy needed for a saving](https://dattadhebe.github.io/agent-prompt-engineer/agents/#decision).
+**Keep the original request.** The [experimental rule](../../../profiles/decision.mjs) selected one of ten classification requests. Both agents answered that request correctly in every repeat, with and without the example. The selector missed every original error. [Explore the results and the accuracy needed for a saving](https://dattadhebe.github.io/ape/agents/#decision).
 
 | Agent | First passes out of 30 | Passes by repeat, out of 10 | Estimated cost per correct task | Change |
 | --- | ---: | --- | ---: | ---: |
@@ -34,7 +34,7 @@ Each client used 60 development calls and four warmups. The [aggregate usage](de
 
 ## What was fixed before the run
 
-We [froze the study](https://github.com/DattaDhebe/agent-prompt-engineer/commit/7e3a23b0848a70adb31b877b63fcb8f9f4eae3f4) before evaluating the [ten new synthetic requests](tasks.json) or [60 separate recognition checks](../../../test/fixtures/decision-intent.json). An independent review confirmed the ten answer keys and all intent labels. The detector recognized 6 of 24 eligible requests and changed none of the 36 unrelated or ambiguous requests. Results on these small English samples do not establish safety or coverage elsewhere.
+We [froze the study](https://github.com/DattaDhebe/ape/commit/7e3a23b0848a70adb31b877b63fcb8f9f4eae3f4) before evaluating the [ten new synthetic requests](tasks.json) or [60 separate recognition checks](../../../test/fixtures/decision-intent.json). An independent review confirmed the ten answer keys and all intent labels. The detector recognized 6 of 24 eligible requests and changed none of the 36 unrelated or ambiguous requests. Results on these small English samples do not establish safety or coverage elsewhere.
 
 - The [plan](plan.json) pins the model, clients, code and input files. Each block starts a fresh local single-lane Ollama server with a 12,288-token context and an empty Git project containing the installed instructions. Both setups retain the full guide and the Codex developer messages.
 - The runner uses Codex CLI 0.177.4 and Claude Code 2.1.351, both with local `qwen2.5-coder:7b` on Ollama 0.40.22. Each task starts a fresh read-only client. The model stays resident after the warmup. Order is original then automatic in Codex and automatic then original in Claude Code. Each repeat rotates the starting task.

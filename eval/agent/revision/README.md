@@ -1,6 +1,6 @@
 # Do short instructions improve when they use earlier scores?
 
-[Compare three setups or enter your own scores](https://dattadhebe.github.io/agent-prompt-engineer/agents/#revision) · [Frozen plan](plan.json) · [All 576 grades and token counts](results.json)
+[Compare three setups or enter your own scores](https://dattadhebe.github.io/ape/agents/#revision) · [Frozen plan](plan.json) · [All 576 grades and token counts](results.json)
 
 **Keep the standard role.** The revised setup improved extraction and classification in both clients. Codex lost one writing pass overall. Claude Code lost one repair in the second round. Neither client passed every requirement.
 
@@ -25,7 +25,7 @@ Codex had no correct standard repairs. Claude Code repairs saved only 9.0% in ro
 
 ## What did the feedback itself change?
 
-The short setup controls for the shared instructions and stable Codex path. Positive cost changes below mean a more expensive success with the revision. These are diagnostics. Switch the [demo](https://dattadhebe.github.io/agent-prompt-engineer/agents/#revision) to **Short → Revised** for every round, or **Standard → Short** to exclude feedback.
+The short setup controls for the shared instructions and stable Codex path. Positive cost changes below mean a more expensive success with the revision. These are diagnostics. Switch the [demo](https://dattadhebe.github.io/ape/agents/#revision) to **Short → Revised** for every round, or **Standard → Short** to exclude feedback.
 
 | Client and workload | Standard → short → revised passes / 24 | Short → revised cost change, discounted | Full price |
 | --- | --- | ---: | ---: |
@@ -66,11 +66,11 @@ The [local rule](../../../profiles/revision.mjs) reads first-pass counts from ea
 | [Codex](../route/README.md) | 0→0 of 18 | 7→6 of 18 | Return the requested function alone. Recheck the writing requirements. |
 | [Claude Code](../confirm/README.md) | 9→14 of 24 | 12→9 of 24 | Recheck the writing requirements. |
 
-The earlier trials informed development. Their scores are separate from this test. Every revised turn for a client gets the same [frozen wording](plan.json), including requests for extraction and classification. This lets us measure whether reminders for one task affect another. The [score preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#revision) can suggest different reminders from your own counts. It never estimates performance on your data.
+The earlier trials informed development. Their scores are separate from this test. Every revised turn for a client gets the same [frozen wording](plan.json), including requests for extraction and classification. This lets us measure whether reminders for one task affect another. The [score preview](https://dattadhebe.github.io/ape/agents/#revision) can suggest different reminders from your own counts. It never estimates performance on your data.
 
 ## What stayed fixed
 
-The [protocol commit](https://github.com/DattaDhebe/agent-prompt-engineer/commit/c9d8a5308fe714435921c6ef1fc67b519aedee2a) pinned the three setups and the scoring code before collection. We used the 32 ungraded requests from the [language study](../general/README.md) that stopped before any agent calls. These cases were held out of the feedback rule. No answers were reused.
+The [protocol commit](https://github.com/DattaDhebe/ape/commit/c9d8a5308fe714435921c6ef1fc67b519aedee2a) pinned the three setups and the scoring code before collection. We used the 32 ungraded requests from the [language study](../general/README.md) that stopped before any agent calls. These cases were held out of the feedback rule. No answers were reused.
 
 - Each client ran its standard role, the previous [short role](../common/role.mjs) and the revised role on the same 32 tasks in three rotated orders. The three setups each ran first, second and third once per client.
 - Both clients used local Qwen3 4B Instruct, pinned by digest, on Ollama 0.40.22. We matched Codex CLI 0.177.4 or Claude Code 2.1.351, reasoning defaults, tool definitions, original request, project guide and the automatic JSON delivery rule within a comparison.

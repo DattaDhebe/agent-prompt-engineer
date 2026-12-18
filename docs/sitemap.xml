@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dattadhebe.github.io/agent-prompt-engineer/</loc></url>
-  <url><loc>https://dattadhebe.github.io/agent-prompt-engineer/prompts/support-ticket-routing/</loc></url>
-  <url><loc>https://dattadhebe.github.io/agent-prompt-engineer/prompts/product-review-sentiment/</loc></url>
-  <url><loc>https://dattadhebe.github.io/agent-prompt-engineer/prompts/first-failing-test/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/prompts/support-ticket-routing/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/prompts/product-review-sentiment/</loc></url>
+  <url><loc>https://dattadhebe.github.io/ape/prompts/first-failing-test/</loc></url>
 </urlset>

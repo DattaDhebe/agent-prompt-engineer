@@ -2,7 +2,7 @@
 
 **Keep requests separate.** Grouping reduced total trial tokens by 36.8% for Codex and 32.1% for Claude Code. Both clients lost a first-pass code repair. The detector also selected seven requests that should have stayed separate. No workload cleared every check.
 
-[Compare both clients and pricing options](https://dattadhebe.github.io/agent-prompt-engineer/agents/#batch) · [Frozen plan](plan.json) · [Numeric results](results.json)
+[Compare both clients and pricing options](https://dattadhebe.github.io/ape/agents/#batch) · [Frozen plan](plan.json) · [Numeric results](results.json)
 
 ## Results
 
@@ -36,7 +36,7 @@ The next table compares **estimated cost per correct task**. Each workload has 1
 
 ## Method
 
-We [froze the rule, tasks and scoring](https://github.com/DattaDhebe/agent-prompt-engineer/commit/840010cf197c6f1d727e0b8dd89604c3521a96da) before collection. The [grouping rule](../../../profiles/batch.mjs) sees only the original text. In one trusted submission of six independent requests, it combines up to three adjacent requests of the same recognized type. Each original line stays intact inside a numbered prompt. A single response may expose information across tasks. Never combine submissions from different users, sessions or trust boundaries.
+We [froze the rule, tasks and scoring](https://github.com/DattaDhebe/ape/commit/840010cf197c6f1d727e0b8dd89604c3521a96da) before collection. The [grouping rule](../../../profiles/batch.mjs) sees only the original text. In one trusted submission of six independent requests, it combines up to three adjacent requests of the same recognized type. Each original line stays intact inside a numbered prompt. A single response may expose information across tasks. Never combine submissions from different users, sessions or trust boundaries.
 
 | Workload | Group sizes in each submission | Remaining single requests | Recognized on separate test | False selections |
 | --- | --- | ---: | ---: | ---: |

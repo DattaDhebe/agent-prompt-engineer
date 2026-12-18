@@ -14,9 +14,9 @@ const targets = {
   copilot: [copilot], cursor: [shared], windsurf: [shared], cline: [shared], opencode: [shared], agents: [shared],
 };
 const choices = Object.keys(targets).join(', ');
-const help = `Usage: agent-prompt-engineer setup [--agent NAME] [--target DIR] [--dry-run | --check | --yes]
-       agent-prompt-engineer setup --undo [--yes | --dry-run]
-       agent-prompt-engineer setup --print
+const help = `Usage: ape setup [--agent NAME] [--target DIR] [--dry-run | --check | --yes]
+       ape setup --undo [--yes | --dry-run]
+       ape setup --print
 
 Choose ${choices}.
 Use a trusted project root. The default is the current directory.

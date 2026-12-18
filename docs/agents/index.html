@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
   <title>Agent benchmarks · Agent Prompt Engineer</title>
   <meta name="description" content="Compare first-attempt accuracy and estimated cost per successful task for Codex and Claude Code on recorded local experiments.">
-  <link rel="canonical" href="https://dattadhebe.github.io/agent-prompt-engineer/agents/">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/agents/">
   <link rel="stylesheet" href="style.css">
   <script src="results.js" defer></script>
   <script src="route.js" defer></script>
@@ -21,7 +21,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
-    <nav><a href="../#savings">Cost calculator</a><a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent">View evidence ↗</a></nav>
+    <nav><a href="../#savings">Cost calculator</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent">View evidence ↗</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -79,7 +79,7 @@
   <section id="revision-info" hidden aria-labelledby="revision-title">
     <div class="heading">
       <h2 id="revision-title">Did the feedback help?</h2>
-      <a id="revision-link" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/revision">Read the study ↗</a>
+      <a id="revision-link" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/revision">Read the study ↗</a>
     </div>
     <div class="route-grid">
       <div>
@@ -124,7 +124,7 @@
   <section id="route-info" hidden aria-labelledby="route-title">
     <div class="heading">
       <h2 id="route-title">Which change are you testing?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/route">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/route">Read the study ↗</a>
     </div>
     <div class="route-grid">
       <div>
@@ -151,7 +151,7 @@
   <section id="try-work" hidden aria-labelledby="work-title">
     <div class="heading">
       <h2 id="work-title">When would the agent get a hint?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/work">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/work">Read the study ↗</a>
     </div>
     <p>Try two independent experiments. This preview uses a sample project. Everything stays in this tab, and no commands run.</p>
     <div class="pair">
@@ -201,7 +201,7 @@
   <section id="try-dispatch" hidden aria-labelledby="dispatch-title">
     <div class="heading">
       <h2 id="dispatch-title">When would the instructions change?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/dispatch">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/dispatch">Read the study ↗</a>
     </div>
     <p id="dispatch-help">Test the local selector on an example or paste a request. No model runs here. The text stays in this tab.</p>
     <div class="samples" role="group" aria-label="Request examples and controls">
@@ -244,7 +244,7 @@
       <p>Recognition and wrong picks come from the separate language screen. Trial uses count distinct requests that received new instructions in the agent comparison.</p>
       <h3>Did a learned selector help?</h3>
       <p>On another panel the rules recognized 26 of 64 eligible requests. A classifier trained on 633 examples recognized 47. Both made two wrong writing selections.</p>
-      <p>After adding safeguards, the classifier made six wrong selections in a fresh test. Every task type had at least one error. It stayed off and made no model calls. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/general">See the failed checks ↗</a></p>
+      <p>After adding safeguards, the classifier made six wrong selections in a fresh test. Every task type had at least one error. It stayed off and made no model calls. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/general">See the failed checks ↗</a></p>
       <h3>Could a local selector choose the short role?</h3>
       <p>Each selector faced a different set of 128 requests, with 16 eligible requests per task and 64 controls. The second selector also checked for a single output and concrete evidence in the request.</p>
       <div class="pair">
@@ -273,13 +273,13 @@
           </table>
         </div>
       </div>
-      <p>One wrong pick disabled a task. Both selectors failed in all four categories, stayed off and made no model calls. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/local">Review the local screens ↗</a></p>
+      <p>One wrong pick disabled a task. Both selectors failed in all four categories, stayed off and made no model calls. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/local">Review the local screens ↗</a></p>
     </details>
   </section>
   <section id="try-checks" hidden aria-labelledby="checks-title">
     <div class="heading">
       <h2 id="checks-title">Which check would this request get?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/checks">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/checks">Read the study ↗</a>
     </div>
     <p id="checks-help">Choose an example or edit the request. Your text stays in this tab and is never saved. This preview leaves Codex and Claude Code unchanged.</p>
     <div class="samples" role="group" aria-label="Request examples and controls">
@@ -311,7 +311,7 @@
   <section id="common-info" hidden aria-labelledby="common-title">
     <div class="heading">
       <h2 id="common-title">What changed across all 72 attempts?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/common">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/common">Read the study ↗</a>
     </div>
     <div class="common-summary">
       <div>
@@ -347,7 +347,7 @@
   </section>
   <section id="batch-info" hidden aria-labelledby="batch-title">
     <div class="heading"><h2 id="batch-title">Individual → grouped</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/batch">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/batch">Read the study ↗</a>
     </div>
     <dl id="batch-totals"></dl>
     <p id="batch-summary"></p>
@@ -355,7 +355,7 @@
   <section id="try-lookup" hidden aria-labelledby="lookup-title">
     <div class="heading">
       <h2 id="lookup-title">Can this request skip the model?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/records">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/records">Read the study ↗</a>
     </div>
     <p>Try the selected rule on one question and a JSON array. This preview stays in the tab. It never calls an agent or checks your project settings.</p>
     <label class="lookup-mode">Preview rule
@@ -392,7 +392,7 @@
   <section id="solo" hidden aria-labelledby="solo-title">
     <div class="heading">
       <h2 id="solo-title">Did the Codex repair result hold up?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/solo">Read the follow-up ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/solo">Read the follow-up ↗</a>
     </div>
     <div class="repair-study">
       <div>
@@ -413,7 +413,7 @@
   <section id="try-brief" hidden aria-labelledby="brief-title">
     <div class="heading">
       <h2 id="brief-title">Which instructions would the agent load?</h2>
-      <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/brief">Read the study ↗</a>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/brief">Read the study ↗</a>
     </div>
     <p>Preview the experimental selector. Nothing leaves this tab. The preview makes no model calls and changes no settings.</p>
     <div class="samples" aria-label="Sample requests">
@@ -479,9 +479,9 @@ function add(a,b) { return a-b; }</textarea>
         <tbody id="price-rows"></tbody>
       </table>
     </div>
-    <a id="cache-protocol" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/cache">Check the cache protocol ↗</a>
-    <a id="prefix-protocol" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/prefix" hidden>Read the fresh cache study ↗</a>
-    <a id="recheck-protocol" href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/recheck" hidden>Read the independent comparison ↗</a>
+    <a id="cache-protocol" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/cache">Check the cache protocol ↗</a>
+    <a id="prefix-protocol" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/prefix" hidden>Read the fresh cache study ↗</a>
+    <a id="recheck-protocol" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/recheck" hidden>Read the independent comparison ↗</a>
   </section>
   <section id="try-json" hidden aria-labelledby="try-title">
     <h2 id="try-title">Try the JSON filter</h2>
@@ -521,7 +521,7 @@ function add(a,b) { return a-b; }</textarea>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
     <p>The first fresh cache study used five tasks per workload. The follow-up used 16 new extraction tasks. Both preserved project and developer instructions. Each setup started each repeat with an empty cache and one warmup. Enabling the change for extraction requires both studies to pass with automatic JSON on both sides. Cache reads must increase and fresh input must fall overall and in every repeat. These results apply only to the local clients.</p>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
-    <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/delivery">Read the project study ↗</a></p>
+    <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/delivery">Read the project study ↗</a></p>
     <p>Earlier Codex runs used a local model template that omitted developer messages. Automatic JSON, the two project JSON views, Mixed requests, Classification example and Cache reuse preserve those instructions. Compare results only within an experiment. All four checks and One relevant check share a baseline. The first Claude Code baseline block had fewer cache hits.</p>
     <p>These are estimates in US dollars. We count failed requests and include one warmup per 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
     <p>Project guide used a new team handbook and an empty cache for every request. Its setup switch compares two estimates. One counts a warmup on each side. The other charges the optimizer for all 74 calibration calls for that client and charges the original setup nothing to start. Each workload is a separate 200-request projection.</p>
@@ -550,7 +550,7 @@ function add(a,b) { return a-b; }</textarea>
       <p class="gain" id="threshold" role="status"></p>
       <p id="scenario">This estimate holds spending fixed and preserves every original pass. Only mistakes on selected requests can improve. The recorded results stay unchanged.</p>
     </div>
-    <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent/decision">Check the classification study ↗</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/decision">Check the classification study ↗</a>
   </aside>
 </template>
 <template id="delivery">
@@ -558,7 +558,7 @@ function add(a,b) { return a-b; }</textarea>
     <h2 id="delivery-title">What the filter changed</h2>
     <p class="gain"></p>
     <p>A pipeline that needs one JSON object can remove a single Markdown fence. The filter leaves the contents untouched. It cannot fix missing fields or wrong values.</p>
-    <a href="https://github.com/DattaDhebe/agent-prompt-engineer/tree/main/eval/agent#use-in-an-existing-json-pipeline">Add it to a pipeline ↗</a>
+    <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent#use-in-an-existing-json-pipeline">Add it to a pipeline ↗</a>
   </aside>
 </template>
 <template id="workload">

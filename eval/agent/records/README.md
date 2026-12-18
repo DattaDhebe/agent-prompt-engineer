@@ -2,7 +2,7 @@
 
 **Keep automatic lookups disabled.** The rule answered four of 18 distinct questions locally, all correctly. Every other question went to the same model with the original instructions. Claude Code missed the cost threshold and lost accuracy in one repeat. An interrupted Codex run left an unknown charge, so its total saving is inconclusive.
 
-[Try a lookup and a conversion in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#records) · [Frozen plan](plan.json) · [Completed blocks](results.json) · [Interrupted attempt](interruption.json)
+[Try a lookup and a conversion in your browser](https://dattadhebe.github.io/ape/agents/#records) · [Frozen plan](plan.json) · [Completed blocks](results.json) · [Interrupted attempt](interruption.json)
 
 ## What changed
 
@@ -21,7 +21,7 @@ There were 54 task evaluations in each completed block. The original used 54 mod
 
 ### Trial usage
 
-Totals include cache reads. Trial spending excludes warmup. The cost per success above includes one warmup at 200 projected tasks per setup. The [dashboard](https://dattadhebe.github.io/agent-prompt-engineer/agents/#records) lets you reprice all input at the fresh rate.
+Totals include cache reads. Trial spending excludes warmup. The cost per success above includes one warmup at 200 projected tasks per setup. The [dashboard](https://dattadhebe.github.io/ape/agents/#records) lets you reprice all input at the fresh rate.
 
 | Client and setup | Fresh input | Cached input | Output | Trial tokens | Trial cost | Warmup |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -44,13 +44,13 @@ The [measured rule](../../../profiles/records.mjs) checks a user's question agai
 
 On [100 independent language checks](../../../test/fixtures/records-intent.json), the rule recognized three of 40 eligible questions and left all 60 other requests untouched. Many people asked a direct question without explicitly describing the answer format. The rule deferred most of those questions.
 
-A later review found a different problem. Asking for a date as a weekday could produce the stored date. An [extra check](../../../profiles/literal.mjs) now catches requests involving conversions and field metadata in the browser preview. We [froze it](https://github.com/DattaDhebe/agent-prompt-engineer/commit/892075fadee50b72423bcd3bdec228bc44d31278) before testing [50 new cases](../../../test/fixtures/lookup-transformations.json) that all require deferral. The original rule incorrectly selected one. The extra check rejected all 50. It left all 118 earlier decisions and returned values unchanged. It has no independent live cost comparison.
+A later review found a different problem. Asking for a date as a weekday could produce the stored date. An [extra check](../../../profiles/literal.mjs) now catches requests involving conversions and field metadata in the browser preview. We [froze it](https://github.com/DattaDhebe/ape/commit/892075fadee50b72423bcd3bdec228bc44d31278) before testing [50 new cases](../../../test/fixtures/lookup-transformations.json) that all require deferral. The original rule incorrectly selected one. The extra check rejected all 50. It left all 118 earlier decisions and returned values unchanged. It has no independent live cost comparison.
 
 A [broader language experiment](../pasted/README.md) recognized more formatting variations and still deferred 16 of 20 new tasks. Only the measured comparison above has live model usage.
 
 ## Reproduce
 
-We [froze the study](https://github.com/DattaDhebe/agent-prompt-engineer/commit/bc1cdcc256962e589f5ccad7bc38d527977037bb) before measurement. Earlier table and lookup cases were development material. The [18 new tasks](tasks.json) used three rotations with a different starting question each time. Each block started with a cold local server and one warmup, then retained the loaded model. Cache usage can diverge after local completions. Each inference used a fresh read-only client home, the same installed instructions and the same verified local model, developer adapter and tool definitions. See the [base plan](../plan.json) for versions. We attempted Codex original then lookup and Claude Code lookup then original, followed by the recovery runs described above.
+We [froze the study](https://github.com/DattaDhebe/ape/commit/bc1cdcc256962e589f5ccad7bc38d527977037bb) before measurement. Earlier table and lookup cases were development material. The [18 new tasks](tasks.json) used three rotations with a different starting question each time. Each block started with a cold local server and one warmup, then retained the loaded model. Cache usage can diverge after local completions. Each inference used a fresh read-only client home, the same installed instructions and the same verified local model, developer adapter and tool definitions. See the [base plan](../plan.json) for versions. We attempted Codex original then lookup and Claude Code lookup then original, followed by the recovery runs described above.
 
 The rule saw only the current request. We compared each result with the exact string in the answer key, trimming outer whitespace on model replies. All failures and deferrals count. The offline review rebuilds local decisions from the frozen data and checks every model call's position and usage. The final evidence check adds the interruption and safety results to the original block scores.
 

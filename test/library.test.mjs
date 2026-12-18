@@ -30,7 +30,7 @@ test('the demo uses the installed rules and current reviewed examples', () => {
 });
 
 test('share links can only name public tools and tasks', () => {
-  const base = 'https://dattadhebe.github.io/agent-prompt-engineer/';
+  const base = 'https://dattadhebe.github.io/ape/';
   for (const { id } of library) assert.equal(demoLink('prompts', id), base + '#prompts/' + id);
   for (const id of ['builder', 'savings']) assert.equal(demoLink(id, 'private'), base + '#' + id);
   for (const id of [undefined, 'tickets/secret', 'reviews?draft=private', 'logs#private', 'private']) {

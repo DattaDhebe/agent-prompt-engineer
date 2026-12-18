@@ -24,6 +24,7 @@ const dir = await mkdtemp(join(tmpdir(), 'ape-package-'));
 try {
   const root = join(dir, 'package');
   await cp(src, root, { recursive: true });
+  assert.equal(manifest.bin.ape, manifest.bin['agent-prompt-engineer']);
   const cli = join(root, manifest.bin['agent-prompt-engineer']);
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });

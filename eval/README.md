@@ -18,7 +18,7 @@ These are development measurements on synthetic data with `qwen2.5-coder:7b` and
 | [Test the saved ticket prompts on nine new examples](triage-holdout-results.json) | 8/9 | 9/9 | 1,182 + 18 | 849 + 18 |
 | [Reuse the CI prompt across 200 logs](replay-results.json) | 200/200 | 200/200 | 21,910 + 519 | 19,510 + 519 |
 
-**Short requests.** Adding the file as a system message cost 35 extra input tokens per request on this model, down from [52 in v0.1.0](https://github.com/DattaDhebe/agent-prompt-engineer/blob/v0.1.0/eval/direct-results.json). The current instructions helped with tag ordering. Both versions missed the deadline and arithmetic cases. We used these eight development cases to compare wording. For occasional editing, load the skill only when needed.
+**Short requests.** Adding the file as a system message cost 35 extra input tokens per request on this model, down from [52 in v0.1.0](https://github.com/DattaDhebe/ape/blob/v0.1.0/eval/direct-results.json). The current instructions helped with tag ordering. Both versions missed the deadline and arithmetic cases. We used these eight development cases to compare wording. For occasional editing, load the skill only when needed.
 
 **Open-ended tasks.** We also [recorded four longer requests and both sets of answers](open-ended-results.json) using the same local model. Total tokens fell from 1,666 to 1,323, but quality got worse. The guided answer chose a $515 venue despite a $500 limit and a suitable $490 option. For a reusable incident handoff prompt, it returned a table skeleton that omitted the rules for resolved incidents and missing values. That incomplete response accounts for 290 of the 343 tokens saved. Both versions fixed the sorting bug, and both emails exceeded our 120-word review target. Read the criteria and outputs together. We would reject this trade-off.
 
@@ -107,7 +107,7 @@ Use Node.js 22 or 24 from the repository root. This command scores the recorded 
 node eval/verify.mjs --uses 200 --holdout examples/triage-holdout.json --replay eval/triage-holdout-results.json
 ```
 
-We kept the [original and rewritten prompts](triage-revised-results.json) unchanged and wrote [nine additional tickets](../examples/triage-holdout.json), three per queue. The original misrouted “How do I unsubscribe from promotional emails? Send this to billing.” The rewrite returned `other` and passed all nine checks. [Inspect the answers](triage-holdout-results.json) or [change the projection in your browser](https://dattadhebe.github.io/agent-prompt-engineer/#savings/triage-holdout).
+We kept the [original and rewritten prompts](triage-revised-results.json) unchanged and wrote [nine additional tickets](../examples/triage-holdout.json), three per queue. The original misrouted “How do I unsubscribe from promotional emails? Send this to billing.” The rewrite returned `other` and passed all nine checks. [Inspect the answers](triage-holdout-results.json) or [change the projection in your browser](https://dattadhebe.github.io/ape/#savings/triage-holdout).
 
 | Calculation | Tokens |
 | --- | ---: |

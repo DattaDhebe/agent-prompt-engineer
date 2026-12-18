@@ -16,7 +16,7 @@ function codingSetupFor(agent) {
     agents: 'AGENTS.md',
   };
   if (!Object.hasOwn(files, agent)) throw new Error('Unknown coding agent');
-  const command = 'npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent ' + agent;
+  const command = 'npx --ignore-scripts github:DattaDhebe/ape#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent ' + agent;
   const message = [
     'Run this preview in the project root.',
     command + ' --dry-run',
@@ -36,7 +36,7 @@ function setupFor(mode, version, step = 'preview') {
     'local-codex': ['codex', 'agent-instructions.zip'],
     'local-claude': ['claude', 'agent-instructions.zip'],
   };
-  const repo = 'DattaDhebe/agent-prompt-engineer';
+  const repo = 'DattaDhebe/ape';
   const base = 'npx --ignore-scripts github:' + repo + '#v' + version;
   if (mode === 'merge') {
     const choices = {
@@ -77,7 +77,7 @@ function setupFor(mode, version, step = 'preview') {
 }
 
 function demoLink(tool, taskId) {
-  const base = 'https://dattadhebe.github.io/agent-prompt-engineer/';
+  const base = 'https://dattadhebe.github.io/ape/';
   if (tool === 'prompts' && ['tickets', 'logs', 'reviews'].includes(taskId)) return base + '#prompts/' + taskId;
   if (tool === 'savings' && presets().some(item => item.run === taskId)) return base + '#savings/' + taskId;
   if (tool === 'builder' || tool === 'savings') return base + '#' + tool;

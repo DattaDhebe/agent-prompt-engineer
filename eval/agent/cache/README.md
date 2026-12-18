@@ -2,7 +2,7 @@
 
 **Keep the regular launcher.** Codex reused more input, but its first-pass count dropped from 23 to 22 out of 60. Claude Code passed 19 → 20. It had fewer cache reads and lost both of its classification passes. No workload met all the requirements for adoption.
 
-[Change the cache price](https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse) · [Inspect the measurements](results.json) · [Read the frozen plan](plan.json)
+[Change the cache price](https://dattadhebe.github.io/ape/agents/#reuse) · [Inspect the measurements](results.json) · [Read the frozen plan](plan.json)
 
 ## What changed
 
@@ -42,7 +42,7 @@ The default local launcher continues to use independent random paths. A cache di
 
 ## Protocol and limitations
 
-We [froze the comparison](https://github.com/DattaDhebe/agent-prompt-engineer/commit/092dc3781c6f2fac75ed08f888dc8047eee26aff) after seeing cache counts in the mixed experiment and before inspecting grades or answers. During the first study, process metadata showed background Git fetches of a public OpenAI catalog from temporary Codex homes. Some requests took minutes to finish. Before starting the cache comparison we [amended the plan](https://github.com/DattaDhebe/agent-prompt-engineer/commit/e1d8ffad7615c2d6695dda11eb17f62fc63ef856) and restricted [Git transports](https://git-scm.com/docs/git) in the isolated Codex child. The user's Git configuration stays unchanged.
+We [froze the comparison](https://github.com/DattaDhebe/ape/commit/092dc3781c6f2fac75ed08f888dc8047eee26aff) after seeing cache counts in the mixed experiment and before inspecting grades or answers. During the first study, process metadata showed background Git fetches of a public OpenAI catalog from temporary Codex homes. Some requests took minutes to finish. Before starting the cache comparison we [amended the plan](https://github.com/DattaDhebe/ape/commit/e1d8ffad7615c2d6695dda11eb17f62fc63ef856) and restricted [Git transports](https://git-scm.com/docs/git) in the isolated Codex child. The user's Git configuration stays unchanged.
 
 Both Codex arms use that restriction. We collected a **separate** Codex control to keep them matched. Claude Code was unchanged and shares the [original mixed control](../mixed/results.json). The 180 new attempts consist of the new Codex control and both stable-path arms. With the 60 shared Claude Code attempts, this comparison covers 240 scored calls. Warmups are additional and are charged once per arm over 200 projected future requests.
 
@@ -54,6 +54,6 @@ For a given client, workload and price, the 30% test requires lower or equal fir
 
 ## Verify or collect
 
-Run `node eval/agent/cache/report.mjs verify` offline from the repository root. It checks the frozen inputs, client settings, trial order, all usage records, both sets of scores and the shared baseline. The [public results](results.json) omit generated answers. Use the [slider](https://dattadhebe.github.io/agent-prompt-engineer/agents/#reuse) to change the price of a cache read while holding the measured attempts, fresh input rate, output rate and setup charge fixed.
+Run `node eval/agent/cache/report.mjs verify` offline from the repository root. It checks the frozen inputs, client settings, trial order, all usage records, both sets of scores and the shared baseline. The [public results](results.json) omit generated answers. Use the [slider](https://dattadhebe.github.io/ape/agents/#reuse) to change the price of a cache read while holding the measured attempts, fresh input rate, output rate and setup charge fixed.
 
 To collect both studies from scratch, follow the [joint instructions](../mixed/README.md#reproduce-both-comparisons). The cache command also accepts `control`, `codex` or `claude` for individual blocks. The control block is the random-path Codex run. The other two are stable-path runs. Do not combine partial or interrupted runs with complete ones.

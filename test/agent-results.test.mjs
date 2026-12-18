@@ -19,7 +19,7 @@ test('shared browser cards reproduce all three independently scored prefix compa
 
 test('the demo includes all twenty-three comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
-  assert.match(await read('docs/index.html'), /agent-prompt-engineer\/agents\//);
+  assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
   for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean']) {
     assert.ok(html.includes('value="' + variant + '"'));

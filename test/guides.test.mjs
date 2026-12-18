@@ -6,7 +6,7 @@ import { reviewedPrompts } from '../scripts/export-prompts.mjs';
 
 const docs = new URL('../docs/', import.meta.url);
 const read = name => readFileSync(new URL(name, docs), 'utf8').replaceAll('\r\n', '\n');
-const base = 'https://dattadhebe.github.io/agent-prompt-engineer/';
+const base = 'https://dattadhebe.github.io/ape/';
 const decode = text => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"')
   .replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 

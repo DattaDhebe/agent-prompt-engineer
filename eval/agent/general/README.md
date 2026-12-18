@@ -2,7 +2,7 @@
 
 **More matches, too many incorrect changes.** The classifier improved recognition from 26 to 47 of 64 eligible requests on a direct comparison. It still made two incorrect selections. After we added safeguards, a fresh screen caught at least one error in every task family. The runner disabled all four families before inference.
 
-[Open the selector preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#dispatch) · [Read the protocol](plan.json) · [Check the local model](../../../profiles/intent-model.mjs)
+[Open the selector preview](https://dattadhebe.github.io/ape/agents/#dispatch) · [Read the protocol](plan.json) · [Check the local model](../../../profiles/intent-model.mjs)
 
 ## Compare on the same requests
 

@@ -1,6 +1,6 @@
 # When should an agent shorten its instructions?
 
-[Try the café ticket](https://dattadhebe.github.io/agent-prompt-engineer/agents/#dispatch) · [Frozen design](https://github.com/DattaDhebe/agent-prompt-engineer/commit/b836d2ffc2bc03ce34991dd9648084f3e4b1ca27) · [Per-attempt results](results.json)
+[Try the café ticket](https://dattadhebe.github.io/ape/agents/#dispatch) · [Frozen design](https://github.com/DattaDhebe/ape/commit/b836d2ffc2bc03ce34991dd9648084f3e4b1ca27) · [Per-attempt results](results.json)
 
 **Keep the standard role.** The selector changed just four of 32 requests. Claude Code passed 41/96 attempts in each setup. Estimated cost per success fell **4.8%** overall at discounted cache prices and **5.7%** at full prices. Writing lost a pass. Two Codex interruptions left total cost unknown. Neither client met the [30% goal](../../../GOAL.md).
 

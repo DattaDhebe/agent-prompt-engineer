@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const script = readFileSync(new URL('../docs/check.js', import.meta.url), 'utf8');
 const publicText = 'FAIL one\nFAIL two <retry> & notes';
-const expectedReport = 'CI logs\n2/3 correct · 3/3 checked\nhttps://github.com/DattaDhebe/agent-prompt-engineer';
+const expectedReport = 'CI logs\n2/3 correct · 3/3 checked\nhttps://github.com/DattaDhebe/ape';
 
 function page(clipboard = true) {
   const writes = [], selections = [];

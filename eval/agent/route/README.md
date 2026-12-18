@@ -1,6 +1,6 @@
 # Does the smaller model make each success cheaper?
 
-[Explore cost and accuracy](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route) · [Study plan](plan.json) · [Public results](results.json)
+[Explore cost and accuracy](https://dattadhebe.github.io/ape/agents/#route) · [Study plan](plan.json) · [Public results](results.json)
 
 **Claude Code on Qwen3 4B Instruct passed the first same-model comparison.** Shortening the agent role lowered estimated cost per correct answer by 41.8% to 54.2% across the four workloads with discounted cache reads. Both setups passed 36/72 attempts. Code repair remained weak. Just one of six functions passed, three times. The [independent follow-up](../confirm/README.md) lost three writing passes, so the launcher retains the standard role.
 
@@ -25,7 +25,7 @@ In Claude Code, the same repairs, extractions and labels passed in both setups. 
 
 ## Switching from 7B to 4B with standard instructions
 
-Changing models alone did not meet the 30% goal at equal token rates in any workload across all repeats. These are **hypothetical price ceilings** for 4B as a percentage of the 7B rates, rounded down to one decimal place. The first number is for 30% savings, the second for 50%. The [interactive view](https://dattadhebe.github.io/agent-prompt-engineer/agents/#route) lets you try different rates under “Switch models”.
+Changing models alone did not meet the 30% goal at equal token rates in any workload across all repeats. These are **hypothetical price ceilings** for 4B as a percentage of the 7B rates, rounded down to one decimal place. The first number is for 30% savings, the second for 50%. The [interactive view](https://dattadhebe.github.io/ape/agents/#route) lets you try different rates under “Switch models”.
 
 | Client and workload | 7B → 4B passes / 18 | Discounted reads · 30% / 50% | Full price · 30% / 50% |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Three blinded AI reviewers agreed on all four criteria for 93 of 94 distinct wri
 
 ## How to reproduce the comparison
 
-The [frozen study](https://github.com/DattaDhebe/agent-prompt-engineer/commit/4cff88265ff4f19a983836c4cdb6bd426779bc42) defines the tasks, three setups, scoring script and decision before collection. The [original model](../plan.json) and [second model](plan.json) are pinned by digest. We used Codex CLI 0.177.4, Claude Code 2.1.351 and Ollama 0.40.22. Each client names the actual local model on the request.
+The [frozen study](https://github.com/DattaDhebe/ape/commit/4cff88265ff4f19a983836c4cdb6bd426779bc42) defines the tasks, three setups, scoring script and decision before collection. The [original model](../plan.json) and [second model](plan.json) are pinned by digest. We used Codex CLI 0.177.4, Claude Code 2.1.351 and Ollama 0.40.22. Each client names the actual local model on the request.
 
 | Setup | Model | Agent role | Client home |
 | --- | --- | --- | --- |

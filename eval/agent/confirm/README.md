@@ -2,7 +2,7 @@
 
 **Keep the standard role.** The [first comparison](../route/README.md) passed all four workload checks. On new tasks, the shorter role still lowered estimated cost per success by at least 30% without a first-pass decline in code repair, extraction and classification. Writing lost three passes. Its estimated savings fell below 30% under both cache prices. The same instruction change applies to every task, so a regression in writing rules it out.
 
-[Explore the follow-up](https://dattadhebe.github.io/agent-prompt-engineer/agents/#confirm) · [Frozen design](plan.json) · [Sanitized results](results.json)
+[Explore the follow-up](https://dattadhebe.github.io/ape/agents/#confirm) · [Frozen design](plan.json) · [Sanitized results](results.json)
 
 ## What changed
 
@@ -28,7 +28,7 @@ These totals cover the tasks only, including all failures. The per-success estim
 
 ## What stayed fixed
 
-The [protocol commit](https://github.com/DattaDhebe/agent-prompt-engineer/commit/eebf83160c54edf282859102d78f7bf3f77624b9) froze the 32 independent tasks before collection. We repeated only the client and model pair that passed all four workloads in the first study. We retained Claude Code 2.1.351, local Qwen3 4B Instruct, Ollama 0.40.22, the pinned [role](../common/role.mjs), project guide, tool definitions, reasoning defaults and [pricing assumptions](../route/README.md#costs-and-decision). Each repeat starts a fresh server per setup with an empty cache and one measured warmup. The task order rotates across repeats and matches within a pair. The first setup alternates between repeats. We kept both studies separate.
+The [protocol commit](https://github.com/DattaDhebe/ape/commit/eebf83160c54edf282859102d78f7bf3f77624b9) froze the 32 independent tasks before collection. We repeated only the client and model pair that passed all four workloads in the first study. We retained Claude Code 2.1.351, local Qwen3 4B Instruct, Ollama 0.40.22, the pinned [role](../common/role.mjs), project guide, tool definitions, reasoning defaults and [pricing assumptions](../route/README.md#costs-and-decision). Each repeat starts a fresh server per setup with an empty cache and one measured warmup. The task order rotates across repeats and matches within a pair. The first setup alternates between repeats. We kept both studies separate.
 
 - [Code repairs](code.json) require all applicable executable checks. There were 83 in total. Every original function failed and every reference solution passed before collection.
 - [Extraction and classification](exact.json) require an exact JSON object or case-sensitive label. Automatic JSON formatting changed no answers.

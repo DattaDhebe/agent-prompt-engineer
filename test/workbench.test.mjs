@@ -11,14 +11,14 @@ const defaults = { pi: '1', po: '4', uses: 200 };
 
 test('setup uses the current Git tag and published instruction assets for the chosen mode', () => {
   const version = JSON.parse(read('package.json')).version;
-  const base = 'npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v' + version + ' --target .';
+  const base = 'npx --ignore-scripts github:DattaDhebe/ape#v' + version + ' --target .';
   for (const [mode, file] of Object.entries({
     project: 'agent-instructions.zip', agents: 'AGENTS.md', copilot: 'AGENTS.md',
     skill: 'agent-prompt-engineer.zip', claude: 'agent-prompt-engineer.zip',
   })) {
     const { command, url } = context.setupFor(mode, version);
     assert.equal(command, mode === 'project' ? base : base + ' --mode ' + mode);
-    assert.equal(url, 'https://github.com/DattaDhebe/agent-prompt-engineer/releases/download/v0.4.1/' + file);
+    assert.equal(url, 'https://github.com/DattaDhebe/ape/releases/download/v0.4.1/' + file);
   }
   for (const agent of ['codex', 'claude']) {
     const item = context.setupFor('local-' + agent, version);
@@ -43,7 +43,7 @@ test('existing project setup starts in preview and only offers known merge actio
   })) {
     const setup = context.setupFor('merge', version, step);
     assert.equal(setup.command, base + ' ' + flags);
-    assert.equal(setup.url, 'https://github.com/DattaDhebe/agent-prompt-engineer#existing-project-instructions');
+    assert.equal(setup.url, 'https://github.com/DattaDhebe/ape#existing-project-instructions');
     assert.ok(html.includes('value="' + step + '"'));
   }
   assert.throws(() => context.setupFor('merge', version, 'undo --target elsewhere'));
@@ -53,7 +53,7 @@ test('existing project setup starts in preview and only offers known merge actio
 test('calculator presets match local model records including validation and generation', () => {
   for (const preset of presets()) {
     assert.equal(context.demoLink('savings', preset.run),
-      'https://dattadhebe.github.io/agent-prompt-engineer/#savings/' + preset.run);
+      'https://dattadhebe.github.io/ape/#savings/' + preset.run);
     const report = JSON.parse(read('eval/' + preset.run + '-results.json'));
     const setup = preset.run === 'replay' ? JSON.parse(read('eval/logs-results.json')).setup : report.setup;
     const { baseline, guided } = report.totals;
@@ -67,7 +67,7 @@ test('calculator presets match local model records including validation and gene
 });
 
 test('ticket holdout link projects 200 uses with both rounds of setup and no private data', () => {
-  const base = 'https://dattadhebe.github.io/agent-prompt-engineer/#savings';
+  const base = 'https://dattadhebe.github.io/ape/#savings';
   const preset = presets().find(item => item.run === 'triage-holdout');
   const report = JSON.parse(read('eval/triage-holdout-results.json'));
   assert.notEqual(preset.label, 'Ticket routing');

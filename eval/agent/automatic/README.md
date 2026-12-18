@@ -2,18 +2,18 @@
 
 When a program expects one JSON object, surrounding Markdown can turn an otherwise correct reply into a failed task. The [local launcher](../../../ask.mjs) checks the user's request and the actual reply. It can remove a single Markdown fence around a valid object without changing a character inside. No additional model call is needed.
 
-[Try the detector in your browser](https://dattadhebe.github.io/agent-prompt-engineer/agents/#raw) · [Read the frozen plan](plan.json) · [Inspect numeric results](results.json)
+[Try the detector in your browser](https://dattadhebe.github.io/ape/agents/#raw) · [Read the frozen plan](plan.json) · [Inspect numeric results](results.json)
 
 ## Run it locally
 
 Use Node.js 22 or 24, Git, local Ollama with `qwen2.5-coder:7b` already installed and the native client you want to run. Start in the root of a trusted Git project. If Claude Code is outside PATH, set `APE_CLAUDE_BIN` to the executable. Install the project instructions once, then start a read-only session. The first use of npx downloads the package from GitHub. The model runs locally.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target .
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 ask codex
+npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 --target .
+npx --ignore-scripts github:DattaDhebe/ape#v0.6.0 ask codex
 ```
 
-For Claude Code, change `ask codex` to `ask claude`. With a full checkout next to your project you can also run `node ../agent-prompt-engineer/ask.mjs codex` or `node ../agent-prompt-engineer/ask.mjs claude`. Paste the source material in the request. This launcher cannot inspect other source files or edit them.
+For Claude Code, change `ask codex` to `ask claude`. With a full checkout next to your project you can also run `node ../ape/ask.mjs codex` or `node ../ape/ask.mjs claude`. Paste the source material in the request. This launcher cannot inspect other source files or edit them.
 
 > A shop sold 8 pears. Return only a JSON object with keys item and count. Use the plural item name and a numeric count.
 
@@ -58,7 +58,7 @@ Trial token counts exclude setup. Each alternative pays for all calls, including
 
 We used earlier language panels and the previous ten-task study during development. The [offline screen](../README.md#screen-a-candidate-offline) on those previous records showed that the final detector could reach eight of 18 Codex failures. Replaying the recorded formatting outcomes improved Codex from 12 to 20 passes out of 30, but the first repeat fell short of 30% savings. Claude Code improved from 1 to 12 with two undefined repeats. Those exploratory checks used no new model calls and are separate from the results above.
 
-We [froze the detector, test data and scorer](https://github.com/DattaDhebe/agent-prompt-engineer/commit/3f1835a04cf08721b91ce7afe8aecb81bf8de5da) before scoring. An independent review checked all 38 expected fields across the [16 requests](tasks.json) and the [96 separate recognition checks](../../../test/fixtures/automatic-intent.json). The rule recognized 23 of 36 eligible requests and left all 60 other prompts alone. It missed 13 eligible requests. The rule is heuristic and can still make mistakes.
+We [froze the detector, test data and scorer](https://github.com/DattaDhebe/ape/commit/3f1835a04cf08721b91ce7afe8aecb81bf8de5da) before scoring. An independent review checked all 38 expected fields across the [16 requests](tasks.json) and the [96 separate recognition checks](../../../test/fixtures/automatic-intent.json). The rule recognized 23 of 36 eligible requests and left all 60 other prompts alone. It missed 13 eligible requests. The rule is heuristic and can still make mistakes.
 
 Both native clients started in clean Git projects with the same installed guide and import. A separate single-lane server started cold for each client, then stayed warm for three rotations, shifting the start by one each time. We verified the [local developer instruction adapter](../delivery/README.md#how-we-checked-the-instructions), model digest, tools and full original request on every turn. A single inference supplied both the untouched answer and the automatically delivered version. The grader required an exact object match including every key, type and value. The detector received no expected values. The earlier collector's formatting suggestion was ignored.
 
@@ -84,4 +84,4 @@ node scripts/check-automatic.mjs
 
 The last command runs a separate launch check excluded from the evaluation. It installs the standard rules in two temporary Git projects and starts the real CLI entry point. In the original six-call run, both clients removed one unwanted fence and delivered the exact object for the pear example. Both kept replies untouched for a Markdown request and for `--full`. The project instructions still passed the installation check afterward. The current eight-call check also verifies that each client still forwards a [record lookup](../records/README.md) to the model. Samples can vary.
 
-We also ran the pear example with the packaged [v0.5.0 launcher](https://github.com/DattaDhebe/agent-prompt-engineer/tree/v0.5.0) in a fresh project. Both clients activated the formatter in automatic mode and bypassed it with `--full`. Codex delivered the exact object in both modes. Claude Code missed the exact answer in both. These four calls checked the installed launcher separately from the benchmark. Always check the values when consuming JSON.
+We also ran the pear example with the packaged [v0.5.0 launcher](https://github.com/DattaDhebe/ape/tree/v0.5.0) in a fresh project. Both clients activated the formatter in automatic mode and bypassed it with `--full`. Codex delivered the exact object in both modes. Claude Code missed the exact answer in both. These four calls checked the installed launcher separately from the benchmark. Always check the values when consuming JSON.

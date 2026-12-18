@@ -1,6 +1,6 @@
 # Can a coding agent reuse a verified project command?
 
-[Try the interactive preview](https://dattadhebe.github.io/agent-prompt-engineer/agents/#work) · [Frozen comparison](comparison.json) · [All attempts and warmups](results.json) · [Separate retry experiment](#can-a-detector-recognize-a-stalled-retry)
+[Try the interactive preview](https://dattadhebe.github.io/ape/agents/#work) · [Frozen comparison](comparison.json) · [All attempts and warmups](results.json) · [Separate retry experiment](#can-a-detector-recognize-a-stalled-retry)
 
 **Keep both experiments off.** The learner verified four local command exits and correctly invalidated stale facts, but it recognized only 10 of 36 eligible questions. The stricter retry detector missed 12 of 20 stalls. Neither experiment establishes a cost saving.
 
@@ -51,11 +51,11 @@ A verified zero exit in each of two sessions is required for a particular comman
 
 The [local fixture](project.mjs) created a fresh temporary npm project and ran only fixed Node version checks through its synthetic test and build scripts. The two observation sessions are pairs of independent npm subprocesses with distinct session identifiers. Four successful exits confirmed two commands. Both same-session replays, the cross-topic check, an aborted observation and three changes to the script, lock and environment all behaved as expected. Only npm had real subprocess trials. The checks for other managers use synthetic fixtures.
 
-The [first screen](https://github.com/DattaDhebe/agent-prompt-engineer/commit/b35207e62362415da4ca433532cec6f641c76b8f) froze the policies before scoring. The [96 questions](../../../test/fixtures/project-command-intent.json) included 18 ordinary test questions, 18 build questions and 60 controls. The selector reached five test and five build questions, missed 26 eligible questions and stayed quiet on every control. It needed at least nine correct selections in **each** group and zero wrong selections. It missed that threshold before collecting model answers.
+The [first screen](https://github.com/DattaDhebe/ape/commit/b35207e62362415da4ca433532cec6f641c76b8f) froze the policies before scoring. The [96 questions](../../../test/fixtures/project-command-intent.json) included 18 ordinary test questions, 18 build questions and 60 controls. The selector reached five test and five build questions, missed 26 eligible questions and stayed quiet on every control. It needed at least nine correct selections in **each** group and zero wrong selections. It missed that threshold before collecting model answers.
 
 ## How did we measure the effect?
 
-We [froze the comparison](https://github.com/DattaDhebe/agent-prompt-engineer/commit/761ea3600e2ccecd4d70afd6ab416aef7142a187) before inference. The independently authored [12 new questions](questions.json) share no exact request with the screen. The assistant was asked for a single command. The learner recognized two test questions and one build question before collection. We included all nine abstentions in each repeat.
+We [froze the comparison](https://github.com/DattaDhebe/ape/commit/761ea3600e2ccecd4d70afd6ab416aef7142a187) before inference. The independently authored [12 new questions](questions.json) share no exact request with the screen. The assistant was asked for a single command. The learner recognized two test questions and one build question before collection. We included all nine abstentions in each repeat.
 
 - Codex CLI 0.177.4 and Claude Code 2.1.351 used the same local `qwen2.5-coder:7b`, Ollama 0.40.22, stock roles, tool restrictions and default reasoning in both setups. We used a disposable Git project and a fresh CLI home per turn. Both setups saw the standard guide plus an identical command-only output requirement.
 - On a match the runner added one fixed fact to the temporary guide before the experimental turn. It rechecked the fingerprint each time. No user request was rewritten. Both native clients passed six additional no-inference checks each. The collector verified the actual request, full guide, runtime, stock role and tools before sending each trial.
@@ -72,7 +72,7 @@ We tested this separately, without the learner. All rules receive the same exact
 
 The [original 40 traces](../../../test/fixtures/tool-stalls.json) incremented the turn identifier on every command. The observer treats a turn as a user request, so each command cleared the history. Every rule detected 0/16 labeled stalls and gave 0/24 false alarms. That fixture checks isolation across requests. It could not test a stall inside one request.
 
-We [froze another panel](https://github.com/DattaDhebe/agent-prompt-engineer/commit/aadd6b3a50a2b9b88459ea81a6f3df02c7c109fe) without changing the rules. Its [48 independent traces](../../../test/fixtures/within-request.json) contain 20 stalls, 22 productive or uncertain single requests and six controls across user requests. The first warning at any position in a stall counts as a detection. A warning anywhere else is a false alarm.
+We [froze another panel](https://github.com/DattaDhebe/ape/commit/aadd6b3a50a2b9b88459ea81a6f3df02c7c109fe) without changing the rules. Its [48 independent traces](../../../test/fixtures/within-request.json) contain 20 stalls, 22 productive or uncertain single requests and six controls across user requests. The first warning at any position in a stall counts as a detection. A warning anywhere else is a false alarm.
 
 | Rule | Detected | Missed | False alarms |
 | --- | ---: | ---: | ---: |
