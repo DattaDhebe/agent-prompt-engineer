@@ -1,0 +1,18 @@
+{
+  "original": "543690cb4e754bc4b58b1ba6dcd3af542b5ab15b013034a04d7a55b45be18e33",
+  "index": 3,
+  "partial": {
+    "agent": "claude",
+    "arm": "baseline",
+    "repeat": 1
+  },
+  "incident": "The original fourth block stopped at the provider usage check on request 21 of 24. Keep the original 20 complete trials plus two known calls on the pending request and one missing charge. The total is unknown. Never mark the pending trial as correct or zero-cost. The final three requests were never started.",
+  "collection": "Keep the first three completed blocks intact. Record one supplemental 24-session Claude baseline block in a separate file from an empty cache. Use the exact original schedule, native role, tool hashes, context, model, grading and pricing. Continue the eight unstarted blocks in the original order. No further replacements in this plan. Stop if another charge is uncertain.",
+  "accounting": "Report the original interrupted attempts and their known usage separately. Keep the unknown charge visible. Use a shared blind panel over all distinct writing replies. Publish the 12-block paired tables with the supplemental block clearly indicated. Never add the partial block to a paired denominator or discard it from the account of total runs.",
+  "decision": "Claude Code comparisons that include the replacement are descriptive and inconclusive. Do not qualify this agent or promote a role from them. Its independent intact second and third repeats and the Codex comparisons retain the frozen checks. Reproduce any new sample from the original plan in a clean location.",
+  "sources": {
+    "supplement.mjs": "1864c0f2dfe333173259391a4d40445940574aa3c809f5fc90cb7d61d45b06bd",
+    "partial.mjs": "f44949950d4986257c8176692e57955447a2dd1c0641c52b625dabb8e515ca61",
+    "decision.mjs": "9def660bd926607e3056428fe99f892d28e5c86680eed4fd3d9b7c7807887945"
+  }
+}
