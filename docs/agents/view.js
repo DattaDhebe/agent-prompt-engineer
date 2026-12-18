@@ -35,6 +35,7 @@ const lookupState = document.getElementById('lookup-state');
 const lookupCopy = document.getElementById('lookup-copy');
 const lookupMode = document.getElementById('lookup-mode');
 const readPrice = document.getElementById('read-price');
+const retryMode = document.getElementById('retry-mode');
 const number = n => n.toLocaleString('en-US');
 const freshStudy = () => ['prefix', 'recheck'].includes(variant.value);
 const revisionStudy = () => variant.value === 'lean' ? leanReport : variant.value === 'revision' ? revisionReport : null;
@@ -428,7 +429,8 @@ function card(id, agent, mode, dataset, label) {
   const recorded = dataset[mode][agent][id];
   const report = switchModel ? routeView.scaled(recorded) : recorded;
   const other = dataset[Object.keys(dataset).find(k => k !== mode)][agent][id];
-  const eligible = [report, other].every(r => r.meetsTarget === true && !r.inconclusive);
+  const retry = variant.value === 'retry' ? retryView.check(agent, id, report) : null;
+  const eligible = retry?.eligible ?? [report, other].every(r => r.meetsTarget === true && !r.inconclusive);
   const panel = document.getElementById('workload').content.firstElementChild.cloneNode(true);
   const title = panel.querySelector('h2');
   title.id = id;
@@ -447,19 +449,23 @@ function card(id, agent, mode, dataset, label) {
     eligible ? 'Meets target' : conditional ? (mode === 'observed' ? 'Discount required' : 'Full price only') : 'Keep original';
   badge.classList.toggle('conditional', conditional || missedRepeat);
   badge.classList.toggle('eligible', eligible && !diagnostic && !missedRepeat);
-  const body = panel.querySelector('tbody');
-  for (const [name, run] of [['Original', report.baseline], [label, report.optimized]]) {
-    const row = newRow(body, name);
-    const passes = row.insertCell();
-    passes.textContent = run.first + '/' + run.attempts;
-    const bar = document.createElement('meter');
-    bar.setAttribute('aria-hidden', 'true');
-    bar.max = run.attempts;
-    bar.value = run.first;
-    passes.append(bar);
-    row.insertCell().textContent = dollars(run.costPerSuccess);
+  if (retry) {
+    retryView.table(panel, report);
+  } else {
+    const body = panel.querySelector('tbody');
+    for (const [name, run] of [['Original', report.baseline], [label, report.optimized]]) {
+      const row = newRow(body, name);
+      const passes = row.insertCell();
+      passes.textContent = run.first + '/' + run.attempts;
+      const bar = document.createElement('meter');
+      bar.setAttribute('aria-hidden', 'true');
+      bar.max = run.attempts;
+      bar.value = run.first;
+      passes.append(bar);
+      row.insertCell().textContent = dollars(run.costPerSuccess);
+    }
   }
-  panel.querySelector('.delta').textContent = 'Cost · ' + change(report.savings);
+  panel.querySelector('.delta').textContent = retry?.unknown ? 'Cost unknown' : 'Cost · ' + change(report.savings);
   if (report.interruption) panel.querySelector('.delta').textContent = 'Inconclusive';
   const undefinedRepeat = report.byRepeat.some(run => run.savings === null);
   if (undefinedRepeat && Number.isFinite(report.savings)) {
@@ -467,7 +473,7 @@ function card(id, agent, mode, dataset, label) {
   }
   const details = panel.querySelector('details');
   details.open = grid.querySelector('#' + id)?.closest('article').querySelector('details').open ?? false;
-  const message = switchModel ? '' : eligible ? 'Both pricing options meet the target.' :
+  const message = retry ? retry.reason : switchModel ? '' : eligible ? 'Both pricing options meet the target.' :
     report.meetsTarget ? 'The other pricing option misses the target. ' + other.reasons.join(' ') : report.reasons.join(' ');
   panel.querySelector('.reason').textContent = undefinedRepeat && Number.isFinite(report.savings) ?
     'Overall cost per success was ' + change(report.savings) +
@@ -581,16 +587,16 @@ function card(id, agent, mode, dataset, label) {
     const row = newRow(repeats, round);
     for (const run of [trial.baseline, trial.optimized]) {
       const cost = document.createElement('small');
-      cost.textContent = dollars(run.costPerSuccess);
+      cost.textContent = retry?.unknown ? 'Unknown' : dollars(run.costPerSuccess);
       const cell = row.insertCell();
       cell.append(run.first + '/' + run.attempts, cost);
-      if (variant.value === 'batch' && run.first !== run.success) {
+      if (retry || (variant.value === 'batch' && run.first !== run.success)) {
         const final = document.createElement('small');
-        final.textContent = run.success + '/' + run.attempts + ' final';
+        final.textContent = run.success + '/' + run.attempts + (retry ? ' by third' : ' final');
         cell.append(final);
       }
     }
-    row.insertCell().textContent = change(trial.savings);
+    row.insertCell().textContent = retry?.unknown ? 'Unknown' : change(trial.savings);
   }
   return panel;
 }
@@ -625,7 +631,8 @@ function scenario(report) {
 function render() {
   const agent = controls.querySelector('input:checked').value;
   const revision = revisionStudy();
-  const [dataset, label] = revision ? revisionView.dataset(revision) : {
+  const retry = variant.value === 'retry';
+  const [dataset, label] = revision ? revisionView.dataset(revision) : retry ? [retryReport[retryMode.value], 'Short retry'] : {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
@@ -655,6 +662,8 @@ function render() {
   commonInfo.hidden = !['common', 'checks'].includes(variant.value);
   document.getElementById('try-checks').hidden = variant.value !== 'checks';
   document.getElementById('try-dispatch').hidden = variant.value !== 'dispatch';
+  document.getElementById('retry-info').hidden = !retry;
+  if (retry) retryView.show(reports, retryMode.value);
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
@@ -717,6 +726,8 @@ function render() {
       'Total cost is inconclusive after an interrupted run. These figures show the completed blocks only.' : count ?
       'The lookup passed both pricing checks and preserved first-attempt accuracy.' :
       'Keep the original procedure. This comparison did not pass all checks.');
+  } else if (retry) {
+    decision.textContent = name + ' · Inconclusive. The original run was interrupted. Keep the standard role.';
   } else if (revision) {
     decision.textContent = revisionView.decision(name, count);
   } else if (variant.value === 'dispatch') {
@@ -766,6 +777,8 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    retry: 'Both setups used the standard role first with local Qwen3 4B Instruct. First replies can vary. ' +
+      'Only the short retry setup changed roles on attempts two and three. The model saw the same request each time, without prior replies or grades.',
     revision: 'Each setup answered 32 new requests three times with local Qwen3 4B Instruct. ' +
       'Both prices include failures and a warmup per 200 requests. The earlier scores below came from different tasks.',
     lean: 'Each setup ran 32 new tasks in three rounds with local Qwen3 4B Instruct. ' +
@@ -860,6 +873,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
     typeof recordReport === 'undefined' || typeof pastedScreen === 'undefined' || typeof lookupRules === 'undefined') {
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
+  if (typeof retryReport === 'undefined' || typeof retryView === 'undefined') variant.querySelector('[value="retry"]').remove();
   function openView() {
     const id = location.hash.slice(1);
     if ([...variant.options].some(option => option.value === id)) variant.value = id;
@@ -874,6 +888,7 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   openView();
   routeView.listen(render);
   revisionView.listen(render);
+  retryMode.addEventListener('change', render);
   prefixMode.addEventListener('change', render);
   briefRequest.addEventListener('input', previewBrief);
   for (const [id, text] of [

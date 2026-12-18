@@ -84,14 +84,16 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
-Use a trusted Git project with the instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. The commands below use the [tested launcher build](https://github.com/DattaDhebe/ape/commit/9aa95ff8435333d0d96614e310eb8da0fb1132f0). The v0.6.0 installer predates these flags.
+For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [tested launcher build](https://github.com/DattaDhebe/ape/commit/eb9ae576f905603337dd3dfe788af2dddad527b5). The v0.6.0 installer predates these flags.
 
 ```sh
-npx --ignore-scripts github:DattaDhebe/ape#9aa95ff8435333d0d96614e310eb8da0fb1132f0 ask codex --track
-npx --ignore-scripts github:DattaDhebe/ape#9aa95ff8435333d0d96614e310eb8da0fb1132f0 ask claude --4b --track
+npx --ignore-scripts github:DattaDhebe/ape#eb9ae576f905603337dd3dfe788af2dddad527b5 ask codex --track
+npx --ignore-scripts github:DattaDhebe/ape#eb9ae576f905603337dd3dfe788af2dddad527b5 ask claude --4b --track
 ```
 
 Ask one question per line. Check the answer against your acceptance criteria. Type `/pass` or `/fail` to finish that task. Use `/retry` to mark the current attempt as failed and repeat the same question in a fresh turn. `/exit` ends the session. You can omit `--track` to skip ratings.
+
+If a retry exactly repeats the rejected answer, the tracker warns once per task. It keeps one in-memory fingerprint and leaves the decision to you. Add `--full` to turn the notice off. In the [local retry study](eval/agent/retry/README.md), three of 48 identical failed pairs recovered on a third attempt. The original run was interrupted, so [the comparison](https://dattadhebe.github.io/ape/agents/#retry) is inconclusive. Automatic role switching stays off.
 
 If one task passes immediately and another passes on a retry, the summary shows 1/2 first passes, 2/2 eventual passes and three calls. All three calls count toward estimated cost per success. An unrated answer, an unknown charge or zero successful tasks leaves that estimate unavailable.
 

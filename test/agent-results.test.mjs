@@ -17,11 +17,11 @@ test('shared browser cards reproduce all three independently scored prefix compa
   assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
 });
 
-test('the demo includes all twenty-three comparison views', async () => {
+test('the demo includes all twenty-four comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);
@@ -33,6 +33,7 @@ test('the demo includes all twenty-three comparison views', async () => {
   assert.match(html, /id="try-work"/);
   assert.match(html, /id="try-dispatch"/);
   assert.match(html, /id="revision-mode"/);
+  assert.match(html, /id="retry-mode"/);
   assert.match(html, /id="route-mode"/);
   assert.match(html, /id="route-price"/);
 });

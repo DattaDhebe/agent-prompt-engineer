@@ -108,7 +108,17 @@ aside p{margin:8px 0}
 #route-price:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 #route-text{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:790px){.route-grid{grid-template-columns:1fr;gap:12px}}
-#route-info,#revision-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#route-info,#revision-info,#retry-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#retry-info table{font-size:14px}
+#retry-info caption{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:4px}
+#retry-info label{margin-top:14px}
+#retry-totals tbody tr+tr,#retry-pairs tbody tr:nth-child(n+3){color:var(--purple)}
+#retry-pairs tbody tr:nth-child(3){border-top-color:var(--line)}
+@media(max-width:420px){
+  #retry-info table,.retry>table{font-size:12px}
+  :is(#retry-info,.retry) :is(td,th){padding-inline:1px;overflow-wrap:anywhere}
+  #retry-info td:last-child,.retry>table td:last-child{white-space:nowrap}
+}
 #try-work .pair>div{background:#f8f9fc;border-radius:12px;padding:clamp(12px,1.6vw,18px);font-weight:400}
 #try-work :is(h3,label){color:var(--ink);font-weight:600}
 #try-work h3{margin:0 0 14px;font-size:16px}

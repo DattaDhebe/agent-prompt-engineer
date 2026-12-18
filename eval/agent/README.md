@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## After a rejected answer
+
+[Explore retries](https://dattadhebe.github.io/ape/agents/#retry) or [audit the measurements](retry/README.md). Two complete rounds and a separately planned third round cover 288 sequences and 670 task calls. The interrupted original round has another 53 known calls and an unknown total. Its results remain separate.
+
+With a shorter retry role, Codex passed 20 of 72 tasks on the first attempt and 36 by the third, compared with 21 and 24 under the standard role. Claude Code passed 34 and 46, compared with 36 and 41. First calls used the same role in both setups. Three of 48 identical failed pairs recovered on a third try. Keep the standard role and let the user decide when to stop.
+
 ## One reminder for function-only repairs
 
 [Compare all three roles](https://dattadhebe.github.io/ape/agents/#lean) or [reproduce the 576 attempts](lean/README.md). On 32 new tasks, adding just the repair reminder to a short role produced no extra correct repairs in either client. It changed classification scores in opposite directions.

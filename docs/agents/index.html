@@ -12,6 +12,7 @@
   <script src="results.js" defer></script>
   <script src="route.js" defer></script>
   <script src="revision.js" defer></script>
+  <script src="retry.js" defer></script>
   <script src="view.js" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
@@ -37,6 +38,7 @@
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
         <option value="raw">Automatic JSON</option>
+        <option value="retry">Retries after rejection</option>
         <option value="revision">Learn from past results</option>
         <option value="lean">One code repair reminder</option>
         <option value="dispatch">Choose by task</option>
@@ -76,6 +78,39 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="retry-info" hidden aria-labelledby="retry-title">
+    <div class="heading">
+      <h2 id="retry-title">Did a third attempt help?</h2>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/retry">Read the study ↗</a>
+    </div>
+      <p>These tables combine two complete rounds and a separate third round. The original third round stopped early. The study lists its 53 known Codex calls separately. Its total spend is unknown.</p>
+    <div class="route-grid">
+      <div>
+        <table id="retry-totals">
+          <caption>First and eventual passes across all workloads</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">First</th><th scope="col">By third</th><th scope="col">Calls</th><th scope="col">Trial spend</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p>Each task counts once. Trial spend covers calls, including failures. Cost per pass below also includes one warmup per 200 tasks.</p>
+        <label class="cache">Writing costs
+          <select id="retry-mode" aria-describedby="retry-description" aria-controls="retry-totals workloads">
+            <option value="results">All three attempts</option>
+            <option value="stopped">Stop at first pass · replay</option>
+          </select>
+        </label>
+        <p id="retry-description" aria-live="polite"></p>
+      </div>
+      <div>
+        <table id="retry-pairs">
+          <caption>Third attempts after two rejected replies</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Replies</th><th scope="col">Pairs</th><th scope="col">Recovered</th><th scope="col">Total spend</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p>Identical means two nonblank replies match exactly on the same task. Stopping after two rejections would lose every recovery shown here.</p>
+        <p>The repeat warning never stops a call or retries for you. We attribute no savings to it.</p>
+      </div>
+    </div>
+  </section>
   <section id="revision-info" hidden aria-labelledby="revision-title">
     <div class="heading">
       <h2 id="revision-title">Did the feedback help?</h2>
@@ -517,7 +552,8 @@ function add(a,b) { return a-b; }</textarea>
     <p>One shared role replaces the standard role on every request in an isolated read-only client. All four workloads must pass together. The local relay checks that every other field stays the same, including the user request, project instructions, tools and Git status when present. This experiment leaves the regular launcher unchanged.</p>
     <p>Shorter agent instructions uses 32 tasks, eight per workload. The experiment replaces the built-in role only on selected read-only requests. It keeps the project guide, user text, tools and JSON formatter. Both setups include every task, even when the selector does nothing. A wrong selection on a separate 72-request check disqualifies the affected role. Each client starts with a fresh server and one warmup per setup and repeat.</p>
     <p>Both clients used local <code>qwen2.5-coder:7b</code>. Pasted data lookup has 18 tasks. Each local answer used zero model tokens. Every other request went to the same client unchanged. The broader preview has no cost comparison. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every measured task was repeated three times.</p>
-    <p>Grouped requests allows one individual retry per task if a shared response cannot be split safely. We charge both the original call and the retries. First passes exclude retries. Cost per success uses the final pass count. Other experiments used one attempt per task.</p>
+    <p>Grouped requests allows one individual retry per task if a shared response cannot be split safely. We charge both the original call and the retries. First passes exclude retries. Cost per success uses the final pass count.</p>
+    <p>Retries after rejection simulated up to three attempts per task. Each setup ran six requests per workload three times. Each task counts once if any answer passed. Trial spend excludes warmups. Cost per success includes failed calls and a warmup per 200 tasks. Each workload must preserve first and eventual passes and cut cost per success by at least 30% overall and in every repeat, at both prices and with both ways of counting writing calls.</p>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
     <p>The first fresh cache study used five tasks per workload. The follow-up used 16 new extraction tasks. Both preserved project and developer instructions. Each setup started each repeat with an empty cache and one warmup. Enabling the change for extraction requires both studies to pass with automatic JSON on both sides. Cache reads must increase and fresh input must fall overall and in every repeat. These results apply only to the local clients.</p>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
