@@ -10,6 +10,8 @@
   },
   "files": [
     "install.mjs",
+    "setup.mjs",
+    "profiles/coding.md",
     "AGENTS.md",
     "CLAUDE.md",
     "GEMINI.md",
@@ -44,6 +46,7 @@
     "profiles/json-object.mjs",
     "profiles/ollama.mjs",
     "profiles/raw-json.mjs",
+    "profiles/rejection.mjs",
     "profiles/select.mjs",
     "profiles/session.mjs",
     "profiles/tracker.mjs",

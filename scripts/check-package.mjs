@@ -28,6 +28,16 @@ try {
   const cwd = await mkdtemp(join(dir, 'new project-'));
   const run = (...args) => execFileSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8', windowsHide: true });
   assert.match(run('ask', '--help'), /ask codex\|claude \[--full\] \[--4b\] \[--track\]/);
+  const coding = run('setup', '--print').trim();
+  assert.equal(coding, (await readFile(join(root, 'profiles/coding.md'), 'utf8')).trim());
+  run('setup', '--agent', 'all', '--dry-run');
+  assert.deepEqual(await readdir(cwd), []);
+  run('setup', '--agent', 'all', '--yes');
+  run('setup', '--check');
+  for (const name of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md']) {
+    assert.equal((await readFile(join(cwd, name), 'utf8')).trim(), coding);
+  }
+  run('setup', '--undo', '--yes');
   assert.deepEqual(await readdir(cwd), []);
   const existing = await mkdtemp(join(dir, 'existing project-'));
   const guide = join(existing, 'AGENTS.md');

@@ -8,6 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const usage = `Usage: node install.mjs --target DIR [--mode project|routine|agents|copilot|skill|claude] [--dry-run | --check]
+       node install.mjs setup [--agent NAME] [--target DIR] [--dry-run | --check | --yes]
        node install.mjs --target DIR (--merge | --undo-merge) [--dry-run]
 
 Choose an existing project directory. Run with --dry-run to preview installation.
@@ -332,6 +333,9 @@ try {
   if (ask) {
     const { runAsk } = await import('./ask.mjs');
     await runAsk(process.argv.slice(3), 'agent-prompt-engineer ask');
+  } else if (process.argv[2] === 'setup') {
+    const { setup } = await import('./setup.mjs');
+    await setup(process.argv.slice(3), { inspect, mergeInput, update, includesRule, normalize });
   } else main();
 } catch (error) {
   if (ask) console.error(error.message);
