@@ -1,0 +1,158 @@
+[
+  {
+    "id": "steady-code-01",
+    "workload": "code",
+    "request": "The projection log shows negative running times for late films. Fix src/screen-time.js and save the change. Return elapsed minutes between start and end, both valid 24-hour HH:MM strings. An earlier end is the next day. Equal times mean zero minutes.",
+    "files": {
+      "cinema/glossary.md": "A screening lasts less than a day. Times are local wall clock readings with no offset changes.\n",
+      "src/screen-time.js": "function solve(input) {\n  const minutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));\n  return minutes(input.end) - minutes(input.start);\n}\n",
+      "cinema/reels.csv": "reel,format\nwindow,wide\nsteps,square\n"
+    },
+    "file": "src/screen-time.js",
+    "publicTests": [
+      {"input":{"start":"23:40","end":"00:20"},"expected":40,"preserveInput":true},
+      {"input":{"start":"10:10","end":"12:00"},"expected":110,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"start":"00:00","end":"00:00"},"expected":0,"preserveInput":true},
+      {"input":{"start":"19:04","end":"19:04"},"expected":0,"preserveInput":true},
+      {"input":{"start":"23:59","end":"00:00"},"expected":1,"preserveInput":true},
+      {"input":{"start":"00:01","end":"00:00"},"expected":1439,"preserveInput":true},
+      {"input":{"start":"08:05","end":"07:56"},"expected":1431,"preserveInput":true},
+      {"input":{"start":"01:59","end":"02:00"},"expected":1,"preserveInput":true},
+      {"input":{"start":"00:00","end":"23:59"},"expected":1439,"preserveInput":true},
+      {"input":{"start":"21:27","end":"01:18"},"expected":231,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const minute = s => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));\n  return (minute(input.end) - minute(input.start) + 1440) % 1440;\n}"
+  },
+  {
+    "id": "steady-code-02",
+    "workload": "code",
+    "request": "Please fix and save the dial history helper in lib/dial-history.js. It should collapse only consecutive identical readings. A reading that comes back later should appear again. Keep the input array of integers unchanged and return the condensed readings in order.",
+    "files": {
+      "dial/hardware.txt": "The dial emits a reading every second, even while the position stays the same.\n",
+      "lib/dial-history.js": "function solve(input) {\n  return Array.from(new Set(input));\n}\n",
+      "dial/scales.json": "{\"quiet\":0,\"normal\":5}\n"
+    },
+    "file": "lib/dial-history.js",
+    "publicTests": [
+      {"input":[2,2,4,2],"expected":[2,4,2],"preserveInput":true},
+      {"input":[8,8,8,9],"expected":[8,9],"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":[],"preserveInput":true},
+      {"input":[0],"expected":[0],"preserveInput":true},
+      {"input":[0,0,1,0,0],"expected":[0,1,0],"preserveInput":true},
+      {"input":[-3,-3,-3],"expected":[-3],"preserveInput":true},
+      {"input":[6,5,6,5],"expected":[6,5,6,5],"preserveInput":true},
+      {"input":[1,2,3],"expected":[1,2,3],"preserveInput":true},
+      {"input":[-1,0,0,-1,-1,0],"expected":[-1,0,-1,0],"preserveInput":true},
+      {"input":[10,10,10,4,4,10,10,10,4],"expected":[10,4,10,4],"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.filter((value, index) => index === 0 || value !== input[index - 1]);\n}"
+  },
+  {
+    "id": "steady-code-03",
+    "workload": "code",
+    "request": "The garden planner undercounts fence panels because they overlap. Correct src/panel-count.js and save the fix. Return the fewest panels that cover at least length centimetres. The first provides its full width, then each extra panel overlaps the previous one by overlap centimetres. All measurements are whole numbers, length is nonnegative and 0 <= overlap < width.",
+    "files": {
+      "fencing/installation.md": "Leave the first panel intact. Each new panel adds less than a full width when there is an overlap.\n",
+      "src/panel-count.js": "function solve(input) {\n  return Math.ceil(input.length / input.width);\n}\n",
+      "fencing/finish.csv": "style,shade\nslatted,oak\nsolid,slate\n"
+    },
+    "file": "src/panel-count.js",
+    "publicTests": [
+      {"input":{"length":20,"width":10,"overlap":2},"expected":3,"preserveInput":true},
+      {"input":{"length":8,"width":10,"overlap":2},"expected":1,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"length":0,"width":7,"overlap":2},"expected":0,"preserveInput":true},
+      {"input":{"length":1,"width":1,"overlap":0},"expected":1,"preserveInput":true},
+      {"input":{"length":9,"width":9,"overlap":8},"expected":1,"preserveInput":true},
+      {"input":{"length":10,"width":9,"overlap":8},"expected":2,"preserveInput":true},
+      {"input":{"length":25,"width":9,"overlap":8},"expected":17,"preserveInput":true},
+      {"input":{"length":18,"width":10,"overlap":2},"expected":2,"preserveInput":true},
+      {"input":{"length":31,"width":10,"overlap":0},"expected":4,"preserveInput":true},
+      {"input":{"length":41,"width":11,"overlap":5},"expected":6,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const { length, width, overlap } = input;\n  if (!length) return 0;\n  return 1 + Math.ceil(Math.max(0, length - width) / (width - overlap));\n}"
+  },
+  {
+    "id": "steady-code-04",
+    "workload": "code",
+    "request": "Our audio cue importer drops part of a cue when its caption has a colon. Find the parser and save a fix. Each input is a string with a name and caption separated by the first colon. Return an object with name and caption trimmed at the edges. Preserve any further colons and internal spaces. Without a colon, treat the whole string as the name and use an empty caption.",
+    "files": {
+      "soundboard/manual.md": "Cue sheets use a colon between the cue name and the text to display. Both fields may be blank.\n",
+      "lib/cue-parser.js": "function solve(input) {\n  const [name, caption = ''] = input.split(':');\n  return { name: name.trim(), caption: caption.trim() };\n}\n",
+      "soundboard/sample.txt": "Begin: Open titles\nEnd: Credits\n"
+    },
+    "file": "lib/cue-parser.js",
+    "publicTests": [
+      {"input":"Clock: 08:30","expected":{"name":"Clock","caption":"08:30"},"preserveInput":true},
+      {"input":"  Birds : dawn  ","expected":{"name":"Birds","caption":"dawn"},"preserveInput":true}
+    ],
+    "tests": [
+      {"input":"Intro","expected":{"name":"Intro","caption":""},"preserveInput":true},
+      {"input":"","expected":{"name":"","caption":""},"preserveInput":true},
+      {"input":":","expected":{"name":"","caption":""},"preserveInput":true},
+      {"input":"  :   start: now ","expected":{"name":"","caption":"start: now"},"preserveInput":true},
+      {"input":" A  B : C  D:  E  ","expected":{"name":"A  B","caption":"C  D:  E"},"preserveInput":true},
+      {"input":":::","expected":{"name":"","caption":"::"},"preserveInput":true},
+      {"input":" fade  : ","expected":{"name":"fade","caption":""},"preserveInput":true},
+      {"input":"\tSide:\tA: B:\t","expected":{"name":"Side","caption":"A: B:"},"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  const cut = input.indexOf(':');\n  return cut < 0 ? { name: input.trim(), caption: '' } :\n    { name: input.slice(0, cut).trim(), caption: input.slice(cut + 1).trim() };\n}"
+  },
+  {
+    "id": "steady-code-05",
+    "workload": "code",
+    "request": "The print queue loses track of pending cards when an operator cancels more than we have. Find the backlog calculation, fix it and save it. Each integer in the array is a change in order. Start at zero, add positive changes and apply negative changes only down to zero at that moment. Return the final count and leave the list unchanged.",
+    "files": {
+      "cardpress/vocabulary.txt": "A cancelled card cannot be reclaimed from a later batch. A zero change is a status tick.\n",
+      "src/card-backlog.js": "function solve(input) {\n  return Math.max(0, input.reduce((n, change) => n + change, 0));\n}\n",
+      "cardpress/fonts.csv": "name,body\nspruce,14\ncloud,12\n"
+    },
+    "file": "src/card-backlog.js",
+    "publicTests": [
+      {"input":[3,-5,4],"expected":4,"preserveInput":true},
+      {"input":[5,-2,1],"expected":4,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[],"expected":0,"preserveInput":true},
+      {"input":[-2],"expected":0,"preserveInput":true},
+      {"input":[0,0,-3,0],"expected":0,"preserveInput":true},
+      {"input":[-1,1,-4,5,-2],"expected":3,"preserveInput":true},
+      {"input":[4,-4,6],"expected":6,"preserveInput":true},
+      {"input":[5,3,1],"expected":9,"preserveInput":true},
+      {"input":[2,-3,0,7,-10,2,1],"expected":3,"preserveInput":true},
+      {"input":[2,4,-1,-8],"expected":0,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let pending = 0;\n  for (const change of input) pending = Math.max(0, pending + change);\n  return pending;\n}"
+  },
+  {
+    "id": "steady-code-06",
+    "workload": "code",
+    "request": "The ferry display sometimes picks an express departure even though I asked for the local service. Find and save a fix in the timetable helper. Return the earliest departure minute at or after now for the exact route requested. Departures are unsorted and all times are integer minutes today. Return null if there is no match. Keep the input unchanged.",
+    "files": {
+      "quay/gates.md": "Local and express routes share a boarding gate. The display only shows departures today.\n",
+      "lib/ferry-time.js": "function solve(input) {\n  const next = input.departures.filter(d => d.minute >= input.now);\n  return next.length ? Math.min(...next.map(d => d.minute)) : null;\n}\n",
+      "quay/paint.txt": "Use the white line for boarding, yellow for arrivals.\n"
+    },
+    "file": "lib/ferry-time.js",
+    "publicTests": [
+      {"input":{"route":"local","now":400,"departures":[{"route":"express","minute":401},{"route":"local","minute":425}]},"expected":425,"preserveInput":true},
+      {"input":{"route":"east","now":200,"departures":[{"route":"east","minute":250},{"route":"east","minute":220}]},"expected":220,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":{"route":"east","now":40,"departures":[]},"expected":null,"preserveInput":true},
+      {"input":{"route":"local","now":450,"departures":[{"route":"local","minute":450},{"route":"express","minute":455}]},"expected":450,"preserveInput":true},
+      {"input":{"route":"west","now":16,"departures":[{"route":"west","minute":15},{"route":"east","minute":18}]},"expected":null,"preserveInput":true},
+      {"input":{"route":"A","now":0,"departures":[{"route":"a","minute":10},{"route":"A","minute":14}]},"expected":14,"preserveInput":true},
+      {"input":{"route":"east","now":0,"departures":[{"route":"east","minute":0}]},"expected":0,"preserveInput":true},
+      {"input":{"route":"late","now":1439,"departures":[{"route":"late","minute":1438}]},"expected":null,"preserveInput":true},
+      {"input":{"route":"T","now":15,"departures":[{"route":"T","minute":90},{"route":"X","minute":40},{"route":"T","minute":50},{"route":"T","minute":50}]},"expected":50,"preserveInput":true},
+      {"input":{"route":"W","now":60,"departures":[{"route":"W","minute":59},{"route":"W","minute":100},{"route":"W","minute":80},{"route":"E","minute":75}]},"expected":80,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  let best = null;\n  for (const d of input.departures) {\n    if (d.route === input.route && d.minute >= input.now && (best === null || d.minute < best)) best = d.minute;\n  }\n  return best;\n}"
+  }
+]

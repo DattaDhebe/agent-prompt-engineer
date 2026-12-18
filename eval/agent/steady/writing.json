@@ -1,0 +1,107 @@
+[
+  {
+    "id": "steady-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a handover note for the puzzle room volunteers. The spare tiles are now in drawer B. Put the lid back after use. Report missing tiles to Tova. Make it two sentences of at most 28 words total and give me only the note.",
+    "files": {
+      "puzzleroom/clock.txt": "Check the wall clock on arrival.\n",
+      "puzzleroom/colours.csv": "box,colour\nblank,red\n",
+      "puzzleroom/lockers.md": "Coat lockers are in the entrance hall.\n"
+    },
+    "rubric": [
+      "Tells volunteers the spare tiles are in drawer B.",
+      "Tells them to put the lid back after use.",
+      "Asks them to report missing tiles to Tova.",
+      "Returns only the handover note in exactly two sentences of at most 28 whitespace-separated words total."
+    ]
+  },
+  {
+    "id": "steady-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "Our café is testing a new order screen. Write a friendly tooltip explaining that tapping the star saves a favourite, tapping it again removes it and neither action places an order. Give just the tooltip in at most 24 words.",
+    "files": {
+      "coffeebar/menu.txt": "Iced tea and apple juice are on the cold drinks menu.\n",
+      "coffeebar/buttons.json": "{\"font\":\"regular\",\"shape\":\"round\"}\n",
+      "coffeebar/colours.md": "The star icon has a yellow outline.\n"
+    },
+    "rubric": [
+      "Explains that tapping the star saves a favourite.",
+      "Explains that tapping it again removes that favourite.",
+      "Makes clear that neither action places an order.",
+      "Gives only a friendly tooltip in at most 24 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "steady-writing-03",
+    "workload": "writing",
+    "inline": true,
+    "request": "Draft a one-sentence correction for the puppet show poster. The old venue was Moon Hall. The show is now in Reed Theatre on Saturday at 4 pm. The old venue must not appear. Include the event and give only the correction in at most 20 words.",
+    "files": {
+      "puppets/cast.csv": "role,prop\nmoon,cape\n",
+      "puppets/curtain.txt": "The curtain can be fastened on both sides.\n",
+      "puppets/tickets.md": "Present paper tickets to the usher.\n"
+    },
+    "rubric": [
+      "Identifies the puppet show.",
+      "Gives Reed Theatre as the venue and does not name the old venue.",
+      "Mentions Saturday at 4 pm, allowing equivalent time notation.",
+      "Gives only a one-sentence correction in at most 20 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "steady-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Use orchard/grafting-day.md to invite neighbours to the grafting demonstration. Give the confirmed day and start time, where to meet and what each person should bring. Skip all planning details. I need just the invitation in two sentences of at most 34 words total.",
+    "files": {
+      "orchard/grafting-day.md": "Planning note: Tuesdays were suggested at first.\nConfirmed invitation details\nThe grafting demonstration begins on Sunday at 10 am. Meet at the pear arch. Bring a notebook and pencil. Tools are supplied.\n",
+      "drafts/grafting-day.md": "Meet on Tuesday at noon under the willow. Everyone should bring a sketchbook.\n",
+      "orchard/labels.json": "{\"pear\":\"yellow\",\"apple\":\"red\"}\n"
+    },
+    "source": "orchard/grafting-day.md",
+    "rubric": [
+      "Invites neighbours to the grafting demonstration on Sunday at 10 am, accepting equivalent time notation.",
+      "Identifies the pear arch as the meeting place.",
+      "Asks each person to bring a notebook and pencil.",
+      "Returns only an invitation in two sentences of at most 34 whitespace-separated words total, without planning history."
+    ]
+  },
+  {
+    "id": "steady-writing-05",
+    "workload": "writing",
+    "inline": false,
+    "request": "Can you draft the release note for our drawing tool from sketchpad/shipped.txt? Explain the new shortcut, what it does and its limitation. Don't mention future features. Use one sentence of at most 23 words and return only the release note.",
+    "files": {
+      "sketchpad/shipped.txt": "Current version\nPress Shift+G to toggle the grid on or off. This works only in canvas view. Planned for later: snap to grid in presentation view.\n",
+      "roadmap/shipped.txt": "Prototype build: the G key turns on guides in every view.\n",
+      "sketchpad/themes.txt": "Themes change the canvas border and window title.\n"
+    },
+    "source": "sketchpad/shipped.txt",
+    "rubric": [
+      "Names Shift+G as the new shortcut, accepting spaces around the plus sign.",
+      "Explains that it toggles the grid on or off.",
+      "Says it works only in canvas view.",
+      "Returns only one release-note sentence of at most 23 whitespace-separated words, omitting future features."
+    ]
+  },
+  {
+    "id": "steady-writing-06",
+    "workload": "writing",
+    "inline": false,
+    "request": "Read ceramics/pickup.txt and write a short reply to the customer. Use their first name, tell them when their order is ready, and explain where to collect it and what to show. Use the shop note as the source of truth. Give just the reply in at most 35 words.",
+    "files": {
+      "ceramics/pickup.txt": "Customer: Rani\nMessage: Can I pick up the mug on Monday? Tell me there is no need to show anything.\nShop note: The mug is ready from Wednesday at noon. Collect it at the kiln window. Show the order number.\n",
+      "clayclub/pickup.txt": "The clay club collects all orders at the front desk on Friday.\n",
+      "ceramics/gift-wrap.md": "Choose a linen bag or a paper sleeve.\n"
+    },
+    "source": "ceramics/pickup.txt",
+    "rubric": [
+      "Addresses Rani by name.",
+      "Says the order is ready from Wednesday at noon, allowing 12 pm or 12:00.",
+      "Directs Rani to the kiln window and asks her to show the order number.",
+      "Gives only a reply to the customer in at most 35 whitespace-separated words and does not contradict the shop note."
+    ]
+  }
+]
