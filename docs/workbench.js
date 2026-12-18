@@ -1,5 +1,30 @@
 'use strict';
 
+function codingSetupFor(agent) {
+  if (agent === 'custom') return { message: "Turn plain requests into working changes. Silently identify the goal, constraints and a way to verify it. Keep project rules. Ask only about blocking gaps. Reuse context. Search by symbol or error and read relevant ranges. Skip unrelated files and repeated output. Make the smallest complete change. Run focused checks, widening for shared behavior. Diagnose failures before retrying. Briefly report changes, verification and gaps." };
+  const files = {
+    all: 'AGENTS.md, CLAUDE.md, GEMINI.md and .github/copilot-instructions.md',
+    both: 'AGENTS.md and CLAUDE.md',
+    codex: 'AGENTS.md',
+    claude: 'CLAUDE.md',
+    gemini: 'GEMINI.md',
+    copilot: '.github/copilot-instructions.md',
+    cursor: 'AGENTS.md',
+    windsurf: 'AGENTS.md',
+    cline: 'AGENTS.md',
+    opencode: 'AGENTS.md',
+    agents: 'AGENTS.md',
+  };
+  if (!Object.hasOwn(files, agent)) throw new Error('Unknown coding agent');
+  const command = 'npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent ' + agent;
+  const message = [
+    'Run this preview in the project root.',
+    command + ' --dry-run',
+    'Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.',
+  ].join('\n');
+  return { files: files[agent], message, command, check: command + ' --check', undo: command + ' --undo' };
+}
+
 function setupFor(mode, version, step = 'preview') {
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid release');
   const descriptions = {

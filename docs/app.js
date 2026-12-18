@@ -22,16 +22,49 @@ function navigate() {
     else link.removeAttribute('aria-current');
   }
   document.title = el(current + '-title').textContent + ' · Agent Prompt Engineer';
-  if (location.hash === '#setup' && !el('setup').open) el('setup').showModal();
+  if (location.hash === '#setup' && !el('setup').open) openSetup();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);
-el('openSetup').onclick = () => el('setup').showModal();
+function openSetup() {
+  el('setup').showModal();
+  el('setup').scrollTop = 0;
+}
+el('openSetup').onclick = openSetup;
 el('closeSetup').onclick = () => el('setup').close();
 el('setup').onclose = () => {
+  el('codingTerminal').open = el('otherSetup').open = false;
+  el('codingAgent').onchange();
   if (el('installMode').value === 'merge') el('installMode').onchange();
   if (location.hash === '#setup') location.replace('#editor');
 };
+function showCodingSetup() {
+  const item = codingSetupFor(el('codingAgent').value);
+  const manual = !item.command;
+  text('codingFiles', manual
+    ? 'Add the rule to your project instructions. If your agent cannot save rules, paste it before each task.'
+    : 'Setup can add project guidance to ' + item.files + '.');
+  text('codingAction', manual ? 'Paste the rule' : 'Send one setup message');
+  text('codingCopyLabel', manual ? 'Copy rule' : 'Copy message');
+  text('codingMessage', item.message);
+  el('codingTerminal').hidden = el('codingRequirements').hidden = manual;
+  if (manual) return;
+  const operation = el('codingOperation').value;
+  text('codingCommand', item[operation]);
+  text('codingAdvice', {
+    command: 'Review the file plan in your terminal and confirm to apply.',
+    check: 'Verify the project files without changing them.',
+    undo: 'Undo covers the entire setup and stops if you’ve edited a managed file.',
+  }[operation]);
+}
+el('codingAgent').onchange = () => {
+  el('codingOperation').value = 'command';
+  showCodingSetup();
+};
+el('codingOperation').onchange = showCodingSetup;
+el('codingAgent').onchange();
+el('copyCodingMessage').onclick = () => copyFrom('codingMessage');
+el('copyCodingCommand').onclick = () => copyFrom('codingCommand');
 function showSetup() {
   const item = setupFor(el('installMode').value, installVersion, el('mergeAction').value);
   el('mergeOptions').hidden = !item.merge;

@@ -1,18 +1,63 @@
 # Agent Prompt Engineer
 
-[![Tests](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml) · [Try the demo](https://dattadhebe.github.io/agent-prompt-engineer/#prompts/tickets) · [Download project instructions](https://github.com/DattaDhebe/agent-prompt-engineer/releases/latest/download/agent-instructions.zip) · [MIT license](LICENSE)
+[![Tests](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/agent-prompt-engineer/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/agent-prompt-engineer/#setup) · [Compare results](https://dattadhebe.github.io/agent-prompt-engineer/agents/) · [MIT license](LICENSE)
 
-**Give your agent a rough request.** A small [instruction file](AGENTS.md) asks it to refine the request silently, check constraints and do the work. Ask for a prompt when you want a reusable template.
+**Set up your coding agent once. Then describe the change in your own words.**
 
-Open this repo as your project in **Codex, Claude Code or Gemini CLI** with project instructions enabled. To use it in another project, run this command at the project root with Node.js 22 or 24 and Git.
+> Fix the Save button so a double-click sends just one request. Let me retry if saving fails.
 
-```sh
-npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#v0.6.0 --target .
+The [coding rule](profiles/coding.md) asks your agent to find the relevant code, reuse context, make the change and check both cases. For this example, a test should count requests while saving and confirm that a failed save enables another attempt.
+
+## Get started with any coding agent
+
+**[Choose your agent and copy the setup message →](https://dattadhebe.github.io/agent-prompt-engineer/#setup)**
+
+1. Open the project you want to change. Paste the setup message into your coding agent. It needs terminal access, Node.js 22 or 24 and Git for this route.
+2. Review the proposed files and approve the changes. The agent runs a file check.
+3. Start a new session in the same project with project instructions enabled. Ask for a change as usual. Review the diff and the test results.
+
+**No terminal or different agent?** Paste [this one paragraph](profiles/coding.md) into your agent’s project instructions. If it has no saved rules, include the paragraph with your task at the start of each session. Connecting a GitHub repository alone may only give the agent file access.
+
+<details>
+<summary>Copy the setup message directly from GitHub</summary>
+
+```text
+Run this preview in the project root.
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#2680125f447ed2efab705186da1d44bb115dfb77 setup --agent all --dry-run
+Show me the planned file changes and wait for my approval. Only after I approve, rerun with --yes in place of --dry-run. If successful, replace --yes with --check and report the result.
 ```
 
-Start a new session and give your agent a task. The installer adds three instruction files, leaves existing files alone and stops on conflicts. The rules require no extra model call. [Choose your agent](https://dattadhebe.github.io/agent-prompt-engineer/#setup) or [install the on-demand plugin](#install-the-on-demand-plugin).
+</details>
 
-**Already have project rules?** [Preview a reversible merge](#existing-project-instructions) to add the shared guidance alongside them.
+### Set up from a terminal
+
+Run in a trusted project root. Choose your client or press Enter for all supported file formats. Review the plan before confirming.
+
+```sh
+npx --ignore-scripts github:DattaDhebe/agent-prompt-engineer#2680125f447ed2efab705186da1d44bb115dfb77 setup
+```
+
+| Agent | Setup option | Project file |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/guides/agents-md), [Cursor](https://cursor.com/docs/rules), [Windsurf](https://docs.devin.ai/desktop/cascade/agents-md), [Cline](https://docs.cline.bot/customization/cline-rules), [OpenCode](https://opencode.ai/docs/instructions/) and other AGENTS.md clients | `--agent agents` or the client name in lowercase | `AGENTS.md` |
+| [Claude Code](https://code.claude.com/docs/en/memory) | `--agent claude` | `CLAUDE.md` |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | `--agent gemini` | `GEMINI.md` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) | `--agent copilot` | `.github/copilot-instructions.md` |
+| Custom instructions or a chat session | `--print` | Copy the text wherever the agent accepts instructions. |
+
+Prefer a single file if your agent reads several formats. Setup preserves existing rules and records file names, byte counts and hashes in `.agent-prompt-engineer.json`. Keep the receipt for undo. Append these flags to the same pinned command.
+
+- `--agent cursor --dry-run` previews a single client. Change `cursor` to your choice.
+- `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
+- `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
+
+**What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the rule once with coding tools available. The other file formats follow each client’s documentation. The rule adds a small amount of context and requires no extra model call. Its effect on total cost and accuracy is [still being measured](GOAL.md).
+
+The one-time message and terminal options were inspired by [REA’s setup flow](https://rea.tools/get-started/).
+
+## Optional local launcher
+
+For read-only experiments, use the [general instructions](#automatic-setup) with the launcher below. The coding setup above works directly in your usual agent without Ollama.
 
 **Use the local launcher with Ollama.** After setup, choose one command in your trusted Git project. You need the native client and a local copy of `qwen2.5-coder:7b`. No separate checkout is needed.
 
@@ -64,6 +109,8 @@ The checker runs in your browser. **Copy score** includes only the task title, c
 If this saves you time, **star the repository** so other developers can find it.
 
 ## Automatic setup
+
+These earlier general-purpose instructions include reusable prompt templates. Choose one installation path to avoid duplicate instructions. For code changes, use [coding setup](#get-started-with-any-coding-agent).
 
 | Where you work | How the rules load |
 | --- | --- |

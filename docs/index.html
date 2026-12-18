@@ -41,7 +41,7 @@
       <a href="#savings"><svg><use href="#graph"/></svg>Costs</a>
     </nav>
     <div class="tools">
-      <button class="btn github" id="openSetup"><svg><use href="#download"/></svg>Agent setup</button>
+      <button class="btn primary github" id="openSetup" aria-haspopup="dialog" aria-controls="setup">Get started<svg><use href="#arrow"/></svg></button>
       <a class="btn github star" href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener" aria-label="Open the repository to star it on GitHub"><svg><use href="#star"/></svg><span>Star on GitHub</span></a>
     </div>
   </div>
@@ -189,9 +189,56 @@
   </footer>
 </main>
 <dialog id="setup" aria-labelledby="setupTitle">
-  <div class="row"><h2 id="setupTitle">Use with your AI agent</h2><button id="closeSetup" class="quiet">Close</button></div>
+  <div class="row setupHeader"><h2 id="setupTitle">Get started</h2><button id="closeSetup" class="quiet">Close</button></div>
+  <p class="setupIntro">Ask for changes in plain language. These rules guide your agent to read relevant files and run focused tests. No extra model or skill command needed. Savings aren’t guaranteed.</p>
+  <div class="row setupStep">
+    <h3><label for="codingAgent"><span class="stepNumber" aria-hidden="true">1</span>Choose your agent</label></h3>
+    <select id="codingAgent">
+      <option value="all">All supported agents</option>
+      <option value="codex">Codex</option>
+      <option value="claude">Claude Code</option>
+      <option value="both">Codex + Claude Code</option>
+      <option value="gemini">Gemini CLI</option>
+      <option value="copilot">GitHub Copilot</option>
+      <option value="cursor">Cursor</option>
+      <option value="windsurf">Windsurf</option>
+      <option value="cline">Cline</option>
+      <option value="opencode">OpenCode</option>
+      <option value="agents">AGENTS.md compatible</option>
+      <option value="custom">Other / custom instructions</option>
+    </select>
+  </div>
+  <p class="hint" id="codingFiles" aria-live="polite"></p>
+  <div class="row setupStep">
+    <h3><span class="stepNumber" aria-hidden="true">2</span><span id="codingAction">Send one setup message</span></h3>
+    <button class="btn primary" id="copyCodingMessage"><svg aria-hidden="true"><use href="#copy"/></svg><span id="codingCopyLabel">Copy message</span></button>
+  </div>
+  <p class="hint" id="codingRequirements">Open a trusted project root in your agent with Node.js 22 or 24 and Git. Setup preserves existing rules and adds .agent-prompt-engineer.json for checks and undo.</p>
+  <p id="codingMessage" tabindex="0"></p>
+  <details id="codingTerminal">
+    <summary>Terminal setup, check or undo</summary>
+    <div class="row installActions">
+      <label for="codingOperation">Terminal command</label>
+      <select id="codingOperation">
+        <option value="command">Set up</option>
+        <option value="check">Check setup</option>
+        <option value="undo">Undo setup</option>
+      </select>
+    </div>
+    <code id="codingCommand" tabindex="0"></code>
+    <div class="row installActions">
+      <button class="btn primary" id="copyCodingCommand"><svg aria-hidden="true"><use href="#copy"/></svg>Copy command</button>
+      <span id="codingAdvice" aria-live="polite"></span>
+    </div>
+  </details>
+  <h3 class="setupStep"><span class="stepNumber" aria-hidden="true">3</span>Start a fresh session</h3>
+  <p class="hint">Enable project instructions if your agent supports them. Try a task like this one.</p>
+  <p class="codingExample">“Fix the Save button so a double-click sends just one request. Let me retry if saving fails.”</p>
+  <p class="hint">Review the diff and check that the tests cover both double-clicks and retries.</p>
+  <details id="otherSetup">
+  <summary>More options, skills and downloads</summary>
   <p>Already working in <a href="https://github.com/DattaDhebe/agent-prompt-engineer" target="_blank" rel="noopener">this repository</a>? Start a fresh Codex, Claude Code or Gemini CLI session with project instructions enabled.</p>
-  <h3><label for="installMode">Set up another project</label></h3>
+  <h3><label for="installMode">Other setup methods</label></h3>
   <select id="installMode">
     <option value="project">Automatic · All three agents</option>
     <option value="merge">Existing rules · Merge or undo</option>
@@ -226,6 +273,7 @@
     <button class="quiet" id="copyRules">Copy shared rules</button>
   </details>
   <p class="hint"><a href="https://github.com/DattaDhebe/agent-prompt-engineer#use-in-your-own-project" target="_blank" rel="noopener">Setup and verification guide ↗</a></p>
+  </details>
 </dialog>
 <div id="notice" role="status" hidden></div>
 <script src="shorten.js"></script>

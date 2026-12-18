@@ -122,17 +122,34 @@ footer span{gap:7px}
 footer div{gap:22px}
 footer a{color:var(--primary);font-weight:550}
 footer a svg{vertical-align:-3px;width:16px}
-dialog{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,26px);width:min(520px,94%);color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+dialog{--inset:clamp(16px,4vw,26px);border:1px solid var(--line);border-radius:16px;padding:0 var(--inset) var(--inset);width:min(620px,94%);color:var(--ink);font-size:15px;overflow-wrap:anywhere;overscroll-behavior:contain}
 dialog::backdrop{background:#18173573}
 dialog :is(p,h3){margin:16px 0 0}
 dialog h3{font-size:16px}
 dialog p a{color:var(--primary);text-decoration:underline}
+.setupHeader{position:sticky;top:0;z-index:1;padding:16px 0 8px;background:white}
+#setupTitle{font-size:24px;letter-spacing:-.85px}
+.setupIntro{margin:0;color:var(--muted);font-size:14px}
+.setupStep{flex-wrap:wrap;margin:18px 0 0;gap:8px}
+.setupStep h3{margin:0;color:var(--ink)}
+.setupStep :is(h3,label),h3.setupStep{display:flex;align-items:center;gap:9px}
+.stepNumber{display:grid;place-items:center;background:#eceafe;color:var(--primary);border-radius:50%;width:24px;height:24px;font-size:14px;flex:none}
+.setupStep+.hint,#codingRequirements,.codingExample+.hint{margin:6px 0 0}
+#setup .btn{padding:8px 14px}
+#setup select{max-width:100%}
+#codingMessage,.codingExample{margin:9px 0 0;font-size:14px}
+#codingMessage{white-space:pre-wrap;padding:12px 16px;background:var(--tint);border:1px solid #dedbf1;border-radius:10px;user-select:all}
+.codingExample{border-left:3px solid #bfb7f1;padding-left:12px}
+#codingTerminal{margin-top:4px;padding:0;border:0;font-size:14px;color:var(--primary)}
+#codingTerminal summary{padding:6px 0}
+#codingTerminal .installActions{margin-top:10px;gap:8px 12px}
+#codingAdvice{flex:1 1 200px}
+#setup :is(input,select,summary,button,[tabindex]){scroll-margin-top:70px}
 #installMode,#mergeAction{display:block;width:100%;margin-top:9px;font-size:14px}
-#installCommand{display:block;margin:10px 0 14px;background:#22263a;color:#fff;padding:14px;border-radius:10px;font:14px/1.6 Consolas,monospace;user-select:all}
+#installCommand,#codingCommand{display:block;margin:10px 0 14px;background:#22263a;color:#fff;padding:14px;border-radius:10px;font:14px/1.6 Consolas,monospace;user-select:all}
 .installActions{justify-content:flex-start;gap:18px;flex-wrap:wrap}
-#setupTitle{color:var(--ink)}
 #setupAdvice{font-size:14px}
-#notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);border-radius:10px;background:var(--ink);color:white;font-size:14px;padding:12px 18px;width:max-content;max-width:92%;box-shadow:0 4px 15px #28215433}
+#notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);border-radius:10px;background:var(--ink);color:white;font-size:14px;padding:12px 18px;width:max-content;max-width:92%;box-shadow:0 4px 15px #28215433;pointer-events:none}
 @media(max-width:1060px){
   .bar{flex-wrap:wrap;padding-top:15px;gap:6px}
   nav{order:3;width:100%;gap:24px}
@@ -155,6 +172,8 @@ dialog p a{color:var(--primary);text-decoration:underline}
   .tools{gap:6px}
   .star span{display:none}
   .star{padding:7px}
+  #codingAgent,#copyCodingMessage,#copyCodingCommand{width:100%;justify-content:center}
+  #codingAgent{font-size:14px}
   .samples .foot{flex-wrap:wrap}
   .samples .btn{font-size:13px}
   #thanks{position:relative;padding-right:36px;gap:6px}
