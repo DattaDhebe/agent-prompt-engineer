@@ -1,0 +1,76 @@
+'use strict';
+
+const workspaceView = (() => {
+  function breakdown(reports, scope, round) {
+    const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
+    const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
+    const sides = ['baseline', 'optimized'];
+    const sum = field => sides.map(arm => runs.reduce((n, run) => n + field(run[arm]), 0));
+    return {
+      usage: [
+        ['Sessions', sum(r => r.attempts)],
+        ['First passes', sum(r => r.first)],
+        ['No content read', sum(r => r.noLookup)],
+        ['Edited a file', sum(r => r.edited)],
+        ['Call limit reached', sum(r => r.statuses.limit)],
+        ['Client exits', sum(r => r.statuses.exit)],
+        ['Model calls', sum(r => r.calls)],
+        ['Fresh input tokens', sum(r => r.input)],
+        ['Cache reads', sum(r => r.cacheRead)],
+        ['Cache writes', sum(r => r.cacheWrite)],
+        ['Output tokens', sum(r => r.output)],
+        ['Trial spend', sum(r => r.variableCost), dollars],
+      ],
+      actions: [
+        ['List files', sum(r => r.toolCounts.list_files)],
+        ['Search', sum(r => r.toolCounts.search)],
+        ['Read file', sum(r => r.toolCounts.read_file)],
+        ['Write file', sum(r => r.toolCounts.write_file)],
+        ['Run checks', sum(r => r.toolCounts.check)],
+        ['Invalid calls', sum(r => r.toolCounts.invalid)],
+        ['All actions', sum(r => r.tools)],
+        ['Unsuccessful', sum(r => r.toolFailures)],
+        ['Tool output bytes', sum(r => r.bytes)],
+      ],
+    };
+  }
+
+  function fill(id, rows) {
+    const body = document.getElementById(id).tBodies[0];
+    body.replaceChildren();
+    for (const [label, values, format = number] of rows) {
+      const row = newRow(body, label);
+      for (const n of values) row.insertCell().textContent = format(n);
+    }
+  }
+
+  function show(reports) {
+    const scope = document.getElementById('workspace-scope');
+    const round = document.getElementById('workspace-round');
+    const { usage, actions } = breakdown(reports, scope.value, round.value);
+    fill('workspace-usage', usage);
+    fill('workspace-tools', actions);
+    document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
+      (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +
+      '. These filters affect the activity tables only. The cards below compare all three repeats.';
+  }
+
+  function annotate(panel, report) {
+    panel.classList.add('workspace');
+    const table = panel.querySelector('table');
+    const head = table.tHead.rows[0];
+    const calls = document.createElement('th');
+    calls.scope = 'col';
+    calls.textContent = 'Calls';
+    head.cells[2].textContent = 'Cost per pass';
+    head.insertBefore(calls, head.cells[2]);
+    const rows = table.tBodies[0].rows;
+    rows[0].cells[0].textContent = 'Standard';
+    rows[0].insertCell(2).textContent = number(report.baseline.calls);
+    rows[1].insertCell(2).textContent = number(report.optimized.calls);
+    panel.querySelector('.repeats thead th:nth-child(2)').textContent = 'Standard';
+    panel.querySelector('.repeats caption').textContent = 'First passes, cost per pass and model calls';
+  }
+
+  return { breakdown, show, annotate };
+})();

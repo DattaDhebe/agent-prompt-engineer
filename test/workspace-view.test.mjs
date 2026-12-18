@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { runInNewContext } from 'node:vm';
+
+const script = readFileSync(new URL('../docs/agents/workspace.js', import.meta.url), 'utf8');
+const { breakdown } = runInNewContext(script + '\nworkspaceView', { dollars: String });
+
+function setup(n) {
+  return {
+    attempts: 4, first: 0, calls: 12 + n, variableCost: n / 8, costPerSuccess: null,
+    input: n * 100, cacheRead: n * 2, cacheWrite: n, output: n * 7,
+    statuses: { complete: 2, limit: 1, exit: 1 },
+    noLookup: 2, edited: 1,
+    tools: n * 10, toolFailures: n * 2, bytes: n * 500,
+    toolCounts: { list_files: n, search: n, read_file: n * 4, write_file: n * 2, check: n, invalid: n },
+  };
+}
+
+function comparison(n) {
+  return { baseline: setup(n), optimized: setup(n + 1) };
+}
+
+const reports = {
+  code: { ...comparison(4), byRepeat: [{ repeat: 1, ...comparison(1) }, { repeat: 2, ...comparison(2) }] },
+  writing: { ...comparison(8), byRepeat: [{ repeat: 1, ...comparison(3) }, { repeat: 2, ...comparison(4) }] },
+};
+
+function rows(scope, round) {
+  const { usage, actions } = breakdown(reports, scope, round);
+  return Object.fromEntries([...usage, ...actions].map(([key, values]) => [key, [...values]]));
+}
+
+test('workspace activity preserves spend, limits and exits when no task passed', () => {
+  const all = rows('all', 'all');
+  assert.deepEqual(all.Sessions, [8, 8]);
+  assert.deepEqual(all['No content read'], [4, 4]);
+  assert.deepEqual(all['Edited a file'], [2, 2]);
+  assert.deepEqual(all['First passes'], [0, 0]);
+  assert.deepEqual(all['Trial spend'], [1.5, 1.75]);
+  assert.deepEqual(all['Client exits'], [2, 2]);
+  assert.deepEqual(all['Call limit reached'], [2, 2]);
+  assert.deepEqual(all['Model calls'], [36, 38]);
+  assert.deepEqual(all['Cache reads'], [24, 28]);
+  assert.deepEqual(all['Cache writes'], [12, 14]);
+});
+
+test('workspace filters use matching tools and usage for each workload and repeat', () => {
+  assert.deepEqual(rows('all', '1')['Fresh input tokens'], [400, 600]);
+  assert.deepEqual(rows('code', 'all')['Tool output bytes'], [2000, 2500]);
+  const selected = rows('writing', '2');
+  assert.deepEqual(selected['Read file'], [16, 20]);
+  assert.deepEqual(selected['Write file'], [8, 10]);
+  assert.deepEqual(selected['Run checks'], [4, 5]);
+  assert.deepEqual(selected['Model calls'], [16, 17]);
+  assert.deepEqual(selected['All actions'], [40, 50]);
+  assert.deepEqual(selected.Unsuccessful, [8, 10]);
+  assert.deepEqual(selected['Invalid calls'], [4, 5]);
+});

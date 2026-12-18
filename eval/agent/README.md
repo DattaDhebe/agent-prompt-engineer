@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Real project tools and saved edits
+
+The [workspace study](workspace/README.md) adds 192 sessions and 315 local model calls to the separate read-only tests. It compared the current coding installer with unchanged project rules. Neither client met the target. Codex saved four more changes across 12 repairs and passed one additional repair. Claude Code saved one more change and passed the same number. Both setups skipped file access in all 144 non-code sessions, and no agent ran the available check tool. [Inspect activity and spending by repeat](https://dattadhebe.github.io/ape/agents/#workspace).
+
 ## After a rejected answer
 
 [Explore retries](https://dattadhebe.github.io/ape/agents/#retry) or [audit the measurements](retry/README.md). Two complete rounds and a separately planned third round cover 288 sequences and 670 task calls. The interrupted original round has another 53 known calls and an unknown total. Its results remain separate.

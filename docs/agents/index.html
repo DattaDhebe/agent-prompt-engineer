@@ -13,6 +13,7 @@
   <script src="route.js" defer></script>
   <script src="revision.js" defer></script>
   <script src="retry.js" defer></script>
+  <script src="workspace.js" defer></script>
   <script src="view.js" defer></script>
   <script src="dispatch.js" defer></script>
   <script src="checks.js" defer></script>
@@ -37,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="workspace">Workspace · APE setup</option>
         <option value="raw">Automatic JSON</option>
         <option value="retry">Retries after rejection</option>
         <option value="revision">Learn from past results</option>
@@ -78,6 +80,51 @@
   <p id="decision" role="status">Loading the recorded comparisons…</p>
   <p id="methodNote" hidden></p>
   <noscript>Enable JavaScript to compare the saved results or follow the evidence link above.</noscript>
+  <section id="workspace-info" hidden aria-labelledby="workspace-title">
+    <div class="heading">
+      <h2 id="workspace-title">What did the agent do in the project?</h2>
+      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workspace">Read the study ↗</a>
+    </div>
+    <p>Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#setup">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
+    <div class="workspace-filters">
+      <label class="cache">Activity
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools">
+          <option value="all">All workloads</option>
+          <option value="code">Code fixes</option>
+          <option value="extraction">Data extraction</option>
+          <option value="classification">Classification</option>
+          <option value="writing">Writing</option>
+        </select>
+      </label>
+      <label class="cache">Repeat
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools">
+          <option value="all">All three</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+    </div>
+    <div class="route-grid">
+      <div>
+        <table id="workspace-usage">
+          <caption>Sessions and estimated costs</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p>One attempt per session. “No content read” counts sessions without a nonempty read or matching search. Code must pass tests in the edited file. Other tasks require both a lookup and a correct answer.</p>
+      </div>
+      <div>
+        <table id="workspace-tools">
+          <caption>Tool use in the same sessions</caption>
+          <thead><tr><th scope="col">Action</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p>Counts include failed actions. Unsuccessful actions include invalid calls, searches without matches and failed checks. Output bytes measure tool responses. The model’s token counts determine cost.</p>
+      </div>
+    </div>
+    <p class="workspace-scope-note" role="status" id="workspace-summary"></p>
+  </section>
   <section id="retry-info" hidden aria-labelledby="retry-title">
     <div class="heading">
       <h2 id="retry-title">Did a third attempt help?</h2>
@@ -551,7 +598,7 @@ function add(a,b) { return a-b; }</textarea>
     <h2 id="method">How to read the results</h2>
     <p>One shared role replaces the standard role on every request in an isolated read-only client. All four workloads must pass together. The local relay checks that every other field stays the same, including the user request, project instructions, tools and Git status when present. This experiment leaves the regular launcher unchanged.</p>
     <p>Shorter agent instructions uses 32 tasks, eight per workload. The experiment replaces the built-in role only on selected read-only requests. It keeps the project guide, user text, tools and JSON formatter. Both setups include every task, even when the selector does nothing. A wrong selection on a separate 72-request check disqualifies the affected role. Each client starts with a fresh server and one warmup per setup and repeat.</p>
-    <p>Both clients used local <code>qwen2.5-coder:7b</code>. Pasted data lookup has 18 tasks. Each local answer used zero model tokens. Every other request went to the same client unchanged. The broader preview has no cost comparison. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every measured task was repeated three times.</p>
+    <p>Both clients used local <code>qwen2.5-coder:7b</code> for the following earlier studies. Pasted data lookup has 18 tasks. Each local answer used zero model tokens. Every other request went to the same client unchanged. The broader preview has no cost comparison. Grouped requests has six tasks per workload. Automatic JSON has 16 tasks. Classification example and the earlier JSON studies each have ten tasks. Mixed requests and Cache reuse have five tasks per workload. The earlier prompt experiments have three tasks per workload. Every measured task was repeated three times.</p>
     <p>Grouped requests allows one individual retry per task if a shared response cannot be split safely. We charge both the original call and the retries. First passes exclude retries. Cost per success uses the final pass count.</p>
     <p>Retries after rejection simulated up to three attempts per task. Each setup ran six requests per workload three times. Each task counts once if any answer passed. Trial spend excludes warmups. Cost per success includes failed calls and a warmup per 200 tasks. Each workload must preserve first and eventual passes and cut cost per success by at least 30% overall and in every repeat, at both prices and with both ways of counting writing calls.</p>
     <p>Mixed requests checks output formatting after a single inference. Cache reuse uses the same task order. Claude Code shares one baseline across the two comparisons. Codex has a separate baseline with background Git transfers disabled. The tables include a warmup. The token chart counts the measured tasks alone.</p>
@@ -559,7 +606,7 @@ function add(a,b) { return a-b; }</textarea>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
     <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/delivery">Read the project study ↗</a></p>
     <p>Earlier Codex runs used a local model template that omitted developer messages. Automatic JSON, the two project JSON views, Mixed requests, Classification example and Cache reuse preserve those instructions. Compare results only within an experiment. All four checks and One relevant check share a baseline. The first Claude Code baseline block had fewer cache hits.</p>
-    <p>These are estimates in US dollars. We count failed requests and include one warmup per 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
+    <p>These are estimates in US dollars. We count failed requests. The workspace study has no warmup. Comparisons that use warmups normally spread one over 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
     <p>Project guide used a new team handbook and an empty cache for every request. Its setup switch compares two estimates. One counts a warmup on each side. The other charges the optimizer for all 74 calibration calls for that client and charges the original setup nothing to start. Each workload is a separate 200-request projection.</p>
     <p>Illustrative rates per million tokens are $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes. Uncached pricing treats all input as fresh.</p>
   </section>

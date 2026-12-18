@@ -32,6 +32,7 @@ import { browserChecks } from './export-check-preview.mjs';
 import { published as verifiedDispatch } from '../eval/agent/dispatch/interrupted.mjs';
 import { published as verifiedRevision } from '../eval/agent/revision/report.mjs';
 import { published as verifiedRetry } from '../eval/agent/retry/combined.mjs';
+import { published as verifiedWorkspace } from '../eval/agent/workspace/evidence.mjs';
 import { published as verifiedLean } from '../eval/agent/lean/report.mjs';
 import { published as verifiedConfirm } from '../eval/agent/confirm/report.mjs';
 import { published as verifiedRoute } from '../eval/agent/route/report.mjs';
@@ -150,7 +151,7 @@ export async function verifiedMixed() {
 }
 
 export { verifiedCache, verifiedDecision, verifiedAutomatic, verifiedBatch, verifiedRecords, verifiedPrefix,
-  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision, verifiedLean, verifiedRetry };
+  verifiedRecheck, verifiedBrief, verifiedSolo, verifiedCommon, verifiedChecks, verifiedWork, verifiedRoute, verifiedConfirm, verifiedDispatch, verifiedRevision, verifiedLean, verifiedRetry, verifiedWorkspace };
 
 export async function browserRevision() {
   const body = (await readText(new URL('../profiles/revision.mjs', import.meta.url)))
@@ -277,6 +278,7 @@ export async function agentScript() {
     await browserRevision() +
     'const revisionReport = ' + JSON.stringify(await verifiedRevision()) + ';\n' +
     'const retryReport = ' + JSON.stringify(await verifiedRetry()) + ';\n' +
+    'const workspaceReport = ' + JSON.stringify(await verifiedWorkspace()) + ';\n' +
     'const leanReport = ' + JSON.stringify(await verifiedLean()) + ';\n' +
     switchPrice.toString().replaceAll('\r\n', '\n') + '\n' +
     'const confirmReport = ' + JSON.stringify(await verifiedConfirm()) + ';\n' +

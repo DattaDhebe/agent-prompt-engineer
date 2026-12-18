@@ -4,6 +4,8 @@
 
 **Set up your coding agent once. Then describe the change in your own words.**
 
+**Testing costs?** The [192-session project comparison](https://dattadhebe.github.io/ape/agents/#workspace) missed the 30% goal. Both clients used more tokens on this local model. Keep your current setup for cost-sensitive work. You can try the rule on a [practice project](#try-it-on-a-tiny-project) first.
+
 ```sh
 npx --ignore-scripts DattaDhebe/ape setup
 ```
@@ -57,7 +59,7 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
 - `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
 
-**What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the rule once with coding tools available. The other file formats follow each client’s documentation. The rule adds a small amount of context and requires no extra model call. Its effect on total cost and accuracy is [still being measured](GOAL.md).
+**What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the rule once with coding tools available. The other file formats follow each client’s documentation. Setup itself makes no model call. The rule uses context on subsequent requests. [See the measured costs and failures](eval/agent/workspace/README.md).
 
 The one-time message and terminal options were inspired by [REA’s setup flow](https://rea.tools/get-started/).
 
@@ -234,6 +236,8 @@ Extract the demo owner and deadline from {{notes}}. Return only JSON with keys "
 ```
 
 ## Reduce token costs
+
+**Does project setup save money?** With local Qwen3 4B, Codex passed 4 of 12 repairs with APE, up from 3. Estimated cost per correct repair fell 4.3% with discounted cache reads and rose 7.0% with full input prices. Claude Code stayed at 5 of 12 and cost 15.5% more per correct repair with discounted reads. Both setups skipped project data on every non-code request, leaving no correct answers in those workloads. [Inspect the calls, edits and checks](https://dattadhebe.github.io/ape/agents/#workspace).
 
 **What happens inside a real agent?** [Compare local Codex and Claude Code results](https://dattadhebe.github.io/ape/agents/). The experiments track first-pass accuracy and estimated cost per correct answer, including failures. The [30% goal](GOAL.md) remains open across workloads. [See the method and failures](eval/agent/README.md).
 

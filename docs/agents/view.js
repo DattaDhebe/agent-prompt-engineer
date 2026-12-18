@@ -480,6 +480,8 @@ function card(id, agent, mode, dataset, label) {
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
   if (revision) {
     revisionView.annotate(panel, report, details);
+  } else if (variant.value === 'workspace') {
+    workspaceView.annotate(panel, report);
   } else if (variant.value === 'dispatch') {
     const { attempts, before, after } = report.selected;
     const note = document.createElement('p');
@@ -590,6 +592,11 @@ function card(id, agent, mode, dataset, label) {
       cost.textContent = retry?.unknown ? 'Unknown' : dollars(run.costPerSuccess);
       const cell = row.insertCell();
       cell.append(run.first + '/' + run.attempts, cost);
+      if (variant.value === 'workspace') {
+        const calls = document.createElement('small');
+        calls.textContent = number(run.calls) + (run.calls === 1 ? ' call' : ' calls');
+        cell.append(calls);
+      }
       if (retry || (variant.value === 'batch' && run.first !== run.success)) {
         const final = document.createElement('small');
         final.textContent = run.success + '/' + run.attempts + (retry ? ' by third' : ' final');
@@ -632,7 +639,9 @@ function render() {
   const agent = controls.querySelector('input:checked').value;
   const revision = revisionStudy();
   const retry = variant.value === 'retry';
-  const [dataset, label] = revision ? revisionView.dataset(revision) : retry ? [retryReport[retryMode.value], 'Short retry'] : {
+  const workspace = variant.value === 'workspace';
+  const [dataset, label] = revision ? revisionView.dataset(revision) : retry ? [retryReport[retryMode.value], 'Short retry'] :
+    workspace ? [workspaceReport.results, 'APE'] : {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
@@ -664,6 +673,8 @@ function render() {
   document.getElementById('try-dispatch').hidden = variant.value !== 'dispatch';
   document.getElementById('retry-info').hidden = !retry;
   if (retry) retryView.show(reports, retryMode.value);
+  document.getElementById('workspace-info').hidden = !workspace;
+  if (workspace) workspaceView.show(reports);
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
@@ -728,6 +739,10 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (retry) {
     decision.textContent = name + ' · Inconclusive. The original run was interrupted. Keep the standard role.';
+  } else if (workspace) {
+    decision.textContent = name + ' · ' + count + ' of ' + cards.length +
+      ' workloads cleared 30% savings without losing accuracy across all repeats and both prices. ' +
+      (workspaceReport.qualifies[agent] ? 'Repeat independently before rollout.' : 'Keep the standard setup.');
   } else if (revision) {
     decision.textContent = revisionView.decision(name, count);
   } else if (variant.value === 'dispatch') {
@@ -777,6 +792,8 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    workspace: 'Each setup used 16 synthetic projects in three repeats. Each task started a fresh session with local Qwen3 4B Instruct and allowed up to eight model calls. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     retry: 'Both setups used the standard role first with local Qwen3 4B Instruct. First replies can vary. ' +
       'Only the short retry setup changed roles on attempts two and three. The model saw the same request each time, without prior replies or grades.',
     revision: 'Each setup answered 32 new requests three times with local Qwen3 4B Instruct. ' +
@@ -874,6 +891,11 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   if (typeof retryReport === 'undefined' || typeof retryView === 'undefined') variant.querySelector('[value="retry"]').remove();
+  if (typeof workspaceReport === 'undefined' || typeof workspaceView === 'undefined') {
+    variant.querySelector('[value="workspace"]').remove();
+  } else {
+    document.getElementById('workspace-info').addEventListener('change', render);
+  }
   function openView() {
     const id = location.hash.slice(1);
     if ([...variant.options].some(option => option.value === id)) variant.value = id;

@@ -108,7 +108,21 @@ aside p{margin:8px 0}
 #route-price:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 #route-text{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:790px){.route-grid{grid-template-columns:1fr;gap:12px}}
-#route-info,#revision-info,#retry-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#route-info,#revision-info,#retry-info,#workspace-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
+#workspace-info>p{color:var(--muted)}
+.workspace-filters{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+#workspace-info table{font-size:14px}
+#workspace-info caption{font-size:15px;font-weight:600;padding-bottom:4px;color:var(--ink)}
+#workspace-info :is(th,td){padding:4px 2px}
+#workspace-info td:last-child{color:var(--purple)}
+#workspace-info tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
+.workspace-scope-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:420px){
+  .workspace-filters label{width:100%}
+  #workspace-info table,.workspace>table{font-size:12px}
+  :is(#workspace-info,.workspace) :is(td,th){padding-inline:1px}
+  #workspace-info td,.workspace>table td:last-child{white-space:nowrap}
+}
 #retry-info table{font-size:14px}
 #retry-info caption{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:4px}
 #retry-info label{margin-top:14px}
