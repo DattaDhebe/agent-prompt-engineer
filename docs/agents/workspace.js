@@ -5,6 +5,26 @@ const workspaceView = (() => {
     return [report[pair], pair === 'role' ? 'Short' : 'Short + checks', pair === 'feedback' ? 'Short' : 'Standard'];
   }
 
+  function auditRows({ tally }) {
+    const labels = {
+      code: 'Code fixes', extraction: 'Extraction', classification: 'Classification', writing: 'Writing', controls: 'Controls',
+    };
+    return Object.entries(labels).map(([key, label]) => {
+      const { requests, correctGuide, unchanged, wrong } = tally[key];
+      return [label, [requests, correctGuide, unchanged, wrong]];
+    });
+  }
+
+  function guidedDecision(selection, reports, count) {
+    const groups = Object.values(reports);
+    const audit = selection.eligible ? 'The guide selection audit passed.' :
+      'The guide selection audit blocks rollout for both clients.';
+    const comparison = groups.some(g => g.baseline.unknownCalls || g.optimized.unknownCalls) ?
+      'Missing charges make the cost comparison inconclusive.' :
+      count + ' of ' + groups.length + ' workloads cleared the 30% savings and accuracy checks in every repeat at both prices.';
+    return audit + ' ' + comparison + ' Keep the standard role.';
+  }
+
   function outcomes(saves) {
     if (!saves) return '';
     const { failedFirst, revised, recovered, lastPublicPass, accepted, missing } = saves;
@@ -19,11 +39,23 @@ const workspaceView = (() => {
   }
 
   function breakdown(reports, scope, round, study = 'workspace') {
-    const mixed = study === 'desk' || study === 'checked';
+    const mixed = ['desk', 'checked', 'guided'].includes(study);
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
     const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
     const sides = ['baseline', 'optimized'];
     const sum = field => sides.map(arm => runs.reduce((n, run) => n + field(run[arm]), 0));
+    function matched(key, label) {
+      const count = field => sum(row => row[key]?.[field] ?? 0);
+      const attempts = count('attempts');
+      const first = count('first');
+      const unknown = count('unknown');
+      const cost = count('spend').map((value, i) => first[i] && !unknown[i] ? value / first[i] : null);
+      return [
+        [label + ' passes', first.map((n, i) => attempts[i] ? n + '/' + attempts[i] : '—'), String],
+        [label + ' tokens', count('tokens').map((n, i) => unknown[i] ? null : n), n => n === null ? '—' : number(n)],
+        [label + ' cost/pass', cost, dollars],
+      ];
+    }
     const passes = (correct, total) => {
       const totals = sum(run => run[total]);
       return sum(run => run[correct]).map((n, i) => totals[i] ? n + '/' + totals[i] : '—');
@@ -34,6 +66,7 @@ const workspaceView = (() => {
         !attempts[i] || runs.some(run => run[sides[i]].initialInput == null) ? null : Math.round(n / attempts[i]));
     };
     return {
+      pairs: study === 'guided' ? [...matched('selected', 'Selected'), ...matched('fallback', 'Fallback')] : [],
       outcomes: study === 'checked' ? outcomes(runs.find(r => r.optimized.saves)?.optimized.saves) : '',
       usage: [
         ['Sessions', sum(r => r.attempts)],
@@ -67,6 +100,12 @@ const workspaceView = (() => {
         ['Failed', sum(r => r.autoFail)],
         ['Unavailable', sum(r => r.unavailable)],
       ] : [],
+      guided: study === 'guided' ? [
+        ['Guide selected', sum(r => r.guided)],
+        ['Passed with guide', sum(r => r.guidedPassed)],
+        ['Wrong guide', sum(r => r.wrong)],
+        ['Default role', sum(r => r.attempts - r.guided)],
+      ] : [],
       files: study === 'sources' ? [
         ['File attached', sum(r => r.attached)],
         ['Wrong file', sum(r => r.wrongSource)],
@@ -96,14 +135,15 @@ const workspaceView = (() => {
     }
   }
 
-  function show(reports, study, label, baseline = 'Standard') {
+  function show(reports, study, label, baseline = 'Standard', selection) {
     const info = document.getElementById('workspace-info');
     for (const node of info.querySelectorAll('[data-study]')) node.hidden = !node.dataset.study.split(' ').includes(study);
-    for (const header of info.querySelectorAll('thead th:nth-child(2)')) header.textContent = baseline;
-    for (const header of info.querySelectorAll('thead th:last-child')) header.textContent = label;
+    for (const header of info.querySelectorAll('.route-grid thead th:nth-child(2)')) header.textContent = baseline;
+    for (const header of info.querySelectorAll('.route-grid thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, files, subsets, actions, feedback, outcomes } = breakdown(reports, scope.value, round.value, study);
+    const { usage, files, subsets, actions, feedback, outcomes, guided, pairs } =
+      breakdown(reports, scope.value, round.value, study);
     const note = document.getElementById('save-outcomes');
     note.textContent = outcomes;
     note.hidden = !outcomes;
@@ -111,6 +151,11 @@ const workspaceView = (() => {
     if (files.length) fill('workspace-files', files);
     if (subsets.length) fill('workspace-subsets', subsets);
     if (feedback.length) fill('workspace-feedback', feedback);
+    if (guided.length) {
+      fill('workspace-guided', guided);
+      fill('guide-matched', pairs);
+      fill('guide-audit', auditRows(selection));
+    }
     fill('workspace-tools', actions);
     document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
       (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +
@@ -136,5 +181,5 @@ const workspaceView = (() => {
       'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
-  return { checkedPair, breakdown, show, annotate };
+  return { checkedPair, auditRows, guidedDecision, breakdown, show, annotate };
 })();

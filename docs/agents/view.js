@@ -44,6 +44,7 @@ const workspaceStudies = {
   workspace: [typeof workspaceReport === 'undefined' ? null : workspaceReport, 'APE'],
   sources: [typeof sourcesReport === 'undefined' ? null : sourcesReport, 'Attach'],
   desk: [typeof deskReport === 'undefined' ? null : deskReport, 'Short'],
+  guided: [typeof guidedReport === 'undefined' || !guidedReport?.selection ? null : guidedReport, 'Guided'],
   get checked() {
     if (!comparison || typeof checkedReport === 'undefined' || typeof workspaceView === 'undefined' ||
         !workspaceView.checkedPair) return [null];
@@ -688,7 +689,7 @@ function render() {
   document.getElementById('retry-info').hidden = !retry;
   if (retry) retryView.show(reports, retryMode.value);
   document.getElementById('workspace-info').hidden = !workspace;
-  if (workspace) workspaceView.show(reports, variant.value, label, workspaceBaseline);
+  if (workspace) workspaceView.show(reports, variant.value, label, workspaceBaseline, workspace.selection);
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
@@ -754,6 +755,8 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (retry) {
     decision.textContent = name + ' · Inconclusive. The original run was interrupted. Keep the standard role.';
+  } else if (variant.value === 'guided') {
+    decision.textContent = name + ' · ' + workspaceView.guidedDecision(workspace.selection, reports, count);
   } else if (workspace && (workspace.interrupted?.agent === agent ||
       Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
     decision.textContent = name + ' · Inconclusive. Missing charges prevent a complete cost comparison. Keep the standard setup.';
@@ -810,6 +813,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    guided: 'Each client ran 24 new synthetic projects in three repeats. That gave 72 fresh sessions per setup on each client and 288 overall. ' +
+      'Each session allowed up to eight calls to local Qwen3 4B Instruct with a limit of 2,048 output tokens per call. Estimates include failed attempts. Selection and tools run locally without a separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     checked: 'Each client ran 16 new synthetic projects three times per setup. The three comparisons reuse the same 288 fresh sessions, 96 per setup across both clients. ' +
       'Each session allowed up to eight calls to local Qwen3 4B Instruct with up to 2,048 output tokens per call. Estimates include failures. Local setup and tools have no separate fee. ' +
       (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),

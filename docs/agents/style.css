@@ -117,14 +117,18 @@ aside p{margin:8px 0}
 #workspace-info table{font-size:14px}
 #workspace-info caption{font-size:15px;font-weight:600;padding-bottom:4px;color:var(--ink)}
 #workspace-info :is(th,td){padding:4px 2px}
-#workspace-info td:last-child{color:var(--purple)}
-#workspace-info table:not(#workspace-feedback) tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
+#workspace-info .route-grid td:last-child{color:var(--purple)}
+#workspace-info table:not(#workspace-feedback,#workspace-guided,#guide-audit) tbody tr:last-child{border-top:1px solid var(--line);font-weight:600}
 .workspace-scope-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+#guide-review{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+#workspace-info #guide-review p{margin:10px 0 0;color:var(--muted)}
+#guide-audit th{overflow-wrap:anywhere}
 @media(max-width:420px){
   .workspace-filters label{width:100%}
   #workspace-info table,.workspace>table{font-size:12px}
   :is(#workspace-info,.workspace) :is(td,th){padding-inline:1px}
   #workspace-info td,.workspace>table td:last-child{white-space:nowrap}
+  #workspace-info #guide-audit th{font-size:11px}
 }
 #retry-info table{font-size:14px}
 #retry-info caption{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:4px}

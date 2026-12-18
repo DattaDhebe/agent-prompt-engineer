@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="guided">Workspace · Guide by request</option>
         <option value="checked">Workspace · Checks on save</option>
         <option value="desk">Workspace · Short role</option>
         <option value="sources">Workspace · Approved file</option>
@@ -90,7 +91,9 @@
       <a data-study="sources" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/sources">Read the study ↗</a>
       <a data-study="desk" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/desk">Read the study ↗</a>
       <a data-study="checked" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/checked">Read the study ↗</a>
+      <a data-study="guided" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/guided">Read the study ↗</a>
     </div>
+    <p data-study="guided" hidden><strong>Standard</strong> keeps the agent’s default role. <strong>Guided</strong> uses the request alone to choose a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/guide.mjs">short role</a> with a shared opening and one of four task-specific endings. If no guide matches, the default role stays active. Both setups keep the same project rules, model and five tools. Neither rewrites the request or reply.</p>
     <p data-study="checked" hidden><strong>Standard</strong> uses the agent’s usual role. <strong>Short</strong> loads a <a href="https://github.com/DattaDhebe/ape/blob/main/profiles/desk.md">shorter role</a> through the agent’s settings. <strong>Short + checks</strong> also returns public test output to the model after each successful save. All three keep the same request, project rules and five tools. These changes stay off in the installer.</p>
     <p data-study="workspace">Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#setup">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
     <p data-study="sources" hidden>Both setups use the standard client and project rules without APE’s coding rule. With <strong>Attach</strong>, the local adapter adds one approved file as data in the user message before the unchanged request. It skips unclear matches. This experiment runs separately from the installer.</p>
@@ -106,7 +109,7 @@
         </select>
       </label>
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -115,7 +118,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files workspace-subsets workspace-feedback workspace-guided guide-matched">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -130,10 +133,19 @@
           <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
           <tbody></tbody>
         </table>
+          <div data-study="guided" hidden>
+            <table id="guide-matched">
+              <caption>Results on matched requests</caption>
+              <thead><tr><th scope="col">Same tasks</th><th scope="col">Standard</th><th scope="col">Guided</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p>“Selected” compares the same requests where Guided changed the role. “Fallback” compares requests where both setups kept the default. Generation and cache history can differ even on a fallback. Each cost divides the group’s spend by its passes.</p>
+          </div>
         <p data-study="workspace">One attempt per session. “No content read” counts sessions without a nonempty read or matching search. Code must pass tests in the edited file. Other tasks require both a lookup and a correct answer.</p>
         <p data-study="sources" hidden>One attempt per session. Correct results count completed answers that passed grading, including saved code that passed public and hidden tests. For other tasks, first passes also require a successful read, matching search or verified attachment. Extraction and classification require exact answers. Three AI reviewers graded writing without seeing the setup.</p>
         <p data-study="desk" hidden>Each session counts as one attempt. Average first input includes all cached and fresh tokens on the initial call. Code repairs must pass executable tests on the saved edit. A missed lookup counts only when a non-code task required a file and the agent had no successful read or matching search. A session counts once for running checks, even if a check failed or ran more than once.</p>
         <p data-study="checked" hidden>Each session counts as one attempt. “Missed lookup” counts non-code tasks that required a file and had no successful read or matching search. “Requested checks” counts sessions where the agent called the check tool at least once. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Where charges are missing, known spend is a minimum and cost per pass is undefined.</p>
+        <p data-study="guided" hidden>One attempt per session. “Missed lookup” counts non-code requests that required a file and had no successful read or matching search. “Ran checks” counts sessions with at least one check. Average first input includes cached and fresh tokens. A dash means a first call was unmetered. Missing charges leave only a minimum spend and make cost per pass undefined.</p>
       </div>
       <div>
         <div data-study="sources" hidden>
@@ -144,7 +156,7 @@
           </table>
           <p>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
         </div>
-        <div data-study="desk checked" hidden>
+        <div data-study="desk checked guided" hidden>
           <table id="workspace-subsets">
             <caption>First passes by source of information</caption>
             <thead><tr><th scope="col">Task</th><th scope="col">Standard</th><th scope="col">Short</th></tr></thead>
@@ -152,6 +164,15 @@
           </table>
           <p data-study="desk" hidden>All six code fixes required project files. In each other workload, four requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
           <p data-study="checked" hidden>All four repairs required a saved edit that passed executable tests. In each other workload, two requests supplied all the facts and two required a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+          <p data-study="guided" hidden>Each of six repairs required a saved change that passed two public and eight hidden tests. Each other workload had three self-contained requests and three requiring a file. A dash means no tasks in that group. Fewer first passes in either group, overall or in any repeat, disqualify that workload.</p>
+        </div>
+        <div data-study="guided" hidden>
+          <table id="workspace-guided">
+            <caption>Guide use in project sessions</caption>
+            <thead><tr><th scope="col">Sessions</th><th scope="col">Standard</th><th scope="col">Guided</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>“Default role” counts every Standard session and every Guided fallback. All count toward cost and accuracy. Each workload needs at least one guide selection in each repeat and no wrong guides.</p>
         </div>
         <div data-study="checked" hidden>
           <table id="workspace-feedback">
@@ -171,6 +192,15 @@
       </div>
     </div>
     <p class="workspace-scope-note" role="status" id="workspace-summary"></p>
+    <div id="guide-review" data-study="guided" hidden>
+      <table id="guide-audit">
+        <caption>Guide selection on 80 separate held-out requests</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Total</th><th scope="col">Correct</th><th scope="col">Unchanged</th><th scope="col">Wrong</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>“Correct” means the guide matched the intended task. “Unchanged” means the agent kept its default role. All controls should stay unchanged. This audit applies to both clients and stays fixed across filters.</p>
+      <p>The cards below assess the project runs. Even if all four meet the target, a single wrong selection or a workload without a correct guide in this audit blocks rollout for both clients.</p>
+    </div>
     <p data-study="workspace">In a <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/locator">separate 16-session experiment</a>, a filename hint helped Claude Code with one extraction. Both clients lost a correct repair. The hint stays off.</p>
   </section>
   <section id="retry-info" hidden aria-labelledby="retry-title">

@@ -4,6 +4,12 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Selecting a guide for the current request
+
+In [288 new sessions](guided/README.md), selecting one of four compact roles raised first passes from 18 to 24 of 72 in Codex and from 23 to 26 in Claude Code. Estimated savings per correct task were 29.1% and 26.8% with discounted cache reads. Each client lost a correct repair in one repeat. The selector also switched on two of 40 controls that called for the default role. It stays disabled.
+
+[Compare matched requests](https://dattadhebe.github.io/ape/agents/#guided). The only extra correct Codex classification came from a request that used the default role in both setups. For requests where the guide actually activated, both clients stayed at 3/12 correct classifications.
+
 ## Checking saved changes
 
 In [288 new project sessions](checked/README.md), a shorter native role with checks on save raised first passes from 12 to 18 of 48 in Codex and from 10 to 14 in Claude Code. Both clients passed 9/12 repairs, up from 6/12. All three setups failed every classification task. Neither client met the target. All 667 model calls had usage records.

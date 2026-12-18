@@ -88,6 +88,8 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+**When does a shorter role help?** In [288 project sessions with automatic guide selection](https://dattadhebe.github.io/ape/agents/#guided), estimated cost per correct task fell 29.1% in Codex and 26.8% in Claude Code with discounted cache reads. Both clients lost a correct repair in one round. Two unrelated requests triggered a guide in a separate audit. [See the failures and matched results](eval/agent/guided/README.md). Setup keeps the default role.
+
 In [288 new project sessions](https://dattadhebe.github.io/ape/agents/#checked), a shorter role with automatic checks raised correct repairs from 6 to 9 out of 12 in both clients. One repeat cost more per correct repair in each client. Every classification attempt failed. Neither client met the 30% target across workloads. The [experimental callback](eval/agent/checked/README.md#try-the-callback-in-a-trusted-host) stays out of setup.
 
 A [test of shorter native instructions](https://dattadhebe.github.io/ape/agents/#desk) reduced the average first input in Codex and Claude Code. The clients made more calls, accuracy varied and several charges were unknown. Setup leaves the native role alone.

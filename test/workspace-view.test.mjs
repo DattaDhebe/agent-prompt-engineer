@@ -4,7 +4,8 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(new URL('../docs/agents/workspace.js', import.meta.url), 'utf8');
-const { breakdown, checkedPair } = runInNewContext(script + '\nworkspaceView', { dollars: String, number: String });
+const { breakdown, checkedPair, auditRows, guidedDecision } =
+  runInNewContext(script + '\nworkspaceView', { dollars: String, number: String });
 const values = rows => Object.fromEntries(rows.map(([key, pair]) => [key, [...pair]]));
 
 function setup(n) {
@@ -186,4 +187,74 @@ test('save outcomes distinguish public tests from full grading and follow activi
   assert.equal(note('writing', 'all'), '');
   assert.equal(note('code', '1'), '');
   assert.equal(breakdown(data, 'all', 'all', 'desk').outcomes, '');
+});
+
+test('guide counts follow workspace filters while fallbacks stay in usage, pass and cost totals', () => {
+  const data = mixedTasks();
+  for (const group of Object.values(data)) {
+    for (const run of [group, ...group.byRepeat]) {
+      Object.assign(run.baseline, { guided: 0, guidedPassed: 0, wrong: 0 });
+      Object.assign(run.optimized, { guided: 3, guidedPassed: 2, wrong: 0 });
+    }
+  }
+  Object.assign(data.writing.optimized, { guided: 2, guidedPassed: 1, wrong: 1 });
+  Object.assign(data.writing.byRepeat[1].optimized, { guided: 0, guidedPassed: 0 });
+  const all = breakdown(data, 'all', 'all', 'guided');
+  assert.deepEqual(values(all.guided), {
+    'Guide selected': [0, 5], 'Passed with guide': [0, 3], 'Wrong guide': [0, 1], 'Default role': [8, 3],
+  });
+  const desk = breakdown(data, 'all', 'all', 'desk');
+  for (const key of ['usage', 'subsets', 'actions']) assert.deepEqual(values(all[key]), values(desk[key]));
+  assert.equal(desk.guided.length, 0);
+  assert.equal(all.feedback.length, 0);
+  const writing = breakdown(data, 'writing', '2', 'guided');
+  assert.deepEqual(values(writing.guided)['Guide selected'], [0, 0]);
+  assert.deepEqual(values(writing.guided)['Default role'], [4, 4]);
+  assert.deepEqual(values(writing.usage)['First passes'], [2, 2]);
+  assert.deepEqual(values(writing.usage)['Known spend'], [0.5, 0.625]);
+  assert.deepEqual(values(breakdown(data, 'all', '2', 'guided').guided)['Default role'], [8, 5]);
+});
+
+test('the held-out guide audit lists controls independently from task classes', () => {
+  const tally = {
+    controls: { requests: 40, correctGuide: 0, unchanged: 39, wrong: 1 },
+    writing: { requests: 10, correctGuide: 5, unchanged: 4, wrong: 1 },
+    extraction: { requests: 10, correctGuide: 8, unchanged: 2, wrong: 0 },
+    classification: { requests: 10, correctGuide: 7, unchanged: 3, wrong: 0 },
+    code: { requests: 10, correctGuide: 10, unchanged: 0, wrong: 0 },
+  };
+  assert.deepEqual(structuredClone(auditRows({ tally })), [
+    ['Code fixes', [10, 10, 0, 0]], ['Extraction', [10, 8, 2, 0]], ['Classification', [10, 7, 3, 0]],
+    ['Writing', [10, 5, 4, 1]], ['Controls', [40, 0, 39, 1]],
+  ]);
+});
+
+test('matched guide groups include baseline equivalents and keep unknown spend undefined', () => {
+  const data = mixedTasks();
+  for (const group of Object.values(data)) {
+    Object.assign(group.baseline, {
+      selected: { first: 1, attempts: 2, tokens: 54, spend: 1 },
+      fallback: { first: 1, attempts: 2, tokens: 42, spend: 2 },
+    });
+    Object.assign(group.optimized, {
+      selected: { first: 2, attempts: 2, tokens: 50, spend: 1 },
+      fallback: { first: 1, attempts: 2, tokens: 40, spend: 2 },
+    });
+  }
+  data.code.optimized.fallback.unknown = 1;
+  data.code.baseline.selected.first = 0;
+  assert.deepEqual(values(breakdown(data, 'all', 'all', 'guided').pairs), {
+    'Selected passes': ['1/4', '4/4'], 'Selected tokens': [108, 100], 'Selected cost/pass': [2, 0.5],
+    'Fallback passes': ['2/4', '2/4'], 'Fallback tokens': [84, null], 'Fallback cost/pass': [2, null],
+  });
+  assert.deepEqual(values(breakdown(data, 'code', 'all', 'guided').pairs)['Selected cost/pass'], [null, 0.5]);
+  assert.deepEqual(values(breakdown(data, 'writing', 'all', 'guided').pairs)['Fallback cost/pass'], [2, 2]);
+  assert.equal(breakdown(data, 'code', 'all', 'desk').pairs.length, 0);
+});
+
+test('the guide audit veto stays visible with perfect project scores or missing charges', () => {
+  const veto = { eligible: false };
+  assert.match(guidedDecision(veto, reports, 2), /blocks rollout for both clients.*2 of 2 workloads/);
+  assert.match(guidedDecision(veto, mixedTasks(), 0), /blocks rollout for both clients.*inconclusive/);
+  assert.match(guidedDecision({ eligible: true }, reports, 0), /audit passed.*0 of 2 workloads.*Keep the standard role/);
 });
