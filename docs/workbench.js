@@ -26,6 +26,117 @@ function codingSetupFor(agent) {
   return { files, downloads, message, command, check: command + ' --check', undo: command + ' --undo' };
 }
 
+// Mirror install.mjs includesRule in strict mode, retaining line numbers.
+// Only the selected text is available. Nothing follows an import on disk.
+function inspectCodingRules(files) {
+  const rule = codingSetupFor('custom').message;
+  const standard = ['AGENTS.md', 'AGENTS.override.md', 'CLAUDE.md', 'GEMINI.md', 'copilot-instructions.md'];
+  const invalid = () => ({ status: 'review', lines: [
+    'Choose up to five different guides from one project, or a single custom .md or .txt file.',
+  ] });
+  if (!Array.isArray(files) || !files.length || files.length > standard.length) return invalid();
+
+  function scan(name, source) {
+    const text = source.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
+    if (/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069\uFEFF]/.test(text)) {
+      return { error: 'Check the encoding for unsupported characters.' };
+    }
+    const client = name === 'CLAUDE.md' || name === 'GEMINI.md';
+    const mention = /@(?:\.\/)?AGENTS\.md\b/i;
+    const copies = [], imports = [];
+    let fence, comment;
+    for (const [index, line] of text.split('\n').entries()) {
+      const n = index + 1;
+      if (fence) {
+        if (fence.end.test(line)) fence = undefined;
+        continue;
+      }
+      const start = line.match(/^ {0,3}(\x60{3,}|~{3,})/)?.[1];
+      if (start && !comment) {
+        fence = { n, end: new RegExp('^ {0,3}' + start[0] + '{' + start.length + ',}\\s*$') };
+        continue;
+      }
+      const badImport = { error: 'Put the AGENTS.md import on its own line. Check line ' + n + '.' };
+      if (comment || line.includes('<!--') || line.includes('-->')) {
+        if (client && !comment && mention.test(line.split('<!--')[0])) return badImport;
+        for (const marker of line.match(/<!--|-->/g) ?? []) {
+          const open = marker === '<!--';
+          if (!!comment === open) return { error: 'Malformed comment on line ' + n + '.' };
+          comment = open ? n : undefined;
+        }
+        continue;
+      }
+      if (/^(?: {4}| *\t)/.test(line)) continue;
+      const content = line.trim();
+      if (content === rule) copies.push(n);
+      else if (/^@(?:\.\/)?AGENTS\.md$/.test(content)) {
+        if (client) imports.push(n);
+        if (name === 'AGENTS.md') return { error: 'The file imports itself on line ' + n + '.' };
+      } else if (client && mention.test(content)) return badImport;
+    }
+    if (fence) return { error: 'Unclosed code fence on line ' + fence.n + '.' };
+    if (comment) return { error: 'Unclosed comment on line ' + comment + '.' };
+    return { copies, imports, empty: !text.trim() };
+  }
+
+  const guides = new Map();
+  for (const file of files) {
+    if (typeof file?.name !== 'string' || typeof file.text !== 'string') return invalid();
+    let name = file.name;
+    if (!standard.includes(name)) {
+      if (files.length !== 1 || !/^[^/\\\x00-\x1f]+\.(?:md|txt)$/i.test(name)) return invalid();
+      name = 'Custom instructions';
+    }
+    if (guides.has(name)) return invalid();
+    guides.set(name, scan(name, file.text));
+  }
+
+  const shared = guides.get('AGENTS.md');
+  const lines = [];
+  let review = false, missing = false;
+  const at = ns => ns.length === 1 ? 'line ' + ns[0] :
+    'lines ' + ns.slice(0, 5).join(', ') + (ns.length > 5 ? ' and ' + (ns.length - 5) + ' more' : '');
+  for (const [name, { copies, imports, empty, error }] of guides) {
+    if (error) {
+      lines.push(name + ' · ' + error);
+      review = true;
+      continue;
+    }
+    if (name === 'AGENTS.override.md' && !copies.length) {
+      if (empty) {
+        lines.push('AGENTS.override.md is empty. ' + (shared ? 'Codex can use AGENTS.md.' : 'Select AGENTS.md to check the shared rule.'));
+        if (!shared) missing = true;
+      } else {
+        lines.push('AGENTS.override.md takes precedence in Codex and lacks the APE rule.');
+        review = true;
+      }
+      continue;
+    }
+    const facts = [];
+    if (copies.length) facts.push(copies.length + ' APE ' + (copies.length === 1 ? 'rule' : 'rules') + ' on ' + at(copies));
+    if (imports.length) facts.push(imports.length + ' AGENTS.md ' + (imports.length === 1 ? 'import' : 'imports') + ' on ' + at(imports));
+    let finding = name + ' · ' + (facts.join(' and ') || 'No active APE rule') + '.';
+    const total = copies.length + imports.length * (shared?.copies?.length ?? 0);
+    if (imports.length && !shared?.copies) {
+      finding += shared ? ' Resolve the shared file issue first.' : ' Select AGENTS.md to check the import.';
+      review = true;
+    } else if (!total) {
+      if (imports.length) finding += ' The shared file lacks the APE rule.';
+      missing = true;
+    }
+    if (imports.length > 1) {
+      finding += ' Review repeated imports.';
+      review = true;
+    }
+    if (total > 1) {
+      finding += imports.length ? ' Check for duplicate rules across ' + total + ' copies.' : ' Keep one copy of the rule.';
+      review = true;
+    }
+    lines.push(finding);
+  }
+  return { status: review ? 'review' : missing ? 'missing' : 'ok', lines };
+}
+
 function setupFor(mode, version, step = 'preview') {
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid release');
   const descriptions = {

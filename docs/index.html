@@ -75,6 +75,18 @@
           <button class="quiet" id="startMore" aria-haspopup="dialog" aria-controls="setup">More options</button>
         </div>
         <p class="hint" id="startDestination"></p>
+          <details id="rule-check">
+            <summary>Check for missing or duplicate rules</summary>
+            <p id="ruleHelp" class="hint">Choose project instruction files together, including AGENTS.md if another file imports it. For a custom agent, choose one Markdown or text file.</p>
+            <div class="ruleActions">
+              <input hidden id="ruleFiles" type="file" accept=".md,.txt" multiple aria-label="Project instruction files">
+              <button class="btn" type="button" id="chooseRules" aria-describedby="ruleHelp rulePrivacy">Choose files</button>
+              <button class="quiet" type="button" id="clearRules" hidden>Clear results</button>
+            </div>
+            <p id="rulePrivacy" class="hint">Runs locally. No uploads or edits. Up to five UTF-8 files, 32 KiB each.</p>
+            <div id="ruleFindings" role="status" aria-live="polite" aria-atomic="true"></div>
+            <p class="hint">This checks exact rule lines. Start a fresh session and check the agent’s active instructions for one copy. Nested rules and disabled project instructions can change what it loads.</p>
+          </details>
       </div>
       <div class="practicePanel">
         <div class="exercise">

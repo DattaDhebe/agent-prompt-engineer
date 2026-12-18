@@ -61,6 +61,8 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
 - `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
 
+**Already have instructions?** [Check for missing or duplicate rules](https://dattadhebe.github.io/ape/#rule-check). Select the guide your agent reads, plus `AGENTS.md` if the guide imports it. For a custom agent, select one Markdown or text file. The checker reports line numbers and reads files locally without uploading or editing them. It checks exact copies and standalone shared imports. An agent may still load different instructions because of overrides, nested directories or its settings.
+
 **What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the installed rule once with coding tools available. Two more loaded the individual download files. Run `node scripts/check-setup.mjs --download` to check that path with both clients against a local mock. These checks verify activation only. The other file formats follow each client’s documentation. Setup itself makes no model call. The rule uses context on subsequent requests. [See the measured costs and failures](eval/agent/workspace/README.md).
 
 The one-time message and terminal options were inspired by [REA’s setup flow](https://rea.tools/get-started/).

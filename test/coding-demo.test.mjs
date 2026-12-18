@@ -12,6 +12,18 @@ const readme = read('README.md');
 const options = html.split('id="codingAgent">')[1].split('</select>')[0];
 const choices = [...options.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
 
+test('the offline instruction checker has a dedicated link and leaves the template editor separate', () => {
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const id of ['rule-check', 'ruleFindings', 'chooseRules', 'clearRules', 'ruleFiles', 'rules']) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.ok(readme.includes('https://dattadhebe.github.io/ape/#rule-check'));
+  assert.match(html, /<textarea id="rules"/);
+  assert.match(html, /<input hidden id="ruleFiles" type="file" accept=".md,.txt" multiple/);
+  assert.match(html, /default-src 'none'/);
+});
+
 test('every client in Get started gets a pinned preview, check and reversible installation', () => {
   const files = {
     all: 'AGENTS.md, CLAUDE.md, GEMINI.md and .github/copilot-instructions.md',

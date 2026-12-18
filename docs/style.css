@@ -218,6 +218,13 @@ dialog p a{color:var(--primary);text-decoration:underline}
 #startPreview.commandPreview{background:#22263a;color:#fff}
 .startActions{flex-wrap:wrap;gap:10px 20px}
 #startDestination{padding-top:20px;margin-top:auto}
+#rule-check{font-size:14px;scroll-margin-top:18px}
+#rule-check summary{color:var(--primary)}
+#rule-check p,.ruleActions{margin-top:10px}
+.ruleActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+#ruleFindings:not(:empty){margin-top:14px;padding:14px 16px;border-radius:10px;background:#fff6e5;color:#724306}
+#ruleFindings[data-status=ok]{background:#eff9f3;color:var(--green)}
+#ruleFindings ul{margin:5px 0 0;padding-left:18px;font-size:13px}
 .practicePanel{overflow:hidden}
 .exercise{background:var(--tint);border-bottom:1px solid #e6e3f5}
 .practiceLabel{gap:8px;color:var(--primary);font-weight:650;font-size:14px}

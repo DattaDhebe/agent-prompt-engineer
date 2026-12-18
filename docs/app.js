@@ -33,9 +33,68 @@ function navigate() {
   }
   document.title = el(current + '-title').textContent + ' · Agent Prompt Engineer';
   if (location.hash === '#setup' && !el('setup').open) openSetup();
+  if (location.hash === '#rule-check') {
+    el('rule-check').open = true;
+    el('rule-check').scrollIntoView();
+    return;
+  }
+  el('rule-check').open = false;
+  clearRuleCheck();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);
+
+// Read only the explicit selection. Keep neither file handles nor contents
+// in the UI. Closing the panel invalidates any unfinished read.
+let ruleCheck = 0;
+function clearRuleCheck() {
+  ruleCheck++;
+  el('ruleFiles').value = '';
+  el('ruleFindings').replaceChildren();
+  delete el('ruleFindings').dataset.status;
+  el('clearRules').hidden = true;
+}
+function showRuleCheck({ status, lines }) {
+  const heading = document.createElement('strong');
+  heading.textContent = { ok: 'Rule found without duplicates', missing: 'Missing rule', review: 'Review needed' }[status];
+  const list = document.createElement('ul');
+  for (const line of lines) {
+    const li = document.createElement('li');
+    li.textContent = line;
+    list.append(li);
+  }
+  el('ruleFindings').dataset.status = status;
+  el('ruleFindings').replaceChildren(heading, list);
+}
+el('rule-check').ontoggle = () => {
+  if (!el('rule-check').open) clearRuleCheck();
+};
+el('clearRules').onclick = () => {
+  clearRuleCheck();
+  el('chooseRules').focus();
+};
+el('chooseRules').onclick = () => el('ruleFiles').click();
+el('ruleFiles').onchange = async () => {
+  const files = Array.from(el('ruleFiles').files);
+  clearRuleCheck();
+  if (!files.length) return;
+  const current = ruleCheck;
+  el('clearRules').hidden = false;
+  if (files.length > 5 || files.some(f => f.size > 32768 || !/\.(?:md|txt)$/i.test(f.name))) {
+    return showRuleCheck({ status: 'review', lines: ['Choose up to five .md or .txt files of 32 KiB or less each.'] });
+  }
+  try {
+    const contents = await Promise.all(files.map(async file => {
+      const value = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      if (value.includes('\0')) throw new Error();
+      return { name: file.name, text: value };
+    }));
+    if (current === ruleCheck) showRuleCheck(inspectCodingRules(contents));
+  } catch {
+    if (current === ruleCheck) showRuleCheck({ status: 'review', lines: ['Choose readable, UTF-8 text files.'] });
+  }
+};
+
 function openSetup() {
   el('setup').showModal();
   el('setup').scrollTop = 0;
