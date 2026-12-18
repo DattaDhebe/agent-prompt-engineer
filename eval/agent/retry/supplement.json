@@ -1,0 +1,29 @@
+{
+  "original": "515401e41533ae0ebb98450df1dc4761e767e689fd153cf31b5f097e0e721719",
+  "runner": "f5d43d4409fdd8402c953b510ddfa35f19e9ccde4b21e4411e315e092369bbbf",
+  "order": [
+    [
+      "codex",
+      "baseline",
+      3
+    ],
+    [
+      "codex",
+      "optimized",
+      3
+    ],
+    [
+      "claude",
+      "optimized",
+      3
+    ],
+    [
+      "claude",
+      "baseline",
+      3
+    ]
+  ],
+  "interruption": "The original collection stopped after eight complete blocks plus 53 metered Codex calls and one warmup. The last complete row is attempt two on task 20 of the third baseline block. A subsequent charge is unknown. Keep that entire partial block separate, including all its failures and known charges. The original three-round comparison remains inconclusive.",
+  "design": "Collect four fresh blocks following the exact third-round schedule in separate files. This supplementary round uses the same client, model, project, tooling, launch conditions, role assignment, stopping rules and grading. No discarded or replaced observations in the original collection. Keep the first two intact rounds separately identifiable. Show the supplement as the last round of a descriptive three-pair comparison only. Report all interrupted spending separately without estimating its missing tail. No deployment decision or target claim can rest on this comparison.",
+  "reviews": "Pool all distinct writing replies across original blocks, the unfinished run and the supplement for three blinded reviews. Reuse identical votes only within the same request. Keep prompts, replies, transcripts and fingerprints private. Make scores, aggregate interrupted usage and comparison code public."
+}
