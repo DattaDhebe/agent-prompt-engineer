@@ -9,10 +9,10 @@ vm.runInNewContext(read('docs/workbench.js'), context);
 const { codingSetupFor } = context;
 const html = read('docs/index.html');
 const readme = read('README.md');
+const options = html.split('id="codingAgent">')[1].split('</select>')[0];
+const choices = [...options.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
 
 test('every client in Get started gets a pinned preview, check and reversible installation', () => {
-  const options = html.split('id="codingAgent">')[1].split('</select>')[0];
-  const choices = [...options.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
   const files = {
     all: 'AGENTS.md, CLAUDE.md, GEMINI.md and .github/copilot-instructions.md',
     codex: 'AGENTS.md', claude: 'CLAUDE.md', both: 'AGENTS.md and CLAUDE.md',
@@ -33,6 +33,27 @@ test('every client in Get started gets a pinned preview, check and reversible in
     assert.match(message, /wait for my approval.*--yes.*--check/);
   }
   assert.throws(() => codingSetupFor('constructor'), /Unknown coding agent/);
+});
+
+test('offline setup offers each native instruction file independently, including the Copilot folder', () => {
+  const paths = ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md'];
+  const targets = {
+    all: paths, both: paths.slice(0, 2), claude: [paths[1]], gemini: [paths[2]], copilot: [paths[3]],
+  };
+  for (const agent of choices.filter(name => name !== 'custom')) {
+    const { downloads } = codingSetupFor(agent);
+    assert.deepEqual(Array.from(downloads, item => item.path), targets[agent] ?? ['AGENTS.md'], agent);
+    for (const file of downloads) {
+      assert.equal(file.name, file.path === paths[3] ? 'copilot-instructions.md' : file.path);
+    }
+  }
+});
+
+test('every offline file contains exactly the portable coding rule including its final newline', () => {
+  const profile = read('profiles/coding.md');
+  for (const agent of choices.filter(name => name !== 'custom')) {
+    for (const { content } of codingSetupFor(agent).downloads) assert.equal(content, profile, agent);
+  }
 });
 
 test('custom instructions carry exactly the portable rule without dependencies', () => {

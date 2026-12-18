@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { runInNewContext } from 'node:vm';
 import { executable } from '../eval/agent/runtime.mjs';
 
 const installer = fileURLToPath(new URL('../install.mjs', import.meta.url));
@@ -103,6 +104,18 @@ async function session(cwd, home, agent, inspect) {
   }
 }
 
+export async function browserGuide(agent) {
+  if (!['codex', 'claude'].includes(agent)) throw new Error('Expected codex or claude.');
+  const file = agent === 'codex' ? 'AGENTS.md' : 'CLAUDE.md';
+  const source = await readFile(new URL('../docs/workbench.js', import.meta.url), 'utf8');
+  const { downloads } = runInNewContext(source + '\ncodingSetupFor(agent)', { agent });
+  assert.equal(downloads.length, 1);
+  const [{ path, name, content }] = downloads;
+  assert.equal(path, file);
+  assert.equal(name, file);
+  return { file, content };
+}
+
 async function trial(mode, agents, rule) {
   const root = await mkdtemp(join(tmpdir(), 'ape-setup-'));
   const cwd = join(root, 'project');
@@ -119,6 +132,17 @@ async function trial(mode, agents, rule) {
     };
     const fixture = 'export const total = prices => prices.reduce((a, b) => a + b);\n';
     await writeFile(join(cwd, 'cart.js'), fixture);
+    if (mode === 'download') {
+      const [agent] = agents;
+      const { file, content } = await browserGuide(agent);
+      assert.equal(content, rule + '\n');
+      await writeFile(join(cwd, file), content, { flag: 'wx' });
+      await session(cwd, join(root, agent), agent, packet => verifyRequest(packet, agent, rule, false, false));
+      assert.equal(await readFile(join(cwd, file), 'utf8'), content);
+      assert.equal(await readFile(join(cwd, 'cart.js'), 'utf8'), fixture);
+      console.log(agent, 'loaded the downloaded', file, 'once with coding tools and the original request.');
+      return;
+    }
     const originals = { 'AGENTS.md': shared, 'CLAUDE.md': own + (imported ? '\r\n@AGENTS.md' : '') };
     if (existing) for (const [file, data] of Object.entries(originals)) await writeFile(join(cwd, file), data);
     setup('--yes');
@@ -140,11 +164,15 @@ async function trial(mode, agents, rule) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { values: { agent } } = parseArgs({ options: { agent: { type: 'string', default: 'both' } } });
-  if (!['codex', 'claude', 'both'].includes(agent)) throw new Error('Use node scripts/check-setup.mjs [--agent codex|claude|both]');
+  const { values: { agent, download } } = parseArgs({ options: {
+    agent: { type: 'string', default: 'both' }, download: { type: 'boolean' },
+  } });
+  if (!['codex', 'claude', 'both'].includes(agent)) throw new Error('Use node scripts/check-setup.mjs [--download] [--agent codex|claude|both]');
   const rule = normalize(await readFile(new URL('../profiles/coding.md', import.meta.url), 'utf8'));
   const clients = agent === 'both' ? ['codex', 'claude'] : [agent];
-  for (const mode of [...clients, 'both', 'all']) {
+  if (download) {
+    for (const client of clients) await trial('download', [client], rule);
+  } else for (const mode of [...clients, 'both', 'all']) {
     await trial(mode, clients.includes(mode) ? [mode] : clients, rule);
   }
 }

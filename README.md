@@ -24,7 +24,9 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 2. Review the proposed files and approve the changes. The agent runs a file check.
 3. Start a new session in the same project with project instructions enabled. Ask for a change as usual. Review the diff and the test results.
 
-**No terminal or different agent?** Paste [this one paragraph](profiles/coding.md) into your agent’s project instructions. If it has no saved rules, include the paragraph with your task at the start of each session. Connecting a GitHub repository alone may only give the agent file access.
+**No terminal?** [Choose your agent](https://dattadhebe.github.io/ape/#setup) and download its instruction file. For a new project, place it at the path shown. If you already have instructions, copy [the rule](profiles/coding.md) into the active file once. Keep existing rules and imports. To undo a manual setup, remove just the file or paragraph you added.
+
+**Different agent?** Choose “Other / custom instructions” and copy the same rule into your agent’s project settings. If it has no saved rules, include the paragraph with your task at the start of each session. Connecting a GitHub repository alone may only give the agent file access.
 
 <details>
 <summary>Copy the setup message directly from GitHub</summary>
@@ -59,7 +61,7 @@ Prefer a single file if your agent reads several formats. Setup preserves existi
 - `--agent cursor --check` checks that client’s files. Confirm the rule appears once in the agent’s active instructions.
 - `--undo --dry-run` previews restoration of the whole recorded setup. Use `--undo` to confirm. Later edits block automatic undo so you can review them safely.
 
-**What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the rule once with coding tools available. The other file formats follow each client’s documentation. Setup itself makes no model call. The rule uses context on subsequent requests. [See the measured costs and failures](eval/agent/workspace/README.md).
+**What’s verified?** [Six fresh Codex and Claude Code sessions](scripts/check-setup.mjs) received the installed rule once with coding tools available. Two more loaded the individual download files. Run `node scripts/check-setup.mjs --download` to check that path with both clients against a local mock. These checks verify activation only. The other file formats follow each client’s documentation. Setup itself makes no model call. The rule uses context on subsequent requests. [See the measured costs and failures](eval/agent/workspace/README.md).
 
 The one-time message and terminal options were inspired by [REA’s setup flow](https://rea.tools/get-started/).
 

@@ -215,6 +215,20 @@
   </div>
   <p class="hint" id="codingRequirements">Open a trusted project root in your agent with Node.js 22 or 24 and Git. Setup preserves existing rules and adds .agent-prompt-engineer.json for checks and undo.</p>
   <p id="codingMessage" tabindex="0"></p>
+  <details id="codingManual">
+    <summary>Set up offline without a terminal</summary>
+    <p class="hint">Skip the setup message. This option creates no setup receipt. To undo, remove the rule manually.</p>
+    <p id="codingRule" tabindex="0"></p>
+    <div class="row installActions">
+      <button class="btn" id="copyCodingRule"><svg aria-hidden="true"><use href="#copy"/></svg>Copy rule</button>
+      <span><strong>Existing instructions?</strong> Keep your rules and imports. Append the rule once to one file your agent reads. Skip it if a file or import already supplies it.</span>
+    </div>
+    <p class="hint" id="codingDownloadHint"><strong>New project?</strong> Download one file and place it at the path shown from your project root. Create the folder if needed. Never replace an existing file.</p>
+    <div id="codingDownloads" role="group" aria-label="New project downloads" aria-describedby="codingDownloadHint"></div>
+    <template id="codingDownload">
+      <button class="btn" type="button"><svg aria-hidden="true"><use href="#download"/></svg><span></span></button>
+    </template>
+  </details>
   <details id="codingTerminal">
     <summary>Terminal setup, check or undo</summary>
     <div class="row installActions">

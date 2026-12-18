@@ -33,11 +33,19 @@ function openSetup() {
 el('openSetup').onclick = openSetup;
 el('closeSetup').onclick = () => el('setup').close();
 el('setup').onclose = () => {
-  el('codingTerminal').open = el('otherSetup').open = false;
+  el('codingManual').open = el('codingTerminal').open = el('otherSetup').open = false;
   el('codingAgent').onchange();
   if (el('installMode').value === 'merge') el('installMode').onchange();
   if (location.hash === '#setup') location.replace('#editor');
 };
+function codingFileButton({ path, name, content }) {
+  const button = el('codingDownload').content.firstElementChild.cloneNode(true);
+  button.dataset.path = path;
+  button.querySelector('span').textContent = path;
+  button.setAttribute('aria-label', 'Download ' + path);
+  button.onclick = () => downloadText(name, content, 'text/markdown');
+  return button;
+}
 function showCodingSetup() {
   const item = codingSetupFor(el('codingAgent').value);
   const manual = !item.command;
@@ -47,8 +55,11 @@ function showCodingSetup() {
   text('codingAction', manual ? 'Paste the rule' : 'Send one setup message');
   text('codingCopyLabel', manual ? 'Copy rule' : 'Copy message');
   text('codingMessage', item.message);
-  el('codingTerminal').hidden = el('codingRequirements').hidden = manual;
+  el('codingManual').hidden = el('codingTerminal').hidden = el('codingRequirements').hidden = manual;
+  if (manual) el('codingManual').open = false;
+  el('codingDownloads').replaceChildren(...(item.downloads ?? []).map(codingFileButton));
   if (manual) return;
+  text('codingRule', item.downloads[0].content);
   const operation = el('codingOperation').value;
   text('codingCommand', item[operation]);
   text('codingAdvice', {
@@ -64,6 +75,7 @@ el('codingAgent').onchange = () => {
 el('codingOperation').onchange = showCodingSetup;
 el('codingAgent').onchange();
 el('copyCodingMessage').onclick = () => copyFrom('codingMessage');
+el('copyCodingRule').onclick = () => copyFrom('codingRule');
 el('copyCodingCommand').onclick = () => copyFrom('codingCommand');
 function showSetup() {
   const item = setupFor(el('installMode').value, installVersion, el('mergeAction').value);
@@ -331,14 +343,17 @@ choose('starter', starters, item => {
   }
   update();
 });
-el('save').onclick = () => {
+function downloadText(name, content, type) {
   const download = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([el('template').textContent], { type: 'text/plain;charset=utf-8' }));
+  const url = URL.createObjectURL(new Blob([content], { type: type + ';charset=utf-8' }));
   download.href = url;
-  download.download = 'prompt-template.txt';
+  download.download = name;
   download.click();
-  offerSupport();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+el('save').onclick = () => {
+  downloadText('prompt-template.txt', el('template').textContent, 'text/plain');
+  offerSupport();
 };
 
 function usd(value) {

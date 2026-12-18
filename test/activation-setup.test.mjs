@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { verifyRequest } from '../scripts/check-setup.mjs';
+import { readFile } from 'node:fs/promises';
+import { browserGuide, verifyRequest } from '../scripts/check-setup.mjs';
+
+test('native download checks use only the selected client file and the exact coding rule', async () => {
+  const content = await readFile(new URL('../profiles/coding.md', import.meta.url), 'utf8');
+  assert.deepEqual(await browserGuide('codex'), { file: 'AGENTS.md', content });
+  assert.deepEqual(await browserGuide('claude'), { file: 'CLAUDE.md', content });
+  await assert.rejects(browserGuide('all'), /Expected codex or claude/);
+});
 
 const rule = 'Check constraints.\nVerify the change.';
 const shared = 'Keep the exported cart functions compatible.';
