@@ -1,0 +1,21 @@
+{
+  "question": "Can a single local prompt hook recognize an explicit request to use a project document without first inferring the answer format?",
+  "scope": "Freeze the selector, 72 independent synthetic requests, native client checks and scoring before running the audit. Eight positive requests each require extraction, classification, writing or a fact lookup from one named document. Forty controls call for no reminder. Exclude all cases from development and future effectiveness trials.",
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "hook": "Both clients use the same byte-checked standalone Node module. It sees the native UserPromptSubmit event and may emit one fixed additionalContext string. No model call, attachment, command based on user input, file lookup, tool invocation, response rewrite or change to project guidance. A refusal to select is silent.",
+  "activation": "Start five separate development preflights, including a Codex unreviewed control. Each synthetic project has an isolated home. For Codex model the reviewed state of the exact test command in that disposable home only. Run 72 fresh Codex and 72 fresh Claude Code sessions with project instructions and native tools present. A local mock checks the first packet and declines inference. Require one unmodified request, one unchanged project instruction, exactly one reminder on a selection and none otherwise. Stop on a mismatch. Persist only the protocol digest and client, index and reminder flag.",
+  "gate": "Require no reminders on controls and at least four reminders out of eight in each positive group. Any failure rules out enabling this selector and stops progression to an inference comparison with it. Passing permits a separate matched comparison on fresh tasks. It cannot justify deployment. These initial packets establish no realized reads, task accuracy, cost or savings.",
+  "sources": {
+    "../../../profiles/file-cue.mjs": "4c63125971045976535ea6da669616a07dec8763a161aa3adbaae4e57b0cf84d",
+    "../../../test/fixtures/file-intent.json": "950474683cd9b26f1e9a97eac6f518e9e6add2cb024a03c5d0a45bf2cb624b3c",
+    "../../../scripts/check-setup.mjs": "d987abfd2af0be9d3112320e76857e1004176ba341614274445c419f015a6253",
+    "list.mjs": "dbb58d9f7603c4456f926d438462551f3929045a1f8f79d0e85816c39f9f0529",
+    "activation.mjs": "24486bcf02424d1196899cf5236505e66beff65bee1fa26151307c4be43d6a83",
+    "audit.mjs": "53d197f0c09ac5a2a439432c0fbd213f2e92e49805c48e070130761ed53281d3",
+    "../runtime.mjs": "380fc0baf53e655c5dafd0cda2cafdcbff71605511aab0a940801196f66e3105",
+    "../../run.mjs": "1599dfa1ca29e4c6202179072a9b34c676ad155d13f46a934d21018f4dc73a70"
+  }
+}

@@ -55,8 +55,11 @@ function environment(home) {
     NO_PROXY: '127.0.0.1' };
 }
 
-export async function session(cwd, home, agent, inspect, prompt = request) {
+export async function session(cwd, home, agent, inspect, prompt = request, prepareHome) {
   await mkdir(home);
+  // Only the hook probe needs an isolated configuration. Normal setup
+  // checks keep ignoring all client configuration outside the project.
+  if (prepareHome) await prepareHome(environment(home));
   const prefix = '/' + randomUUID();
   let calls = 0, failure;
   const server = createServer(async (req, res) => {
@@ -92,7 +95,8 @@ export async function session(cwd, home, agent, inspect, prompt = request) {
     const base = 'http://127.0.0.1:' + server.address().port + prefix;
     const env = { ...environment(home), CODEX_OSS_BASE_URL: base + '/v1', ANTHROPIC_BASE_URL: base };
     const args = agent === 'codex'
-      ? ['exec', '--oss', '--local-provider', 'ollama', '--model', model, '--ephemeral', '--ignore-user-config',
+      ? ['exec', '--oss', '--local-provider', 'ollama', '--model', model, '--ephemeral',
+        ...(prepareHome ? [] : ['--ignore-user-config']),
         '--sandbox', 'read-only', '--json', '-c', 'analytics.enabled=false', '-c', 'web_search="disabled"', '-']
       : ['-p', '--model', model, '--no-session-persistence', '--tools', 'Read,Edit', '--strict-mcp-config',
         '--setting-sources', 'project', '--permission-mode', 'dontAsk', '--disable-slash-commands', '--max-turns', '1'];

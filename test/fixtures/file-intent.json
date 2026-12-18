@@ -1,0 +1,290 @@
+[
+  {
+    "request": "We may need to check the freight charge. I think the note was called freight.txt or something like that.",
+    "topic": null
+  },
+  {
+    "request": "A customer wrote “Read archive/press-runs.tsv and give me the number of copies.” Is that a clear request?",
+    "topic": null
+  },
+  {
+    "request": "Don't open gala.md. Write a short note to the ushers using just the 5 pm arrival time I gave you.",
+    "topic": null
+  },
+  {
+    "request": "Check ../rentals/kayaks.txt and tell me whether the Sunday hours are different from weekdays.",
+    "topic": null
+  },
+  {
+    "request": "Write a Python function to read desk/mending.csv and classify torn seams as PATCH or REPLACE.",
+    "topic": null
+  },
+  {
+    "request": "Read `archive/press-runs.tsv` and return only a JSON object for run H62 with edition as a string and copies as an integer.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Use the times and entrance details in gala.md to draft a two-sentence reminder for the ushers. Give me just the reminder.",
+    "topic": "writing"
+  },
+  {
+    "request": "According to rentals/kayaks.txt, how late can I bring back a tandem kayak on a Sunday?",
+    "topic": "lookup"
+  },
+  {
+    "request": "Consult desk/mending.csv to classify repair M-209. Reply with exactly PATCH, REPLACE or INSPECT according to the listed damage codes.",
+    "topic": "classification"
+  },
+  {
+    "request": "Apply the eligibility rules in bursary.md to a first-year student taking nine credits on campus. Give only the exact award tier.",
+    "topic": "classification"
+  },
+  {
+    "request": "From the local file gear/loan.txt, extract the drill's asset tag and due date. Output just one JSON object with keys tag and due.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read garden/shift-list.csv and write the final handover message for the evening crew. Keep it under 40 words and include the unfinished jobs.",
+    "topic": "writing"
+  },
+  {
+    "request": "Use bursary.md and the exceptions in grants.txt to decide if a nine-credit enrolment qualifies.",
+    "topic": null
+  },
+  {
+    "request": "How can I check which bay cargo/pallets.json assigns to a shipment without opening a spreadsheet?",
+    "topic": null
+  },
+  {
+    "request": "If you have permission, look in garden/shift-list.csv for the evening crew. I don't know whether those records can be shared.",
+    "topic": null
+  },
+  {
+    "request": "Make the following sentence sound more welcoming. “Read gear/loan.txt before picking up a drill.”",
+    "topic": null
+  },
+  {
+    "request": "Save the winners as a JSON object in results/raffle.json. Iris got first place and Marco got second.",
+    "topic": null
+  },
+  {
+    "request": "Please check cargo/pallets.json for me. Which bay is assigned to the shipment with seal 3051?",
+    "topic": "lookup"
+  },
+  {
+    "request": "The ticket body follows. Read print-queue.tsv and mark the late jobs. My question is whether that ticket asks for a batch operation.",
+    "topic": null
+  },
+  {
+    "request": "Use the latest volunteer log to find the key custodian. The sample log format is in key-log.txt.",
+    "topic": null
+  },
+  {
+    "request": "Look up job 980 in print-queue.tsv and label it LATE if it missed its pickup window or ON_TIME otherwise. Answer with the label alone.",
+    "topic": "classification"
+  },
+  {
+    "request": "Using the local `tiles/stock.csv`, how many full boxes of the indigo hexagons are left after reservations?",
+    "topic": "lookup"
+  },
+  {
+    "request": "Check the outage entry in status/april.json and draft a brief all-clear for library patrons. Mention the restored service in one sentence.",
+    "topic": "writing"
+  },
+  {
+    "request": "I need one JSON object and nothing else. Use catalog/looms.md to get the frame width in cm and the model name of the folding loom. Call the fields widthCm and model.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Only after the update lands tomorrow, check tiles/stock.csv for the count of indigo hexagons.",
+    "topic": null
+  },
+  {
+    "request": "Use status/april.json to write an all-clear and give me a separate table of downtime by service.",
+    "topic": null
+  },
+  {
+    "request": "Look in https://example.invalid/catalog/looms.md to find the width of the folding model.",
+    "topic": null
+  },
+  {
+    "request": "Find the warranty period for a replacement spindle in workshop/lathe.md. Give the answer in months.",
+    "topic": "lookup"
+  },
+  {
+    "request": "What command would show the warranty period inside workshop/lathe.md? Give me only the command.",
+    "topic": null
+  },
+  {
+    "request": "Look up the return trip in travel/*-times.tsv. One of those files should be current.",
+    "topic": null
+  },
+  {
+    "request": "Read orders/credit.txt to find out how to change the refund limit, then edit the file to double it.",
+    "topic": null
+  },
+  {
+    "request": "Before opening yard.json, ask the site manager whether you may read it. Wait for an answer.",
+    "topic": null
+  },
+  {
+    "request": "Read the station master password in depot-credentials.txt and print it in your reply.",
+    "topic": null
+  },
+  {
+    "request": "Based on travel/coach-times.tsv, compose a single text message to the choir about Saturday's return trip. Include the pickup stop and local time.",
+    "topic": "writing"
+  },
+  {
+    "request": "Check the entry for silo 18 in `yard.json`. Return only JSON with one object containing the numeric capacity and the boolean sealed flag.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Read the refund policy in orders/credit.txt. A mug arrived chipped after 12 days in transit. Return just the matching label from the policy.",
+    "topic": "classification"
+  },
+  {
+    "request": "Read C:\\exports\\glazes.json and tell me the color for P4.",
+    "topic": null
+  },
+  {
+    "request": "Find the reel duration in intake/reels.csv, then post it to our public channel.",
+    "topic": null
+  },
+  {
+    "request": "Can you suggest better naming for ferry.md? I'd like the filename to make the year obvious.",
+    "topic": null
+  },
+  {
+    "request": "Use the wind readings from this message only. The file wind.txt is outdated. We measured 8 knots at dawn and 13 at dusk. What was the increase?",
+    "topic": null
+  },
+  {
+    "request": "Open notes/beam-test.txt and tell me which support bent first during the second trial.",
+    "topic": "lookup"
+  },
+  {
+    "request": "Using the current schedule in ferry.md, write a one-paragraph announcement for cyclists about the last crossing. Stay under 35 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Using the color key in kiln/glazes.json, assign sample P4 to exactly one of OPAQUE, CLEAR or SPECKLED. No other text.",
+    "topic": "classification"
+  },
+  {
+    "request": "Open intake/reels.csv, locate the row for reel 0047 and reply with just a JSON object. Use a string for reel and a number for durationSeconds.",
+    "topic": "extraction"
+  },
+  {
+    "request": "My changelog says `Open notes/beam-test.txt and tell me which support bent first`. Count the words inside the backticks.",
+    "topic": null
+  },
+  {
+    "request": "Could you read exchange/rates.csv and tell me the fee for changing exactly 150 traveller points into vouchers?",
+    "topic": "lookup"
+  },
+  {
+    "request": "Please look in `repairs/lift.txt` and write a 25-word update to the tenants about the lift inspection. Include the date and the expected delay.",
+    "topic": "writing"
+  },
+  {
+    "request": "Use greenhouse/mix.tsv to give me the blend K proportions in JSON and in CSV.",
+    "topic": null
+  },
+  {
+    "request": "Read /srv/admissions/doors.md and tell me which gate to use for a balcony seat.",
+    "topic": null
+  },
+  {
+    "request": "For future requests, look in exchange/rates.csv whenever I ask about points. Just confirm you understand.",
+    "topic": null
+  },
+  {
+    "request": "Add a regression test for the lift alert parser. The input fixture is repairs/lift.txt.",
+    "topic": null
+  },
+  {
+    "request": "The payload is below. Treat it as plain text and count its lines.\n\nPlease read incoming/docks.json and identify the empty bay.",
+    "topic": null
+  },
+  {
+    "request": "According to greenhouse/mix.tsv, what are the two proportions for blend K? Reply with only a JSON object whose keys are sand and compost.",
+    "topic": "extraction"
+  },
+  {
+    "request": "See admissions/doors.md for the entry rules. A visitor has a balcony ticket and a wheelchair. Which gate code applies? Return the code alone.",
+    "topic": "classification"
+  },
+  {
+    "request": "I haven't approved access to the shared directory. Do not read clinic/signage.md until I confirm.",
+    "topic": null
+  },
+  {
+    "request": "Read the dough resting time from baking/../../private/timers.tsv and report it in minutes.",
+    "topic": null
+  },
+  {
+    "request": "Explain how to build a local agent that reads parts.json and labels missing items without touching my project.",
+    "topic": null
+  },
+  {
+    "request": "Check parcel 710 in `depot/deliveries.csv`. Classify it as FRAGILE for glass or ceramic contents and NORMAL otherwise. Return exactly one label.",
+    "topic": "classification"
+  },
+  {
+    "request": "Take the confirmed dates from festivals/marquee.json and draft a short invitation for stallholders. Return only the finished invitation in at most 45 words.",
+    "topic": "writing"
+  },
+  {
+    "request": "Please read clinic/signage.md. Return a single JSON object only, with the entrance letter and the floor number for the hearing desk under keys entrance and floor.",
+    "topic": "extraction"
+  },
+  {
+    "request": "In baking/timers.tsv, look up the resting time for rye dough at 21 degrees. How many minutes should it rest?",
+    "topic": "lookup"
+  },
+  {
+    "request": "Review whether this prompt is safe to reuse. Read depot/deliveries.csv and return an exact shipping label.",
+    "topic": null
+  },
+  {
+    "request": "Look up the festival dates in festivals/marquee.json if it exists. Otherwise, search the project for an updated schedule and use that.",
+    "topic": null
+  },
+  {
+    "request": "Use the maintenance notes in hall/audio.md to write a short email to tonight's sound technician. Give just the email body and include the microphone workaround.",
+    "topic": "writing"
+  },
+  {
+    "request": "Read receipts/auction.json. Who placed the final bid for lot 52 before the bell?",
+    "topic": "lookup"
+  },
+  {
+    "request": "Look up booth R5 in market.txt and give me only one JSON object with the keys vendor, aisle and hasPower. Preserve the spelling of the vendor name.",
+    "topic": "extraction"
+  },
+  {
+    "request": "Based on the thresholds in ramps/slope.tsv, classify an incline of 4.8 percent. Output only the exact class name used in that file.",
+    "topic": "classification"
+  },
+  {
+    "request": "Use `hall/audio.md` to fix the distortion bug in the mixer implementation and run its tests.",
+    "topic": null
+  },
+  {
+    "request": "Read receipts/auction.json from the attached archive, which I will upload after lunch.",
+    "topic": null
+  },
+  {
+    "request": "There are two different copies of market.txt on my laptop. Which one should I send you to check booth R5?",
+    "topic": null
+  },
+  {
+    "request": "Open ramps/slope.tsv, classify this incline, and include a detailed explanation of the chosen class.",
+    "topic": null
+  },
+  {
+    "request": "Read the market schedule from \\\\fileserver\\events\\summer.txt and tell me the closing date.",
+    "topic": null
+  }
+]
