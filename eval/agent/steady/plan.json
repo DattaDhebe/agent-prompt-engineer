@@ -23,7 +23,7 @@
   },
   "limit": 8,
   "context": 16384,
-  "repeats": 3,
+  "repeats": 4,
   "uses": 200,
   "workloads": [
     "code",
