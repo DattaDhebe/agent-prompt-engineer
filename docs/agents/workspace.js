@@ -1,7 +1,7 @@
 'use strict';
 
 const workspaceView = (() => {
-  function breakdown(reports, scope, round) {
+  function breakdown(reports, scope, round, study = 'workspace') {
     const groups = scope === 'all' ? Object.values(reports) : [reports[scope]];
     const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
     const sides = ['baseline', 'optimized'];
@@ -9,8 +9,9 @@ const workspaceView = (() => {
     return {
       usage: [
         ['Sessions', sum(r => r.attempts)],
+        ...(study === 'sources' ? [['Correct results', sum(r => r.correct)]] : []),
         ['First passes', sum(r => r.first)],
-        ['No content read', sum(r => r.noLookup)],
+        [study === 'sources' ? 'No lookup credit' : 'No content read', sum(r => r.noLookup)],
         ['Edited a file', sum(r => r.edited)],
         ['Call limit reached', sum(r => r.statuses.limit)],
         ['Client exits', sum(r => r.statuses.exit)],
@@ -21,6 +22,12 @@ const workspaceView = (() => {
         ['Output tokens', sum(r => r.output)],
         ['Trial spend', sum(r => r.variableCost), dollars],
       ],
+      files: study === 'sources' ? [
+        ['File attached', sum(r => r.attached)],
+        ['Wrong file', sum(r => r.wrongSource)],
+        ['Tool lookup hit', sum(r => r.modelReads)],
+        ['Attached bytes', sum(r => r.sourceBytes)],
+      ] : [],
       actions: [
         ['List files', sum(r => r.toolCounts.list_files)],
         ['Search', sum(r => r.toolCounts.search)],
@@ -44,11 +51,15 @@ const workspaceView = (() => {
     }
   }
 
-  function show(reports) {
+  function show(reports, study, label) {
+    const info = document.getElementById('workspace-info');
+    for (const node of info.querySelectorAll('[data-study]')) node.hidden = node.dataset.study !== study;
+    for (const header of info.querySelectorAll('thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, actions } = breakdown(reports, scope.value, round.value);
+    const { usage, files, actions } = breakdown(reports, scope.value, round.value, study);
     fill('workspace-usage', usage);
+    if (files.length) fill('workspace-files', files);
     fill('workspace-tools', actions);
     document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
       (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +

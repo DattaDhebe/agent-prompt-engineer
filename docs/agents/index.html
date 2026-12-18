@@ -23,7 +23,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
-    <nav><a href="../#savings">Cost calculator</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent">View evidence ↗</a></nav>
+    <nav><a href="../compare/">Compare your runs</a><a href="../#savings">Token costs</a><a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent">View evidence ↗</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -38,6 +38,7 @@
     <label class="cache">Experiment
       <select id="variant">
         <option value="contract">Project · JSON pipeline</option>
+        <option value="sources">Workspace · Approved file</option>
         <option value="workspace">Workspace · APE setup</option>
         <option value="raw">Automatic JSON</option>
         <option value="retry">Retries after rejection</option>
@@ -83,12 +84,14 @@
   <section id="workspace-info" hidden aria-labelledby="workspace-title">
     <div class="heading">
       <h2 id="workspace-title">What did the agent do in the project?</h2>
-      <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workspace">Read the study ↗</a>
+      <a data-study="workspace" href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/workspace">Read the study ↗</a>
+      <a data-study="sources" hidden href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/sources">Read the study ↗</a>
     </div>
-    <p>Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#setup">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
+    <p data-study="workspace">Standard keeps the project’s existing instructions. <a href="https://dattadhebe.github.io/ape/#setup">APE setup ↗</a> adds the coding rule. Both use the same five tools and settings for the selected client. Setup makes no model call. The estimate counts the rule as input, every model call and all failed attempts. The tools have no separate charge.</p>
+    <p data-study="sources" hidden>Both setups use the standard client and project rules without APE’s coding rule. With <strong>Attach</strong>, the local adapter adds one approved file as data in the user message before the unchanged request. It skips unclear matches. This experiment runs separately from the installer.</p>
     <div class="workspace-filters">
       <label class="cache">Activity
-        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools">
+        <select id="workspace-scope" aria-controls="workspace-usage workspace-tools workspace-files">
           <option value="all">All workloads</option>
           <option value="code">Code fixes</option>
           <option value="extraction">Data extraction</option>
@@ -97,7 +100,7 @@
         </select>
       </label>
       <label class="cache">Repeat
-        <select id="workspace-round" aria-controls="workspace-usage workspace-tools">
+        <select id="workspace-round" aria-controls="workspace-usage workspace-tools workspace-files">
           <option value="all">All three</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -112,9 +115,18 @@
           <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
           <tbody></tbody>
         </table>
-        <p>One attempt per session. “No content read” counts sessions without a nonempty read or matching search. Code must pass tests in the edited file. Other tasks require both a lookup and a correct answer.</p>
+        <p data-study="workspace">One attempt per session. “No content read” counts sessions without a nonempty read or matching search. Code must pass tests in the edited file. Other tasks require both a lookup and a correct answer.</p>
+        <p data-study="sources" hidden>One attempt per session. Correct results count completed answers that passed grading, including saved code that passed public and hidden tests. For other tasks, first passes also require a successful read, matching search or verified attachment. Extraction and classification require exact answers. Three AI reviewers graded writing without seeing the setup.</p>
       </div>
       <div>
+        <div data-study="sources" hidden>
+          <table id="workspace-files">
+            <caption>How files reached the model</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Attach</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>A session can include both an attachment and a tool lookup. Each attachment counts once here. Estimated spend includes its tokens on every call that received it. A wrong file disqualifies this setup for the client.</p>
+        </div>
         <table id="workspace-tools">
           <caption>Tool use in the same sessions</caption>
           <thead><tr><th scope="col">Action</th><th scope="col">Standard</th><th scope="col">APE</th></tr></thead>
@@ -124,7 +136,7 @@
       </div>
     </div>
     <p class="workspace-scope-note" role="status" id="workspace-summary"></p>
-    <p>In a <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/locator">separate 16-session experiment</a>, a filename hint helped Claude Code with one extraction. Both clients lost a correct repair. The hint stays off.</p>
+    <p data-study="workspace">In a <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/locator">separate 16-session experiment</a>, a filename hint helped Claude Code with one extraction. Both clients lost a correct repair. The hint stays off.</p>
   </section>
   <section id="retry-info" hidden aria-labelledby="retry-title">
     <div class="heading">
@@ -607,7 +619,7 @@ function add(a,b) { return a-b; }</textarea>
     <p>An experiment qualifies only if it cuts estimated cost per success by at least <strong>30%</strong> without reducing first-attempt accuracy. Both conditions must hold overall and in every repeat under both pricing options. Otherwise, keep the original setup.</p>
     <p>The two Project JSON views use the same 60 answers from fresh clients with this repository’s instructions installed. One assumes the receiving program always expects a single JSON object. The other checks the request first. Neither changes the prompt. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/delivery">Read the project study ↗</a></p>
     <p>Earlier Codex runs used a local model template that omitted developer messages. Automatic JSON, the two project JSON views, Mixed requests, Classification example and Cache reuse preserve those instructions. Compare results only within an experiment. All four checks and One relevant check share a baseline. The first Claude Code baseline block had fewer cache hits.</p>
-    <p>These are estimates in US dollars. We count failed requests. The workspace study has no warmup. Comparisons that use warmups normally spread one over 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
+    <p>These are estimates in US dollars. We count failed requests. The workspace studies have no warmup. Comparisons that use warmups normally spread one over 200 future requests. With zero successes, cost per success is undefined. Switching cache pricing recalculates the same runs.</p>
     <p>Project guide used a new team handbook and an empty cache for every request. Its setup switch compares two estimates. One counts a warmup on each side. The other charges the optimizer for all 74 calibration calls for that client and charges the original setup nothing to start. Each workload is a separate 200-request projection.</p>
     <p>Illustrative rates per million tokens are $1 for fresh input, $4 for output, $0.10 for cache reads and $1.25 for cache writes. Uncached pricing treats all input as fresh.</p>
   </section>

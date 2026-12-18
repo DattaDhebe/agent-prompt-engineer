@@ -10,6 +10,8 @@ The [workspace study](workspace/README.md) adds 192 sessions and 315 local model
 
 **Would pointing to one matching file help?** In a [separate development check](locator/README.md), a local filename hint led to one additional correct extraction in Claude Code. Both clients lost a previously correct code repair. The hint remains disabled.
 
+**What if the model gets the file itself?** In [192 new sessions](sources/README.md), a separate local adapter supplied one approved file as user data when it found a unique match. The model made fewer calls overall. Codex passed 7 of 12 repairs, down from 8. Claude Code passed 2, down from 9. On the other tasks, correct answers rose from 0 to 7 for Codex and 0 to 9 for Claude Code out of 36 each. Zero baseline successes leave savings undefined for those workloads. The installer leaves this experiment off. [Compare attachments, file reads and edits](https://dattadhebe.github.io/ape/agents/#sources).
+
 ## After a rejected answer
 
 [Explore retries](https://dattadhebe.github.io/ape/agents/#retry) or [audit the measurements](retry/README.md). Two complete rounds and a separately planned third round cover 288 sequences and 670 task calls. The interrupted original round has another 53 known calls and an unknown total. Its results remain separate.

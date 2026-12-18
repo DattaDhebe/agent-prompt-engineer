@@ -4,7 +4,7 @@
 
 **Set up your coding agent once. Then describe the change in your own words.**
 
-**Testing costs?** The [192-session project comparison](https://dattadhebe.github.io/ape/agents/#workspace) missed the 30% goal. Both clients used more tokens on this local model. Keep your current setup for cost-sensitive work. You can try the rule on a [practice project](#try-it-on-a-tiny-project) first.
+**Testing costs?** The [192-session project comparison](https://dattadhebe.github.io/ape/agents/#workspace) missed the 30% goal. Both clients used more tokens on this local model. A separate [approved file experiment](https://dattadhebe.github.io/ape/agents/#sources) reduced calls but lost correct repairs, so it stays off. Keep your current setup for cost-sensitive work. You can try the rule on a [practice project](#try-it-on-a-tiny-project) first.
 
 ```sh
 npx --ignore-scripts DattaDhebe/ape setup

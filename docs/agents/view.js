@@ -39,6 +39,7 @@ const retryMode = document.getElementById('retry-mode');
 const number = n => n.toLocaleString('en-US');
 const freshStudy = () => ['prefix', 'recheck'].includes(variant.value);
 const revisionStudy = () => variant.value === 'lean' ? leanReport : variant.value === 'revision' ? revisionReport : null;
+const workspaceStudy = () => variant.value === 'sources' ? sourcesReport : variant.value === 'workspace' ? workspaceReport : null;
 
 function previewBrief() {
   const id = briefRules.standaloneTopic(briefRequest.value);
@@ -480,7 +481,7 @@ function card(id, agent, mode, dataset, label) {
     '. At least one repeat had zero passes in a setup, so its cost per success is undefined.' : message;
   if (revision) {
     revisionView.annotate(panel, report, details);
-  } else if (variant.value === 'workspace') {
+  } else if (workspaceStudy()) {
     workspaceView.annotate(panel, report);
   } else if (variant.value === 'dispatch') {
     const { attempts, before, after } = report.selected;
@@ -592,7 +593,7 @@ function card(id, agent, mode, dataset, label) {
       cost.textContent = retry?.unknown ? 'Unknown' : dollars(run.costPerSuccess);
       const cell = row.insertCell();
       cell.append(run.first + '/' + run.attempts, cost);
-      if (variant.value === 'workspace') {
+      if (workspaceStudy()) {
         const calls = document.createElement('small');
         calls.textContent = number(run.calls) + (run.calls === 1 ? ' call' : ' calls');
         cell.append(calls);
@@ -639,9 +640,9 @@ function render() {
   const agent = controls.querySelector('input:checked').value;
   const revision = revisionStudy();
   const retry = variant.value === 'retry';
-  const workspace = variant.value === 'workspace';
+  const workspace = workspaceStudy();
   const [dataset, label] = revision ? revisionView.dataset(revision) : retry ? [retryReport[retryMode.value], 'Short retry'] :
-    workspace ? [workspaceReport.results, 'APE'] : {
+    workspace ? [workspace.results, variant.value === 'sources' ? 'Attach' : 'APE'] : {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
@@ -674,7 +675,7 @@ function render() {
   document.getElementById('retry-info').hidden = !retry;
   if (retry) retryView.show(reports, retryMode.value);
   document.getElementById('workspace-info').hidden = !workspace;
-  if (workspace) workspaceView.show(reports);
+  if (workspace) workspaceView.show(reports, variant.value, label);
   revisionView.show(revision, agent, reports);
   routeView.show(variant.value === 'route', agent);
   document.getElementById('try-work').hidden = variant.value !== 'work';
@@ -742,7 +743,7 @@ function render() {
   } else if (workspace) {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads cleared 30% savings without losing accuracy across all repeats and both prices. ' +
-      (workspaceReport.qualifies[agent] ? 'Repeat independently before rollout.' : 'Keep the standard setup.');
+      (workspace.qualifies[agent] ? 'Repeat independently before rollout.' : 'Keep the standard setup.');
   } else if (revision) {
     decision.textContent = revisionView.decision(name, count);
   } else if (variant.value === 'dispatch') {
@@ -792,6 +793,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    sources: 'Each client ran 16 synthetic projects across four workloads three times per setup, for 192 fresh sessions in total. ' +
+      'Each session allowed up to eight calls to local Qwen3 4B Instruct and the same five tools. Failed attempts count. Local setup and tools have no separate charge. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     workspace: 'Each setup used 16 synthetic projects in three repeats. Each task started a fresh session with local Qwen3 4B Instruct and allowed up to eight model calls. ' +
       (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     retry: 'Both setups used the standard role first with local Qwen3 4B Instruct. First replies can vary. ' +
@@ -891,9 +895,9 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   if (typeof retryReport === 'undefined' || typeof retryView === 'undefined') variant.querySelector('[value="retry"]').remove();
-  if (typeof workspaceReport === 'undefined' || typeof workspaceView === 'undefined') {
-    variant.querySelector('[value="workspace"]').remove();
-  } else {
+  if (typeof workspaceReport === 'undefined' || typeof workspaceView === 'undefined') variant.querySelector('[value="workspace"]').remove();
+  if (typeof sourcesReport === 'undefined' || typeof workspaceView === 'undefined') variant.querySelector('[value="sources"]')?.remove();
+  if (typeof workspaceView !== 'undefined') {
     document.getElementById('workspace-info').addEventListener('change', render);
   }
   function openView() {

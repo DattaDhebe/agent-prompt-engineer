@@ -57,3 +57,29 @@ test('workspace filters use matching tools and usage for each workload and repea
   assert.deepEqual(selected.Unsuccessful, [8, 10]);
   assert.deepEqual(selected['Invalid calls'], [4, 5]);
 });
+
+test('approved file filters keep attachment counts and bytes separate from tool activity', () => {
+  const data = structuredClone(reports);
+  for (const group of Object.values(data)) {
+    for (const run of [group, ...group.byRepeat]) {
+      Object.assign(run.baseline, { correct: 1, attached: 0, sourceBytes: 0, wrongSource: 0, modelReads: 2 });
+      Object.assign(run.optimized, { correct: 2, attached: 2, sourceBytes: 400, wrongSource: 1, modelReads: 1 });
+    }
+  }
+  const selected = data.writing.byRepeat[1].optimized;
+  Object.assign(selected, { sourceBytes: 120, noLookup: 1, wrongSource: 0 });
+  const values = rows => Object.fromEntries(rows.map(([key, pair]) => [key, [...pair]]));
+  const all = breakdown(data, 'all', 'all', 'sources');
+  assert.deepEqual(values(all.files), {
+    'File attached': [0, 4], 'Wrong file': [0, 2], 'Tool lookup hit': [4, 2], 'Attached bytes': [0, 800],
+  });
+  const one = breakdown(data, 'writing', '2', 'sources');
+  assert.deepEqual(values(one.files)['Attached bytes'], [0, 120]);
+  assert.deepEqual(values(one.files)['Wrong file'], [0, 0]);
+  assert.deepEqual(values(one.usage)['Correct results'], [1, 2]);
+  assert.deepEqual(values(one.usage)['First passes'], [0, 0]);
+  assert.deepEqual(values(one.usage)['No lookup credit'], [2, 1]);
+  const previous = breakdown(reports, 'writing', '2');
+  assert.deepEqual(one.actions, previous.actions);
+  assert.equal(previous.files.length, 0);
+});
