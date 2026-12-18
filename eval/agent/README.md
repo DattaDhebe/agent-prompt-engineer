@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Shorter agent instructions with project tools
+
+In the [288-request comparison](desk/README.md), shortening the native role reduced the average initial input in both clients. Codex passed 41 of 72 tasks with the short role, up from 28. Claude Code passed 34, down from 35. Repeated metering failures on one repair left both cost comparisons inconclusive. [See missed charges and first passes separately](https://dattadhebe.github.io/ape/agents/#desk). The standard role stays in place.
+
 ## Real project tools and saved edits
 
 The [workspace study](workspace/README.md) adds 192 sessions and 315 local model calls to the separate read-only tests. It compared the current coding installer with unchanged project rules. Neither client met the target. Codex saved four more changes across 12 repairs and passed one additional repair. Claude Code saved one more change and passed the same number. Both setups skipped file access in all 144 non-code sessions, and no agent ran the available check tool. [Inspect activity and spending by repeat](https://dattadhebe.github.io/ape/agents/#workspace).

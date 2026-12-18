@@ -110,7 +110,7 @@ aside p{margin:8px 0}
 @media(max-width:790px){.route-grid{grid-template-columns:1fr;gap:12px}}
 #route-info,#revision-info,#retry-info,#workspace-info,#try-work{padding:clamp(14px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;font-size:14px}
 #workspace-info>p{color:var(--muted)}
-#workspace-info [data-study="sources"] p{margin-bottom:16px}
+#workspace-info div[data-study] p{margin-bottom:16px}
 .workspace-filters{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
 #workspace-info table{font-size:14px}
 #workspace-info caption{font-size:15px;font-weight:600;padding-bottom:4px;color:var(--ink)}

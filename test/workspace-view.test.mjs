@@ -83,3 +83,45 @@ test('approved file filters keep attachment counts and bytes separate from tool 
   assert.deepEqual(one.actions, previous.actions);
   assert.equal(previous.files.length, 0);
 });
+
+test('short role filters show first passes by source and count tool use per session separately', () => {
+  const data = structuredClone(reports);
+  for (const [workload, group] of Object.entries(data)) {
+    for (const run of [group, ...group.byRepeat]) {
+      for (const arm of ['baseline', 'optimized']) {
+        const code = workload === 'code';
+        Object.assign(run[arm], {
+          inline: code ? 0 : 3, inlinePassed: code ? 0 : 2,
+          fileTasks: code ? 4 : 1, filePassed: code ? 3 : 0,
+          first: code ? 3 : 2, modelReads: code ? 4 : 0, noLookup: code ? 0 : 1,
+          edited: code ? 4 : 0, checked: code ? 2 : 0, unknownCalls: arm === 'optimized' && code ? 1 : 0,
+          initialInput: arm === 'optimized' ? 6000 : 12000,
+        });
+      }
+    }
+  }
+  Object.assign(data.writing.byRepeat[1].optimized, {
+    first: 2, inlinePassed: 1, filePassed: 1, modelReads: 1, noLookup: 0,
+  });
+  const values = rows => Object.fromEntries(rows.map(([key, pair]) => [key, [...pair]]));
+  const selected = (scope, round) => breakdown(data, scope, round, 'desk');
+  const all = selected('all', 'all');
+  assert.deepEqual(values(all.subsets), {
+    'Self-contained': ['2/3', '2/3'], 'Needs a file': ['3/5', '3/5'],
+  });
+  assert.deepEqual(values(all.usage)['Avg. first input'], [3000, 1500]);
+  assert.deepEqual(values(all.usage)['Unverified calls'], [0, 1]);
+  assert.deepEqual(values(all.usage)['Metered calls'], [36, 38]);
+  assert.deepEqual(values(all.usage)['Ran checks'], [2, 2]);
+  assert.deepEqual(values(all.actions)['Run checks'], [12, 14]);
+  assert.deepEqual(values(selected('code', '1').subsets)['Self-contained'], ['—', '—']);
+  const writing = selected('writing', '2');
+  assert.deepEqual(values(writing.usage)['Read or found content'], [0, 1]);
+  assert.deepEqual(values(writing.usage)['Missed lookup'], [1, 0]);
+  assert.deepEqual(values(writing.usage)['First passes'], [2, 2]);
+  assert.deepEqual(values(writing.subsets), {
+    'Self-contained': ['2/3', '1/3'], 'Needs a file': ['0/1', '1/1'],
+  });
+  assert.equal(writing.files.length, 0);
+  assert.equal(breakdown(reports, 'all', 'all').subsets.length, 0);
+});

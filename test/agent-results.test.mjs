@@ -17,11 +17,11 @@ test('shared browser cards reproduce all three independently scored prefix compa
   assert.deepEqual(JSON.parse(saved), await verifiedPrefix());
 });
 
-test('the demo includes all twenty-six comparison views', async () => {
+test('the demo includes all twenty-seven comparison views', async () => {
   assert.equal(await read('docs/agents/results.js'), await agentScript());
   assert.match(await read('docs/index.html'), /ape\/agents\//);
   const html = await read('docs/agents/index.html');
-  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources']) {
+  for (const variant of ['routine', 'selective', 'direct', 'json', 'context', 'automatic', 'contract', 'reuse', 'mixed', 'decision', 'raw', 'batch', 'records', 'prefix', 'recheck', 'brief', 'common', 'checks', 'work', 'route', 'dispatch', 'revision', 'lean', 'retry', 'workspace', 'sources', 'desk']) {
     assert.ok(html.includes('value="' + variant + '"'));
   }
   assert.match(html, /type="range" min="0" max="100"/);

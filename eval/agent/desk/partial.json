@@ -1,0 +1,593 @@
+{
+  "supplement": "2a9c2e1a8eabb1653e6cc2464652e9618a8def951bc4379bbf88fcdac3835747",
+  "finish": "1512cf51e2ef9812e153f4e7033c8cb0c2a68d2c46ed6b69603482912b6c1e2e",
+  "blocks": [
+    {
+      "agent": "claude",
+      "arm": "baseline",
+      "repeat": 1,
+      "version": "2.1.351 (Claude Code)",
+      "planSha256": "543690cb4e754bc4b58b1ba6dcd3af542b5ab15b013034a04d7a55b45be18e33",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "toolsHash": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f",
+      "trials": [
+        {
+          "id": "desk-code-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2020,
+              "output": 72,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 52,
+              "cacheRead": 2070,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 60,
+              "output": 552,
+              "cacheRead": 2145,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 118,
+              "output": 121,
+              "cacheRead": 2653,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 63
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 63
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-extraction-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2014,
+              "output": 28,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-classification-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2010,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-writing-01",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2018,
+              "output": 19,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 0
+        },
+        {
+          "id": "desk-code-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 1997,
+              "output": 67,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 50,
+              "output": 53,
+              "cacheRead": 2063,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 81,
+              "output": 254,
+              "cacheRead": 2136,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 176,
+              "output": 172,
+              "cacheRead": 2309,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 59
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 163
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-extraction-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2014,
+              "output": 76,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-classification-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2029,
+              "output": 3,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-writing-02",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2033,
+              "output": 33,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 2
+        },
+        {
+          "id": "desk-code-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2005,
+              "output": 78,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 52,
+              "output": 55,
+              "cacheRead": 2083,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 83,
+              "output": 518,
+              "cacheRead": 2159,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 198,
+              "output": 137,
+              "cacheRead": 2576,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 60
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 127
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-extraction-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2019,
+              "output": 27,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-classification-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2020,
+              "output": 2,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-writing-03",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2018,
+              "output": 31,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 3
+        },
+        {
+          "id": "desk-code-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2002,
+              "output": 68,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 55,
+              "output": 56,
+              "cacheRead": 2070,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 73,
+              "output": 369,
+              "cacheRead": 2151,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 221,
+              "output": 246,
+              "cacheRead": 2386,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 62
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 88
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-extraction-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2025,
+              "output": 27,
+              "cacheRead": 22,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-classification-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2021,
+              "output": 2,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-writing-04",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2023,
+              "output": 26,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": true,
+          "pass": true,
+          "review": 1
+        },
+        {
+          "id": "desk-code-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2002,
+              "output": 57,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 54,
+              "output": 72,
+              "cacheRead": 2058,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 110,
+              "output": 267,
+              "cacheRead": 2154,
+              "cacheWrite": 0,
+              "extraCost": 0
+            },
+            {
+              "input": 128,
+              "output": 189,
+              "cacheRead": 2417,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [
+            {
+              "tool": "list_files",
+              "ok": true,
+              "bytes": 69
+            },
+            {
+              "tool": "read_file",
+              "ok": true,
+              "bytes": 191
+            },
+            {
+              "tool": "write_file",
+              "ok": true,
+              "bytes": 6
+            }
+          ],
+          "empty": false,
+          "grade": true,
+          "pass": true
+        },
+        {
+          "id": "desk-extraction-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2005,
+              "output": 88,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-classification-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 1988,
+              "output": 44,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false
+        },
+        {
+          "id": "desk-writing-05",
+          "status": "complete",
+          "calls": [
+            {
+              "input": 2012,
+              "output": 24,
+              "cacheRead": 21,
+              "cacheWrite": 0,
+              "extraCost": 0
+            }
+          ],
+          "tools": [],
+          "empty": false,
+          "grade": false,
+          "pass": false,
+          "review": 4
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "1111",
+      "1111",
+      "1111"
+    ],
+    [
+      "0000",
+      "0000",
+      "0000"
+    ]
+  ],
+  "pending": {
+    "id": "desk-code-06",
+    "calls": [
+      {
+        "input": 1998,
+        "output": 51,
+        "cacheRead": 21,
+        "cacheWrite": 0,
+        "extraCost": 0
+      },
+      {
+        "input": 52,
+        "output": 59,
+        "cacheRead": 2048,
+        "cacheWrite": 0,
+        "extraCost": 0
+      }
+    ]
+  }
+}

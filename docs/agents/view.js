@@ -39,7 +39,12 @@ const retryMode = document.getElementById('retry-mode');
 const number = n => n.toLocaleString('en-US');
 const freshStudy = () => ['prefix', 'recheck'].includes(variant.value);
 const revisionStudy = () => variant.value === 'lean' ? leanReport : variant.value === 'revision' ? revisionReport : null;
-const workspaceStudy = () => variant.value === 'sources' ? sourcesReport : variant.value === 'workspace' ? workspaceReport : null;
+const workspaceStudies = {
+  workspace: [typeof workspaceReport === 'undefined' ? null : workspaceReport, 'APE'],
+  sources: [typeof sourcesReport === 'undefined' ? null : sourcesReport, 'Attach'],
+  desk: [typeof deskReport === 'undefined' ? null : deskReport, 'Short'],
+};
+const workspaceStudy = () => workspaceStudies[variant.value]?.[0];
 
 function previewBrief() {
   const id = briefRules.standaloneTopic(briefRequest.value);
@@ -468,6 +473,9 @@ function card(id, agent, mode, dataset, label) {
   }
   panel.querySelector('.delta').textContent = retry?.unknown ? 'Cost unknown' : 'Cost · ' + change(report.savings);
   if (report.interruption) panel.querySelector('.delta').textContent = 'Inconclusive';
+  if (report.baseline?.unknownCalls || report.optimized?.unknownCalls) {
+    panel.querySelector('.delta').textContent = 'Cost unknown';
+  }
   const undefinedRepeat = report.byRepeat.some(run => run.savings === null);
   if (undefinedRepeat && Number.isFinite(report.savings)) {
     panel.querySelector('.delta').textContent = 'Inconclusive';
@@ -642,7 +650,7 @@ function render() {
   const retry = variant.value === 'retry';
   const workspace = workspaceStudy();
   const [dataset, label] = revision ? revisionView.dataset(revision) : retry ? [retryReport[retryMode.value], 'Short retry'] :
-    workspace ? [workspace.results, variant.value === 'sources' ? 'Attach' : 'APE'] : {
+    workspace ? [workspace.results, workspaceStudies[variant.value][1]] : {
     routine: [agentReport, 'Routine'], selective: [selectiveReport, 'Selective'],
     direct: [directReport, 'Direct'], json: [jsonReport, 'Filtered'],
     automatic: [projectReport.automatic, 'Auto'], contract: [projectReport.contract, 'Pipeline'],
@@ -740,6 +748,9 @@ function render() {
       'Keep the original procedure. This comparison did not pass all checks.');
   } else if (retry) {
     decision.textContent = name + ' · Inconclusive. The original run was interrupted. Keep the standard role.';
+  } else if (workspace && (workspace.interrupted?.agent === agent ||
+      Object.values(reports).some(g => g.baseline.unknownCalls || g.optimized.unknownCalls))) {
+    decision.textContent = name + ' · Inconclusive. Missing charges prevent a complete cost comparison. Keep the standard setup.';
   } else if (workspace) {
     decision.textContent = name + ' · ' + count + ' of ' + cards.length +
       ' workloads cleared 30% savings without losing accuracy across all repeats and both prices. ' +
@@ -793,6 +804,9 @@ function render() {
   }
   const { selected, eligible, falseSelections, unrelated } = decisionReport.intent;
   const notes = {
+    desk: 'Each client ran 24 synthetic projects three times per role, for 288 fresh sessions in total. ' +
+      'Each session allowed up to eight calls to local Qwen3 4B Instruct. Costs include failed attempts. Local setup and tools have no separate fee. ' +
+      (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
     sources: 'Each client ran 16 synthetic projects across four workloads three times per setup, for 192 fresh sessions in total. ' +
       'Each session allowed up to eight calls to local Qwen3 4B Instruct and the same five tools. Failed attempts count. Local setup and tools have no separate charge. ' +
       (mode === 'observed' ? 'Cache reads cost 10% of fresh input.' : 'All input is repriced at the fresh rate.'),
@@ -895,8 +909,9 @@ if (typeof jsonObject !== 'function' || typeof agentReport === 'undefined' || ty
   decision.textContent = 'Recorded results unavailable. See the evidence on GitHub.';
 } else {
   if (typeof retryReport === 'undefined' || typeof retryView === 'undefined') variant.querySelector('[value="retry"]').remove();
-  if (typeof workspaceReport === 'undefined' || typeof workspaceView === 'undefined') variant.querySelector('[value="workspace"]').remove();
-  if (typeof sourcesReport === 'undefined' || typeof workspaceView === 'undefined') variant.querySelector('[value="sources"]')?.remove();
+  for (const [id, [report]] of Object.entries(workspaceStudies)) {
+    if (!report || typeof workspaceView === 'undefined') variant.querySelector('[value="' + id + '"]')?.remove();
+  }
   if (typeof workspaceView !== 'undefined') {
     document.getElementById('workspace-info').addEventListener('change', render);
   }

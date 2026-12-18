@@ -6,22 +6,38 @@ const workspaceView = (() => {
     const runs = round === 'all' ? groups : groups.map(g => g.byRepeat.find(r => r.repeat === Number(round)));
     const sides = ['baseline', 'optimized'];
     const sum = field => sides.map(arm => runs.reduce((n, run) => n + field(run[arm]), 0));
+    const passes = (correct, total) => {
+      const totals = sum(run => run[total]);
+      return sum(run => run[correct]).map((n, i) => totals[i] ? n + '/' + totals[i] : '—');
+    };
     return {
       usage: [
         ['Sessions', sum(r => r.attempts)],
         ...(study === 'sources' ? [['Correct results', sum(r => r.correct)]] : []),
         ['First passes', sum(r => r.first)],
-        [study === 'sources' ? 'No lookup credit' : 'No content read', sum(r => r.noLookup)],
+        ...(study === 'desk' ? [
+          ['Read or found content', sum(r => r.modelReads)],
+          ['Missed lookup', sum(r => r.noLookup)],
+          ['Ran checks', sum(r => r.checked)],
+        ] : [[study === 'sources' ? 'No lookup credit' : 'No content read', sum(r => r.noLookup)]]),
         ['Edited a file', sum(r => r.edited)],
         ['Call limit reached', sum(r => r.statuses.limit)],
         ['Client exits', sum(r => r.statuses.exit)],
-        ['Model calls', sum(r => r.calls)],
+        ...(study === 'desk' ? [
+          ['Avg. first input', sum(r => r.initialInput).map((n, i) => Math.round(n / sum(r => r.attempts)[i]))],
+          ['Metered calls', sum(r => r.calls)],
+          ['Unverified calls', sum(r => r.unknownCalls)],
+        ] : [['Model calls', sum(r => r.calls)]]),
         ['Fresh input tokens', sum(r => r.input)],
         ['Cache reads', sum(r => r.cacheRead)],
         ['Cache writes', sum(r => r.cacheWrite)],
         ['Output tokens', sum(r => r.output)],
-        ['Trial spend', sum(r => r.variableCost), dollars],
+        [study === 'desk' ? 'Known spend' : 'Trial spend', sum(r => r.variableCost), dollars],
       ],
+      subsets: study === 'desk' ? [
+        ['Self-contained', passes('inlinePassed', 'inline'), String],
+        ['Needs a file', passes('filePassed', 'fileTasks'), String],
+      ] : [],
       files: study === 'sources' ? [
         ['File attached', sum(r => r.attached)],
         ['Wrong file', sum(r => r.wrongSource)],
@@ -57,9 +73,10 @@ const workspaceView = (() => {
     for (const header of info.querySelectorAll('thead th:last-child')) header.textContent = label;
     const scope = document.getElementById('workspace-scope');
     const round = document.getElementById('workspace-round');
-    const { usage, files, actions } = breakdown(reports, scope.value, round.value, study);
+    const { usage, files, subsets, actions } = breakdown(reports, scope.value, round.value, study);
     fill('workspace-usage', usage);
     if (files.length) fill('workspace-files', files);
+    if (subsets.length) fill('workspace-subsets', subsets);
     fill('workspace-tools', actions);
     document.getElementById('workspace-summary').textContent = scope.selectedOptions[0].textContent + ' · ' +
       (round.value === 'all' ? 'All repeats' : 'Repeat ' + round.value) +
@@ -72,7 +89,8 @@ const workspaceView = (() => {
     const head = table.tHead.rows[0];
     const calls = document.createElement('th');
     calls.scope = 'col';
-    calls.textContent = 'Calls';
+    const missing = report.baseline.unknownCalls || report.optimized.unknownCalls;
+    calls.textContent = missing ? 'Metered' : 'Calls';
     head.cells[2].textContent = 'Cost per pass';
     head.insertBefore(calls, head.cells[2]);
     const rows = table.tBodies[0].rows;
@@ -80,7 +98,8 @@ const workspaceView = (() => {
     rows[0].insertCell(2).textContent = number(report.baseline.calls);
     rows[1].insertCell(2).textContent = number(report.optimized.calls);
     panel.querySelector('.repeats thead th:nth-child(2)').textContent = 'Standard';
-    panel.querySelector('.repeats caption').textContent = 'First passes, cost per pass and model calls';
+    panel.querySelector('.repeats caption').textContent = missing ?
+      'First passes, cost per pass and metered calls only' : 'First passes, cost per pass and model calls';
   }
 
   return { breakdown, show, annotate };
