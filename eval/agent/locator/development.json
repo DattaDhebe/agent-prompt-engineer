@@ -1,0 +1,70 @@
+[
+  {
+    "id": "locator-dev-01",
+    "workload": "code",
+    "request": "Fix the vibration peak calculation so negative samples count by their magnitude. Keep the empty batch result and leave the samples unchanged.",
+    "source": "src/vibration-peak.js",
+    "files": {
+      "docs/sensor-mounting.md": "Clamp the sensor to the upper rail before powering up the motor.\n",
+      "src/vibration-peak.js": "function solve(input) {\n  return input.reduce((peak, sample) => Math.max(peak, sample), 0);\n}\n",
+      "docs/telemetry-format.md": "Controllers send an array of signed numeric samples once a second. A missing packet arrives as an empty array and displays zero.\n"
+    },
+    "file": "src/vibration-peak.js",
+    "publicTests": [
+      {"input":[4,-7,2],"expected":7,"preserveInput":true},
+      {"input":[],"expected":0,"preserveInput":true}
+    ],
+    "tests": [
+      {"input":[-1],"expected":1,"preserveInput":true},
+      {"input":[-1,-8,-3],"expected":8,"preserveInput":true},
+      {"input":[2,6,3],"expected":6,"preserveInput":true},
+      {"input":[0,0],"expected":0,"preserveInput":true},
+      {"input":[-4,4,-4],"expected":4,"preserveInput":true},
+      {"input":[3.25,-3.5,1],"expected":3.5,"preserveInput":true},
+      {"input":[-10,25,-17],"expected":25,"preserveInput":true},
+      {"input":[0,-0.125],"expected":0.125,"preserveInput":true}
+    ],
+    "reference": "function solve(input) {\n  return input.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);\n}"
+  },
+  {
+    "id": "locator-dev-02",
+    "workload": "extraction",
+    "request": "What did the tide survey record for marker VX7? Return only a JSON object with keys shore, depthCm (number) and verified (boolean).",
+    "source": "notes/tide-survey.md",
+    "files": {
+      "notes/river-transect.md": "River team, marker VX7. Shore Alder. Depth 18 cm. Verification pending.\n",
+      "docs/field-kit.md": "Rinse the graduated rod after each shift. Store the spare flags under the aft bench.\n",
+      "notes/tide-survey.md": "Coastal markers at low tide\nVX2 on Finch shore measured 72 cm. Verification pending.\nVX7 on Juniper shore measured 46 cm. Verified by the second crew.\n"
+    },
+    "expected": {"shore":"Juniper","depthCm":46,"verified":true}
+  },
+  {
+    "id": "locator-dev-03",
+    "workload": "classification",
+    "request": "Which orchard intake code applies to pears with surface scratches and intact skin? Reply with the code only, preserving its capitalization.",
+    "source": "rules/orchard-intake.md",
+    "files": {
+      "rules/orchard-intake.md": "Apple and pear inspection\nMark unblemished fruit PRIME. Use BRUSH for superficial scratches if the skin is intact. Any broken skin takes priority and requires PRESS.\n",
+      "rules/citrus-intake.md": "Use ZEST for scratched lemons with intact peel. Discard fruit with visible mold.\n",
+      "docs/container-care.md": "Empty the picking bins after each delivery and stack them upside down.\n"
+    },
+    "expected": "BRUSH"
+  },
+  {
+    "id": "locator-dev-04",
+    "workload": "writing",
+    "request": "Write a short message to library members about the book drop closure. Say when it reopens, where to return items meanwhile and whether late fees apply. Return only the message in at most 28 words.",
+    "source": "news/book-drop.md",
+    "files": {
+      "news/branch-hours.md": "The west branch opens at noon on Wednesday. The east branch keeps its regular hours.\n",
+      "news/book-drop.md": "Maintenance bulletin\nThe outdoor book drop reopens Thursday at 9 am. Accept returns at the lobby desk during the closure. Waive late fees until the drop reopens.\n",
+      "news/media-locker.md": "The media locker reopens Friday at 10 am. Members can collect holds at the upstairs counter until then.\n"
+    },
+    "rubric": [
+      "Identifies the book drop and states that it reopens Thursday at 9 am or 09:00.",
+      "Directs members to return items at the lobby desk during the closure.",
+      "States that late fees are waived during the closure or until reopening.",
+      "Returns only a member-facing message of at most 28 whitespace-separated words without contradictory or invented details."
+    ]
+  }
+]
