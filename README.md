@@ -86,6 +86,8 @@ Each line starts an independent read-only turn. Paste the relevant data or code.
 
 ## Measure your own tasks
 
+**[Compare cost per correct task for any coding agent](https://dattadhebe.github.io/ape/compare/)**. Enter only totals in your browser. Keep bills separate from token estimates. Use the same tasks, settings and starting files for at least two repeats. Include failed attempts, retries and tool charges. The calculator shows first-pass accuracy, eventual success and cost per success with a share of setup. A cheaper run can still lose correct answers. Try the example to see how that changes the decision.
+
 For the optional read-only launcher, use a trusted Git project with the general instructions installed. Choose `codex` or `claude` and a model already in your local Ollama store. These commands pin the [tested launcher build](https://github.com/DattaDhebe/ape/commit/eb9ae576f905603337dd3dfe788af2dddad527b5). The v0.6.0 installer predates these flags.
 
 ```sh

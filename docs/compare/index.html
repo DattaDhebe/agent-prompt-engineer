@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Compare coding agent costs · APE</title>
+  <meta name="description" content="Compare cost per correct task with first-pass accuracy and retries for any coding agent. Your numbers stay in this tab.">
+  <link rel="canonical" href="https://dattadhebe.github.io/ape/compare/">
+  <link rel="stylesheet" href="style.css">
+  <script src="math.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+    <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path stroke="white" d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+    <nav><a href="../#setup">Set up APE</a><a href="../agents/">Published tests</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>What did a correct answer cost?</h1>
+  <p class="lead">Compare two setups on one workload with any coding agent. Enter totals only. Your numbers stay in this tab.</p>
+  <noscript>This calculator needs JavaScript. It works offline from a local copy of this folder.</noscript>
+  <div class="grid">
+    <div>
+      <div class="row">
+        <h2>Test results</h2>
+        <button id="example" type="button">Try an example</button>
+        <button id="reset" type="button" hidden>Start over</button>
+      </div>
+      <p class="hint" id="sample" hidden>Example numbers only. Start over to compare your own runs.</p>
+      <form autocomplete="off" novalidate>
+        <div class="panel">
+          <div class="settings">
+            <label>Cost source
+              <select id="source"><option value="bill">Billed USD</option><option value="estimate">Estimated USD</option></select>
+            </label>
+            <label>Expected tasks<input id="volume" inputmode="numeric" value="200"></label>
+            <label>Original setup ($)<input id="before" inputmode="decimal" value="0"></label>
+            <label>APE setup ($)<input id="after" inputmode="decimal" value="0"></label>
+          </div>
+          <p class="hint">Spread each one-time setup cost over the expected number of tasks. Use zero for free setup.</p>
+          <label class="tasks">Tasks per setup in each repeat<input id="tasks" inputmode="numeric"></label>
+          <label class="match"><input id="matched" type="checkbox">
+            <span>I matched tasks, grading, agent and model versions, reasoning, tools, starting files and cache conditions.</span>
+          </label>
+        </div>
+        <div id="rounds"></div>
+        <div class="row buttons">
+          <button id="add" type="button">+ Add repeat</button>
+          <button id="remove" type="button" hidden>Remove last repeat</button>
+        </div>
+      </form>
+    </div>
+    <section aria-label="Cost comparison">
+      <div class="row"><h2>Cost per correct task</h2><span id="kind"></span></div>
+      <div class="panel results" aria-live="polite" aria-atomic="true">
+        <p id="notice"></p>
+        <div id="values" hidden>
+          <p id="delta"></p><p id="decision"></p>
+          <table id="summary">
+            <thead><tr><th scope="col">All repeats</th><th scope="col">Original</th><th scope="col">With APE</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <table id="variation">
+            <caption>Does each repeat hold up?</caption>
+            <thead><tr><th scope="col">Repeat</th><th scope="col">First passes</th><th scope="col">Savings</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="hint">First passes show original → with APE. A dash means savings cannot be calculated.</p>
+          <ul id="reasons"></ul>
+        </div>
+      </div>
+      <div class="guide">
+        <h2>How to count a run</h2>
+        <p>Use separate comparisons for different agents, models and kinds of work. Run the same tasks at least twice per setup with a fresh starting state.</p>
+        <p>Count each task once. Include retries in attempts. Count a task as solved once if it passed on any attempt. Keep every failed task in the totals.</p>
+        <p>Include every charge for input, output, cache reads and writes, tools, optimizer calls, retries and fallbacks. Exclude one-time setup from run spend. Keep bills and token estimates separate.</p>
+        <p>APE targets 30% lower cost per correct task with no decrease in first-pass accuracy, both overall and in each repeat. A small sample can be misleading.</p>
+        <a href="../#savings">Estimate spend from tokens →</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
