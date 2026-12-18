@@ -1,3 +1,5 @@
+import { rejectionMonitor, repeatNote } from './rejection.mjs';
+
 // Illustrative USD per million tokens, matching eval/agent/plan.json.
 // The local server charges no API fees. Count each reported token once.
 export const rates = Object.freeze({ input: 1, output: 4, cacheRead: 0.1, cacheWrite: 1.25 });
@@ -17,11 +19,12 @@ export function estimate(usage) {
 
 export const turnCost = usage => 'Estimated turn cost · ' + money(estimate(usage));
 
-// Retain only totals and the current question for an explicit retry.
+// Retain totals, the pending request and one in-memory answer fingerprint.
 // A failed call without usage invalidates the price for the whole session.
-export async function trackedSession({ lines, ask, log, prompt }) {
+export async function trackedSession({ lines, ask, log, prompt, advise = true }) {
   let tasks = 0, attempts = 0, first = 0, passed = 0, spend = 0;
   let pending = '', retry = false;
+  let observe;
   function summary() {
     const complete = !pending && spend !== null;
     return { tasks, attempts, first, passed, unrated: Number(!!pending), spend,
@@ -58,6 +61,7 @@ export async function trackedSession({ lines, ask, log, prompt }) {
           }
           pending = '';
           retry = false;
+          observe = undefined;
           report();
           continue;
         }
@@ -73,6 +77,7 @@ export async function trackedSession({ lines, ask, log, prompt }) {
         }
         tasks++;
         pending = line;
+        observe = advise ? rejectionMonitor() : undefined;
       }
       attempts++;
       let usage;
@@ -86,6 +91,7 @@ export async function trackedSession({ lines, ask, log, prompt }) {
       const cost = estimate(usage);
       spend = spend === null || cost === null ? null : spend + cost;
       log(turnCost(usage));
+      if (observe?.(usage?.delivered)) log(repeatNote);
     }
   } finally {
     if (pending || spend === null) report();
