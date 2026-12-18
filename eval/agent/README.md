@@ -4,6 +4,10 @@
 
 [Compare other agent optimizers](comparisons.md) by price per solved task, accuracy and the volume needed to recover prompt tuning costs.
 
+## Checking a file reminder in both native clients
+
+In [144 fresh sessions](cue/README.md), Codex and Claude Code each delivered a project hook’s fixed reminder on 19 of 32 intended requests and one of 40 controls. The hook missed five of eight writing requests. It stays disabled. A local server checked the initial messages without generating replies. This is an activation check only. [See the follow-up under Guide selection](https://dattadhebe.github.io/ape/agents/#steady).
+
 ## Holding the project path and sampling settings steady
 
 In [384 sessions](steady/README.md) on 24 projects, first passes rose from 25 to 35 of 96 in Codex and from 39 to 40 in Claude Code. At discounted cache rates the estimated cost per correct task fell 31.8% and 14.5% respectively. Only Claude Code repairs cleared the 30% workload threshold in every repeat at both rates. Claude Code lost four writing passes. Both clients used a writing guide on one extraction project. No guide activated on any of the nine non-code projects that needed a file. [Compare the four repeats](https://dattadhebe.github.io/ape/agents/#steady). Both experimental changes stay off.

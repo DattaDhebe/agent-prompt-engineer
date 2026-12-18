@@ -238,6 +238,22 @@
       <p data-study="steady" hidden>On 48 requests with a known task, Steady selected 32 correct guides and kept the default role for 16. It left all 48 controls unchanged.</p>
       <p>“Correct” means the guide matched the intended task. “Unchanged” means the agent kept its default role. All controls should stay unchanged. This audit applies to both clients and stays fixed across filters.</p>
       <p>The cards below assess the project runs. Even if all four meet the target, a single wrong selection or a workload without a correct guide in this audit blocks rollout for both clients.</p>
+        <details id="file-cue-audit" data-study="steady" hidden>
+          <summary><strong>Follow-up · Did the agent receive a reminder to read the file?</strong></summary>
+          <p>In 144 fresh sessions, Codex and Claude Code each received the same 72 requests. A project hook could add one fixed reminder to read an explicitly named file. The two clients matched on every request. A local server checked their initial messages and stopped. No model answered, so these counts measure activation only.</p>
+          <table>
+            <caption>Reminders per client</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">Total</th><th scope="col">Added</th><th scope="col">Skipped</th></tr></thead>
+            <tbody>
+              <tr data-task="extraction"><th scope="row">Extraction</th><td>8</td><td>6</td><td>2</td></tr>
+              <tr data-task="classification"><th scope="row">Classification</th><td>8</td><td>5</td><td>3</td></tr>
+              <tr data-task="writing"><th scope="row">Writing</th><td>8</td><td>3</td><td>5</td></tr>
+              <tr data-task="lookup"><th scope="row">Fact lookup</th><td>8</td><td>5</td><td>3</td></tr>
+              <tr data-task="controls"><th scope="row">Controls</th><td>40</td><td>1</td><td>39</td></tr>
+            </tbody>
+          </table>
+          <p>The hook missed the minimum of four writing requests and triggered on a control requesting two formats. It stays disabled. <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/cue">Review the hook checks ↗</a></p>
+        </details>
     </div>
     <p data-study="workspace">In a <a href="https://github.com/DattaDhebe/ape/tree/main/eval/agent/locator">separate 16-session experiment</a>, a filename hint helped Claude Code with one extraction. Both clients lost a correct repair. The hint stays off.</p>
   </section>
