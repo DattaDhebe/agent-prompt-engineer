@@ -1,6 +1,6 @@
 # APE · Agent Prompt Engineer
 
-[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#setup) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE)
+[![Tests](https://github.com/DattaDhebe/ape/actions/workflows/test.yml/badge.svg)](https://github.com/DattaDhebe/ape/actions/workflows/test.yml) · [Get started](https://dattadhebe.github.io/ape/#start) · [Compare results](https://dattadhebe.github.io/ape/agents/) · [MIT license](LICENSE)
 
 **Set up your coding agent once. Then describe the change in your own words.**
 
@@ -10,7 +10,7 @@
 npx --ignore-scripts DattaDhebe/ape setup
 ```
 
-Run this once at the root of a trusted project. It previews changes before writing. For a pinned build or a client without a terminal, [choose your agent](https://dattadhebe.github.io/ape/#setup).
+Run this once at the root of a trusted project. It previews changes before writing. For a pinned build or a client without a terminal, [choose your agent and select More options](https://dattadhebe.github.io/ape/#start).
 
 > Fix the Save button so a double-click sends just one request. Let me retry if saving fails.
 
@@ -18,13 +18,13 @@ The [coding rule](profiles/coding.md) asks your agent to find the relevant code,
 
 ## Get started with any coding agent
 
-**[Choose your agent and copy the setup message →](https://dattadhebe.github.io/ape/#setup)**
+**[Choose your agent and copy the setup message →](https://dattadhebe.github.io/ape/#start)**
 
 1. Open the project you want to change. Paste the setup message into your coding agent. It needs terminal access, Node.js 22 or 24 and Git for this route.
 2. Review the proposed files and approve the changes. The agent runs a file check.
 3. Start a new session in the same project with project instructions enabled. Ask for a change as usual. Review the diff and the test results.
 
-**No terminal?** [Choose your agent](https://dattadhebe.github.io/ape/#setup) and download its instruction file. For a new project, place it at the path shown. If you already have instructions, copy [the rule](profiles/coding.md) into the active file once. Keep existing rules and imports. To undo a manual setup, remove just the file or paragraph you added.
+**No terminal?** [Choose your agent](https://dattadhebe.github.io/ape/#start) and select **Project rule**. For a file download, open **More options → Set up offline without a terminal**. For a new project, place it at the path shown. If you already have instructions, copy [the rule](profiles/coding.md) into the active file once. Keep existing rules and imports. To undo a manual setup, remove just the file or paragraph you added.
 
 **Different agent?** Choose “Other / custom instructions” and copy the same rule into your agent’s project settings. If it has no saved rules, include the paragraph with your task at the start of each session. Connecting a GitHub repository alone may only give the agent file access.
 
@@ -67,9 +67,13 @@ The one-time message and terminal options were inspired by [REA’s setup flow](
 
 ### Try it on a tiny project
 
-[Download the Save button exercise](https://dattadhebe.github.io/ape/save-button.zip) or [inspect the two files](examples/save-button). Unzip in an empty folder outside your other projects. Run `node check.mjs` with Node.js 22 or 24. The starter sends two requests and fails. Set up APE, start a fresh agent session and give it the Save request above. Have it edit only `save.mjs`. Run the same check to verify the result.
+[Codex](https://dattadhebe.github.io/ape/#start/codex) · [Claude Code](https://dattadhebe.github.io/ape/#start/claude) · [Cursor](https://dattadhebe.github.io/ape/#start/cursor) · [Other agents](https://dattadhebe.github.io/ape/#start) · [Inspect the exercise](examples/save-button)
 
-To compare token use, try the same request in a separate untouched copy without APE. Use the same agent, model, tools and settings. Record usage through the first passing check, including failed attempts. Keep failures visible. One example cannot establish typical savings.
+1. Choose your agent and click **Download both projects**. The ZIP is built in your browser. Unzip it outside your other projects. Open `standard/` and `ape/` separately. Both have the same broken button and tests. Only `ape/` has your selected instructions. For custom agents, apply the included `project-rule.txt` to that folder alone.
+2. With Node.js 22 or 24, run `node check.mjs` in both folders. Both starters fail. Use a fresh session in each folder with the same agent, model, settings and tools. Send the Save request above. Have the agent edit only `save.mjs`.
+3. Run the same check after each fix. Record whether it passed on the first attempt and count all tokens, including failures and retries. [Compare cost per correct task](https://dattadhebe.github.io/ape/compare/) over repeated matched tasks. One example cannot establish typical savings.
+
+We checked [four fresh Codex and Claude Code sessions](scripts/check-practice.mjs) against a local mock. Both clients received the original request with coding tools, and each loaded the rule once in `ape/` and zero times in `standard/`. Run `node scripts/check-practice.mjs` with both CLIs installed to repeat the activation check. The mock stops before inference.
 
 ## Optional local launcher
 

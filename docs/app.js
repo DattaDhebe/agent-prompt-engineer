@@ -10,10 +10,20 @@ const benchmarks = presets();
 
 function activeTool() {
   const name = location.hash.slice(1).split('/')[0];
-  return ['builder', 'prompts', 'savings'].includes(name) ? name : 'editor';
+  return ['editor', 'builder', 'prompts', 'savings'].includes(name) ? name : 'start';
 }
 function navigate() {
   const current = activeTool();
+  el('openSetup').hidden = current === 'start';
+  document.querySelector('.guides').hidden = current === 'start';
+  if (location.hash.startsWith('#start/')) {
+    const agent = location.hash.slice('#start/'.length);
+    if (Array.from(el('startAgent').options).some(o => o.value === agent)) {
+      mode = 'Message';
+      el('startAgent').value = agent;
+      el('startAgent').onchange();
+    }
+  }
   if (current === 'prompts') showPrompt();
   if (current === 'savings') selectBenchmark(item => '#savings/' + item.run === location.hash);
   for (const section of document.querySelectorAll('main section')) section.hidden = section.id !== current;
@@ -36,7 +46,7 @@ el('setup').onclose = () => {
   el('codingManual').open = el('codingTerminal').open = el('otherSetup').open = false;
   el('codingAgent').onchange();
   if (el('installMode').value === 'merge') el('installMode').onchange();
-  if (location.hash === '#setup') location.replace('#editor');
+  if (location.hash === '#setup') location.replace('#start');
 };
 function codingFileButton({ path, name, content }) {
   const button = el('codingDownload').content.firstElementChild.cloneNode(true);
@@ -68,9 +78,68 @@ function showCodingSetup() {
     undo: 'Undo covers the entire setup and stops if you’ve edited a managed file.',
   }[operation]);
 }
+// Keep one registry of clients and pinned setup commands for the start
+// page, the advanced dialog and the downloadable practice projects.
+const modes = ['Message', 'Command', 'Rule'];
+let mode = 'Message';
+el('startAgent').replaceChildren(...Array.from(el('codingAgent').options, option => option.cloneNode(true)));
+function renderStart() {
+  const agent = el('codingAgent').value;
+  const item = codingSetupFor(agent);
+  const custom = !item.command;
+  el('startAgent').value = agent;
+  if (custom) mode = 'Rule';
+  for (const name of modes) {
+    const button = el('via' + name);
+    button.disabled = custom && name !== 'Rule';
+    button.setAttribute('aria-pressed', String(mode === name));
+  }
+  const rule = codingSetupFor('custom').message;
+  const [preview, action, advice] = {
+    Message: [item.message, 'Copy setup message',
+      'Paste this into your agent in a trusted project. Review the proposed changes, approve them and start a fresh session.'],
+    Command: [item.command, 'Copy command',
+      'Run this at the root of a trusted project. Review the changes before confirming. Start a new agent session after setup.'],
+    Rule: [rule, 'Copy project rule', custom
+      ? 'Add this once to your agent’s project instructions. If it cannot save rules, paste the rule with each request.'
+      : 'Add this paragraph once to a file your agent reads. Keep the existing rules and imports, then start a fresh session.'],
+  }[mode];
+  text('startPreview', preview);
+  el('startPreview').classList.toggle('commandPreview', mode === 'Command');
+  text('startCopyLabel', action);
+  text('startAdvice', advice);
+  text('startDestination', custom ? 'No installation required. Remove the paragraph to undo.'
+    : mode === 'Rule' ? (item.downloads.length === 1 ? 'Use ' : 'Choose one active file from ') + item.files + '. Remove the paragraph to undo.'
+    : 'Requires Node.js 22 or 24 and Git. Setup preserves existing instructions in ' + item.files + '. See More options for downloads, checks and undo.');
+  text('practiceDifference', custom ? 'Apply project-rule.txt manually'
+    : item.downloads.length === 1 ? 'Includes ' + item.files : 'Includes ' + item.downloads.length + ' instruction files');
+  text('practiceAdvice', custom
+    ? 'Open each folder separately. Apply project-rule.txt only to ape/. In fresh sessions, give both projects this request.'
+    : 'Open each folder separately in the same agent. Check that project instructions are on. Give each fresh session the same request.');
+}
+for (const name of modes) {
+  el('via' + name).onclick = () => {
+    mode = name;
+    renderStart();
+  };
+}
+el('startAgent').onchange = () => {
+  if (el('codingAgent').value === 'custom') mode = 'Message';
+  el('codingAgent').value = el('startAgent').value;
+  el('codingAgent').onchange();
+};
+el('startMore').onclick = openSetup;
+el('copyStart').onclick = () => copyFrom('startPreview');
+el('copyPractice').onclick = () => copyFrom('practicePrompt');
+el('downloadPractice').onclick = () => {
+  const agent = el('startAgent').value;
+  downloadFile('ape-practice-' + agent + '.zip', practiceZip(agent), 'application/zip');
+};
+
 el('codingAgent').onchange = () => {
   el('codingOperation').value = 'command';
   showCodingSetup();
+  renderStart();
 };
 el('codingOperation').onchange = showCodingSetup;
 el('codingAgent').onchange();
@@ -106,7 +175,7 @@ function notify(message) {
 }
 let shown = false;
 function offerSupport() {
-  if (shown || el('setup').open) return;
+  if (shown || el('setup').open || activeTool() === 'start') return;
   shown = true;
   el(activeTool()).querySelector('.split').after(el('thanks'));
   el('thanks').hidden = false;
@@ -132,7 +201,7 @@ el('copyTemplate').onclick = () => copyFrom('template');
 // Share only a public example identifier. Never copy user input into a link.
 async function shareDemo() {
   const tool = activeTool();
-  const id = tool === 'savings' ? benchmarks[el('benchmark').selectedIndex].run : selectedTask.id;
+  const id = tool === 'start' ? el('startAgent').value : tool === 'savings' ? benchmarks[el('benchmark').selectedIndex].run : selectedTask.id;
   const url = demoLink(tool, id);
   try {
     await navigator.clipboard.writeText(url);
@@ -344,8 +413,11 @@ choose('starter', starters, item => {
   update();
 });
 function downloadText(name, content, type) {
+  downloadFile(name, content, type + ';charset=utf-8');
+}
+function downloadFile(name, content, type) {
   const download = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([content], { type: type + ';charset=utf-8' }));
+  const url = URL.createObjectURL(new Blob([content], { type }));
   download.href = url;
   download.download = name;
   download.click();

@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dattadhebe.github.io/ape/">
   <meta property="og:title" content="APE · Agent Prompt Engineer">
-  <meta property="og:description" content="Explore 28 examples with recorded answers, compare token costs or shorten a prompt in your browser. Free and open source.">
+  <meta property="og:description" content="Set up a coding agent, try two matched practice projects and compare cost per correct task. Free and open source.">
   <meta property="og:image" content="https://dattadhebe.github.io/ape/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,8 +33,9 @@
 </svg>
 <header>
   <div class="bar wrap">
-    <a class="brand" href="#editor"><svg viewBox="0 0 36 36" aria-hidden="true"><rect height="36" width="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
+    <a class="brand" href="#start"><svg viewBox="0 0 36 36" aria-hidden="true"><rect height="36" width="36" rx="10" fill="currentColor"/><path d="m8 10 8 8-8 8m20-16-8 8 8 8" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Agent Prompt Engineer</a>
     <nav aria-label="Tools">
+      <a href="#start">Set up</a>
       <a href="#editor"><svg><use href="#cut"/></svg>Shorten</a>
       <a href="#prompts"><svg><use href="#copy"/></svg>Prompts</a>
       <a href="#builder"><svg><use href="#grid"/></svg>Build</a>
@@ -48,8 +49,61 @@
 </header>
 
 <main class="wrap">
-  <noscript>Enable JavaScript to run the editor locally.</noscript>
-  <section id="editor" aria-labelledby="editor-title">
+  <noscript>Enable JavaScript to use setup and the offline tools, or follow the <a href="https://github.com/DattaDhebe/ape#readme">instructions on GitHub</a>.</noscript>
+  <section id="start" aria-labelledby="start-title">
+    <div class="welcome">
+      <h1 id="start-title">Set up your coding agent</h1>
+      <p>Describe the change in your own words. APE gives your agent a project rule for finding relevant code, making a focused edit and checking the result.</p>
+    </div>
+    <div class="startGrid">
+      <div class="startPanel">
+        <div class="startChoice">
+          <label for="startAgent">Your coding agent</label>
+          <select id="startAgent"></select>
+        </div>
+        <div class="startModes" role="group" aria-label="Setup method">
+          <button type="button" id="viaMessage" aria-pressed="true">Agent chat</button>
+          <button type="button" id="viaCommand" aria-pressed="false">Terminal</button>
+          <button type="button" id="viaRule" aria-pressed="false">Project rule</button>
+        </div>
+        <div class="methodBody" aria-live="polite">
+          <p id="startAdvice"></p>
+          <div id="startPreview" tabindex="0"></div>
+        </div>
+        <div class="startActions">
+          <button class="btn primary" id="copyStart"><svg aria-hidden="true"><use href="#copy"/></svg><span id="startCopyLabel">Copy setup message</span></button>
+          <button class="quiet" id="startMore" aria-haspopup="dialog" aria-controls="setup">More options</button>
+        </div>
+        <p class="hint" id="startDestination"></p>
+      </div>
+      <div class="practicePanel">
+        <div class="exercise">
+          <div class="practiceLabel"><svg aria-hidden="true"><use href="#grid"/></svg>Practice project</div>
+          <h2>Fix a double-click bug</h2>
+          <p>Try APE before changing your own project. The ZIP contains two copies of a broken Save button.</p>
+          <div class="folderPair">
+            <div><code>standard/</code><span>Original project</span></div>
+            <div><code>ape/</code><span id="practiceDifference"></span></div>
+          </div>
+          <button class="btn" id="downloadPractice"><svg aria-hidden="true"><use href="#download"/></svg>Download both projects</button>
+        </div>
+        <div class="practiceTask">
+          <p id="practiceAdvice"></p>
+          <div class="exampleRequest">
+            <p id="practicePrompt" tabindex="0">Fix the Save button so a double-click sends just one request. Let me retry if saving fails.</p>
+            <button class="quiet" id="copyPractice" aria-label="Copy example request" title="Copy example request"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <p>Run <code>node check.mjs</code> before and after each fix with Node.js 22 or 24. Both starters should fail first.</p>
+        </div>
+      </div>
+    </div>
+    <div class="measure">
+      <svg aria-hidden="true"><use href="#graph"/></svg>
+      <p><strong>Will this save tokens?</strong> Both clients used more in our <a href="https://dattadhebe.github.io/ape/agents/#workspace">192-session test</a> of this rule. Check accuracy and include retries when measuring your own work.</p>
+      <a href="https://dattadhebe.github.io/ape/compare/">Compare costs <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="editor" hidden aria-labelledby="editor-title">
     <div class="intro">
       <div><h1 id="editor-title">Shorten a prompt</h1><p>Paste an English prompt. Review the suggested edits and keep what works.</p></div>
       <label class="preset">Example <select id="example" aria-label="Example prompt"></select></label>

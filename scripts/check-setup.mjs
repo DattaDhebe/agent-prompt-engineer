@@ -20,22 +20,27 @@ const shared = 'Keep the exported cart functions compatible.';
 const own = 'Leave the existing currency labels alone.';
 const normalize = text => text.replaceAll('\r\n', '\n').trimEnd();
 
-export function verifyRequest(packet, agent, rule, existing, imported) {
+export function verifyActivation(packet, agent, prompt, rule, copies) {
   const messages = agent === 'codex' ? packet.input : packet.messages;
   assert.ok(packet.model === model && !packet.previous_response_id &&
     !messages.some(m => m.role === 'assistant'), 'Expected a fresh native session.');
   const last = messages.findLast(m => m.role === 'user');
-  assert.ok(last?.content.at(-1)?.text === request, 'Changed user request.');
+  assert.ok(last?.content.at(-1)?.text === prompt, 'Changed user request.');
   const blocks = [packet.system, packet.instructions, ...messages.map(m => m.content)].flat();
   const context = normalize(blocks.map(part => typeof part === 'string' ? part : part?.text).join('\n'));
   const count = text => context.split(text).length - 1;
-  assert.equal(count(request), 1, 'Repeated user request.');
-  assert.equal(count(rule), 1, 'Expected the coding rule exactly once.');
-  assert.equal(count(shared), Number(existing && (agent === 'codex' || imported)), 'Unexpected shared rules.');
-  assert.equal(count(own), Number(existing && agent === 'claude'), 'Unexpected Claude rules.');
+  assert.equal(count(prompt), 1, 'Repeated user request.');
+  assert.equal(count(rule), copies, 'Unexpected coding rule count.');
   const tools = packet.tools.map(t => t.name);
   assert.ok(agent === 'codex' ? tools.some(t => ['exec_command', 'shell_command'].includes(t))
     : tools.includes('Read') && tools.includes('Edit'), 'Missing native coding tools.');
+  return count;
+}
+
+export function verifyRequest(packet, agent, rule, existing, imported) {
+  const count = verifyActivation(packet, agent, request, rule, 1);
+  assert.equal(count(shared), Number(existing && (agent === 'codex' || imported)), 'Unexpected shared rules.');
+  assert.equal(count(own), Number(existing && agent === 'claude'), 'Unexpected Claude rules.');
 }
 
 function environment(home) {
@@ -50,7 +55,7 @@ function environment(home) {
     NO_PROXY: '127.0.0.1' };
 }
 
-async function session(cwd, home, agent, inspect) {
+export async function session(cwd, home, agent, inspect, prompt = request) {
   await mkdir(home);
   const prefix = '/' + randomUUID();
   let calls = 0, failure;
@@ -94,7 +99,7 @@ async function session(cwd, home, agent, inspect) {
     const child = spawn(executable(agent), args, { cwd, env, windowsHide: true, timeout: 45000,
       stdio: ['pipe', 'ignore', 'ignore'] });
     child.stdin.on('error', () => {});
-    child.stdin.end(request);
+    child.stdin.end(prompt);
     const [code] = await once(child, 'close').catch(() => { throw new Error('Cannot start ' + agent + '.'); });
     if (failure) throw failure;
     assert.ok(code && calls === 1, agent + ' must reach the rejecting mock exactly once.');
@@ -116,16 +121,24 @@ export async function browserGuide(agent) {
   return { file, content };
 }
 
-async function trial(mode, agents, rule) {
+export async function withProject(run) {
   const root = await mkdtemp(join(tmpdir(), 'ape-setup-'));
   const cwd = join(root, 'project');
-  const existing = mode !== 'all';
-  const imported = mode === 'both';
   try {
     await mkdir(cwd);
     const options = { cwd, env: environment(root), windowsHide: true, stdio: 'ignore' };
     const git = spawnSync('git', ['init', '--quiet', '--template=', '--initial-branch=main'], options);
     assert.equal(git.status, 0, 'Cannot initialize the test project.');
+    await run({ cwd, root, options });
+  } finally {
+    await rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
+  }
+}
+
+async function trial(mode, agents, rule) {
+  const existing = mode !== 'all';
+  const imported = mode === 'both';
+  await withProject(async ({ cwd, root, options }) => {
     const setup = (...flags) => {
       const run = spawnSync(process.execPath, [installer, 'setup', '--agent', mode, '--target', cwd, ...flags], options);
       assert.equal(run.status, 0, 'Setup failed for ' + mode + ' ' + flags.join(' '));
@@ -158,9 +171,7 @@ async function trial(mode, agents, rule) {
     }
     assert.ok(await readFile(join(cwd, 'cart.js'), 'utf8') === fixture, 'Fixture changed.');
     console.log('setup --agent', mode, 'verified native context, tools and undo for', agents.join(' + '));
-  } finally {
-    await rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
-  }
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

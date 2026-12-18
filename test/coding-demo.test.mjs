@@ -61,3 +61,19 @@ test('custom instructions carry exactly the portable rule without dependencies',
   assert.deepEqual(Object.keys(value), ['message']);
   assert.equal(value.message, read('profiles/coding.md').trim());
 });
+
+test('setup links include only a supported agent identifier', () => {
+  const base = 'https://dattadhebe.github.io/ape/';
+  for (const id of choices) {
+    assert.equal(context.demoLink('start', id), id === 'all' ? base : base + '#start/' + id);
+  }
+  for (const id of ['claude/notes', 'codex?key=private', 'custom#more', 'constructor', ['custom'], undefined]) {
+    assert.equal(context.demoLink('start', id), base);
+  }
+  assert.equal(context.demoLink('editor', 'secret'), base + '#editor');
+  assert.doesNotThrow(() => new vm.Script(read('docs/app.js')));
+  assert.ok(html.includes('id="startAgent"'));
+  assert.ok(html.includes('id="downloadPractice"'));
+  assert.equal(html.match(/id="practicePrompt"[^>]*>([^<]+)/)[1],
+    'Fix the Save button so a double-click sends just one request. Let me retry if saving fails.');
+});

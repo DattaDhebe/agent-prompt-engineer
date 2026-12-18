@@ -79,6 +79,11 @@ function setupFor(mode, version, step = 'preview') {
 
 function demoLink(tool, taskId) {
   const base = 'https://dattadhebe.github.io/ape/';
+  if (tool === 'start' && typeof taskId === 'string' && taskId !== 'all') {
+    try { codingSetupFor(taskId); } catch { return base; }
+    return base + '#start/' + taskId;
+  }
+  if (tool === 'editor') return base + '#editor';
   if (tool === 'prompts' && ['tickets', 'logs', 'reviews'].includes(taskId)) return base + '#prompts/' + taskId;
   if (tool === 'savings' && presets().some(item => item.run === taskId)) return base + '#savings/' + taskId;
   if (tool === 'builder' || tool === 'savings') return base + '#' + tool;
@@ -141,4 +146,113 @@ function project(values) {
     netTokens: Number((bi + bo - ci - co) * uses - (si + so) * batch) / Number(batch),
     breakEven: saved > 0n ? (setup * batch + saved - 1n) / saved : null,
   };
+}
+
+// Keep the offline exercise in sync with examples/save-button (checked in practice-zip.test.mjs).
+function practiceFiles(agent) {
+  if (typeof agent !== 'string') throw new Error('Unknown coding agent');
+  const setup = codingSetupFor(agent);
+  const save = String.raw`// Fix the Save button so a double-click sends just one request.
+// Let me retry if saving fails. Run "node check.mjs" to verify the fix.
+
+// Each button has its own handler. send(text) returns a promise.
+// A save should pass the server's result or error back to the caller.
+export function createSaveButton(send) {
+  return async function save(text) {
+    return send(text);
+  };
+}
+`;
+  const check = String.raw`import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { createSaveButton } from './save.mjs';
+
+export async function check(makeButton) {
+  const pending = Promise.withResolvers();
+  const sent = [];
+  const save = makeButton(text => {
+    sent.push(text);
+    return sent.length === 1 ? pending.promise : Promise.resolve('updated');
+  });
+  let otherSent = false;
+  const other = makeButton(async () => {
+    otherSent = true;
+    return 'separate';
+  });
+
+  const first = save('draft');
+  const second = save('draft');
+  const independent = other('notes');
+  // Allow queued work to start while we still control the first request.
+  await new Promise(setImmediate);
+  const startedIndependently = otherSent;
+  pending.resolve('saved');
+  const [result, , note] = await Promise.all([first, second, independent]);
+  assert.equal(sent.length, 1, 'Double-click sent ' + sent.length + ' requests. Expected one.');
+  assert.equal(sent[0], 'draft', 'Send the original text unchanged.');
+  assert.equal(result, 'saved', 'Return the server result from the first click.');
+  assert.ok(startedIndependently && note === 'separate', 'Another button must save independently.');
+  assert.equal(await save('revision'), 'updated', 'A later click must save again.');
+  assert.deepEqual(sent, ['draft', 'revision'], 'Send the updated text exactly once.');
+
+  const failure = new Error('Offline');
+  let attempts = 0;
+  const retry = makeButton(async () => {
+    if (++attempts === 1) throw failure;
+    return 'recovered';
+  });
+  await assert.rejects(retry('draft'), error => error === failure, 'Preserve the original error.');
+  assert.equal(attempts, 1, 'Wait for another click before retrying.');
+  assert.equal(await retry('draft'), 'recovered', 'Allow another click after failure.');
+  assert.equal(attempts, 2, 'Retry exactly once on the next click.');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    await check(createSaveButton);
+    console.log('PASS · One request per double-click. Later saves, independent buttons and retries work.');
+  } catch (error) {
+    console.error('FAIL · ' + String(error?.message ?? error).split('\n')[0]);
+    process.exitCode = 1;
+  }
+}
+`;
+  const files = {
+    'standard/save.mjs': save, 'standard/check.mjs': check,
+    'ape/save.mjs': save, 'ape/check.mjs': check,
+  };
+  if (agent === 'custom') files['project-rule.txt'] = setup.message + '\n';
+  else for (const { path, content } of setup.downloads) files['ape/' + path] = content;
+  return files;
+}
+
+function practiceZip(agent) {
+  const files = Object.entries(practiceFiles(agent));
+  const encoder = new TextEncoder();
+  const zip = [];
+  const directory = [];
+  const u16 = n => [n & 255, (n >>> 8) & 255];
+  const u32 = n => [...u16(n), ...u16(n >>> 16)];
+
+  for (const [path, text] of files) {
+    const name = encoder.encode(path);
+    const data = encoder.encode(text);
+    let crc = -1;
+    for (const byte of data) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    // Both headers use UTF-8, stored bytes and a fixed DOS timestamp of 1980-01-01.
+    const header = [
+      ...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(33),
+      ...u32(~crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0),
+    ];
+    directory.push(...u32(0x02014b50), ...u16(20), ...header,
+      ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(zip.length), ...name);
+    zip.push(...u32(0x04034b50), ...header, ...name, ...data);
+  }
+  const offset = zip.length;
+  zip.push(...directory, ...u32(0x06054b50), ...u32(0), ...u16(files.length), ...u16(files.length),
+    ...u32(directory.length), ...u32(offset), ...u16(0));
+  return Uint8Array.from(zip);
 }
