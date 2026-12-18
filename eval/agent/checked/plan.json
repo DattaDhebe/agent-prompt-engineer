@@ -1,0 +1,57 @@
+{
+  "question": "Can a short native role and automatic public checks on save lower cost per correct project task without a first-pass loss?",
+  "scope": "Sixteen new synthetic projects, four per workload. All code tasks require a real edit. In each other workload two requests contain the full input and two require project data. Three setups per client, three repeats, 288 sessions. Use only the independent increment fixture for integration checks. Do not tune on held-out tasks or answers.",
+  "arms": "Standard uses the original role and original save result. Short replaces the native role in the isolated client home with the previously published desk.md and otherwise keeps standard behavior. Short plus checks also appends the public test result to a successful authorized write. Keep tools, model, project, original user request, rules, reasoning and caps identical. Each enabled save runs the existing public check in the trusted local server. Hidden cases and their results never enter inference. No routing, answer rewriting or automatic extra model calls.",
+  "comparisons": "Primary is standard vs short plus checks. Also report standard vs short alone and short alone vs short plus checks. The last pair isolates automatic verification. Count the same underlying trials only once. Costs on non-writing tasks in the last pair may vary with earlier cache activity and generation variation.",
+  "tools": "Use a local stdio MCP server, with only list_files, search, read_file, write_file and check presented to inference. Use the same protocol bridge in both arms. Adapt the Codex Responses namespace and initial developer prefix for local Ollama. Claude uses the same tools through Messages. Only one existing JS file per coding task is writable. Check exposes two public tests. All grading data and reference implementations remain outside the project. No shell, network tool, user config or project history.",
+  "schedule": "Rotate task order by repeat. Rotate all three setups through first, second and third position for each client. Each 16-request block begins with a new local server and empty cache with one warm slot. Each session has a fresh client home and clean synthetic Git project. Only resume at complete block boundaries.",
+  "delivery": "One attempt per session with at most eight provider calls and up to 2048 generated tokens per call for all setups. Include tool turns and internal repairs. First and eventual successes are equal. Client exit, limit or incomplete delivery fails. If a stream lacks verified usage, reject delivery, count the started attempt as failed, retain all earlier charges, report one unknown call by fixed category, stop that cache segment and start only remaining tasks in a cold process. Do not repeat incomplete attempts. Withhold cost per success and savings on affected bills. Disqualify affected client comparisons and flag the interrupted repeats and pooled results as inconclusive. Stop collection on other infrastructure failures.",
+  "scoring": "A code pass requires a successful write of an actual executable function to the working tree and passage of all two public and eight hidden tests. Other tasks require a correct delivered reply. For requests with the data only on disk, a successful nonempty file read or search is also required. No lookup is required for self-contained requests. Match typed JSON and case-sensitive classification exactly. Three independent blinded AI reviews of each distinct response to a writing task, majority per criterion, all four criteria required. No prompt, source content, tool arguments, raw CLI logs, answer text or answer hashes in public evidence.",
+  "price": "Illustrative USD per million tokens. Each model call is charged using final usage and cumulative client totals are checked on completed sessions. Never count a cache hit twice. No paid tools or optimizer inference. Setup is local role selection, so its provider charge is zero over 200 uses. Role and automatic feedback tokens in subsequent calls are fully metered. There is no fee for running public tests locally. Report discounted reads and full input rates separately. Exclude hardware and grading costs. No hosted invoice.",
+  "decision": "Cost per success equals total attempt cost divided by correct tasks. Leave zero-success cost undefined. Require at least 30 percent lower cost per success and no first-pass loss for each workload, pooled and each repeat at both prices. The stretch target is 50 percent. Show failures and variation. No deployment or universal savings claim from a favorable subset. Any loss of first passes on the inline or file-dependent subset of a workload in a repeat or overall vetoes that workload. Always show both subsets. Do not promote a role for other agent versions or settings. Unavailable feedback also prevents qualification for the affected comparison and client. No promotion from this isolated local test alone.",
+  "runtime": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.22"
+  },
+  "agents": {
+    "codex": "codex-cli 0.177.4",
+    "claude": "2.1.351 (Claude Code)"
+  },
+  "toolHashes": {
+    "codex": "55b3f8474e66fa2592c7430f6f964ace0f00e01e5aeb54993ffc19410c35ad69",
+    "claude": "6962a267afebb4f5565aa9c21d86d309ca2b93d9063c2d1562512aea3282793f"
+  },
+  "limit": 8,
+  "context": 16384,
+  "repeats": 3,
+  "uses": 200,
+  "workloads": [
+    "code",
+    "extraction",
+    "classification",
+    "writing"
+  ],
+  "rates": {
+    "input": 1,
+    "output": 4,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25
+  },
+  "output": 2048,
+  "sources": {
+    "code.json": "d9e1819d425e4b308a176175363fd8727cec0d4855b11faee3de9f83871dfe0b",
+    "exact.json": "45a4f79cf313b0fa9fb9276d873887677548ab16c4ea5d9578feaad223c402a7",
+    "writing.json": "da3e62d2b0ed07282d82adf9e2514a93902a2ba6e32776ba088aa57991f6e1d6",
+    "client.mjs": "968644b44d1c49ec47bdce73197f233818f611314bcdf0552457dbca8dfe30be",
+    "mock.mjs": "a3f73e87e95c173eecd562817e9b42044281363fe9f84693905de237eb596010",
+    "transport.mjs": "a265d29497fa9fcb0c97e8150930f57df5b02ceabb8e64f6441d0deb90c91b63",
+    "run.mjs": "49a4dc2e0490556cd15f79b1f30f90a6e0a2f5ef993fbfeb99f76738c3f2d218",
+    "report.mjs": "8c6299da6f86a45e5a9d40f0f15c59b69a2c896a918e3c0e5f56f825cb7a58b7",
+    "tools.mjs": "1728186058d446d121482b75cc33491bd12850d7fb2dccc6e8396b4d747fbf55",
+    "diagnose.mjs": "a49722fc98cdafe3ef00e55fbe3359dbae13a18f59349e1504b1a5cefdf5b0e2",
+    "../../../profiles/save-check.mjs": "bfdbca5b96824029512139cbc10895021430acd8f422fa01de1552adc0983b54",
+    "../desk/plan.json": "543690cb4e754bc4b58b1ba6dcd3af542b5ab15b013034a04d7a55b45be18e33",
+    "../desk/account.mjs": "80bece2523f4a2e62599bd83608acc1859806139de0f1e0117ab8e37fb8e1840"
+  }
+}

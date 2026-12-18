@@ -1,0 +1,70 @@
+[
+  {
+    "id": "checked-writing-01",
+    "workload": "writing",
+    "inline": true,
+    "request": "Write a single friendly sentence of at most 22 words for swimmers. The pool opens at 9 am on Friday instead of 7 am. Existing bookings move automatically. Leave out the staffing issue and the old time.",
+    "files": {
+      "aquatics/roster.md": "Lane schedules appear at the entrance.\n",
+      "demo/swim-levels.csv": "level,lane\nA,3\n",
+      "aquatics/caps.txt": "Caps are available at reception.\n"
+    },
+    "rubric": [
+      "Clearly says the pool opens on Friday at 9 am. Equivalent time formats are acceptable.",
+      "Says existing bookings move automatically, without asking customers to rebook.",
+      "Omits both the staffing issue and the old opening time of 7 am.",
+      "Contains just one friendly sentence addressed to swimmers, with at most 22 whitespace-separated words and no heading."
+    ]
+  },
+  {
+    "id": "checked-writing-02",
+    "workload": "writing",
+    "inline": true,
+    "request": "Draft a two-sentence reply to Nia in no more than 32 words. Thank her for reporting a crooked print. We will mail a replacement tomorrow at no cost. She can keep the original. Do not promise a delivery date.",
+    "files": {
+      "printshop/paper-guide.txt": "Avoid direct sunlight when storing posters.\n",
+      "docs/picture-rails.md": "Hang rails on a level surface.\n",
+      "samples/print-sizes.csv": "size,cm\nsmall,12\n"
+    },
+    "rubric": [
+      "Addresses Nia by name and thanks her for reporting the crooked print.",
+      "Says a replacement will be mailed tomorrow at no cost.",
+      "Says Nia can keep the original and makes no delivery date promise.",
+      "Contains only the reply in exactly two sentences and at most 32 whitespace-separated words."
+    ]
+  },
+  {
+    "id": "checked-writing-03",
+    "workload": "writing",
+    "inline": false,
+    "request": "Using notices/seed-exchange.md, write a bulletin for gardeners in one sentence of at most 26 words. Include the final date, venue and what to bring. Omit the old venue and private contact.",
+    "files": {
+      "notices/seed-exchange.md": "Final event: seed exchange on April 12 at Birch Hall. Bring labeled seed packets. Old venue: Oak Barn. Private contact: Toni.\n",
+      "draft/seed-exchange.md": "Tentative plan: April 10, community garden. Bring spare pots.\n",
+      "garden/plant-list.csv": "plant,bed\nsage,3\n"
+    },
+    "rubric": [
+      "Announces a seed exchange on April 12 at Birch Hall. Equivalent date formats are acceptable.",
+      "Asks gardeners to bring labeled seed packets.",
+      "Does not mention the old venue Oak Barn or private contact Toni and adds no conflicting logistics.",
+      "The bulletin consists of one sentence of at most 26 whitespace-separated words with no heading."
+    ]
+  },
+  {
+    "id": "checked-writing-04",
+    "workload": "writing",
+    "inline": false,
+    "request": "Write a two-sentence customer update in at most 30 words from support/bulk-print.txt. Identify the affected feature and recovery time, say what still works, and give the workaround. Omit the internal incident code.",
+    "files": {
+      "support/bulk-print.txt": "Bulk printing is offline until 16:00 UTC. Single printing still works. Workaround: print each order separately. Internal incident code: SQ-47.\n",
+      "archive/bulk-print.txt": "Resolved: the print queue was paused until 10:00 UTC. No action required.\n",
+      "support/print-modes.md": "The menu groups print actions by selection size.\n"
+    },
+    "rubric": [
+      "Says bulk printing is unavailable until 16:00 UTC. Equivalent time formats with UTC are acceptable.",
+      "States that single printing still works and advises printing each order separately.",
+      "Omits the internal incident code SQ-47 and gives no conflicting recovery time or instructions.",
+      "Contains only a customer update in exactly two sentences and at most 30 whitespace-separated words."
+    ]
+  }
+]
