@@ -1,0 +1,10 @@
+{
+  "supplement": "2a9c2e1a8eabb1653e6cc2464652e9618a8def951bc4379bbf88fcdac3835747",
+  "incident": "The supplemental Claude baseline completed, followed by the original standard repeat 2. Claude short repeat 2 stopped on desk-code-06 at the provider usage check. It completed 15 tasks and logged 38 known calls, four on this pending request. Do not replace the block or replay the task.",
+  "completion": "Keep every previous measurement. Start only the eight untouched requests from the affected block in their original order in a new cold segment, followed by the six untouched original blocks in order. The interrupted block no longer has matched cache history. Use all original tools, role selection, pricing, runtime, grading and caps. Stop a segment on a terminal provider meter error and record the incomplete task. Start only later unseen requests from a cold cache. Never restart a partial ledger. Other errors stop collection.",
+  "accounting": "In the paired table, each started but unmetered request is an unsuccessful attempt with its verified charges plus one unknown call. Do not invent a zero charge, grade or tool history. Affected spending is a lower bound. Withhold cost per success and savings where the charge is unknown. Mark all workloads in the affected client repeat and all client aggregates inconclusive and ineligible. Preserve all other original and supplemental checks and the separately recorded interrupted Claude baseline.",
+  "sources": {
+    "finish.mjs": "203663a6153320ed63d8ae6341f6e1e1cb2348c673fb75cf4b1c8b6ada24fef0",
+    "missing.mjs": "efb914d2ea349776b94ceba9a928e23445d9f733a6bfbccb7929e18fc989d77e"
+  }
+}
